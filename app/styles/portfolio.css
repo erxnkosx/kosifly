@@ -959,7 +959,8 @@
   }
   .legal-hero h1 {
     font-size: clamp(31px, 7.8vw, 58px);
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
+    hyphens: auto;
   }
   .legal-toc nav {
     gap: 12px;

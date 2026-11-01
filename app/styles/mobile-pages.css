@@ -284,9 +284,6 @@
     text-underline-offset: 7px;
     text-decoration-skip-ink: none;
   }
-  .about-who .about-facts {
-    display: none;
-  }
 
   /* Expertise: swipebare glazen kaarten i.p.v. een stapel van vijf. */
   .about-expertise .about-expertise-grid {

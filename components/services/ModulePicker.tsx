@@ -1,8 +1,6 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
-import { Artwork } from "@/components/ui/Artwork";
-import AppDetail from "./art/AppDetail";
 import { ModulePreview } from "./ModulePreview";
 import ModuleIcon0 from "./art/ModuleIcon0";
 import ModuleIcon1 from "./art/ModuleIcon1";
@@ -12,9 +10,17 @@ import ModuleIcon4 from "./art/ModuleIcon4";
 import ModuleIcon5 from "./art/ModuleIcon5";
 
 const icons = [ModuleIcon0, ModuleIcon1, ModuleIcon2, ModuleIcon3, ModuleIcon4, ModuleIcon5];
+/** Kernzin onderaan het tekstvak van elke module. */
+const takeaways = [
+  "Minder telefoontjes en mails: je klant ziet zelf hoe ver het staat.",
+  "Elke ochtend in één oogopslag weten waar je staat.",
+  "Geen dubbele boekingen, geen vergeten afspraken.",
+  "Eén keer ingeven. De rest volgt vanzelf.",
+  "Je weet altijd wie wat ziet en wie wat deed.",
+  "Je betaalt voor wat je vandaag nodig hebt, niet voor wat misschien ooit.",
+];
 const details = [
   {
-    // Enkel getoond op mobiel (desktop toont de illustratie AppDetail met dezelfde teksten).
     intro:
       "Een veilige omgeving waar klanten documenten opladen, de status van hun dossier volgen en facturen terugvinden.",
     points: ["Documenten veilig opladen", "Status per dossier", "Facturen altijd terug te vinden"],
@@ -84,9 +90,9 @@ export function ModulePicker({ modules }: { modules: Module[] }) {
 
   function onKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     const next =
-      event.key === "ArrowDown"
+      event.key === "ArrowDown" || event.key === "ArrowRight"
         ? (index + 1) % modules.length
-        : event.key === "ArrowUp"
+        : event.key === "ArrowUp" || event.key === "ArrowLeft"
           ? (index + modules.length - 1) % modules.length
           : event.key === "Home"
             ? 0
@@ -101,7 +107,7 @@ export function ModulePicker({ modules }: { modules: Module[] }) {
 
   return (
     <div className="module-picker">
-      <div ref={tablist} role="tablist" aria-label="Softwaremodules" aria-orientation="vertical">
+      <div ref={tablist} role="tablist" aria-label="Softwaremodules" aria-orientation="horizontal">
         {modules.map((module, index) => {
           const Icon = icons[index];
           return (
@@ -129,56 +135,31 @@ export function ModulePicker({ modules }: { modules: Module[] }) {
       </div>
       <div
         id={panelId(selected)}
-        className="module-panel"
+        key={selected}
+        className="mp-panel"
         role="tabpanel"
         aria-labelledby={tabId(selected)}
         tabIndex={0}
       >
-        {selected === 0 ? (
-          <>
-            <Artwork
-              width={1000}
-              height={654}
-              label="Klantenportaal met documenten en de status van je dossier"
-            >
-              <AppDetail />
-            </Artwork>
-            <div className="module-alternative module-mobile-only">
-              <div className="module-explanation">
-                <h3>{modules[0].title}</h3>
-                <p>{details[0].intro}</p>
-                <ul>
-                  {details[0].points.map((point) => (
-                    <li key={point}>
-                      <span aria-hidden="true">✓</span>
-                      {point}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <ModulePreview index={0} />
-            </div>
-          </>
-        ) : (
-          <div className="module-alternative">
-            <div className="module-explanation">
-              <span className="tiny-label">
-                MODULE 0{selected + 1} · {modules[selected].title}
-              </span>
-              <h3>{modules[selected].title}</h3>
-              <p>{details[selected].intro}</p>
-              <ul>
-                {details[selected].points.map((point) => (
-                  <li key={point}>
-                    <span aria-hidden="true">✓</span>
-                    {point}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <ModulePreview index={selected} />
-          </div>
-        )}
+        <div className="mp-copy">
+          <span className="mp-eyebrow">
+            Module 0{selected + 1} <i>/ 06</i>
+          </span>
+          <h3>{modules[selected].title}</h3>
+          <p>{details[selected].intro}</p>
+          <ul>
+            {details[selected].points.map((point) => (
+              <li key={point}>
+                <span aria-hidden="true">✓</span>
+                {point}
+              </li>
+            ))}
+          </ul>
+          <p className="mp-takeaway">{takeaways[selected]}</p>
+        </div>
+        <div className="mp-visual" aria-hidden="true">
+          <ModulePreview index={selected} />
+        </div>
       </div>
     </div>
   );

@@ -61,7 +61,6 @@ for (const ext of [".ts", ".tsx"])
 const {
   ServiceFaq,
   SavingsCalculator,
-  BeforeAfter,
   ModulePicker,
 } = require("../components/services/Interactions.tsx");
 const { Navbar } = require("../components/Navbar.tsx");
@@ -124,25 +123,6 @@ async function check(name, fn) {
       new URL(document.querySelector(".calculator-result a").href).searchParams.get("uurtarief"),
       "100",
     );
-  });
-  await check("Website makeover switches both ways and exposes its selected state", async () => {
-    await mount(BeforeAfter);
-    const buttons = document.querySelectorAll(".website-comparison-switch button");
-    const preview = document.querySelector("#website-makeover");
-    assert(preview.classList.contains("is-after"));
-    assert.equal(buttons[1].getAttribute("aria-pressed"), "true");
-    for (const button of buttons) {
-      assert.equal(button.getAttribute("aria-controls"), preview.id);
-    }
-    await click(buttons[0]);
-    assert(preview.classList.contains("is-before"));
-    assert.equal(buttons[0].getAttribute("aria-pressed"), "true");
-    assert.equal(buttons[1].getAttribute("aria-pressed"), "false");
-    assert.match(document.querySelector(".makeover-result").textContent, /Weinig richting/);
-    await click(buttons[1]);
-    assert(preview.classList.contains("is-after"));
-    assert.equal(buttons[1].getAttribute("aria-pressed"), "true");
-    assert.match(document.querySelector(".makeover-result").textContent, /Een verhaal dat klopt/);
   });
   await check("All six software modules work with click and arrow keys", async () => {
     await mount(ModulePicker, { modules: design["web-apps"].modules });

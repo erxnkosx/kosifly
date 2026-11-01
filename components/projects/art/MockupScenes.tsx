@@ -20,8 +20,8 @@ export type MockupSet = {
   label: string;
 };
 
-/** Verhoudingen (breedte / hoogte) van de bijgesneden mockups. */
-const RATIO = { laptop: 1030 / 636, monitor: 1292 / 860, phone: 390 / 798 };
+/** Verhoudingen (breedte / hoogte) van de bijgesneden mockups (pixelmaten van de WebP's). */
+export const RATIO = { laptop: 2509 / 1552, monitor: 2592 / 1723, phone: 712 / 1452 };
 
 const BACKDROP =
   "linear-gradient(154.69deg, rgb(0, 0, 0) 14.286%, rgb(151, 3, 3) 50%, rgb(0, 0, 0) 85.714%)";

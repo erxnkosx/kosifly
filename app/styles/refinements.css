@@ -206,12 +206,6 @@ html {
     border-color 0.2s,
     box-shadow 0.2s;
 }
-.module-panel {
-  height: auto;
-}
-.module-alternative {
-  min-height: 100%;
-}
 /* SEO benefits are readable content, rather than a scaled screenshot-sized canvas. */
 .seo-results {
   width: 100%;
@@ -634,9 +628,6 @@ html {
 @media (prefers-reduced-motion: no-preference) {
   /* Het dienstenmenu animeert via framer-motion (Navbar.tsx); een CSS-animatie op `translate` zou
    * hier de centrering (translate: -50% 0) overschrijven en het menu laten verspringen. */
-  .module-panel {
-    animation: panel-appear 0.28s ease-out;
-  }
   .home-service-card {
     transition:
       transform 0.25s,

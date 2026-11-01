@@ -7,8 +7,7 @@
 /* ───────────── Gekozen keuzes en schakelaars ───────────── */
 :is(
   .case-steps-nav button[aria-pressed="true"],
-  .module-picker [role="tab"][aria-selected="true"],
-  .website-comparison-switch button[aria-pressed="true"]
+  .module-picker [role="tab"][aria-selected="true"]
 ) {
   border-color: #7e0c1e !important;
   background: var(--brand-fill) !important;

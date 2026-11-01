@@ -606,8 +606,8 @@
   }
 }
 
-@media (min-width: 1100px) {
-  /* Hero: tekst links, beeld rechts. */
+/* Hero: tekst links, beeld rechts (vanaf 960px, zodat de hero op een liggende tablet niet twee schermen hoog is). */
+@media (min-width: 960px) {
   .service-page .service-hero .hero-grid {
     display: grid !important;
     grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
@@ -651,7 +651,18 @@
     align-self: center;
     margin: 0 !important;
   }
+}
+/* Smalle tweekoloms hero: knoppen mogen onder elkaar, titel iets kleiner. */
+@media (min-width: 960px) and (max-width: 1099px) {
+  .service-page .service-hero .hero-copy > h1 {
+    font-size: 40px !important;
+  }
+  .service-page .service-hero .hero-copy > .button-row {
+    flex-wrap: wrap !important;
+  }
+}
 
+@media (min-width: 1100px) {
   /* Wat je krijgt: drie kolommen. */
   .service-page :is(.bento-grid, .feature-grid) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1052,6 +1063,9 @@
 }
 /* Projectkaarten (/projecten en Over ons): drie cases naast elkaar; op tablet krijgt een oneven laatste kaart de volle breedte. */
 @media (min-width: 761px) and (max-width: 1099px) {
+  .projects-overview .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   :is(.projects-overview, .about-work) .project-grid > .project-card:last-child:nth-child(odd) {
     grid-column: 1 / -1;
   }
@@ -1083,13 +1097,27 @@
   .case-hero .button-row {
     justify-content: flex-start !important;
   }
+  /* Case-gegevens op één rij, met overal dezelfde scheidingslijn (de mobiele randen per positie gelden niet). */
   .case-hero .case-meta {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: flex !important;
   }
   .case-hero .case-meta > div {
+    flex: 1 1 0;
+    min-width: 0;
     grid-column: auto !important;
+    padding-inline: 18px !important;
+    border: 0 !important;
   }
+  .case-hero .case-meta > div:nth-child(n + 3) {
+    border-left: 1px solid #ffffff14 !important;
+  }
+  .case-hero .case-meta > div:nth-child(2) {
+    padding-left: 0 !important;
+  }
+  .case-hero .case-meta > div:last-child {
+    padding-right: 0 !important;
+  }
+
   .case-results .case-metrics {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
@@ -1102,13 +1130,6 @@
   }
 }
 @media (min-width: 1100px) {
-  .case-hero .case-meta {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-  .case-hero .case-meta > div:nth-last-child(1):nth-child(odd) {
-    grid-column: auto !important;
-  }
-
   /* De vraag: titel links, situatie en aanpak rechts. */
   .case-question {
     display: grid !important;
@@ -1598,10 +1619,10 @@
 }
 
 /* ═════════════════════════ Homepage · Etalage (cases) ═════════════════════════
- * Tablet en desktop: de Figma-compositie (1920 × 1120), geschaald naar de schermbreedte.
- * Mobiel houdt de eigen versie (.etalage-mobile).
+ * Desktop: de Figma-compositie (1920 × 1120), geschaald naar de schermbreedte.
+ * Gsm en tablet houden de eigen versie (.etalage-mobile): verkleind is het canvas daar onleesbaar.
  */
-@media (min-width: 761px) {
+@media (min-width: 1100px) {
   .home-page .home-visual.legacy-home {
     container-type: inline-size;
     max-width: none;
@@ -1638,7 +1659,7 @@
 .etalage-eyebrow {
   display: none;
 }
-@media (min-width: 761px) {
+@media (min-width: 1100px) {
   .home-page .etalage-slide > .etalage-eyebrow {
     position: absolute;
     left: 50%;
@@ -1675,14 +1696,11 @@
     bottom: 72px !important;
   }
 }
-/* Tablet: 80px van elke zijkant wegsnijden (enkel lege ruimte), zodat de etalage groter wordt; vegen i.p.v. pijlen. */
+/* Tablet: de gsm-versie van de etalage in een kolom van maximaal 640px. */
 @media (min-width: 761px) and (max-width: 1099px) {
-  .home-page .home-visual.legacy-home > .legacy-canvas {
-    zoom: calc(100cqw / 1760px) !important;
-    margin-left: -80px;
-  }
-  .home-page .etalage-carousel .etalage-arrow {
-    display: none !important;
+  .home-page .etalage-mobile {
+    max-width: 640px;
+    margin-inline: auto;
   }
 }
 
@@ -1760,7 +1778,7 @@ main.home-page > section .section-heading {
 }
 
 /* Etalage: label even ver van de bovenrand als in de andere secties (canvas 56px hoger, inhoud 56px lager). */
-@media (min-width: 761px) {
+@media (min-width: 1100px) {
   .home-page .etalage-slide > :not(.etalage-mobile) {
     margin-top: 56px;
   }
@@ -1777,7 +1795,7 @@ main.home-page > section .section-heading {
 .etalage-slot {
   display: none;
 }
-@media (min-width: 761px) {
+@media (min-width: 1100px) {
   .home-page .etalage-slide > .etalage-slot {
     position: absolute;
     left: 960px;
@@ -1835,5 +1853,133 @@ main.home-page > section .section-heading {
 @media (min-width: 761px) and (max-width: 1099px) {
   .home-hero .hero-copy > .hero-actions {
     flex-direction: row;
+  }
+}
+
+/* Over ons: de vier feiten op desktop in één rij. */
+@media (min-width: 1100px) {
+  .about-who .about-facts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Case-gegevens op gsm zonder regio: "Diensten" over de volle breedte, het laatste gegeven naast de sector. */
+@media (max-width: 760px) {
+  .case-hero .case-meta:not(:has(> div:nth-child(5))) > div:nth-child(3) {
+    order: 3;
+    grid-column: 1 / -1;
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid #ffffff14;
+  }
+  .case-hero .case-meta:not(:has(> div:nth-child(5))) > div:nth-child(4) {
+    order: 2;
+    grid-column: auto;
+    padding-left: 16px;
+    border-top: 0;
+    border-left: 1px solid #ffffff14;
+  }
+}
+
+/* Vaste actiebalk op een kleine gsm: naast de knop past geen leesbare tekst, dus enkel de knop. */
+@media (max-width: 359px) {
+  .service-page .mobile-cta-bar {
+    padding-left: 10px;
+  }
+  .service-page .mobile-cta-bar > div {
+    display: none;
+  }
+  .service-page .mobile-cta-bar .mobile-cta-button {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
+/* Lokale SEO, regiotabel op een smalle gsm: kolomkoppen mogen over twee regels breken. */
+@media (max-width: 400px) {
+  .smd-region thead th {
+    font-size: 11px;
+    white-space: normal;
+    hyphens: manual;
+    vertical-align: bottom;
+  }
+  .smd-region thead th:first-child {
+    width: 72px;
+  }
+}
+
+/* Etalage op desktop: precies één schermhoogte (maximaal 956px, dan 120px lucht zoals de andere secties), inhoud verticaal gecentreerd, zodat er boven
+ * en onder evenveel lucht is. Beeld links zo groot als die hoogte toelaat, punten en knoppen rechts, gecentreerd
+ * naast het beeld. De volgende sectie schuift 28px over de onderrand (--sheet-overlap), vandaar de extra 28px. */
+@media (min-width: 1100px) {
+  .service-page #etalage {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+    min-height: calc(min(100svh, 956px) + 28px);
+    padding-top: 56px !important;
+    padding-bottom: calc(56px + 28px) !important;
+    container-type: inline-size;
+  }
+  .service-page #etalage > .section-heading {
+    margin-bottom: 32px !important;
+  }
+  .service-page .sms {
+    width: 100%;
+    grid-template-columns: auto minmax(0, 1fr) !important;
+    grid-template-rows: 1fr auto auto auto 1fr !important;
+    align-items: start;
+    gap: 0 32px !important;
+    max-width: 1520px !important;
+    margin-inline: auto !important;
+  }
+  .service-page .sms > .sms-visual {
+    grid-column: 1 !important;
+    grid-row: 1 / -1 !important;
+    align-self: center;
+    justify-self: center;
+    /* Zo groot als de schermhoogte toelaat (min de witruimte, 2 × 56px, en de kop, ±175px; canvas 920 × 560),
+     * met minstens 400px over voor de punten rechts. De kolom is precies zo breed als het beeld. */
+    width: min(980px, calc((min(100svh, 956px) - 290px) * 1.64), calc(100cqw - 432px));
+    margin: 0 !important;
+  }
+  .service-page .sms > .sms-badge {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+    justify-self: start !important;
+    margin-bottom: 16px;
+  }
+  .service-page .sms > .sms-points {
+    grid-column: 2 !important;
+    grid-row: 3 !important;
+    padding: 2px 20px !important;
+  }
+  .service-page .sms > .sms-points > li {
+    padding: 12px 0 !important;
+  }
+  .service-page .sms > .sms-actions {
+    grid-column: 2 !important;
+    grid-row: 4 !important;
+    flex-wrap: wrap !important;
+    justify-content: flex-start;
+    margin-top: 20px;
+  }
+  .service-web-apps .sms-visual > * {
+    scale: 1.15;
+  }
+}
+/* Lage laptopschermen: punten iets compacter, zodat de rechterkolom niet hoger wordt dan het beeld. */
+@media (min-width: 1100px) and (max-height: 800px) {
+  .service-page .sms > .sms-points > li {
+    padding: 8px 0 !important;
+  }
+  .service-page .sms > .sms-actions {
+    margin-top: 14px;
+    gap: 10px !important;
+  }
+  html:not(#kosifly-btn) .service-page .sms > .sms-actions > a {
+    padding-inline: 18px !important;
+    font-size: 14px !important;
   }
 }

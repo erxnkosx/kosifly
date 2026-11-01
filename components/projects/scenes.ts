@@ -34,7 +34,6 @@ const primelabs = mockupScenes({
 const psc = mockupScenes({
   desktop: "/images/projects/psc-desktop.webp",
   device: "monitor",
-  ratio: 1292 / 880,
   label: "SENIORENWERKING  ·  LIVE",
 });
 
@@ -66,7 +65,7 @@ export const caseScenes: Record<string, CaseScenes> = {
     desktop: "/images/projects/aygold-desktop.webp",
     device: "monitor",
     // Close-up van het blok "Per categorie" voor de tweede stap.
-    closeUp: { x: 0.19, y: 0.125, width: 0.81 },
+    closeUp: { x: 0.2, y: 0.11, width: 0.785 },
     label: "JUWELIER  ·  MAATWERKSOFTWARE",
   }),
 };

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { Fragment, useEffect, useRef, useState, type CSSProperties } from "react";
 import type { ServiceSlug } from "@/lib/services";
 import { SiteTour } from "./SiteTour";
 
@@ -33,7 +33,8 @@ function useInView<T extends HTMLElement>() {
 }
 
 const towns = ["Puurs", "Bornem", "Willebroek", "Boom"];
-const jobs = ["Loodgieter", "Ontstopping", "Badkamer"];
+// Zachte afbreekstreepjes: op een smalle gsm breken de kolomkoppen netjes over twee regels.
+const jobs = ["Lood­gieter", "Ont­stopping", "Bad­kamer"];
 
 function RegionGrid() {
   const [ref, inView] = useInView<HTMLDivElement>();
@@ -90,72 +91,219 @@ function RegionGrid() {
 }
 
 /* Elke losse tool van vandaag, met wat het platform ervoor in de plaats zet. */
-const toolPairs = [
-  {
-    bad: "Excel-lijsten in drie versies, niemand weet welke",
-    good: "Eén live dashboard voor iedereen",
-  },
-  { bad: "Documenten verstopt tussen 200 mails", good: "Documentbeheer per dossier" },
-  {
-    bad: "WeTransfer-links die na zeven dagen vervallen",
-    good: "Een klantenportaal waar alles blijft staan",
-  },
-  { bad: "Een papieren agenda met dubbele boekingen", good: "Planning & agenda op één plek" },
-  { bad: "Alles opnieuw ingeven in je boekhoudpakket", good: "Gekoppeld aan je boekhouding" },
+/* ───────── Web apps: een rommelig Excel-bestand naast één platform op maat (stijl: excel-vs.css) ───────── */
+type Cell = { v: string; tone?: "err" | "warn" | "dup" | "mute" };
+const SHEET_COLS = ["A", "B", "C", "D", "E"];
+const SHEET_ROWS: Cell[][] = [
+  [{ v: "Klant" }, { v: "Project" }, { v: "Status" }, { v: "Deadline" }, { v: "Factuur" }],
+  [{ v: "Bakkerij Peeters" }, { v: "Website" }, { v: "klaar??" }, { v: "12/03" }, { v: "betaald" }],
+  [
+    { v: "Garage Wouters" },
+    { v: "Portaal" },
+    { v: "ZIE MAIL", tone: "warn" },
+    { v: "morgen" },
+    { v: "#REF!", tone: "err" },
+  ],
+  [
+    { v: "Peeters bakkerij", tone: "dup" },
+    { v: "Website v2" },
+    { v: "bezig" },
+    { v: "2026-03-15" },
+    { v: "???", tone: "warn" },
+  ],
+  [
+    { v: "Dakwerken Janssens" },
+    { v: "Offerte" },
+    { v: "wacht op Tom" },
+    { v: "3 maart" },
+    { v: "#N/B", tone: "err" },
+  ],
+  [{ v: "", tone: "warn" }, { v: "", tone: "warn" }, { v: "", tone: "warn" }, { v: "" }, { v: "" }],
+  [
+    { v: "Bakkerij Peeters", tone: "dup" },
+    { v: "Website" },
+    { v: "dubbel?", tone: "mute" },
+    { v: "12/03" },
+    { v: "betaald" },
+  ],
+];
+const SHEET_TABS = ["Blad1", "Blad1 (2)", "klanten_oud", "NIET AANKOMEN"];
+const PAINS = [
+  ["Dubbele klanten", "Dezelfde klant staat er drie keer in, telkens anders gespeld."],
+  ["Formules die breken", "Eén verschoven kolom en je totalen kloppen niet meer."],
+  ["Welke versie klopt?", "v7, FINAAL, echt-finaal: iedereen werkt in een ander bestand."],
+  ["Uren aan overtypen", "Elke bestelling of factuur tik je opnieuw over in een ander pakket."],
 ];
 
-function ToolsToggle() {
-  const [on, setOn] = useState(false);
-  const touched = useRef(false);
+const APP_ROWS = [
+  {
+    name: "Bakkerij Peeters",
+    job: "Website",
+    status: "Klaar",
+    tone: "ok",
+    who: "SV",
+    when: "vandaag",
+  },
+  {
+    name: "Garage Wouters",
+    job: "Klantenportaal",
+    status: "Bezig",
+    tone: "busy",
+    who: "TJ",
+    when: "do 14/03",
+  },
+  {
+    name: "Dakwerken Janssens",
+    job: "Offerte",
+    status: "Wacht op klant",
+    tone: "wait",
+    who: "SV",
+    when: "vr 15/03",
+  },
+  {
+    name: "Brasserie De Kaai",
+    job: "Reservaties",
+    status: "Gepland",
+    tone: "plan",
+    who: "LM",
+    when: "ma 18/03",
+  },
+];
+const GAINS = [
+  ["Elke klant één keer", "Eén dossier per klant, met alles erin: offertes, documenten, facturen."],
+  ["Altijd de juiste versie", "Iedereen ziet live hetzelfde, op de computer en op de gsm."],
+  ["Wie deed wat, wanneer", "Elke wijziging staat er met naam en tijd bij."],
+  [
+    "Gekoppeld aan je boekhouding",
+    "Facturen en betalingen lopen vanzelf door. Niets meer overtypen.",
+  ],
+];
+
+function ExcelVsPlatform() {
   const [ref, inView] = useInView<HTMLDivElement>();
-
-  // Klapt één keer vanzelf om wanneer de kaart in beeld komt, zolang de bezoeker nog niet zelf tikte.
-  useEffect(() => {
-    if (!inView || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = setTimeout(() => {
-      if (!touched.current) setOn(true);
-    }, 1400);
-    return () => clearTimeout(timer);
-  }, [inView]);
-
-  const choose = (value: boolean) => {
-    touched.current = true;
-    setOn(value);
-  };
-
   return (
-    <div ref={ref} className={"verschil-toggle smd-tools" + (on ? " is-on" : "")}>
-      <div className="verschil-switch" role="group" aria-label="Vergelijk">
-        <span className="verschil-switch-thumb" aria-hidden="true" />
-        <button type="button" aria-pressed={!on} onClick={() => choose(false)}>
-          Vandaag
-        </button>
-        <button type="button" aria-pressed={on} onClick={() => choose(true)}>
-          <img src="/brand/wing.png" alt="" width={18} height={10} />
-          Met Kosifly
-        </button>
+    <div ref={ref} className={"xvp" + (inView ? " is-in" : "")}>
+      <div className="xvp-side xvp-before">
+        <span className="xvp-label">Vandaag</span>
+        <div className="xl" aria-hidden="true">
+          <div className="xl-title">
+            <i />
+            <i />
+            <i />
+            <span>klanten_FINAAL_v7_echt.xlsx</span>
+          </div>
+          <div className="xl-formula">
+            <b>fx</b>
+            <span>=VERT.ZOEKEN(B4;Blad3!A:F;6;ONWAAR)</span>
+          </div>
+          <div className="xl-grid">
+            <span className="xl-corner" />
+            {SHEET_COLS.map((c) => (
+              <span key={c} className="xl-col">
+                {c}
+              </span>
+            ))}
+            {SHEET_ROWS.map((row, r) => (
+              <Fragment key={r}>
+                <span className="xl-row">{r + 1}</span>
+                {row.map((cell, c) => (
+                  <span
+                    key={c}
+                    className={(r === 0 ? "xl-head " : "") + (cell.tone ? "is-" + cell.tone : "")}
+                    style={{ "--i": r * 5 + c } as CSSProperties}
+                  >
+                    {cell.v}
+                  </span>
+                ))}
+              </Fragment>
+            ))}
+          </div>
+          <div className="xl-tabs">
+            {SHEET_TABS.map((t, i) => (
+              <span key={t} className={i === 1 ? "is-on" : undefined}>
+                {t}
+              </span>
+            ))}
+          </div>
+          <span className="xl-stamp">3 versies in omloop</span>
+        </div>
+        <ul className="xvp-points is-bad">
+          {PAINS.map(([title, text], i) => (
+            <li key={title} style={{ "--i": i } as CSSProperties}>
+              <b aria-hidden="true">×</b>
+              <span>
+                <strong>{title}</strong>
+                {text}
+              </span>
+            </li>
+          ))}
+        </ul>
       </div>
-      <p className="smd-tools-caption" aria-live="polite">
-        {on ? "Eén platform, gebouwd rond hoe jij werkt" : "5 losse tools die niet samenwerken"}
-      </p>
-      <ul className="verschil-card">
-        {toolPairs.map((pair, i) => (
-          <li key={pair.good} style={{ transitionDelay: `${i * 70}ms` }}>
-            <span
-              className="verschil-mark"
-              aria-hidden="true"
-              style={{ transitionDelay: `${i * 70}ms` }}
-            >
-              <b>×</b>
+
+      <div className="xvp-arrow" aria-hidden="true">
+        <img src="/brand/wing.png" alt="" width={26} height={14} />
+      </div>
+
+      <div className="xvp-side xvp-after">
+        <span className="xvp-label is-brand">Met Kosifly</span>
+        <div className="app" aria-hidden="true">
+          <aside className="app-nav">
+            <img src="/brand/wing.png" alt="" width={22} height={12} />
+            <i className="is-on" />
+            <i />
+            <i />
+            <i />
+          </aside>
+          <div className="app-main">
+            <div className="app-top">
+              <strong>Projecten</strong>
+              <span className="app-search">Zoek een klant…</span>
+            </div>
+            <div className="app-stats">
+              <span>
+                <b>4</b>lopend
+              </span>
+              <span>
+                <b>1</b>wacht op klant
+              </span>
+              <span>
+                <b>€ 0</b>open facturen
+              </span>
+            </div>
+            <ul className="app-rows">
+              {APP_ROWS.map((row, i) => (
+                <li key={row.name} style={{ "--i": i } as CSSProperties}>
+                  <span className="app-name">
+                    <strong>{row.name}</strong>
+                    {row.job}
+                  </span>
+                  <span className={"app-pill is-" + row.tone}>{row.status}</span>
+                  <span className="app-who">{row.who}</span>
+                  <span className="app-when">{row.when}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="app-toast">
               <b>✓</b>
-            </span>
-            <span className="verschil-text">
-              <span aria-hidden={on}>{pair.bad}</span>
-              <span aria-hidden={!on}>{pair.good}</span>
-            </span>
-          </li>
-        ))}
-      </ul>
+              <span>
+                <strong>Factuur doorgezet naar je boekhouding</strong>
+                Bakkerij Peeters · zonder overtypen
+              </span>
+            </div>
+          </div>
+        </div>
+        <ul className="xvp-points is-good">
+          {GAINS.map(([title, text], i) => (
+            <li key={title} style={{ "--i": i } as CSSProperties}>
+              <b aria-hidden="true">✓</b>
+              <span>
+                <strong>{title}</strong>
+                {text}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }
@@ -219,7 +367,7 @@ export function MobileDifference({ slug }: { slug: ServiceSlug }) {
     ) : slug === "lokale-seo" ? (
       <RegionGrid />
     ) : slug === "web-apps" ? (
-      <ToolsToggle />
+      <ExcelVsPlatform />
     ) : slug === "onderhoud-hosting" ? (
       <MonthCalendar />
     ) : null;

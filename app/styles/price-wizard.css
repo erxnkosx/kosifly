@@ -212,6 +212,15 @@ html.pw-lock {
   outline: 3px solid rgb(129 0 18 / 0.35);
   outline-offset: 6px;
 }
+/* Bij Groei: welke extra's al in het pakket zitten */
+.pw-included {
+  margin: -6px 0 16px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: #fff5f7;
+  font: 400 14px/1.5 var(--font-inter);
+  color: #3f3f46;
+}
 .pw-saving {
   margin: 4px 0 0;
   padding: 14px 18px;

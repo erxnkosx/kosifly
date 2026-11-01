@@ -251,8 +251,14 @@ export function ContactForm() {
           {result ? (
             <>
               <strong>Je prijsindicatie is overgenomen</strong>
-              <br />€ {fmt(result.once)} – € {fmt(result.high)} eenmalig
-              {result.monthly > 0 && ` · € ${fmt(result.monthly)} per maand`}
+              <br />
+              {[
+                result.once > 0 &&
+                  `€ ${fmt(result.once)}${result.high > result.once ? ` – € ${fmt(result.high)}` : ""} eenmalig`,
+                result.monthly > 0 && `€ ${fmt(result.monthly)} per maand`,
+              ]
+                .filter(Boolean)
+                .join(" · ")}
               {" · "}
               <a href={`/prijzen?${quoteQuery}#prijsberekenaar`}>Aanpassen</a>
             </>
@@ -399,8 +405,15 @@ export function ContactForm() {
         >
           <BtnArrow glyph="←" /> <span className="step-back-label">Vorige</span>
         </button>
+        {/* Eigen keys: anders hergebruikt React de knop en wordt de klik op "Volgende" een verzending. */}
         {last ? (
-          <button type="submit" className="sbtn sbtn-primary" disabled={saving} aria-busy={saving}>
+          <button
+            key="verstuur"
+            type="submit"
+            className="sbtn sbtn-primary"
+            disabled={saving}
+            aria-busy={saving}
+          >
             {saving ? (
               "Even versturen…"
             ) : (
@@ -411,6 +424,7 @@ export function ContactForm() {
           </button>
         ) : (
           <button
+            key="volgende"
             type="button"
             className="sbtn sbtn-primary"
             disabled={index === 0 && topics.length === 0}

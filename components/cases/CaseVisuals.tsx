@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Artwork } from "@/components/ui/Artwork";
 import { BrowserWindow, MONITOR, Phone, bezelPoint, browserPoint } from "@/components/ui/Devices";
+import { RATIO } from "@/components/projects/art/MockupScenes";
 import {
   ApproveCard,
   CrewScreen,
@@ -117,8 +118,8 @@ const WEB_PHONE = { left: 664, top: 56, width: 222 };
 export const websiteVisual: CaseVisual = {
   Visual: () => (
     <>
-      <Shot src="/images/projects/taxi-desktop.webp" ratio={1030 / 636} {...WEB_LAPTOP} />
-      <Shot src="/images/projects/taxi-mobiel.webp" ratio={390 / 798} {...WEB_PHONE} />
+      <Shot src="/images/projects/taxi-desktop.webp" ratio={RATIO.laptop} {...WEB_LAPTOP} />
+      <Shot src="/images/projects/taxi-mobiel.webp" ratio={RATIO.phone} {...WEB_PHONE} />
     </>
   ),
   points: [

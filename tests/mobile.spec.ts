@@ -121,7 +121,8 @@ test("mobile price controls, comparison scroll and quote handoff", async ({ page
   );
   await page.locator("#bereken-je-prijs .pwt-banner-list button", { hasText: "Website" }).tap();
   const wizard = page.locator("dialog.price-wizard");
-  await wizard.locator('input[name="pakket"][value="groei"]').locator("..").tap();
+  // Professioneel: bij Groei zit copywriting al in het pakket en staat de kaart er niet.
+  await wizard.locator('input[name="pakket"][value="bedrijfssite"]').locator("..").tap();
   await wizard.locator(".pw-foot .sbtn-primary").tap();
   await wizard.locator(".choice label", { hasText: "Copywriting" }).tap();
   const plus = wizard.getByRole("button", { name: "Meer pagina's" });
@@ -145,7 +146,7 @@ test("contact sends the backend field names, handles server failure and allows r
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/contact");
-  await page.locator(".contact-flow .choice label", { hasText: "Website" }).tap();
+  await page.locator(".contact-flow .choice label", { hasText: /^Website/ }).tap();
   await page.getByRole("button", { name: /Volgende/ }).tap();
   await page.locator(".contact-flow .choice label", { hasText: "€ 2.500 – 5.000" }).tap();
   await page.getByRole("button", { name: /Volgende/ }).tap();

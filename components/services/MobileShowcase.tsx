@@ -62,7 +62,7 @@ const showcaseExamples: Record<
     action: "Vraag een voorbeeldrapport",
     href: "/contact?dienst=Onderhoud",
     secondary: "Bekijk de pakketten",
-    secondaryHref: "/contact?tab=offerte&dienst=Onderhoud",
+    secondaryHref: "#prijs",
   },
 };
 

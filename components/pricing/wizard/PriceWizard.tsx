@@ -13,6 +13,7 @@ import { BtnArrow } from "@/components/ui/BtnArrow";
 import { ChoiceGroup, ChoiceOption, StepProgress } from "@/components/ui/Choice";
 import {
   EXTRAS,
+  INCLUDED_EXTRAS,
   MAATWERK_FROM,
   ONDERHOUD,
   QUANTITY_LIMITS,
@@ -28,6 +29,7 @@ import {
 } from "@/lib/pricing";
 import { normalizeQuote, stepQuantity, toggleExtra, toggleService } from "./QuoteState";
 import { WEBSITE_PACKAGES } from "../websites/Websites.data";
+import { OFFERS } from "../custom/CustomWork.data";
 
 /**
  * Prijsberekenaar als venster in stappen (opent via "Bereken je prijs" op /prijzen of via #prijsberekenaar).
@@ -75,6 +77,8 @@ const TRACKS = [
 
 const STEPS = {
   website: ["dienst", "pakket", "extras", "opvolging", "resultaat"],
+  /** Enkel onderhoud of lokale SEO voor een bestaande site ("Kies Basis" of "Kies Lokaal" op /prijzen). */
+  opvolging: ["dienst", "opvolging", "resultaat"],
   software: ["dienst", "soort", "gebruik", "koppelingen", "hosting", "resultaat"],
   ai: ["dienst", "taken", "handwerk", "tools", "resultaat"],
 } as const;
@@ -87,7 +91,10 @@ const STEP_TITLES: Record<StepId, { title: string; hint: string }> = {
     title: "Wil je er iets bij?",
     hint: "Optioneel: sla over als je niets extra nodig hebt.",
   },
-  opvolging: { title: "Hoe volgen we je site op?", hint: "Maandelijks opzegbaar, excl. btw." },
+  opvolging: {
+    title: "Hoe volgen we je site op?",
+    hint: "Excl. btw. Onderhoud is maandelijks opzegbaar, lokale SEO loopt minstens 6 maanden.",
+  },
   soort: { title: "Wat voor software heb je nodig?", hint: "Meerdere keuzes mogelijk." },
   gebruik: { title: "Wie gaat ermee werken?", hint: "Zo weten we wat de software moet kunnen." },
   koppelingen: { title: "Moet het koppelen met andere tools?", hint: "Optioneel." },
@@ -219,11 +226,20 @@ function startFrom({ track, params }: WizardStart): {
     return { track: track ?? null, quote: WEBSITE_START, hosting };
   const quote = normalizeQuote(applyQuoteParams(WEBSITE_START, params));
   const services = quote.services.filter((s) => WEBSITE_SERVICES.includes(s));
+  // Enkel een maandplan gekozen (zonder pakket): opvolging van een bestaande site, zonder nieuwe website.
+  const onlyFollowUp =
+    !params.has("pakket") &&
+    !params.has("diensten") &&
+    (quote.onderhoud !== "geen" || quote.seo !== "geen");
   return {
     track: "website",
     quote: {
       ...quote,
-      services: services.includes("Website") ? services : ["Website", ...services],
+      services: onlyFollowUp
+        ? services.filter((s) => s !== "Website")
+        : services.includes("Website")
+          ? services
+          : ["Website", ...services],
     },
     hosting: "",
   };
@@ -286,6 +302,8 @@ function Summary({ rows }: { rows: [string, string][] }) {
 export function PriceWizard() {
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLElement | null>(null);
+  /** Het venster sluit omdat we naar /contact gaan: dan de URL en de focus niet terugzetten. */
+  const leaving = useRef(false);
   const [track, setTrack] = useState<Track | null>(null);
   const [index, setIndex] = useState(0);
   const [quote, setQuote] = useState<QuoteInput>(WEBSITE_START);
@@ -293,7 +311,10 @@ export function PriceWizard() {
   const [ai, setAi] = useState(AI_START);
 
   // Zolang er nog geen dienst gekozen is, telt het venster de stappen van een website.
-  const steps: readonly StepId[] = STEPS[track ?? "website"];
+  const steps: readonly StepId[] =
+    track === "website" && !quote.services.includes("Website")
+      ? STEPS.opvolging
+      : STEPS[track ?? "website"];
   const step = steps[index];
   const inputSteps = steps.length - 1;
   const result = calcQuote(quote);
@@ -304,6 +325,7 @@ export function PriceWizard() {
     const el = dialog.current;
     if (!el || el.open) return;
     opener.current = document.activeElement as HTMLElement | null;
+    leaving.current = false;
     const from = startFrom(start);
     setTrack(from.track);
     setIndex(from.track ? 1 : 0);
@@ -344,6 +366,8 @@ export function PriceWizard() {
 
   const onClosed = () => {
     document.documentElement.classList.remove("pw-lock");
+    // Een replaceState tijdens de navigatie naar /contact zou die navigatie ongedaan maken.
+    if (leaving.current) return;
     if (window.location.hash === "#prijsberekenaar")
       history.replaceState(null, "", window.location.pathname + window.location.search);
     opener.current?.focus();
@@ -358,6 +382,8 @@ export function PriceWizard() {
     !["dienst", "soort", "gebruik", "hosting", "taken"].includes(step);
 
   const hosting = hostingPlan(software.hosting);
+  // Betaalde instap van maatwerk, zoals op /prijzen: analyse en prototype, of een procesanalyse.
+  const entry = OFFERS[track === "ai" ? 1 : 0].entry;
   const hostingLabel = !hosting
     ? ""
     : hosting.price
@@ -486,6 +512,12 @@ export function PriceWizard() {
             </div>
           )}
 
+          {step === "extras" && quote.pkg === "groei" && (
+            <p className="pw-included">
+              Al inbegrepen in Groei: teksten door ons, je site in het Nederlands, Frans en Engels,
+              en een boekings- of offertemodule.
+            </p>
+          )}
           {step === "extras" && (
             <div className="choice-grid">
               <ChoiceOption
@@ -497,40 +529,46 @@ export function PriceWizard() {
                 text="Online verkopen met betalingen"
                 price={`+ € ${fmt(WEBSHOP_PRICE)}`}
               />
-              {EXTRAS.map((extra) => {
-                const on = quote.extras.includes(extra.id);
-                const unit =
-                  "perPage" in extra ? " / pagina" : "perLanguage" in extra ? " / taal" : "";
-                return (
-                  <ChoiceOption
-                    key={extra.id}
-                    type="checkbox"
-                    name="extras"
-                    checked={on}
-                    onChange={() => setQuote((q) => toggleExtra(q, extra.id))}
-                    title={extra.name}
-                    text={EXTRA_TEXT[extra.id]}
-                    price={`${"from" in extra ? "vanaf " : ""}€ ${fmt(extra.unit)}${unit}`}
-                  >
-                    {on && extra.id === "copywriting" && (
-                      <Stepper
-                        value={quote.pages ?? 0}
-                        max={QUANTITY_LIMITS.pages}
-                        noun={["pagina", "pagina's"]}
-                        onStep={(d) => setQuote((q) => stepQuantity(q, "copywriting", d))}
-                      />
-                    )}
-                    {on && extra.id === "taal" && (
-                      <Stepper
-                        value={quote.languages ?? 0}
-                        max={QUANTITY_LIMITS.languages}
-                        noun={["taal", "talen"]}
-                        onStep={(d) => setQuote((q) => stepQuantity(q, "taal", d))}
-                      />
-                    )}
-                  </ChoiceOption>
-                );
-              })}
+              {EXTRAS.filter((extra) => !INCLUDED_EXTRAS[result.pkg.id].includes(extra.id)).map(
+                (extra) => {
+                  const on = quote.extras.includes(extra.id);
+                  const unit =
+                    "perPage" in extra ? " / pagina" : "perLanguage" in extra ? " / taal" : "";
+                  return (
+                    <ChoiceOption
+                      key={extra.id}
+                      type="checkbox"
+                      name="extras"
+                      checked={on}
+                      onChange={() => setQuote((q) => toggleExtra(q, extra.id))}
+                      title={extra.name}
+                      text={
+                        extra.id === "taal" && quote.pkg === "groei"
+                          ? "Een taal bovenop NL, FR en EN"
+                          : EXTRA_TEXT[extra.id]
+                      }
+                      price={`${"from" in extra ? "vanaf " : ""}€ ${fmt(extra.unit)}${unit}`}
+                    >
+                      {on && extra.id === "copywriting" && (
+                        <Stepper
+                          value={quote.pages ?? 0}
+                          max={QUANTITY_LIMITS.pages}
+                          noun={["pagina", "pagina's"]}
+                          onStep={(d) => setQuote((q) => stepQuantity(q, "copywriting", d))}
+                        />
+                      )}
+                      {on && extra.id === "taal" && (
+                        <Stepper
+                          value={quote.languages ?? 0}
+                          max={QUANTITY_LIMITS.languages}
+                          noun={["taal", "talen"]}
+                          onStep={(d) => setQuote((q) => stepQuantity(q, "taal", d))}
+                        />
+                      )}
+                    </ChoiceOption>
+                  );
+                },
+              )}
             </div>
           )}
 
@@ -716,12 +754,15 @@ export function PriceWizard() {
           {/* ───────── Resultaat ───────── */}
           {step === "resultaat" && track === "website" && (
             <div className="pw-result">
-              <div className="pw-total">
-                <span>Eenmalig</span>
-                <strong>
-                  € {fmt(result.once)} – € {fmt(result.high)}
-                </strong>
-              </div>
+              {result.once > 0 && (
+                <div className="pw-total">
+                  <span>Eenmalig</span>
+                  <strong>
+                    € {fmt(result.once)}
+                    {result.high > result.once && ` – € ${fmt(result.high)}`}
+                  </strong>
+                </div>
+              )}
               {result.monthly > 0 && (
                 <div className="pw-total">
                   <span>Per maand</span>
@@ -782,6 +823,15 @@ export function PriceWizard() {
                   </strong>
                 </div>
               )}
+              <div className="pw-total">
+                <span>Eerste stap</span>
+                <strong>
+                  {entry.price}
+                  <small>
+                    {entry.title}. {entry.note}
+                  </small>
+                </strong>
+              </div>
               <Summary rows={track === "ai" ? aiRows : softwareRows} />
               <p className="pw-note">
                 Maatwerk prijzen we pas na een korte analyse. In een gesprek van 30 minuten
@@ -803,7 +853,14 @@ export function PriceWizard() {
             <BtnArrow glyph="←" /> <span className="step-back-label">Vorige</span>
           </button>
           {step === "resultaat" ? (
-            <Link href={contactHref} className="sbtn sbtn-primary" onClick={close}>
+            <Link
+              href={contactHref}
+              className="sbtn sbtn-primary"
+              onClick={() => {
+                leaving.current = true;
+                close();
+              }}
+            >
               {track === "website" ? "Vraag deze offerte aan" : "Plan een gesprek"} <BtnArrow />
             </Link>
           ) : (

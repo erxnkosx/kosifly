@@ -382,7 +382,8 @@ export const projects: readonly Project[] = [
     categories: ["web-apps"],
     note: "Juwelier · Maatwerksoftware",
     link: { href: "/contact?dienst=Web%20apps%20%26%20maatwerk", label: "Bespreek jouw project" },
-    highlight: { label: "Project", value: "Maatwerksoftware" },
+    // Zacht afbreekstreepje: in de halve kolom op de gsm breekt het woord netjes af.
+    highlight: { label: "Project", value: "Maatwerk­software" },
     question: "Elke bestelling en elke betaling op één plek.",
     questionAccent: "op één plek",
     situation:

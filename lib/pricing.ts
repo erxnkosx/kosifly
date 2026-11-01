@@ -62,6 +62,16 @@ export const QUANTITY_LIMITS = { pages: 50, languages: 5 } as const;
 
 export type Service = (typeof SERVICES)[number];
 export type PackageId = (typeof PACKAGES)[number]["id"];
+
+/**
+ * Extra's die een pakket al bevat (zie de vergelijking op /prijzen): Groei heeft teksten door ons, NL/FR/EN en
+ * een boekings- of offertemodule. Die worden niet nog eens aangerekend; "Extra taal" is bij Groei een vierde taal.
+ */
+export const INCLUDED_EXTRAS: Record<PackageId, readonly string[]> = {
+  starter: [],
+  bedrijfssite: [],
+  groei: ["copywriting", "boeking"],
+};
 export type SeoId = (typeof SEO)[number]["id"];
 type Extra = (typeof EXTRAS)[number];
 
@@ -104,7 +114,10 @@ export function calcQuote(q: QuoteInput) {
   const has = (service: Service) => q.services.includes(service);
   const hasSite = has("Website");
   const hasMaatwerk = has("Web app") || has("Automatisatie");
-  const chosen = EXTRAS.filter((e) => q.extras.includes(e.id) && extraQuantity(e, q) > 0);
+  const chosen = EXTRAS.filter(
+    (e) =>
+      q.extras.includes(e.id) && !INCLUDED_EXTRAS[pkg.id].includes(e.id) && extraQuantity(e, q) > 0,
+  );
   const seoPlan = has("Lokale SEO") ? SEO.find((s) => s.id === q.seo) : undefined;
   const maintenance = has("Onderhoud & hosting")
     ? ONDERHOUD.find((o) => o.id === q.onderhoud)
@@ -149,7 +162,8 @@ export function calcQuote(q: QuoteInput) {
     });
 
   const once = total(lines.filter((line) => line.kind !== "maatwerk"));
-  const high = Math.ceil((once * 11) / 100) * 10; // bovengrens = +10%, afgerond op € 10
+  // Bovengrens = +10%, afgerond op € 10; zonder website zijn alle bedragen vast (bv. de SEO-opstart).
+  const high = hasSite ? Math.ceil((once * 11) / 100) * 10 : once;
   const extraWeek = chosen.some((e) => e.id === "taal" || e.id === "boeking") ? 1 : 0;
   const weeks = hasSite ? pkg.weeks + extraWeek : 0;
   const weeksMax = pkg.weeksMax + extraWeek;

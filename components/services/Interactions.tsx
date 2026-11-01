@@ -4,7 +4,6 @@ import { useId, useState, type CSSProperties } from "react";
 import { motion } from "framer-motion";
 import { AnimatedNumber } from "@/components/motion/AnimatedNumber";
 import { EASE } from "@/components/motion/presets";
-import Difference0 from "./art/Difference0";
 import { BtnArrow } from "@/components/ui/BtnArrow";
 export { ModulePicker } from "./ModulePicker";
 export function ServiceFaq({
@@ -151,46 +150,6 @@ export function SavingsCalculator() {
         >
           Plan een gesprek <BtnArrow />
         </Link>
-      </div>
-    </div>
-  );
-}
-export function BeforeAfter() {
-  const [active, setActive] = useState<"before" | "after">("after");
-  return (
-    <div className="website-comparison">
-      <div className="makeover-toolbar">
-        <p>
-          <span aria-hidden="true">✳</span> Zelfde bedrijf. Andere indruk.
-        </p>
-        <div className="website-comparison-switch" role="group" aria-label="Website vergelijken">
-          {(
-            [
-              ["before", "Voor"],
-              ["after", "Na Kosifly"],
-            ] as const
-          ).map(([side, label]) => (
-            <button
-              key={side}
-              type="button"
-              aria-pressed={active === side}
-              aria-controls="website-makeover"
-              onClick={() => setActive(side)}
-            >
-              {side === "after" && <span aria-hidden="true">✦ </span>}
-              {label}
-            </button>
-          ))}
-        </div>
-      </div>
-      <Difference0 active={active} />
-      <div className="makeover-footer">
-        <p className="makeover-result" role="status">
-          {active === "after"
-            ? "Een verhaal dat klopt. Een volgende stap die logisch voelt."
-            : "Veel informatie. Weinig richting. Een gemiste eerste indruk."}
-        </p>
-        <span>Fictieve autodealer · ontwerpvoorbeeld</span>
       </div>
     </div>
   );

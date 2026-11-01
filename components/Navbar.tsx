@@ -14,6 +14,10 @@ import NavIcon4 from "./services/art/NavIcon4";
 import { BtnArrow } from "@/components/ui/BtnArrow";
 const icons = [NavIcon0, NavIcon1, NavIcon2, NavIcon3, NavIcon4];
 
+/**
+ * Glasnavigatie over de volle breedte. Verdwijnt bij naar beneden scrollen en komt terug bij naar boven
+ * scrollen. Onder 1100px klapt het menu open onder de balk, met scroll lock, focus trap en een donkere laag.
+ */
 export function Navbar({ active, tone = "dark" }: { active: string; tone?: "dark" | "light" }) {
   const [open, setOpen] = useState(false),
     [mobile, setMobile] = useState(false);
@@ -21,14 +25,28 @@ export function Navbar({ active, tone = "dark" }: { active: string; tone?: "dark
     trigger = useRef<HTMLButtonElement>(null),
     mobileTrigger = useRef<HTMLButtonElement>(null),
     pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
-  // De glaslaag wordt bij scrollen iets donkerder, zodat de navigatie leesbaar blijft.
+  const [scrolled, setScrolled] = useState(false),
+    [hidden, setHidden] = useState(false);
+  // Schaduw zodra er gescrold is; verbergen bij naar beneden scrollen (vanaf 2 balkhoogtes), tonen bij omhoog.
   useEffect(() => {
-    const update = () => setScrolled(window.scrollY > 24);
+    let last = window.scrollY;
+    const update = () => {
+      const y = window.scrollY;
+      setScrolled(y > 8);
+      if (y < (ref.current?.offsetHeight ?? 76) * 2) setHidden(false);
+      else if (y > last + 6) setHidden(true);
+      else if (y < last - 6) setHidden(false);
+      last = y;
+    };
     update();
     window.addEventListener("scroll", update, { passive: true });
     return () => window.removeEventListener("scroll", update);
   }, []);
+  // Open menu: de pagina erachter scrolt niet mee.
+  useEffect(() => {
+    document.documentElement.classList.toggle("nav-lock", mobile);
+    return () => document.documentElement.classList.remove("nav-lock");
+  }, [mobile]);
   useEffect(() => {
     const update = () => {
       document.documentElement.style.setProperty(
@@ -74,11 +92,29 @@ export function Navbar({ active, tone = "dark" }: { active: string; tone?: "dark
         "site-header",
         `site-header-${tone}`,
         scrolled && "is-scrolled",
+        hidden && !mobile && !open && "is-hidden",
         mobile && "is-menu-open",
       ]
         .filter(Boolean)
         .join(" ")}
       onKeyDown={(e) => {
+        // Focus trap: met Tab blijf je in de balk en het open menu.
+        if (e.key === "Tab" && mobile) {
+          const items = [
+            ...(ref.current?.querySelectorAll<HTMLElement>(
+              ".site-logo, .mobile-toggle, .nav-links a, .nav-links button",
+            ) ?? []),
+          ].filter((el) => el.offsetParent !== null);
+          const first = items[0],
+            last = items[items.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last?.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first?.focus();
+          }
+        }
         if (e.key === "Escape") {
           setOpen(false);
           setMobile(false);
@@ -214,6 +250,9 @@ export function Navbar({ active, tone = "dark" }: { active: string; tone?: "dark
           Gratis audit <BtnArrow />
         </Link>
       </div>
+      {mobile && (
+        <div className="nav-backdrop" aria-hidden="true" onClick={() => setMobile(false)} />
+      )}
     </header>
   );
 }

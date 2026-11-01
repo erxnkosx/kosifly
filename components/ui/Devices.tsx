@@ -9,8 +9,8 @@ import type { CSSProperties, ReactNode } from "react";
 type Geometry = { w: number; h: number; screen: { x: number; y: number; w: number; h: number } };
 type Spec = Geometry & { src: string };
 
-/** Laptop uit Canva (public/images/projects/*-desktop.webp). */
-const LAPTOP: Geometry = { w: 1030, h: 636, screen: { x: 96, y: 15, w: 839, h: 545 } };
+/** Laptop uit Canva (public/images/projects/*-desktop.webp, 2509 × 1552), herschaald naar 1030 breed. */
+const LAPTOP: Geometry = { w: 1030, h: 637, screen: { x: 96, y: 15.5, w: 838, h: 544 } };
 const PHONE: Spec = {
   src: "/images/devices/phone-frame.webp",
   w: 390,
@@ -18,8 +18,8 @@ const PHONE: Spec = {
   screen: { x: 17.5, y: 15.5, w: 354, h: 767 },
 };
 
-/** Monitor uit Canva (public/images/projects/psc-desktop.webp). */
-export const MONITOR: Geometry = { w: 1292, h: 880, screen: { x: 15, y: 16, w: 1261, h: 756 } };
+/** Monitor uit Canva (public/images/projects/psc-desktop.webp, 2592 × 1723), herschaald naar 1292 breed. */
+export const MONITOR: Geometry = { w: 1292, h: 859, screen: { x: 15.5, y: 14.5, w: 1260, h: 733 } };
 
 /** Afstand van de schermrand tot het midden van de zwarte rand, in frame-pixels. */
 const BEZEL = { laptop: 7, phone: 6, monitor: 7 };

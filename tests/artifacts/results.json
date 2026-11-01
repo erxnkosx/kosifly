@@ -10,10 +10,6 @@
       "passed": true
     },
     {
-      "name": "Website makeover switches both ways and exposes its selected state",
-      "passed": true
-    },
-    {
       "name": "All six software modules work with click and arrow keys",
       "passed": true
     },

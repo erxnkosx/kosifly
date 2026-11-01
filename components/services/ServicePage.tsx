@@ -5,7 +5,7 @@ import { Footer } from "@/components/Footer";
 import design from "@/data/services-design.json";
 import { services, serviceHref, type ServiceSlug } from "@/lib/services";
 import { Artwork } from "@/components/ui/Artwork";
-import { BeforeAfter, ModulePicker, SavingsCalculator, ServiceFaq } from "./Interactions";
+import { ModulePicker, SavingsCalculator, ServiceFaq } from "./Interactions";
 import { ProcessSection } from "./ProcessSection";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { scaleIn } from "@/components/motion/presets";
@@ -22,9 +22,6 @@ import Hero1 from "./art/Hero1";
 import Hero2 from "./art/Hero2";
 import Hero3 from "./art/Hero3";
 import Hero4 from "./art/Hero4";
-import Difference1 from "./art/Difference1";
-import Difference2 from "./art/Difference2";
-import Difference4 from "./art/Difference4";
 import WebFeatures from "./art/WebFeatures";
 import AiFeatures from "./art/AiFeatures";
 import SeoResults from "./art/SeoResults";
@@ -133,7 +130,11 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
               <RevealItem as="p">{service.body}</RevealItem>
               <RevealItem className="button-row">
                 <Link
-                  href={"/contact?dienst=" + encodeURIComponent(service.short)}
+                  href={
+                    "ctaHref" in service
+                      ? service.ctaHref
+                      : "/contact?dienst=" + encodeURIComponent(service.short)
+                  }
                   className="button primary"
                 >
                   {service.cta} <BtnArrow />
@@ -185,16 +186,7 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
         <section className="service-section difference-section light-section">
           <div className="section-heading">
             <span className="section-eyebrow">
-              {index === 0 ? (
-                <>
-                  <span className="only-desktop">
-                    {d.difference.label.replace(/-/g, "").trim()}
-                  </span>
-                  <span className="only-mobile">ONDER DE MOTORKAP</span>
-                </>
-              ) : (
-                d.difference.label.replace(/-/g, "").trim()
-              )}
+              {index === 0 ? "ONDER DE MOTORKAP" : d.difference.label.replace(/-/g, "").trim()}
             </span>
             <h2>
               {d.difference.heading[0]}
@@ -204,39 +196,17 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
               </span>
             </h2>
             <p>
-              {index === 0 ? (
-                <>
-                  <span className="only-desktop">{d.difference.description}</span>
-                  <span className="only-mobile">
-                    Een mooie site is niet genoeg. Kijk mee onder de motorkap: vijf keuzes die van
-                    een bezoeker een klant maken.
-                  </span>
-                </>
-              ) : (
-                d.difference.description
-              )}
+              {index === 0
+                ? "Een mooie site is niet genoeg. Kijk mee onder de motorkap: vijf keuzes die van een bezoeker een klant maken."
+                : d.difference.description}
             </p>
           </div>
-          <div
-            className={
-              "difference-visual " +
-              (index === 1 ? "region-visual" : index === 0 ? "website-difference" : "")
-            }
-          >
-            {index === 0 ? (
-              <BeforeAfter />
-            ) : index === 3 ? (
+          {/* AI: de besparingscalculator; de andere diensten tonen hun eigen uitleg (MobileDifference). */}
+          {index === 3 && (
+            <div className="difference-visual">
               <SavingsCalculator />
-            ) : (
-              <Artwork
-                width={d.difference.width}
-                height={d.difference.height}
-                label={clean(d.difference.heading.join(" "))}
-              >
-                {index === 1 ? <Difference1 /> : index === 2 ? <Difference2 /> : <Difference4 />}
-              </Artwork>
-            )}
-          </div>
+            </div>
+          )}
           <MobileDifference slug={slug} />
         </section>
         <section
@@ -325,8 +295,8 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
       </main>
       <Footer />
       <ServiceCtaBar
-        title={service.short}
-        subtitle="Antwoord binnen 24 uur"
+        title={service.bar}
+        subtitle="Antwoord in 24 uur"
         action={index === 0 ? "Gratis audit" : "Plan een gesprek"}
         href={
           index === 0 ? "/website-audit" : "/contact?dienst=" + encodeURIComponent(service.short)

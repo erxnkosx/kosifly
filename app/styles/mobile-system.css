@@ -354,17 +354,6 @@
 }
 
 /* Tekst die enkel op desktop of enkel op mobiel getoond wordt. */
-.only-mobile {
-  display: none;
-}
-@media all /* was (max-width: 760px) */ {
-  .only-desktop {
-    display: none !important;
-  }
-  .only-mobile {
-    display: inline;
-  }
-}
 
 /* Footer: kolom "Juridisch" enkel op mobiel, naast Contact; op desktop blijven de links onderaan. */
 .site-footer .footer-legal-col {

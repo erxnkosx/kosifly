@@ -32,8 +32,8 @@ function Visual0() {
             <Image
               src="/images/taxibornem-home.webp"
               alt="Taxi Bornem"
-              width={10164}
-              height={5548}
+              width={2880}
+              height={1572}
               className="h-full w-full object-cover object-top"
               sizes="500px"
               quality={90}
