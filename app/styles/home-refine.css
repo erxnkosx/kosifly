@@ -31,7 +31,7 @@
 }
 
 /* Intro's onder de koppen van lichte secties. */
-.home-page .light-section h2 + p {
+.home-page .light-section h2 + p:not(.swipe-hint) {
   color: var(--home-body) !important;
 }
 
@@ -304,4 +304,32 @@
 }
 .home-page .home-hero .hero-trust li {
   text-wrap: balance;
+}
+
+/* ───────── 4. Wat we doen ───────── */
+/* Kenmerken als gewone lijst (vinkje + tekst), zodat ze niet als knoppen lezen. */
+.home-page .home-services-grid .home-service-perks {
+  flex-direction: column;
+  gap: 6px !important;
+  margin-top: 14px !important;
+}
+.home-page .home-services-grid .home-service-perks li {
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0;
+  background: none !important;
+  box-shadow: none;
+  font: 500 14px/1.35 var(--font-inter) !important;
+  color: #333 !important;
+}
+.home-page .home-service-perks li::before {
+  content: "✓";
+  display: inline-block;
+  width: 18px;
+  color: #810012;
+  font-weight: 700;
+}
+/* Brede webdesignkaart: tekstkolom verticaal gecentreerd naast het beeld, geen lege vlek onder de knop. */
+.home-page .home-services-grid > .home-service-card-0 .home-service-copy {
+  align-self: center !important;
 }

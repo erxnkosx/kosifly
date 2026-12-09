@@ -49,10 +49,14 @@ function Visual1() {
     <Artwork width={428} height={130}>
       <div style={{ position: "absolute", left: -35, top: -294, width: 502, height: 440 }}>
         <div className="absolute left-[35px] top-[294px] flex w-[428px] flex-col items-start gap-[8px] overflow-hidden rounded-[16px] border border-[#e6e6e6] bg-[#f6f6f6] px-[18px] py-[16px]">
-          <div className="flex items-center gap-[10px]">
+          <div className="flex items-center gap-[10px] self-stretch">
             <MapPin size={17.28} className="text-brand" />
             <span className="font-inter text-[15px] font-semibold leading-[normal] text-ink">
               Taxi Bornem
+            </span>
+            {/* Het profiel van een klant, niet de score van Kosifly. */}
+            <span className="ml-auto rounded-[14px] bg-[#81001214] px-[10px] py-[4px] font-inter text-[11px] font-semibold leading-[normal] text-brand">
+              Klantvoorbeeld
             </span>
           </div>
           <div className="flex items-center gap-[4px]">
