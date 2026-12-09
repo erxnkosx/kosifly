@@ -41,8 +41,7 @@ function RegionGrid() {
   return (
     <div ref={ref} className={"smd-card smd-region" + (inView ? " is-in" : "")}>
       <div className="smd-card-head">
-        <span>Voorbeeld: loodgieter</span>
-        <small>3 diensten × 4 gemeenten</small>
+        <span>Voorbeeld: loodgieter</span> <small>3 diensten × 4 gemeenten</small>
       </div>
       <table>
         <thead>
@@ -79,8 +78,7 @@ function RegionGrid() {
         </tbody>
       </table>
       <div className="smd-total">
-        <strong>12</strong>
-        <span>extra pagina&apos;s waar je gevonden wordt</span>
+        <strong>12</strong> <span>extra pagina&apos;s waar je gevonden wordt</span>
       </div>
       <p className="smd-note">
         Elke pagina is uniek geschreven, met lokale info en echte reviews. Geen kopieën met een
@@ -184,7 +182,7 @@ function ExcelVsPlatform() {
   return (
     <div ref={ref} className={"xvp" + (inView ? " is-in" : "")}>
       <div className="xvp-side xvp-before">
-        <span className="xvp-label">Vandaag</span>
+        <span className="xvp-label">Vandaag</span>{" "}
         <div className="xl" aria-hidden="true">
           <div className="xl-title">
             <i />
@@ -193,8 +191,7 @@ function ExcelVsPlatform() {
             <span>klanten_FINAAL_v7_echt.xlsx</span>
           </div>
           <div className="xl-formula">
-            <b>fx</b>
-            <span>=VERT.ZOEKEN(B4;Blad3!A:F;6;ONWAAR)</span>
+            <b>fx</b> <span>=VERT.ZOEKEN(B4;Blad3!A:F;6;ONWAAR)</span>
           </div>
           <div className="xl-grid">
             <span className="xl-corner" />
@@ -230,7 +227,7 @@ function ExcelVsPlatform() {
         <ul className="xvp-points is-bad">
           {PAINS.map(([title, text], i) => (
             <li key={title} style={{ "--i": i } as CSSProperties}>
-              <b aria-hidden="true">×</b>
+              <b aria-hidden="true">×</b>{" "}
               <span>
                 <strong>{title}</strong>
                 {text}
@@ -245,7 +242,7 @@ function ExcelVsPlatform() {
       </div>
 
       <div className="xvp-side xvp-after">
-        <span className="xvp-label is-brand">Met Kosifly</span>
+        <span className="xvp-label is-brand">Met Kosifly</span>{" "}
         <div className="app" aria-hidden="true">
           <aside className="app-nav">
             <img src="/brand/wing.png" alt="" width={22} height={12} />
@@ -256,16 +253,15 @@ function ExcelVsPlatform() {
           </aside>
           <div className="app-main">
             <div className="app-top">
-              <strong>Projecten</strong>
-              <span className="app-search">Zoek een klant…</span>
+              <strong>Projecten</strong> <span className="app-search">Zoek een klant…</span>
             </div>
             <div className="app-stats">
               <span>
                 <b>4</b>lopend
-              </span>
+              </span>{" "}
               <span>
                 <b>1</b>wacht op klant
-              </span>
+              </span>{" "}
               <span>
                 <b>€ 0</b>open facturen
               </span>
@@ -276,15 +272,15 @@ function ExcelVsPlatform() {
                   <span className="app-name">
                     <strong>{row.name}</strong>
                     {row.job}
-                  </span>
-                  <span className={"app-pill is-" + row.tone}>{row.status}</span>
-                  <span className="app-who">{row.who}</span>
+                  </span>{" "}
+                  <span className={"app-pill is-" + row.tone}>{row.status}</span>{" "}
+                  <span className="app-who">{row.who}</span>{" "}
                   <span className="app-when">{row.when}</span>
                 </li>
               ))}
             </ul>
             <div className="app-toast">
-              <b>✓</b>
+              <b>✓</b>{" "}
               <span>
                 <strong>Factuur doorgezet naar je boekhouding</strong>
                 Bakkerij Peeters · zonder overtypen
@@ -295,7 +291,7 @@ function ExcelVsPlatform() {
         <ul className="xvp-points is-good">
           {GAINS.map(([title, text], i) => (
             <li key={title} style={{ "--i": i } as CSSProperties}>
-              <b aria-hidden="true">✓</b>
+              <b aria-hidden="true">✓</b>{" "}
               <span>
                 <strong>{title}</strong>
                 {text}
@@ -330,8 +326,7 @@ function MonthCalendar() {
   return (
     <div ref={ref} className={"smd-card smd-month" + (inView ? " is-in" : "")}>
       <div className="smd-card-head">
-        <span>Een maand bij Kosifly</span>
-        <small>Voorbeeld</small>
+        <span>Een maand bij Kosifly</span> <small>Voorbeeld</small>
       </div>
       <div className="smd-cal" aria-hidden="true">
         {weekdays.map((d) => (
@@ -351,8 +346,7 @@ function MonthCalendar() {
       <ul className="smd-legend">
         {included.map((x) => (
           <li key={x.key} className={"is-" + x.key}>
-            <strong>{x.title}</strong>
-            <span>{x.text}</span>
+            <strong>{x.title}</strong> <span>{x.text}</span>
           </li>
         ))}
       </ul>

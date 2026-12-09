@@ -40,7 +40,9 @@ export default function BentoArt1() {
         className="absolute bg-[#810012] content-stretch flex items-start left-[163px] overflow-clip px-[14px] py-[8px] rounded-[15px] top-[182px]"
         data-name="Knop"
       >
-        <p className="[word-break:break-word] font-inter font-semibold leading-[normal] not-italic relative shrink-0 text-[11px] text-white whitespace-nowrap">{`Vraag een offerte -->`}</p>
+        <p className="[word-break:break-word] font-inter font-semibold leading-[normal] not-italic relative shrink-0 text-[11px] text-white whitespace-nowrap">
+          Vraag een offerte <span aria-hidden="true">→</span>
+        </p>
       </div>
       <div
         className="absolute h-[110px] left-[163px] rounded-[12px] top-[228px] w-[174px]"

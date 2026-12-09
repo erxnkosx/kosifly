@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BtnArrow } from "@/components/ui/BtnArrow";
 import type { ComponentProps } from "react";
 
 const TONES = {
@@ -32,10 +33,7 @@ export function PillButton({
       className={`pill-button pill-${tone} flex items-center justify-center font-inter font-semibold whitespace-nowrap ${RADII[radius]} ${TONES[tone]} ${className}`}
     >
       {/* Label en pijl in eigen elementen; de pijl is een lijnicoon (buttons-luxe.css). */}
-      <span className="pill-label">{children}</span>{" "}
-      <span className="btn-arrow" data-dir="right" aria-hidden="true">
-        {"-->"}
-      </span>
+      <span className="pill-label">{children}</span> <BtnArrow />
     </Link>
   );
 }

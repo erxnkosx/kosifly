@@ -1071,11 +1071,11 @@
   .service-page .feature-copy [data-name="Top"] > p {
     font-size: 12px;
   }
-  .service-page .feature-copy [data-name="Inhoud"] p:first-child {
+  .service-page .feature-copy [data-name="Inhoud"] :is(p, h3):first-child {
     font-size: 22px;
     line-height: 1.25;
   }
-  .service-page .feature-copy [data-name="Inhoud"] p + p {
+  .service-page .feature-copy [data-name="Inhoud"] :is(p, h3) + p {
     font-family: var(--font-inter);
     font-size: 15px;
     line-height: 1.55;

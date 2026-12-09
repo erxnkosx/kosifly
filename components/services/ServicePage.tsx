@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Link from "next/link";
 import { FaqIntro } from "@/components/FaqIntro";
 import { Navbar } from "@/components/Navbar";
@@ -112,15 +113,14 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
             <RevealGroup className="hero-copy" onMount delay={0.1}>
               <RevealItem className="service-breadcrumb">
                 <img src="/figma/ce9df.svg" width="24" height="24" alt="" />
-                <Link href="/#diensten">Diensten</Link>
-                <span>/</span>
-                <span>{service.label}</span>
+                <Link href="/#diensten">Diensten</Link> <span>/</span> <span>{service.label}</span>
               </RevealItem>
               <RevealItem as="h1">
+                {/* Spatie na elke regel: de regels zijn blokken, de textContent moet leesbaar blijven. */}
                 {service.lines.map((l) => (
-                  <span className="hero-line" key={l}>
-                    {l}
-                  </span>
+                  <Fragment key={l}>
+                    <span className="hero-line">{l}</span>{" "}
+                  </Fragment>
                 ))}
                 <span className="hero-line">
                   <em>{service.accent}</em>
@@ -138,9 +138,9 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
                   className="button primary"
                 >
                   {service.cta} <BtnArrow />
-                </Link>
+                </Link>{" "}
                 <a className="projects-link" href="#etalage">
-                  <span className="projects-link-label">Bekijk cases</span>
+                  <span className="projects-link-label">Bekijk cases</span>{" "}
                   <span className="projects-link-arrow" aria-hidden="true">
                     →
                   </span>
@@ -187,14 +187,13 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
           <div className="section-heading">
             <span className="section-eyebrow">
               {index === 0 ? "ONDER DE MOTORKAP" : d.difference.label.replace(/-/g, "").trim()}
-            </span>
+            </span>{" "}
             <h2>
-              {d.difference.heading[0]}
-              <br />
+              {d.difference.heading[0]} <br />
               <span className="highlight-title">
                 <Emphasis text={d.difference.heading[1]} word={diffWord} />
               </span>
-            </h2>
+            </h2>{" "}
             <p>
               {index === 0
                 ? "Een mooie site is niet genoeg. Kijk mee onder de motorkap: vijf keuzes die van een bezoeker een klant maken."
@@ -216,10 +215,10 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
           }
         >
           <div className="section-heading">
-            <span className="section-eyebrow">WAT JE KRIJGT</span>
+            <span className="section-eyebrow">WAT JE KRIJGT</span>{" "}
             <h2>
               <Emphasis text={d.features.heading} word={featureWord} />
-            </h2>
+            </h2>{" "}
             <p>{d.features.description}</p>
             {index === 4 && (
               <Link className="button primary" href="/contact?dienst=Onderhoud">
@@ -255,10 +254,10 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
         <section id="etalage" className="service-section showcase-section hero-surface">
           <HeroBackdrop />
           <div className="section-heading">
-            <span className="section-eyebrow">DE ETALAGE</span>
+            <span className="section-eyebrow">DE ETALAGE</span>{" "}
             <h2>
               <Emphasis text={d.showcase.heading} word={showWord} />
-            </h2>
+            </h2>{" "}
             <p>{d.showcase.description}</p>
           </div>
           <MobileShowcase slug={slug} />
@@ -266,7 +265,7 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
         <ServicePricing slug={slug} />
         <section className="service-section light-section related-section">
           <div className="section-heading">
-            <span className="section-eyebrow">PAST GOED BIJ</span>
+            <span className="section-eyebrow">PAST GOED BIJ</span>{" "}
             <h2>
               Haal er nog <span>meer</span> uit.
             </h2>
@@ -277,8 +276,7 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
               return (
                 <Link href={serviceHref(r.title)} key={r.title} className="related-card">
                   <Icon />
-                  <h3>{r.title}</h3>
-                  <p>{r.description}</p>
+                  <h3>{r.title}</h3> <p>{r.description}</p>{" "}
                   <strong>
                     Bekijk de dienst <img src="/figma/6aad4.svg" width="18" height="18" alt="" />
                   </strong>

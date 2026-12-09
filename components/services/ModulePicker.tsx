@@ -123,9 +123,8 @@ export function ModulePicker({ modules }: { modules: Module[] }) {
             >
               <Icon />
               <span>
-                <strong>{module.title}</strong>
-                <small>{module.description}</small>
-              </span>
+                <strong>{module.title}</strong> <small>{module.description}</small>
+              </span>{" "}
               <span className="module-tab-arrow" aria-hidden="true">
                 →
               </span>
@@ -144,9 +143,8 @@ export function ModulePicker({ modules }: { modules: Module[] }) {
         <div className="mp-copy">
           <span className="mp-eyebrow">
             Module 0{selected + 1} <i>/ 06</i>
-          </span>
-          <h3>{modules[selected].title}</h3>
-          <p>{details[selected].intro}</p>
+          </span>{" "}
+          <h3>{modules[selected].title}</h3> <p>{details[selected].intro}</p>
           <ul>
             {details[selected].points.map((point) => (
               <li key={point}>

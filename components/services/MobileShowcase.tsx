@@ -115,17 +115,16 @@ export function MobileShowcase({ slug }: { slug: ServiceSlug }) {
       <span className="sms-badge">
         <i />
         {example.label}
-      </span>
+      </span>{" "}
       <div className={"sms-visual sms-visual-" + slug}>
         <CaseArtwork visual={visuals[slug]} label={example.label} />
       </div>
       <RevealGroup as="ol" className="sms-points" stagger={0.08}>
         {points[slug].map((p, n) => (
           <RevealItem as="li" key={p.title}>
-            <span aria-hidden="true">{n + 1}</span>
+            <span aria-hidden="true">{n + 1}</span>{" "}
             <div>
-              <h3>{p.title}</h3>
-              <p>{p.text}</p>
+              <h3>{p.title}</h3> <p>{p.text}</p>
             </div>
           </RevealItem>
         ))}
@@ -134,7 +133,7 @@ export function MobileShowcase({ slug }: { slug: ServiceSlug }) {
         <Link href={example.href} className="etalage-action-primary">
           {example.action}
           <BtnArrow />
-        </Link>
+        </Link>{" "}
         <Link href={example.secondaryHref} className="etalage-action-secondary">
           {example.secondary}
         </Link>

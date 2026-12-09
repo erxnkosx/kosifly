@@ -144,7 +144,7 @@ export default function WebFeatures() {
             className="[word-break:break-word] content-stretch flex flex-col gap-[10px] items-start overflow-clip relative shrink-0 w-full"
             data-name="Inhoud"
           >
-            <p className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[26px] text-white tracking-[-0.2262px] w-full">{`Strategie & structuur`}</p>
+            <h3 className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[26px] text-white tracking-[-0.2262px] w-full">{`Strategie & structuur`}</h3>
             <p className="font-manrope font-normal leading-[28px] relative shrink-0 text-[19px] text-[rgba(255,255,255,0.65)] w-full">{`We starten bij je klant: wat zoekt die, waar twijfelt die en welke pagina's maken de keuze makkelijk?`}</p>
           </div>
         </div>
@@ -178,9 +178,9 @@ export default function WebFeatures() {
             className="[word-break:break-word] content-stretch flex flex-col gap-[10px] items-start overflow-clip relative shrink-0 w-full"
             data-name="Inhoud"
           >
-            <p className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[#111] text-[26px] tracking-[-0.2262px] w-full">
+            <h3 className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[#111] text-[26px] tracking-[-0.2262px] w-full">
               Mobiel eerst
-            </p>
+            </h3>
             <p className="font-manrope font-normal leading-[28px] relative shrink-0 text-[#6b6b6b] text-[19px] w-full">
               De meeste bezoekers komen via hun gsm. Daar ontwerpen we eerst voor, de desktopversie
               volgt daarna.
@@ -217,9 +217,9 @@ export default function WebFeatures() {
             className="[word-break:break-word] content-stretch flex flex-col gap-[10px] items-start overflow-clip relative shrink-0 w-full"
             data-name="Inhoud"
           >
-            <p className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[#111] text-[26px] tracking-[-0.2262px] w-full">
+            <h3 className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[#111] text-[26px] tracking-[-0.2262px] w-full">
               Design op maat
-            </p>
+            </h3>
             <p className="font-manrope font-normal leading-[28px] relative shrink-0 text-[#6b6b6b] text-[19px] w-full">
               Geen template, maar een ontwerp dat bij je merk past en elke bezoeker naar één
               duidelijke actie leidt.
@@ -252,7 +252,7 @@ export default function WebFeatures() {
             className="[word-break:break-word] content-stretch flex flex-col gap-[10px] items-start overflow-clip relative shrink-0 w-full"
             data-name="Inhoud"
           >
-            <p className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[#111] text-[26px] tracking-[-0.2262px] w-full">{`Snel & SEO-ready`}</p>
+            <h3 className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[#111] text-[26px] tracking-[-0.2262px] w-full">{`Snel & SEO-ready`}</h3>
             <p className="font-manrope font-normal leading-[28px] relative shrink-0 text-[#6b6b6b] text-[19px] w-full">
               Gebouwd op een moderne basis met sterke technische SEO, zodat Google je site begrijpt
               en niemand moet wachten.
@@ -285,9 +285,9 @@ export default function WebFeatures() {
             className="[word-break:break-word] content-stretch flex flex-col gap-[10px] items-start overflow-clip relative shrink-0 w-full"
             data-name="Inhoud"
           >
-            <p className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[#111] text-[26px] tracking-[-0.2262px] w-full">
+            <h3 className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[#111] text-[26px] tracking-[-0.2262px] w-full">
               Formulieren die opvolgen
-            </p>
+            </h3>
             <p className="font-manrope font-normal leading-[28px] relative shrink-0 text-[#6b6b6b] text-[19px] w-full">
               Contact- en offerteformulieren die meteen in je mailbox of CRM landen, met een
               automatische bevestiging.
@@ -320,9 +320,9 @@ export default function WebFeatures() {
             className="[word-break:break-word] content-stretch flex flex-col gap-[10px] items-start overflow-clip relative shrink-0 w-full"
             data-name="Inhoud"
           >
-            <p className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[26px] text-white tracking-[-0.2262px] w-full">
+            <h3 className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[26px] text-white tracking-[-0.2262px] w-full">
               Alles zelf in handen
-            </p>
+            </h3>
             <p className="font-manrope font-normal leading-[28px] relative shrink-0 text-[19px] text-[rgba(255,255,255,0.65)] w-full">
               Klik op een tekst of foto op je eigen site en pas hem meteen aan. Jij beslist wat er
               staat, wij tonen je hoe.

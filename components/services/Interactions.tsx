@@ -107,7 +107,7 @@ export function SavingsCalculator() {
                 {x.value}
                 {x.suffix}
               </output>
-            </span>
+            </span>{" "}
             <small>{x.hint}</small>
             <input
               type="range"
@@ -125,22 +125,22 @@ export function SavingsCalculator() {
         ))}
       </div>
       <div className="calculator-result" aria-live="polite" aria-atomic="true">
-        <span className="tiny-label">JE VERLIEST NU</span>
+        <span className="tiny-label">JE VERLIEST NU</span>{" "}
         <strong className="hours">
           <AnimatedNumber value={hours} format={fmt} /> uur
-        </strong>
-        <p>per week aan handwerk</p>
+        </strong>{" "}
+        <p>per week aan handwerk</p>{" "}
         <div className="yearly">
           <div>
             <strong>
               <AnimatedNumber value={year} format={fmt} /> uur
-            </strong>
+            </strong>{" "}
             <small>per jaar</small>
           </div>
           <div>
             <strong>
               € <AnimatedNumber value={year * rate} format={fmt} />
-            </strong>
+            </strong>{" "}
             <small>loonkost per jaar</small>
           </div>
         </div>

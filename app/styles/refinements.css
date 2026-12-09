@@ -143,8 +143,8 @@ html {
   overflow: visible;
   flex-shrink: 1;
 }
-.feature-copy [data-name="Inhoud"] p + p,
-.feature-copy [data-name="Tekst"] p + p {
+.feature-copy [data-name="Inhoud"] :is(p, h3) + p,
+.feature-copy [data-name="Tekst"] :is(p, h3) + p {
   font-size: clamp(15px, 0.99vw, 19px);
   line-height: 1.48;
 }
@@ -259,7 +259,8 @@ html {
   grid-column: 1;
   grid-row: 1 / 3;
 }
-.seo-results > [data-name^="Resultaat"] > p {
+/* Per resultaat: bedrijfsnaam en url (p 1 en 2), titel (h3) en beschrijving (p 3). */
+.seo-results > [data-name^="Resultaat"] > :is(p, h3) {
   position: static;
   width: auto;
   height: auto;
@@ -273,13 +274,13 @@ html {
 .seo-results > [data-name^="Resultaat"] > p:nth-of-type(2) {
   font-size: 12px;
 }
-.seo-results > [data-name^="Resultaat"] > p:nth-of-type(3) {
+.seo-results > [data-name^="Resultaat"] > h3 {
   grid-column: 1 / -1;
   font-size: clamp(20px, 1.25vw, 24px);
   line-height: 1.35;
   margin-top: 14px;
 }
-.seo-results > [data-name^="Resultaat"] > p:nth-of-type(4) {
+.seo-results > [data-name^="Resultaat"] > p:nth-of-type(3) {
   grid-column: 1 / -1;
   font-size: clamp(15px, 0.89vw, 17px);
   line-height: 1.53;

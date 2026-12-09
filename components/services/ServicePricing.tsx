@@ -260,15 +260,13 @@ function model(slug: ServiceSlug): Model {
 function TierRow({ tier }: { tier: Tier }) {
   return (
     <li className={"price-tier" + (tier.featured ? " is-featured" : "")}>
-      {tier.featured && <span className="price-badge">Meest gekozen</span>}
+      {tier.featured && <span className="price-badge">Meest gekozen</span>}{" "}
       <div className="price-tier-copy">
-        <strong>{tier.name}</strong>
-        <span>{tier.meta}</span>
+        <strong>{tier.name}</strong> <span>{tier.meta}</span>
         {tier.note && <em>{tier.note}</em>}
       </div>
       <div className="price-tier-amount">
-        <b>{tier.price}</b>
-        <small>{tier.unit}</small>
+        <b>{tier.price}</b> <small>{tier.unit}</small>
       </div>
     </li>
   );
@@ -290,13 +288,11 @@ function PricingBody({ m }: { m: Model }) {
           <TierRow tier={m.oneOff} />
         </ul>
       )}
-
       {m.steps && (
         <ol className="price-ladder">
           {m.steps.map((s) => (
             <li key={s.title} className={"price-step" + (s.featured ? " is-featured" : "")}>
-              <span className="price-step-kicker">{s.kicker}</span>
-              <h3>{s.title}</h3>
+              <span className="price-step-kicker">{s.kicker}</span> <h3>{s.title}</h3>{" "}
               <p className="price-step-amount">{s.price}</p>
               <ul className="price-step-meta">
                 {s.meta.map((line) => (
@@ -314,12 +310,10 @@ function PricingBody({ m }: { m: Model }) {
           ))}
         </ol>
       )}
-
       {m.groups?.map((g) => (
         <div key={g.title} className="price-group">
           <div className="price-group-head">
-            <span className="price-group-kicker">{g.kicker}</span>
-            <h3>{g.title}</h3>
+            <span className="price-group-kicker">{g.kicker}</span> <h3>{g.title}</h3>{" "}
             <p>{g.note}</p>
           </div>
           <ul className="price-tiers">
@@ -334,11 +328,9 @@ function PricingBody({ m }: { m: Model }) {
           )}
         </div>
       ))}
-
       {m.compare && (
         <div className="price-compare">
-          <h3>{m.compare.title}</h3>
-          <p>{m.compare.intro}</p>
+          <h3>{m.compare.title}</h3> <p>{m.compare.intro}</p>
           <table>
             <thead>
               <tr>
@@ -359,14 +351,13 @@ function PricingBody({ m }: { m: Model }) {
           </table>
         </div>
       )}
-
       {m.addons && (
         <div className="price-addons">
           <span>Optioneel</span>
           <ul>
             {m.addons.map((a) => (
               <li key={a.title}>
-                <strong>{a.title}</strong>
+                <strong>{a.title}</strong>{" "}
                 <b>
                   {a.price} <small>{a.unit}</small>
                 </b>
@@ -375,12 +366,11 @@ function PricingBody({ m }: { m: Model }) {
           </ul>
         </div>
       )}
-
-      <p className="price-footnote">{m.footnote}</p>
+      <p className="price-footnote">{m.footnote}</p>{" "}
       <div className="price-actions">
         <Link href={m.primary.href} className="button primary">
           {m.primary.label} <BtnArrow />
-        </Link>
+        </Link>{" "}
         <Link href={m.secondary.href} className="btn-outline">
           {m.secondary.label} <BtnArrow />
         </Link>
@@ -395,9 +385,7 @@ export function ServicePricing({ slug }: { slug: ServiceSlug }) {
   return (
     <section className="service-section light-section service-pricing" id="prijs">
       <div className="section-heading">
-        <span className="section-eyebrow">WAT KOST HET?</span>
-        <h2>{m.heading}</h2>
-        <p>{m.intro}</p>
+        <span className="section-eyebrow">WAT KOST HET?</span> <h2>{m.heading}</h2> <p>{m.intro}</p>
       </div>
       <PricingBody m={m} />
     </section>

@@ -1,7 +1,7 @@
-/* Verfijning van de homepage (opdracht "homepage verbeteren"): leesbaarheid, contrast en de nieuwe secties.
-   Alles hangt onder .home-page, zodat de andere pagina's niet veranderen. Laadt als laatste. */
+/* Verfijning van de homepage en de dienstpagina's: leesbaarheid, contrast en de nieuwe secties.
+   Alles hangt onder .home-page of .service-page, zodat de andere pagina's niet veranderen. Laadt als laatste. */
 
-.home-page {
+:is(.home-page, .service-page) {
   /* Effen warm off-white voor de lichte secties, witte kaarten met een zachte rand. */
   --home-light: #f7f5f3;
   --home-card-border: #e9e4e0;
@@ -11,19 +11,22 @@
 }
 
 /* ───────── 1c. Lichte secties: geen grijze vignet meer ───────── */
-.home-page .light-section {
+/* .service-page staat op een wrapper rond <main>: de lichte secties erbinnen krijgen dezelfde kleur. */
+:is(.home-page, .service-page) .light-section {
   background: var(--home-light) !important;
 }
 
 /* ───────── 1b. Typografie: lopende tekst 16px, chips 14px, grijs donkerder ───────── */
 .home-page .home-service-copy p,
 .home-page .process-steps .step-card p,
+.service-page .process-steps .step-card p,
 .home-page .review-carousel-card blockquote p {
   font-size: 16px !important;
   line-height: 1.55 !important;
   color: var(--home-body) !important;
 }
-.home-page .hero-trust li {
+.home-page .hero-trust li,
+.service-page .hero-trust li {
   font-size: 14px !important;
 }
 .home-page .home-service-perks li {
@@ -31,7 +34,8 @@
 }
 
 /* Intro's onder de koppen van lichte secties. */
-.home-page .light-section h2 + p:not(.swipe-hint) {
+.home-page .light-section h2 + p:not(.swipe-hint),
+.service-page .light-section .section-heading h2 + p {
   color: var(--home-body) !important;
 }
 
@@ -689,4 +693,54 @@
 /* ───────── 10. Slot-cta (enkel homepage): audit en kennismaking ───────── */
 .site-footer.footer-home .footer-invitation .button.outline {
   display: inline-flex !important;
+}
+
+/* ═════════ Dienstpagina's: dezelfde typografie als de homepage ═════════
+   Lopende tekst in kaarten, stappen, FAQ en prijzen 16px in #4d4d4d; meta en chips 14px; eyebrows 12px.
+   Tekst in mockups (.artwork) en grote bedragen blijven zoals ze zijn. */
+.service-page
+  .light-section
+  p:not(
+    .artwork *,
+    .features-content *,
+    .section-heading > p,
+    .price-step-amount,
+    .smd-list-title,
+    .receipt-thanks,
+    .calculator-title,
+    .calculator-title *,
+    .faq-contact *,
+    [class*="text-underline"]
+  ) {
+  font-size: 16px !important;
+  line-height: 1.55 !important;
+  color: var(--home-body) !important;
+}
+.service-page .light-section :is(.faq-answer, .faq-answer p) {
+  font-size: 16px !important;
+  color: var(--home-body) !important;
+}
+.service-page
+  .light-section
+  :is(small, .price-tier-copy > span, .price-step-meta li, .price-step-includes li, .your-step):not(
+    .artwork *
+  ) {
+  font-size: 14px !important;
+}
+.service-page
+  :is(
+    .price-badge,
+    .price-group-kicker,
+    .price-step-kicker,
+    .tour-kicker,
+    .step-duration,
+    .live-badge
+  ) {
+  font-size: 12px !important;
+}
+/* "Wat je krijgt" (Figma-export met vaste maten): enkel de grijze lopende tekst op lichte kaarten. */
+.service-page .features-content p[class*="text-[#6b6b6b]"]:not(.artwork *) {
+  font-size: 16px !important;
+  line-height: 1.5 !important;
+  color: var(--home-body) !important;
 }

@@ -73,9 +73,9 @@ export default function SeoResults() {
         <p className="[word-break:break-word] absolute font-inter font-normal leading-[normal] left-[42px] not-italic text-[#6b6b6b] text-[13px] top-[17px] whitespace-nowrap">
           kosifly.be › lokale-seo › google-bedrijfsprofiel
         </p>
-        <p className="[text-underline-position:from-font] [word-break:break-word] absolute decoration-from-font decoration-solid font-manrope font-extrabold leading-[normal] left-0 text-[#810012] text-[24px] top-[46px] underline whitespace-nowrap">
+        <h3 className="[text-underline-position:from-font] [word-break:break-word] absolute decoration-from-font decoration-solid font-manrope font-extrabold leading-[normal] left-0 text-[#810012] text-[24px] top-[46px] underline whitespace-nowrap">
           Google Bedrijfsprofiel
-        </p>
+        </h3>
         <p className="[word-break:break-word] absolute font-manrope font-normal leading-[26px] left-0 text-[#4d4d4d] text-[17px] top-[84px] w-[640px]">{`We richten je profiel volledig in en houden het actief met foto's, berichten en de juiste categorieën.`}</p>
       </div>
       <div
@@ -110,9 +110,9 @@ export default function SeoResults() {
         <p className="[word-break:break-word] absolute font-inter font-normal leading-[normal] left-[42px] not-italic text-[#6b6b6b] text-[13px] top-[17px] whitespace-nowrap">
           kosifly.be › lokale-seo › zoekwoorden
         </p>
-        <p className="[word-break:break-word] absolute font-manrope font-extrabold leading-[normal] left-0 text-[#810012] text-[24px] top-[46px] whitespace-nowrap">
+        <h3 className="[word-break:break-word] absolute font-manrope font-extrabold leading-[normal] left-0 text-[#810012] text-[24px] top-[46px] whitespace-nowrap">
           Lokale zoekwoorden
-        </p>
+        </h3>
         <p className="[word-break:break-word] absolute font-manrope font-normal leading-[26px] left-0 text-[#4d4d4d] text-[17px] top-[84px] w-[640px]">
           We zoeken uit hoe jouw klanten zoeken, per dienst en per gemeente, en bouwen je site daar
           rond.
@@ -150,7 +150,7 @@ export default function SeoResults() {
         <p className="[word-break:break-word] absolute font-inter font-normal leading-[normal] left-[42px] not-italic text-[#6b6b6b] text-[13px] top-[17px] whitespace-nowrap">
           kosifly.be › lokale-seo › regiopaginas
         </p>
-        <p className="[word-break:break-word] absolute font-manrope font-extrabold leading-[normal] left-0 text-[#810012] text-[24px] top-[46px] whitespace-nowrap">{`Dienst- & regiopagina's`}</p>
+        <h3 className="[word-break:break-word] absolute font-manrope font-extrabold leading-[normal] left-0 text-[#810012] text-[24px] top-[46px] whitespace-nowrap">{`Dienst- & regiopagina's`}</h3>
         <p className="[word-break:break-word] absolute font-manrope font-normal leading-[26px] left-0 text-[#4d4d4d] text-[17px] top-[84px] w-[640px]">
           Een eigen pagina voor elke dienst en elke regio waar je actief bent, zodat je ook daar
           gevonden wordt.
@@ -188,9 +188,9 @@ export default function SeoResults() {
         <p className="[word-break:break-word] absolute font-inter font-normal leading-[normal] left-[42px] not-italic text-[#6b6b6b] text-[13px] top-[17px] whitespace-nowrap">
           kosifly.be › lokale-seo › reviews
         </p>
-        <p className="[word-break:break-word] absolute font-manrope font-extrabold leading-[normal] left-0 text-[#810012] text-[24px] top-[46px] whitespace-nowrap">
+        <h3 className="[word-break:break-word] absolute font-manrope font-extrabold leading-[normal] left-0 text-[#810012] text-[24px] top-[46px] whitespace-nowrap">
           Reviews op autopiloot
-        </p>
+        </h3>
         <p className="[word-break:break-word] absolute font-manrope font-normal leading-[26px] left-0 text-[#4d4d4d] text-[17px] top-[84px] w-[640px]">
           Na elke klus krijgt je klant automatisch een vriendelijke vraag om een review. Meer
           sterren, meer vertrouwen.
@@ -228,7 +228,7 @@ export default function SeoResults() {
         <p className="[word-break:break-word] absolute font-inter font-normal leading-[normal] left-[42px] not-italic text-[#6b6b6b] text-[13px] top-[17px] whitespace-nowrap">
           kosifly.be › lokale-seo › vermeldingen
         </p>
-        <p className="[word-break:break-word] absolute font-manrope font-extrabold leading-[normal] left-0 text-[#810012] text-[24px] top-[46px] whitespace-nowrap">{`Vermeldingen & gidsen`}</p>
+        <h3 className="[word-break:break-word] absolute font-manrope font-extrabold leading-[normal] left-0 text-[#810012] text-[24px] top-[46px] whitespace-nowrap">{`Vermeldingen & gidsen`}</h3>
         <p className="[word-break:break-word] absolute font-manrope font-normal leading-[26px] left-0 text-[#4d4d4d] text-[17px] top-[84px] w-[640px]">
           Je bedrijf staat overal correct en hetzelfde vermeld in online gidsen en platformen,
           precies zoals Google wil.
@@ -269,9 +269,9 @@ export default function SeoResults() {
         <p className="[word-break:break-word] absolute font-inter font-normal leading-[normal] left-[42px] not-italic text-[#6b6b6b] text-[13px] top-[17px] whitespace-nowrap">
           kosifly.be › lokale-seo › rapportage
         </p>
-        <p className="[word-break:break-word] absolute font-manrope font-extrabold leading-[normal] left-0 text-[#810012] text-[24px] top-[46px] whitespace-nowrap">
+        <h3 className="[word-break:break-word] absolute font-manrope font-extrabold leading-[normal] left-0 text-[#810012] text-[24px] top-[46px] whitespace-nowrap">
           Maandelijks rapport
-        </p>
+        </h3>
         <p className="[word-break:break-word] absolute font-manrope font-normal leading-[26px] left-0 text-[#4d4d4d] text-[17px] top-[84px] w-[640px]">
           Elke maand zie je in gewone taal hoe je scoort, hoeveel mensen belden en wat we de
           volgende maand doen.

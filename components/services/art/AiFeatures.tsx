@@ -139,9 +139,9 @@ export default function AiFeatures() {
             className="[word-break:break-word] content-stretch flex flex-col gap-[10px] items-start overflow-clip relative shrink-0 w-full"
             data-name="Inhoud"
           >
-            <p className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[#111] text-[26px] tracking-[-0.2262px] w-full">
+            <h3 className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[#111] text-[26px] tracking-[-0.2262px] w-full">
               Leadopvolging
-            </p>
+            </h3>
             <p className="font-manrope font-normal leading-[28px] relative shrink-0 text-[#6b6b6b] text-[19px] w-full">
               Elke aanvraag komt meteen in je CRM, krijgt een persoonlijke bevestiging en een
               herinnering als niemand reageert.
@@ -173,7 +173,7 @@ export default function AiFeatures() {
             className="[word-break:break-word] content-stretch flex flex-col gap-[10px] items-start overflow-clip relative shrink-0 w-full"
             data-name="Inhoud"
           >
-            <p className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[#111] text-[26px] tracking-[-0.2262px] w-full">{`Offertes & facturen`}</p>
+            <h3 className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[#111] text-[26px] tracking-[-0.2262px] w-full">{`Offertes & facturen`}</h3>
             <p className="font-manrope font-normal leading-[28px] relative shrink-0 text-[#6b6b6b] text-[19px] w-full">
               Offertes en facturen die zichzelf opmaken op basis van een formulier of je planning.
               Jij keurt enkel nog goed.
@@ -205,9 +205,9 @@ export default function AiFeatures() {
             className="[word-break:break-word] content-stretch flex flex-col gap-[10px] items-start overflow-clip relative shrink-0 w-full"
             data-name="Inhoud"
           >
-            <p className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[#111] text-[26px] tracking-[-0.2262px] w-full">
+            <h3 className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[#111] text-[26px] tracking-[-0.2262px] w-full">
               AI-assistent
-            </p>
+            </h3>
             <p className="font-manrope font-normal leading-[28px] relative shrink-0 text-[#6b6b6b] text-[19px] w-full">
               Een chatbot die je diensten en prijzen kent, vragen beantwoordt en afspraken inplant.
               Ook om middernacht.
@@ -239,9 +239,9 @@ export default function AiFeatures() {
             className="[word-break:break-word] content-stretch flex flex-col gap-[10px] items-start overflow-clip relative shrink-0 w-full"
             data-name="Inhoud"
           >
-            <p className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[#111] text-[26px] tracking-[-0.2262px] w-full">
+            <h3 className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[#111] text-[26px] tracking-[-0.2262px] w-full">
               E-mailflows
-            </p>
+            </h3>
             <p className="font-manrope font-normal leading-[28px] relative shrink-0 text-[#6b6b6b] text-[19px] w-full">
               Automatische mails na een aanvraag, een offerte of een afgeronde klus. Persoonlijk en
               op het juiste moment.
@@ -273,9 +273,9 @@ export default function AiFeatures() {
             className="[word-break:break-word] content-stretch flex flex-col gap-[10px] items-start overflow-clip relative shrink-0 w-full"
             data-name="Inhoud"
           >
-            <p className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[#111] text-[26px] tracking-[-0.2262px] w-full">
+            <h3 className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[#111] text-[26px] tracking-[-0.2262px] w-full">
               Tools die samenwerken
-            </p>
+            </h3>
             <p className="font-manrope font-normal leading-[28px] relative shrink-0 text-[#6b6b6b] text-[19px] w-full">
               Je formulieren, agenda, boekhouding en CRM wisselen zelf gegevens uit. Overtypen hoort
               bij het verleden.
@@ -307,9 +307,9 @@ export default function AiFeatures() {
             className="[word-break:break-word] content-stretch flex flex-col gap-[10px] items-start overflow-clip relative shrink-0 w-full"
             data-name="Inhoud"
           >
-            <p className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[#111] text-[26px] tracking-[-0.2262px] w-full">
+            <h3 className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[#111] text-[26px] tracking-[-0.2262px] w-full">
               Live rapportage
-            </p>
+            </h3>
             <p className="font-manrope font-normal leading-[28px] relative shrink-0 text-[#6b6b6b] text-[19px] w-full">
               Een overzicht dat zichzelf bijwerkt: aanvragen, opvolging en omzet, zonder dat iemand
               een lijst bijhoudt.

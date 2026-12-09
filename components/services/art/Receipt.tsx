@@ -77,8 +77,9 @@ export default function Receipt() {
     <div className="maintenance-receipt">
       <div className="receipt-paper">
         <div className="receipt-heading">
-          <p>K O S I F L Y</p>
-          <span>ONDERHOUD & HOSTING · PER MAAND</span>
+          {/* Gespatieerd voor het oog; screenreaders lezen "Kosifly" (zoals in de footer). */}
+          <p aria-hidden="true">K O S I F L Y</p>
+          <span className="sr-only">Kosifly</span> <span>ONDERHOUD & HOSTING · PER MAAND</span>
         </div>
         <div className="receipt-divider" aria-hidden="true" />
         <ul className="receipt-lines">
@@ -92,11 +93,10 @@ export default function Receipt() {
                   alt=""
                   loading="lazy"
                 />
-              </span>
+              </span>{" "}
               <div>
                 <div className="receipt-line-title">
-                  <h3>{entry.title}</h3>
-                  <span>INBEGREPEN</span>
+                  <h3>{entry.title}</h3> <span>INBEGREPEN</span>
                 </div>
                 <p>{entry.description}</p>
               </div>
@@ -105,13 +105,12 @@ export default function Receipt() {
         </ul>
         <div className="receipt-divider" aria-hidden="true" />
         <div className="receipt-total">
-          <span>TOTAAL</span>
+          <span>TOTAAL</span>{" "}
           <div>
-            <strong>Eén vast bedrag</strong>
-            <p>per maand, alles hierboven inbegrepen</p>
+            <strong>Eén vast bedrag</strong> <p>per maand, alles hierboven inbegrepen</p>
           </div>
         </div>
-        <p className="receipt-note">Geen kleine lettertjes. Geen verrassingen.</p>
+        <p className="receipt-note">Geen kleine lettertjes. Geen verrassingen.</p>{" "}
         <div className="receipt-barcode" aria-hidden="true">
           {barcode.map(([left, width]) => (
             <span key={left} style={{ left, width }} />
