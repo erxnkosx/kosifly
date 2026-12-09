@@ -3,8 +3,8 @@
   "pages": [
     {
       "route": "/",
-      "h1": "Websites, softwareen AI die je bedrijflaten groeien.",
-      "mainSections": 10,
+      "h1": "Webdesign, SEO en AI voor KMO's. Meer klanten, minder handwerk.",
+      "mainSections": 11,
       "status": "passed"
     },
     {
@@ -128,7 +128,7 @@
       "status": "passed"
     }
   ],
-  "localAssets": 151,
+  "localAssets": 150,
   "knownMissingContent": [
     "Legal pages are drafts; official company details, retention and processing providers need confirmation",
     "Case request metrics and customer quotes are not supplied in Figma"
