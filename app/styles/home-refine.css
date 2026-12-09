@@ -395,7 +395,7 @@
 }
 
 /* Label klantcase (gevuld) of voorbeeld (omlijnd), naast de titel. */
-.home-page .etalage-kind {
+:is(.home-page, .service-page) .etalage-kind {
   display: inline-flex;
   align-items: center;
   flex: none;
@@ -407,12 +407,12 @@
   text-transform: uppercase;
   white-space: nowrap;
 }
-.home-page .etalage-kind.is-case {
+:is(.home-page, .service-page) .etalage-kind.is-case {
   background: var(--brand-fill, #810012);
   color: #fff;
   box-shadow: inset 0 1px 0 #ffffff33;
 }
-.home-page .etalage-kind.is-example {
+:is(.home-page, .service-page) .etalage-kind.is-example {
   border: 1.5px solid #ffffff66;
   color: #ffffffe6;
 }
@@ -746,4 +746,88 @@
 }
 .service-page .service-hero .hero-trust li {
   text-wrap: balance;
+}
+
+/* ───────── Dienstpagina's: etalage ───────── */
+.service-page .sms-list {
+  display: grid;
+  gap: 72px;
+}
+.service-page .sms-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+@media (max-width: 1099px) {
+  .service-page .sms-head {
+    align-items: center;
+    text-align: center;
+  }
+}
+.service-page .sms-result {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 600 17px/1.4 var(--font-inter);
+  color: #fff;
+}
+.service-page .sms-result > span {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  /* Zelfde rood als de nummerbolletjes van de punten ernaast. */
+  background: #a6122d;
+  font-size: 13px;
+  color: #fff;
+}
+/* Caseblok (webdesign): uitleg en andere websites, in het vak van de punten. */
+.service-page .sms-case {
+  padding: 20px !important;
+}
+.service-page .sms-case > p {
+  font: 400 16px/1.55 var(--font-inter);
+  color: #ffffffc7;
+}
+.service-page .sms-case > .sms-case-name {
+  font: 800 20px/1.3 var(--font-manrope);
+  color: #fff;
+}
+.service-page .sms-case > p + p {
+  margin-top: 6px;
+}
+.service-page .sms-case > .sms-case-more {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #ffffff14;
+  font: 600 12px/1.3 var(--font-inter);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ffffff99;
+}
+.service-page .sms-case ul {
+  display: grid;
+  gap: 4px;
+  margin-top: 8px;
+}
+.service-page .sms-case li a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  font: 400 15px/1.3 var(--font-inter);
+  color: #ffffffb3;
+}
+.service-page .sms-case li a strong {
+  font-weight: 700;
+  color: #fff;
+}
+.service-page .sms-case li a .btn-arrow {
+  margin-left: auto;
+}
+.service-page .sms-case li a:hover strong {
+  text-decoration: underline;
 }
