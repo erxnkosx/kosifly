@@ -11,3 +11,6 @@ export const SITE = {
   country: "België",
   hours: "ma–zo, 9–18u",
 } as const;
+
+/** @id van de ProfessionalService (app/layout.tsx), zodat andere structured data ernaar kan verwijzen. */
+export const ORGANIZATION_ID = `${SITE.url}/#organization`;

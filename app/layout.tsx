@@ -48,7 +48,7 @@ import "./styles/module-picker.css";
 import "./styles/home-refine.css";
 import { AccentReveal } from "@/components/motion/AccentReveal";
 import { MotionProvider } from "@/components/motion/MotionProvider";
-import { SITE } from "@/lib/site";
+import { ORGANIZATION_ID, SITE } from "@/lib/site";
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#0b0b0d" };
 
@@ -66,6 +66,7 @@ export const metadata: Metadata = {
 const organization = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
+  "@id": ORGANIZATION_ID,
   name: SITE.name,
   url: SITE.url,
   logo: `${SITE.url}/icon.png`,

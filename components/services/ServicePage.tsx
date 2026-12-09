@@ -6,6 +6,7 @@ import { Footer } from "@/components/Footer";
 import design from "@/data/services-design.json";
 import { services, serviceCtaHref, serviceHref, type ServiceSlug } from "@/lib/services";
 import { fmt, ONDERHOUD, PACKAGES, SEO } from "@/lib/pricing";
+import { serviceSchema } from "@/lib/serviceSchema";
 import { Artwork } from "@/components/ui/Artwork";
 import { ModulePicker, SavingsCalculator, ServiceFaq } from "./Interactions";
 import { ProcessSection } from "./ProcessSection";
@@ -123,12 +124,17 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
   const showWord = ["verkoopt", "gevonden", "jouw software", "zichzelf", "maandrapport"][index];
   const schema = {
     "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: d.faq.map((x) => ({
-      "@type": "Question",
-      name: x.q,
-      acceptedAnswer: { "@type": "Answer", text: x.a },
-    })),
+    "@graph": [
+      {
+        "@type": "FAQPage",
+        mainEntity: d.faq.map((x) => ({
+          "@type": "Question",
+          name: x.q.trim(),
+          acceptedAnswer: { "@type": "Answer", text: x.a },
+        })),
+      },
+      ...serviceSchema(service),
+    ],
   };
   return (
     <div className={"service-page service-" + slug}>
