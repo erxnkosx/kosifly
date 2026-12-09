@@ -189,9 +189,8 @@ test("filters, all software tabs, accordions and touch sliders work", async ({ p
     "href",
     "/projecten/vteck/visualiser",
   );
-  await page.getByRole("button", { name: "Onderhoud", exact: true }).tap();
-  await expect(page.locator(".project-empty")).toBeVisible();
-  await page.getByRole("button", { name: "Alle projecten", exact: true }).tap();
+  await expect(page.getByRole("button", { name: "Onderhoud", exact: true })).toHaveCount(0);
+  await page.getByRole("button", { name: "Alle cases", exact: true }).tap();
   await expect(page.locator(".project-card")).toHaveCount(projects.length);
   await page.goto("/diensten/web-apps");
   for (const tab of await page.getByRole("tab").all()) {

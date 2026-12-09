@@ -180,13 +180,13 @@ export default function AboutPage() {
               Werk waar we <span>trots</span> op zijn.
             </h2>
           </div>
-          <SwipeRow className="project-grid" label="Projecten" itemLabel="project">
+          <SwipeRow className="project-grid" label="Cases" itemLabel="case">
             {projectSummaries.map((project) => (
               <ProjectCard key={project.slug} project={project} />
             ))}
           </SwipeRow>
           <Link href="/projecten" className="button primary">
-            Bekijk alle projecten <BtnArrow />
+            Bekijk alle cases <BtnArrow />
           </Link>
         </section>
       </main>

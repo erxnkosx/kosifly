@@ -48,7 +48,7 @@ export function MobileSlide({
           {primary.label} <BtnArrow />
         </Link>
         <Link href="/projecten" className="sbtn sbtn-outline-dark sbtn-lg">
-          Alle projecten
+          Alle cases
         </Link>
       </div>
     </div>

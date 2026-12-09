@@ -8,12 +8,10 @@ import { ProjectCard } from "./ProjectCard";
 import { BtnArrow } from "@/components/ui/BtnArrow";
 
 const filters = [
-  ["all", "Alle projecten"],
+  ["all", "Alle cases"],
   ["webdesign", "Webdesign"],
-  ["lokale-seo", "Lokale SEO"],
   ["web-apps", "Web apps"],
   ["ai-automatisaties", "AI & automatisaties"],
-  ["onderhoud-hosting", "Onderhoud"],
 ] as const;
 export function ProjectsOverview({ items }: { items: readonly ProjectSummary[] }) {
   const [filter, setFilter] = useState<string>("all");
@@ -23,7 +21,7 @@ export function ProjectsOverview({ items }: { items: readonly ProjectSummary[] }
       <section className="portfolio-hero overview-hero">
         <HeroBackdrop />
         <div className="portfolio-hero-copy page-content">
-          <Badge section="Projecten" page="Ons werk" />
+          <Badge section="Cases" page="Ons werk" />
           <h1>
             Gebouwd voor
             <br />
@@ -33,7 +31,7 @@ export function ProjectsOverview({ items }: { items: readonly ProjectSummary[] }
             Van een taxidienst in Bornem tot maatwerksoftware voor een juwelier:
             <br className="desktop-break" /> zo helpen we KMO&apos;s online groeien.
           </p>
-          <div className="project-filters" role="group" aria-label="Filter projecten op dienst">
+          <div className="project-filters" role="group" aria-label="Filter cases op dienst">
             {filters.map(([value, label]) => (
               <button
                 key={value}
@@ -52,12 +50,9 @@ export function ProjectsOverview({ items }: { items: readonly ProjectSummary[] }
           </div>
         </div>
       </section>
-      <section
-        className="portfolio-light page-section projects-overview"
-        aria-label="Onze projecten"
-      >
+      <section className="portfolio-light page-section projects-overview" aria-label="Onze cases">
         <p className="sr-only" role="status">
-          {visible.length} {visible.length === 1 ? "project" : "projecten"} gevonden
+          {visible.length} {visible.length === 1 ? "case" : "cases"} gevonden
         </p>
         <div id="project-results" className="project-grid">
           {visible.map((project) => (

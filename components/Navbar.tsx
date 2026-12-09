@@ -230,7 +230,7 @@ export function Navbar({ active, tone = "dark" }: { active: string; tone?: "dark
             </AnimatePresence>
           </div>
           <Link href="/projecten" aria-current={active === "Projects" ? "page" : undefined}>
-            Projecten
+            Cases
           </Link>
           <Link href="/prijzen" aria-current={active === "Pricing" ? "page" : undefined}>
             Prijzen

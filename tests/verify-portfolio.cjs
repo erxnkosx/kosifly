@@ -118,9 +118,15 @@ const added = routes.slice(9);
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto("http://127.0.0.1:3000/projecten");
     assert.equal(await page.locator(".project-card").count(), 6);
-    await page.getByRole("button", { name: "Lokale SEO", exact: true }).click();
-    assert.equal(await page.locator(".project-card").count(), 1);
-    assert.match(await page.locator(".project-card").innerText(), /Taxi Bornem/);
+    // Filters: Lokale SEO en Onderhoud staan er niet (meer) tussen.
+    assert.deepEqual(await page.locator(".project-filters button").allInnerTexts(), [
+      "Alle cases",
+      "Webdesign",
+      "Web apps",
+      "AI & automatisaties",
+    ]);
+    await page.getByRole("button", { name: "Webdesign", exact: true }).click();
+    assert.equal(await page.locator(".project-card").count(), 5);
     await page.getByRole("button", { name: "Web apps", exact: true }).click();
     assert.equal(await page.locator(".project-card").count(), 1);
     assert.match(await page.locator(".project-card").innerText(), /Ay Gold/);
@@ -133,10 +139,7 @@ const added = routes.slice(9);
       await caseLinks.evaluateAll((links) => links.map((a) => a.getAttribute("href"))),
       ["/projecten/vteck/visualiser", "/projecten/bloem-en-belofte/decor-studio"],
     );
-    await page.getByRole("button", { name: "Onderhoud", exact: true }).click();
-    assert.equal(await page.locator(".project-card").count(), 0);
-    assert(await page.locator(".project-empty").isVisible());
-    await page.getByRole("button", { name: "Alle projecten", exact: true }).click();
+    await page.getByRole("button", { name: "Alle cases", exact: true }).click();
     await page.getByRole("link", { name: "Bekijk de case van Taxi Bornem" }).click();
     await page.waitForURL("**/projecten/taxi-bornem");
     // "Volgende case" loopt in een kring door alle cases, in de volgorde van lib/projects.ts.

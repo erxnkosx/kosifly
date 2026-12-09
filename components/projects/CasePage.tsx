@@ -58,7 +58,7 @@ export function CasePage({
       <section className="portfolio-hero case-hero">
         <HeroBackdrop />
         <div className="portfolio-hero-copy page-content">
-          <Badge section="Projecten" page={title} />
+          <Badge section="Cases" page={title} />
           <h1>
             {project.headline.lead}
             <br />
@@ -104,7 +104,7 @@ export function CasePage({
               </Link>
             ) : (
               <Link href="/projecten" className="portfolio-text-link">
-                Alle projecten <BtnArrow />
+                Alle cases <BtnArrow />
               </Link>
             )}
           </div>

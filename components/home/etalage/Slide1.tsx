@@ -129,7 +129,7 @@ export function Slide1() {
         label="Case · Taxi Bornem · Live"
         live
         primary={{ label: "Bekijk de case", href: "/projecten/taxi-bornem" }}
-        secondary={{ label: "Alle projecten", href: "/projecten" }}
+        secondary={{ label: "Alle cases", href: "/projecten" }}
       />
     </Shell>
   );

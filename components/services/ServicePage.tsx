@@ -140,7 +140,7 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
                   {service.cta} <BtnArrow />
                 </Link>
                 <a className="projects-link" href="#etalage">
-                  <span className="projects-link-label">Bekijk projecten</span>
+                  <span className="projects-link-label">Bekijk cases</span>
                   <span className="projects-link-arrow" aria-hidden="true">
                     →
                   </span>
