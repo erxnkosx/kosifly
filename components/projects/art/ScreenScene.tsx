@@ -1,14 +1,14 @@
+import type { ComponentType } from "react";
 import { Artwork } from "@/components/ui/Artwork";
 
 /**
- * Stappen van de case PSC Open Huis (920 × 580): schermen uit het Figma-ontwerp.
- * Hero en projectkaart tonen de monitormockup uit Canva (zie scenes.ts).
+ * Stap van een case (920 × 580): een scherm uit het Figma-ontwerp in een wit kader op de donkere
+ * achtergrond van de casepagina's. De beelden zijn uitsneden van 1440 × 936 (1560 × 1014 pixels).
  */
 
 const BACKDROP =
   "linear-gradient(154.69deg, rgb(0, 0, 0) 14.286%, rgb(151, 3, 3) 50%, rgb(0, 0, 0) 85.714%)";
 
-/** Stap: een scherm uit het ontwerp in een wit kader, zoals de stappen van de andere cases. */
 function ScreenScene({ src }: { src: string }) {
   return (
     <Artwork width={920} height={580}>
@@ -32,6 +32,8 @@ function ScreenScene({ src }: { src: string }) {
             loading="lazy"
             decoding="async"
             alt=""
+            width={1560}
+            height={1014}
             className="size-full max-w-none object-cover object-top"
             src={src}
           />
@@ -41,14 +43,10 @@ function ScreenScene({ src }: { src: string }) {
   );
 }
 
-export function PscMembersScene() {
-  return <ScreenScene src="/images/psc/scherm-leden.webp" />;
-}
-
-export function PscCalendarScene() {
-  return <ScreenScene src="/images/psc/scherm-kalender.webp" />;
-}
-
-export function PscSignupScene() {
-  return <ScreenScene src="/images/psc/scherm-inschrijfmoment.webp" />;
-}
+/** Eén stapbeeld per scherm, in de volgorde van de stappen. */
+export const screenScenes = (sources: string[]): ComponentType[] =>
+  sources.map((src) => {
+    const Scene = () => <ScreenScene src={src} />;
+    Scene.displayName = "ScreenScene";
+    return Scene;
+  });

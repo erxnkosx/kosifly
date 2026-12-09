@@ -61,7 +61,12 @@ export function ProjectsOverview({ items }: { items: readonly ProjectSummary[] }
         </p>
         <div id="project-results" className="project-grid">
           {visible.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
+            <ProjectCard
+              key={project.slug}
+              project={project}
+              // Onder de filter van een onderdeel (bv. AI & automatisaties) gaat de kaart naar die gerichte case.
+              href={project.feature?.category === filter ? project.feature.href : undefined}
+            />
           ))}
         </div>
         {!visible.length && (

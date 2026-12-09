@@ -596,6 +596,10 @@
     background: #fff;
     box-shadow: 0 10px 26px #8100120f;
   }
+  /* Gerichte cases hebben vier stappen: vier knoppen op één rij. */
+  .case-steps-nav:has(> :nth-child(4):last-child) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
   .case-steps-nav button {
     display: flex;
     flex-direction: column;

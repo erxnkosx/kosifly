@@ -38,20 +38,26 @@
       "status": "passed"
     },
     {
-      "route": "/projecten/psc-open-huis",
-      "h1": "Ledenbeheer en activiteiten,op één plek.",
-      "mainSections": 5,
-      "status": "passed"
-    },
-    {
-      "route": "/projecten/zerain",
-      "h1": "Koffie en brunch,online net zo uitnodigend.",
+      "route": "/projecten/vteck",
+      "h1": "Buitenleven,strak in beeld.",
       "mainSections": 4,
       "status": "passed"
     },
     {
-      "route": "/projecten/panero",
-      "h1": "Broodjes metsmaak, ook online.",
+      "route": "/projecten/bloem-en-belofte",
+      "h1": "Decor voor demooiste momenten.",
+      "mainSections": 4,
+      "status": "passed"
+    },
+    {
+      "route": "/projecten/vteck/visualiser",
+      "h1": "Je veranda,op je eigen foto.",
+      "mainSections": 4,
+      "status": "passed"
+    },
+    {
+      "route": "/projecten/bloem-en-belofte/decor-studio",
+      "h1": "Je decor zien,voor de grote dag.",
       "mainSections": 4,
       "status": "passed"
     },
@@ -122,7 +128,7 @@
       "status": "passed"
     }
   ],
-  "localAssets": 154,
+  "localAssets": 151,
   "knownMissingContent": [
     "Legal pages are drafts; official company details, retention and processing providers need confirmation",
     "Case request metrics and customer quotes are not supplied in Figma"

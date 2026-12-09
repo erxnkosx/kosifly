@@ -18,7 +18,7 @@ import {
   IconRefresh,
 } from "@/components/about/Icons";
 import { services } from "@/lib/services";
-import { projects } from "@/lib/projects";
+import { projectSummaries } from "@/lib/projects";
 import { BtnArrow } from "@/components/ui/BtnArrow";
 
 export const metadata: Metadata = {
@@ -181,7 +181,7 @@ export default function AboutPage() {
             </h2>
           </div>
           <SwipeRow className="project-grid" label="Projecten" itemLabel="project">
-            {projects.map((project) => (
+            {projectSummaries.map((project) => (
               <ProjectCard key={project.slug} project={project} />
             ))}
           </SwipeRow>

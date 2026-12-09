@@ -32,12 +32,45 @@ export type Project = {
   metrics?: { value: string; label: string; note?: string }[];
   /** Slotzin van Kosifly onder het resultaat. */
   conclusion?: string;
+  /**
+   * Gerichte case over één onderdeel van het project (bv. een AI-functie), op /projecten/{slug}/{feature.slug}.
+   * Onder de filter `feature.category` linkt de projectkaart naar deze case in plaats van naar de volledige.
+   */
+  feature?: ProjectFeature;
+};
+
+/** Gerichte case: dezelfde opbouw als een compacte case, met eigen tekst, stappen en beelden. */
+export type ProjectFeature = Pick<
+  Project,
+  | "title"
+  | "headline"
+  | "summary"
+  | "intro"
+  | "tags"
+  | "highlight"
+  | "question"
+  | "questionAccent"
+  | "situation"
+  | "approach"
+  | "steps"
+> & {
+  slug: string;
+  /** Naam van het onderdeel, bv. "3D-visualiser". */
+  name: string;
+  /** Filter op /projecten waaronder de kaart naar deze case linkt. */
+  category: string;
+  /** Titel boven de stappen. */
+  stepsHeading: { lead: string; accent: string; rest: string };
 };
 
 export type ProjectSummary = Pick<
   Project,
   "slug" | "name" | "place" | "sector" | "title" | "summary" | "tags" | "categories" | "note"
->;
+> & { feature?: { category: string; href: string } };
+
+/** Pad naar de case: de gerichte case van een onderdeel, of de volledige case. */
+export const caseHref = (slug: string, feature?: { slug: string }) =>
+  feature ? `/projecten/${slug}/${feature.slug}` : `/projecten/${slug}`;
 
 /** Copy and service attribution from the published case designs in Figma. */
 export const projects: readonly Project[] = [
@@ -102,50 +135,121 @@ export const projects: readonly Project[] = [
     ],
     conclusion: "Een snelle, heldere website met een duidelijke weg naar een ritaanvraag.",
   },
+
   {
-    slug: "zerain",
-    name: "Zerain",
+    slug: "vteck",
+    name: "Vteck",
     kind: "compact",
-    place: "Rotterdam",
-    region: "Rotterdam · Alexandrium",
-    sector: "Koffiebar & brunch",
-    title: "Koffie en brunch, online net zo uitnodigend.",
-    headline: { lead: "Koffie en brunch,", accent: "online", rest: " net zo uitnodigend." },
+    place: "Bornem",
+    region: "Bornem en omgeving",
+    sector: "Veranda's & carports",
+    title: "Aluminium veranda's, online net zo strak als in het echt.",
+    headline: { lead: "Buitenleven,", accent: "strak", rest: " in beeld." },
     summary:
-      "Een website voor een specialty coffee bar in Alexandrium, Rotterdam: sfeer, menu en de route naar de zaak in één oogopslag.",
+      "Een nieuwe website voor Vteck uit Bornem: veranda's, terrasoverkappingen en carports op maat, met een 3D-visualiser en een duidelijke weg naar een gratis offerte.",
     intro:
-      "Een website voor Zerain, specialty coffee & kitchen in winkelcentrum Alexandrium in Rotterdam. Het menu, de sfeer van de zaak en de route staan altijd binnen handbereik.",
-    tags: ["Webdesign", "Mobiel ontwerp", "Menu & route"],
-    categories: ["webdesign"],
-    note: "Horeca · Rotterdam",
-    link: { href: "https://www.zerain.nl", label: "Bezoek de site", external: true },
-    highlight: { label: "Project", value: "Website ontwerp" },
-    question: "Een koffiebar waar je al zin in krijgt voor je binnenstapt.",
-    questionAccent: "zin in krijgt",
+      "Een nieuwe website voor Vteck, dat in Bornem aluminium veranda's, terrasoverkappingen en carports ontwerpt, produceert en plaatst. Met een visualiser waarmee je je veranda op een foto van je eigen woning ziet.",
+    tags: ["Webdesign", "3D-visualiser", "Offerteaanvraag"],
+    categories: ["webdesign", "ai-automatisaties"],
+    note: "Veranda's & carports · Bornem",
+    link: { href: "/contact?dienst=Webdesign", label: "Bespreek jouw project" },
+    highlight: { label: "Status", value: "Live" },
+    question: "Een vakman in aluminium die zijn maatwerk ook online wilde tonen.",
+    questionAccent: "maatwerk",
     situation:
-      "Zerain is een specialty coffee & kitchen in het hart van winkelcentrum Alexandrium in Rotterdam. Je kan er vanaf 07:00 terecht voor koffie, matcha en brunch: voor een snelle espresso tussen het winkelen door of een lange brunch met vrienden.",
+      "Vteck ontwerpt, produceert en plaatst veranda's, terrasoverkappingen en carports volledig op maat, vanuit een eigen atelier in Bornem. Klanten willen vooral zien hoe het eruit zal zien bij hen thuis, en snel een prijs.",
     approach:
-      "We ontwierpen een website die de sfeer van de zaak overbrengt: warme tinten, grote sfeerbeelden en een klassieke letter. Het menu, de route en Instagram staan altijd binnen één klik, op de computer en op de gsm.",
+      "We ontwierpen een strakke, donkere website met grote beelden van echte realisaties. Elke dienst krijgt een eigen pagina, en met de visualiser zie je in vier stappen hoe een veranda bij je eigen woning past. De knop voor een gratis offerte staat altijd in beeld.",
     steps: [
       {
         label: "01 · DESKTOP",
-        title: "Sfeer, menu en route meteen in beeld.",
+        title: "Het vakmanschap meteen in beeld.",
         description:
-          "De homepage opent met een sfeerbeeld en de kern: koffie, matcha en brunch in Alexandrium. Met één klik bekijk je het menu of plan je je route.",
+          "De homepage opent met een echte veranda, de belofte van maatwerk uit eigen productie en twee duidelijke knoppen: een gratis offerte of de visualiser.",
         points: [
-          "Menu en route plannen in de hero",
-          "Navigatie naar menu, over ons, vacatures en bezoek",
-          "Instagram rechtstreeks gelinkt",
+          "Gratis offerte en visualiser in de hero",
+          "Eigen pagina voor veranda's, overkappingen en carports",
+          "Recente projecten uit de regio",
         ],
       },
       {
         label: "02 · MOBIEL",
-        title: "Even landen, ook op de gsm.",
+        title: "Een offerte aanvragen vanaf de gsm.",
         description:
-          "Op de gsm vertelt de site het verhaal van de plek: bordeaux fauteuils, licht eiken hout en de geur van vers gezette koffie, met beelden van de zaak.",
-        points: ["Ontworpen voor de gsm", "Sfeerbeelden van de zaak", "Rustige, leesbare opbouw"],
+          "Op de gsm blijft alles even helder: de belofte, de diensten en één grote knop om een gratis offerte aan te vragen.",
+        points: [
+          "Ontworpen voor de gsm",
+          "Offerteknop altijd binnen bereik",
+          "Visualiser in vier stappen",
+        ],
       },
     ],
+    feature: {
+      slug: "visualiser",
+      name: "3D-visualiser",
+      category: "ai-automatisaties",
+      title: "Je veranda zien voor je ze bestelt.",
+      headline: { lead: "Je veranda,", accent: "op je eigen", rest: " foto." },
+      summary:
+        "Een 3D-visualiser op de website van Vteck: klanten zetten een veranda op een foto van hun eigen woning en vragen met één klik een offerte aan, met beeld en configuratie erbij.",
+      intro:
+        "Op de website van Vteck zet je in vier stappen een 3D-veranda op een foto van je eigen woning. De gevel wordt automatisch herkend, en je configuratie en beeld gaan vanzelf mee met je offerteaanvraag.",
+      tags: ["3D-visualiser", "Gevelherkenning", "Automatische offerteaanvraag"],
+      highlight: { label: "Status", value: "Live" },
+      question: "Een veranda kiezen is makkelijker als je ze al bij je thuis ziet staan.",
+      questionAccent: "bij je thuis",
+      situation:
+        "Vteck maakt veranda's, terrasoverkappingen en carports op maat. Klanten twijfelen vaak over model, kleur en afmetingen, en een offerte vraagt veel heen en weer: foto's, maten en wensen.",
+      approach:
+        "We ontwierpen een visualiser in vier stappen: foto, stijl, plaatsen en resultaat. De gevel wordt automatisch herkend en de schaduw komt vanzelf goed. Wie tevreden is, vraagt met één klik een offerte aan, en de configuratie en het beeld gaan automatisch mee.",
+      stepsHeading: { lead: "Van foto tot ", accent: "offerte", rest: ", in vier stappen." },
+      steps: [
+        {
+          label: "01 · FOTO",
+          title: "Een foto van je eigen woning.",
+          description:
+            "Je sleept een foto van je gevel of terras in de visualiser, of je maakt er meteen een. Geen foto bij de hand? Dan probeer je het met een voorbeeldwoning.",
+          points: [
+            "Uploaden of meteen een foto maken",
+            "Tips voor de beste foto",
+            "Foto alleen gebruikt voor je visualisatie",
+          ],
+        },
+        {
+          label: "02 · PLAATSEN",
+          title: "De veranda staat meteen tegen je gevel.",
+          description:
+            "De visualiser herkent de gevel en het terras en zet de veranda er automatisch tegen, met de juiste schaduw. Daarna verschuif, draai en schaal je ze zelf.",
+          points: [
+            "Gevel automatisch herkend",
+            "Schaduw automatisch berekend",
+            "Model, kleur, dak en zijwanden kiezen",
+          ],
+        },
+        {
+          label: "03 · RESULTAAT",
+          title: "Voor en na, naast elkaar.",
+          description:
+            "Met een schuifbalk vergelijk je je woning voor en na. Je ziet je volledige configuratie en kan het beeld downloaden of delen.",
+          points: [
+            "Voor en na met een schuifbalk",
+            "Configuratie op een rij",
+            "Downloaden en delen",
+          ],
+        },
+        {
+          label: "04 · OFFERTE",
+          title: "Een offerte aanvragen met één klik.",
+          description:
+            "Wie tevreden is, vraagt meteen een offerte aan. De configuratie en de afbeelding worden automatisch meegestuurd, zodat Vteck een volledige aanvraag krijgt.",
+          points: [
+            "Configuratie en beeld automatisch mee",
+            "Geen foto's of maten meer doorsturen",
+            "Antwoord binnen 48 uur",
+          ],
+        },
+      ],
+    },
   },
   {
     slug: "primelabs",
@@ -208,48 +312,113 @@ export const projects: readonly Project[] = [
     ],
     conclusion: "Een snelle, heldere website met een duidelijke weg naar een inspectieaanvraag.",
   },
+
   {
-    slug: "panero",
-    name: "Panero",
+    slug: "bloem-en-belofte",
+    name: "Bloem & Belofte",
     kind: "compact",
-    sector: "Broodjes & take-away",
-    title: "Tijd voor iets lekkers, ook online.",
-    headline: { lead: "Broodjes met", accent: "smaak", rest: ", ook online." },
+    place: "Puurs",
+    region: "Puurs · heel Vlaanderen",
+    sector: "Decoratie & events",
+    title: "Decor voor de mooiste momenten, ook online.",
+    headline: { lead: "Decor voor de", accent: "mooiste", rest: " momenten." },
     summary:
-      "Een website voor PANERO: broodjes, gerechten en desserts, met een menu per categorie en take-away binnen één tik.",
+      "Een website voor Bloem & Belofte, een decoratie-atelier uit Puurs voor verlovingen, henna-avonden en bruiloften, met een Decor Studio waar je je eigen decor samenstelt.",
     intro:
-      "Een website voor PANERO, voor een goed broodje, iets warms of een zoete pauze. Met een overzichtelijk menu en take-away vooraan.",
-    tags: ["Webdesign", "Online menu", "Take-away"],
-    categories: ["webdesign"],
-    note: "Broodjes & take-away",
-    link: { href: "https://www.panero.be", label: "Bezoek de site", external: true },
-    highlight: { label: "Project", value: "Website ontwerp" },
-    question: "Een menu waar je meteen trek van krijgt.",
-    questionAccent: "trek",
+      "Een website voor Bloem & Belofte, een decoratie-atelier uit Puurs. Van verloving en kına-avond tot bruiloft: je ziet meteen wat ze doen, en in de Decor Studio stel je zelf een decor samen.",
+    tags: ["Webdesign", "Decor Studio met AI", "Tweetalig"],
+    categories: ["webdesign", "ai-automatisaties"],
+    note: "Decoratie & events · Puurs",
+    link: { href: "/contact?dienst=Webdesign", label: "Bespreek jouw project" },
+    highlight: { label: "Talen", value: "NL · TR" },
+    question: "Een decor waar je al van droomt voor de dag zelf.",
+    questionAccent: "droomt",
     situation:
-      "PANERO serveert broodjes, warme gerechten en desserts, om ter plaatse te eten of mee te nemen. Een goed broodje, iets warms of een zoete pauze: voor elk moment iets lekkers.",
+      "Bloem & Belofte richt vanuit Puurs verlovingen, henna-avonden, bruiloften en feesten in, in heel Vlaanderen. Ze werken in het Nederlands en het Turks en zorgen voor levering, opbouw en afbraak.",
     approach:
-      "We ontwierpen een website in een eigen, warme huisstijl: diep groen, crème en een elegante letter, met grote beelden van de producten. Het menu en take-away staan centraal, op de computer en op de gsm.",
+      "We ontwierpen een warme, verfijnde website in bordeaux en ivoor, met een sierlijke letter en grote beelden van bloemen en decors. In de Decor Studio kies je een ruimte, stel je stuk voor stuk een decor samen en zie je met AI hoe het eruit zal zien.",
     steps: [
       {
         label: "01 · DESKTOP",
-        title: "Meteen zin in iets lekkers.",
+        title: "Sfeer en aanbod meteen in beeld.",
         description:
-          "De homepage zet de producten en de verpakking in de verf en leidt je in één klik naar het menu of naar take-away.",
+          "De homepage opent met een rijk bloemendecor en de gelegenheden waarvoor je bij Bloem & Belofte terecht kan, met een duidelijke knop voor een offerte.",
         points: [
-          "Menu en take-away in de hero",
-          "Grote productbeelden",
-          "Knop ‘Kom langs’ altijd in beeld",
+          "Offerte aanvragen vanuit de hero",
+          "Verloving, kına-avond, bruiloft en tafeldecoratie",
+          "Decor Studio met AI-weergave",
         ],
       },
       {
         label: "02 · MOBIEL",
-        title: "Het menu, per categorie.",
+        title: "Net zo verfijnd op de gsm.",
         description:
-          "Op de gsm kies je tussen broodjes, warm, zoet en dranken, en zie je per categorie wat er op de kaart staat.",
-        points: ["Filter per categorie", "Leesbare kaart op de gsm", "Voor hier of onderweg"],
+          "Op de gsm blijft dezelfde sfeer: de belofte, de gelegenheden en twee grote knoppen om een offerte te vragen of het werk te bekijken.",
+        points: ["Ontworpen voor de gsm", "Nederlands en Turks", "Grote, duidelijke knoppen"],
       },
     ],
+    feature: {
+      slug: "decor-studio",
+      name: "Decor Studio",
+      category: "ai-automatisaties",
+      title: "Je decor samenstellen en meteen zien hoe het wordt.",
+      headline: { lead: "Je decor zien,", accent: "voor", rest: " de grote dag." },
+      summary:
+        "Een Decor Studio op de website van Bloem & Belofte: kies een ruimte, stel je decor samen uit de collectie en zie met AI hoe het eruit zal zien. Je ontwerp gaat automatisch mee met je offerteaanvraag.",
+      intro:
+        "In de Decor Studio van Bloem & Belofte kies je een ruimte, stel je stuk voor stuk een decor samen en zie je met AI hoe je verloving, kına-avond of bruiloft eruit zal zien. Je ontwerp en de lijst met decorstukken gaan automatisch mee met je offerteaanvraag.",
+      tags: ["Decor Studio", "AI-visualisatie", "Automatische offerteaanvraag"],
+      highlight: { label: "Status", value: "Live" },
+      question: "Zien hoe je zaal eruitziet, nog voor er één bloem staat.",
+      questionAccent: "nog voor",
+      situation:
+        "Bloem & Belofte richt verlovingen, henna-avonden en bruiloften in. Een decor is moeilijk voor te stellen, en een offerte begint vaak met veel vragen over kleuren, stukken en de ruimte.",
+      approach:
+        "We ontwierpen een Decor Studio in drie stappen: kies je ruimte, stel samen uit de collectie en bekijk het met AI. Het ontwerp en de lijst met decorstukken gaan daarna automatisch mee met de offerteaanvraag.",
+      stepsHeading: { lead: "Van lege zaal tot ", accent: "offerte", rest: "." },
+      steps: [
+        {
+          label: "01 · RUIMTE",
+          title: "Begin in je eigen ruimte.",
+          description:
+            "Je kiest een lege feestzaal, je huis of een tuin, of je uploadt een foto van je eigen zaal.",
+          points: [
+            "Feestzaal, thuis of tuin",
+            "Foto van je eigen zaal uploaden",
+            "Drie stappen, altijd in beeld",
+          ],
+        },
+        {
+          label: "02 · STEL SAMEN",
+          title: "Stuk voor stuk uit de collectie.",
+          description:
+            "Je kiest achterwanden, bloemen, meubels, tafels en licht uit de collectie van Bloem & Belofte. Elk stuk krijgt een plek in de ruimte, en ernaast zie je je decor met aantallen.",
+          points: [
+            "Collectie per categorie, met zoekfunctie",
+            "Kleuren en sfeer kiezen",
+            "Overzicht met aantallen per stuk",
+          ],
+        },
+        {
+          label: "03 · BEKIJKEN",
+          title: "Zie met AI hoe je ruimte eruitziet.",
+          description:
+            "Met één knop maakt AI een beeld van je decor in de ruimte. Een schuifbalk toont voor en na, en je kan verder aanpassen, opnieuw laten maken, downloaden of delen.",
+          points: ["AI-beeld van je decor", "Voor en na met een schuifbalk", "Downloaden en delen"],
+        },
+        {
+          label: "04 · OFFERTE",
+          title: "Je ontwerp gaat mee met je aanvraag.",
+          description:
+            "Verliefd op het decor? Met één knop vraag je een offerte aan. Je ontwerp en de lijst met decorstukken gaan automatisch mee, zodat Bloem & Belofte meteen weet wat je wil.",
+          points: [
+            "Ontwerp en stukkenlijst automatisch mee",
+            "Gebruikte stukken op een rij",
+            "Het echte decor op maat afgestemd",
+          ],
+        },
+      ],
+    },
   },
   {
     slug: "futsalytix",
@@ -300,73 +469,7 @@ export const projects: readonly Project[] = [
       },
     ],
   },
-  {
-    slug: "psc-open-huis",
-    name: "PSC Open Huis",
-    place: "Antwerpen",
-    region: "Antwerpen",
-    sector: "Seniorenwerking",
-    title: "Ledenbeheer en activiteiten op één plek.",
-    headline: { lead: "Ledenbeheer en activiteiten,", accent: "op één plek", rest: "." },
-    summary:
-      "Een webapp op maat waarmee een seniorenwerking in Antwerpen leden, activiteiten en inschrijvingen beheert, op de computer en op de gsm.",
-    intro:
-      "Een webapp op maat voor een seniorenwerking in Antwerpen: leden, de maandkalender en inschrijvingen in één overzicht.",
-    tags: ["Web app op maat", "Ledenbeheer", "Activiteitenkalender"],
-    categories: ["web-apps"],
-    note: "Seniorenwerking · Live",
-    link: { href: "/contact?dienst=Web%20apps%20%26%20maatwerk", label: "Bespreek jouw project" },
-    highlight: { label: "Status", value: "Live" },
-    question:
-      "Een seniorenwerking die leden, activiteiten en inschrijvingen op één plek wilde beheren.",
-    questionAccent: "op één plek",
-    situation:
-      "PSC Open Huis is een seniorenwerking in Antwerpen met een volle maandkalender: koffienamiddagen, taalcafés, uitstappen en bezoeken. Inschrijven gebeurt elke maandag in het Open Huis of telefonisch, en de maandkalender gaat op papier naar de leden.",
-    approach:
-      "We bouwden de app rond hun manier van werken: het wekelijkse inschrijfmoment, de maandkalender op papier en de gegevens die ze echt nodig hebben, zoals A-kaart en Train+. Alles in de huisstijl van PSC Open Huis, met aanmelden via Microsoft 365.",
-    steps: [
-      {
-        label: "01 · LEDEN",
-        title: "Alle leden in één overzicht.",
-        description:
-          "Zoek op naam, lidnummer of gsm-nummer en filter op status, leeftijd of verhoogde tegemoetkoming. Per lid staan contactgegevens, A-kaart, Train+ en privacytoestemmingen samen.",
-        points: [
-          "Zoeken en filteren",
-          "Privacytoestemmingen (GDPR) per lid",
-          "Gevoelige gegevens enkel voor beheerders",
-        ],
-      },
-      {
-        label: "02 · KALENDER",
-        title: "De maandkalender, klaar om af te drukken.",
-        description:
-          "Alle activiteiten staan in één maandoverzicht, met wie moet inschrijven en wat volgeboekt of geannuleerd is. De kalender gaat als Word of PDF meteen naar de printer.",
-        points: [
-          "Maand- en lijstweergave",
-          "Export naar Word en PDF",
-          "Volgeboekt en geannuleerd in één oogopslag",
-        ],
-      },
-      {
-        label: "03 · INSCHRIJVEN",
-        title: "Snel inschrijven tijdens het inschrijfmoment.",
-        description:
-          "Zoek een lid op naam of lidnummer en schrijf in met één knop. De app houdt de vrije plaatsen bij en neemt gsm, A-kaart en Train+ automatisch over uit het ledenbestand.",
-        points: [
-          "Zoeken op naam of lidnummer",
-          "Vrije plaatsen altijd up-to-date",
-          "Ook telefonische inschrijvingen",
-        ],
-      },
-    ],
-    metrics: [
-      { value: "10", label: "schermen op maat, van ledenlijst tot export" },
-      { value: "2", label: "formaten voor de maandkalender: Word en PDF" },
-      { value: "1", label: "app voor leden, activiteiten en inschrijvingen" },
-    ],
-    conclusion:
-      "Eén app voor leden, activiteiten en inschrijvingen, in de eigen huisstijl van PSC Open Huis.",
-  },
+
   {
     slug: "ay-gold",
     name: "Ay Gold",
@@ -419,7 +522,7 @@ export const projects: readonly Project[] = [
 
 /** Only card data crosses the client boundary of the project filter. */
 export const projectSummaries: readonly ProjectSummary[] = projects.map(
-  ({ slug, name, place, sector, title, summary, tags, categories, note }) => ({
+  ({ slug, name, place, sector, title, summary, tags, categories, note, feature }) => ({
     slug,
     name,
     place,
@@ -429,5 +532,6 @@ export const projectSummaries: readonly ProjectSummary[] = projects.map(
     tags,
     categories,
     note,
+    feature: feature && { category: feature.category, href: caseHref(slug, feature) },
   }),
 );

@@ -9,9 +9,10 @@ const routes = [
   "/projecten",
   "/projecten/taxi-bornem",
   "/projecten/primelabs",
-  "/projecten/psc-open-huis",
-  "/projecten/zerain",
-  "/projecten/panero",
+  "/projecten/vteck",
+  "/projecten/bloem-en-belofte",
+  "/projecten/vteck/visualiser",
+  "/projecten/bloem-en-belofte/decor-studio",
   "/projecten/futsalytix",
   "/projecten/ay-gold",
   "/over-ons",
@@ -183,6 +184,12 @@ test("filters, all software tabs, accordions and touch sliders work", async ({ p
   await page.setViewportSize({ width: 390, height: 740 });
   await page.goto("/projecten");
   await page.getByRole("button", { name: "AI & automatisaties", exact: true }).tap();
+  await expect(page.locator(".project-card")).toHaveCount(2);
+  await expect(page.getByRole("link", { name: "Bekijk de case van Vteck" })).toHaveAttribute(
+    "href",
+    "/projecten/vteck/visualiser",
+  );
+  await page.getByRole("button", { name: "Onderhoud", exact: true }).tap();
   await expect(page.locator(".project-empty")).toBeVisible();
   await page.getByRole("button", { name: "Alle projecten", exact: true }).tap();
   await expect(page.locator(".project-card")).toHaveCount(projects.length);

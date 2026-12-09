@@ -2,7 +2,7 @@ import {
   aiVisual,
   CASE_H,
   CASE_W,
-  pscVisual,
+  ayGoldVisual,
   reportVisual,
   seoVisual,
   type CaseVisual,
@@ -26,7 +26,7 @@ const dienst = (name: string) => "/contact?dienst=" + encodeURIComponent(name);
 /** Doelen van de twee knoppen in de onderste balk (Figma: Slot), per etalage. */
 const LINKS: Record<string, [primary: string, secondary: string]> = {
   "project-2": ["/projecten/taxi-bornem", "/projecten"],
-  "project-3": ["/projecten/psc-open-huis", "/projecten"],
+  "project-3": ["/projecten/ay-gold", "/projecten"],
   "project-4": [dienst("AI & automatisaties"), "/projecten"],
   "project-5": [dienst("Onderhoud & hosting"), "/prijzen#maandpakketten"],
 };
@@ -37,7 +37,7 @@ const LINKS: Record<string, [primary: string, secondary: string]> = {
  */
 const VISUALS: Record<string, CaseVisual> = {
   "project-2": seoVisual,
-  "project-3": pscVisual,
+  "project-3": ayGoldVisual,
   "project-4": aiVisual,
   "project-5": reportVisual,
 };

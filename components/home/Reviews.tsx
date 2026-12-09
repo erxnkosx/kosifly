@@ -63,13 +63,6 @@ const reviews: ReviewItem[] = [
     company: "Drone-inspecties · België",
     initial: "PL",
   },
-  {
-    title: "Helder, persoonlijk en snel opgeleverd.",
-    text: "Van het eerste gesprek tot de livegang wisten we waar we aan toe waren. Onze nieuwe site past helemaal bij wie we zijn.",
-    name: "Panero",
-    company: "Klant van Kosifly",
-    initial: "PA",
-  },
 ];
 
 export function Reviews() {

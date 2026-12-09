@@ -1,9 +1,9 @@
 import type { ComponentType } from "react";
 import { mockupScenes } from "./art/MockupScenes";
+import { screenScenes } from "./art/ScreenScene";
 import { PrimeDesktopScene } from "./art/PrimeDesktopScene";
 import { PrimeInspectionScene } from "./art/PrimeInspectionScene";
 import { PrimeMobileScene } from "./art/PrimeMobileScene";
-import { PscCalendarScene, PscMembersScene, PscSignupScene } from "./art/PscScenes";
 import { TaxiBookingScene } from "./art/TaxiBookingScene";
 import { TaxiMailScene } from "./art/TaxiMailScene";
 import { TaxiSearchScene } from "./art/TaxiSearchScene";
@@ -31,29 +31,23 @@ const primelabs = mockupScenes({
   device: "laptop",
   label: "DRONE-INSPECTIES  ·  WEBSITE",
 });
-const psc = mockupScenes({
-  desktop: "/images/projects/psc-desktop.webp",
-  device: "monitor",
-  label: "SENIORENWERKING  ·  LIVE",
-});
 
 /** Beelden per case (slug uit lib/projects.ts). */
 export const caseScenes: Record<string, CaseScenes> = {
   // De stappen van de uitgebreide cases tonen wat er gebouwd is (formulier, mail, zoekresultaat ...).
   "taxi-bornem": { ...taxi, steps: [TaxiBookingScene, TaxiMailScene, TaxiSearchScene] },
   primelabs: { ...primelabs, steps: [PrimeDesktopScene, PrimeInspectionScene, PrimeMobileScene] },
-  "psc-open-huis": { ...psc, steps: [PscMembersScene, PscCalendarScene, PscSignupScene] },
-  zerain: mockupScenes({
-    desktop: "/images/projects/zerain-desktop.webp",
-    phone: "/images/projects/zerain-mobiel.webp",
+  vteck: mockupScenes({
+    desktop: "/images/projects/vteck-desktop.webp",
+    phone: "/images/projects/vteck-mobiel.webp",
     device: "laptop",
-    label: "HORECA  ·  WEBSITE",
+    label: "VERANDA'S  ·  WEBSITE",
   }),
-  panero: mockupScenes({
-    desktop: "/images/projects/panero-desktop.webp",
-    phone: "/images/projects/panero-mobiel.webp",
+  "bloem-en-belofte": mockupScenes({
+    desktop: "/images/projects/bloem-belofte-desktop.webp",
+    phone: "/images/projects/bloem-belofte-mobiel.webp",
     device: "laptop",
-    label: "BROODJES & TAKE-AWAY  ·  WEBSITE",
+    label: "DECORATIE  ·  WEBSITE",
   }),
   futsalytix: mockupScenes({
     desktop: "/images/projects/futsalytix-desktop.webp",
@@ -68,4 +62,33 @@ export const caseScenes: Record<string, CaseScenes> = {
     closeUp: { x: 0.2, y: 0.11, width: 0.785 },
     label: "JUWELIER  ·  MAATWERKSOFTWARE",
   }),
+  // Gerichte cases ("{slug}/{feature.slug}"): het onderdeel op laptop en gsm, en per stap het scherm uit Figma.
+  "vteck/visualiser": {
+    ...mockupScenes({
+      desktop: "/images/projects/vteck-visualiser-desktop.webp",
+      phone: "/images/projects/vteck-visualiser-mobiel.webp",
+      device: "laptop",
+      label: "VERANDA'S  ·  3D-VISUALISER",
+    }),
+    steps: screenScenes([
+      "/images/projects/vteck-visualiser-foto.webp",
+      "/images/projects/vteck-visualiser-plaatsen.webp",
+      "/images/projects/vteck-visualiser-resultaat.webp",
+      "/images/projects/vteck-visualiser-offerte.webp",
+    ]),
+  },
+  "bloem-en-belofte/decor-studio": {
+    ...mockupScenes({
+      desktop: "/images/projects/bloem-belofte-studio-desktop.webp",
+      phone: "/images/projects/bloem-belofte-studio-mobiel.webp",
+      device: "laptop",
+      label: "DECORATIE  ·  DECOR STUDIO",
+    }),
+    steps: screenScenes([
+      "/images/projects/bloem-belofte-studio-ruimte.webp",
+      "/images/projects/bloem-belofte-studio-samenstellen.webp",
+      "/images/projects/bloem-belofte-studio-ai.webp",
+      "/images/projects/bloem-belofte-studio-offerte.webp",
+    ]),
+  },
 };

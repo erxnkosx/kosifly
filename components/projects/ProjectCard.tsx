@@ -3,7 +3,14 @@ import type { ProjectSummary } from "@/lib/projects";
 import { caseScenes } from "./scenes";
 import { BtnArrow } from "@/components/ui/BtnArrow";
 
-export function ProjectCard({ project }: { project: ProjectSummary }) {
+/** `href`: andere case dan de volledige, bv. de gerichte case onder een filter (zie ProjectsOverview). */
+export function ProjectCard({
+  project,
+  href = `/projecten/${project.slug}`,
+}: {
+  project: ProjectSummary;
+  href?: string;
+}) {
   const Scene = caseScenes[project.slug].card;
   return (
     <article className="project-card">
@@ -19,7 +26,7 @@ export function ProjectCard({ project }: { project: ProjectSummary }) {
           {project.name} · {project.place ?? project.sector}
         </p>
         <h2>
-          <Link href={`/projecten/${project.slug}`}>{project.title}</Link>
+          <Link href={href}>{project.title}</Link>
         </h2>
         <p>{project.summary}</p>
         <ul className="project-tags" aria-label="Diensten">
@@ -29,7 +36,7 @@ export function ProjectCard({ project }: { project: ProjectSummary }) {
         </ul>
         <div className="project-card-bottom">
           <span>{project.note}</span>
-          <Link href={`/projecten/${project.slug}`}>
+          <Link href={href}>
             Bekijk de case <BtnArrow />
             <span className="sr-only"> van {project.name}</span>
           </Link>

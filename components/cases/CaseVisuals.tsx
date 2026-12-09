@@ -148,22 +148,22 @@ export const seoVisual: CaseVisual = {
   ],
 };
 
-/* ───────────── Web apps (case): PSC Open Huis op de monitor ───────────── */
-const PSC_MONITOR = { left: 80, top: 20, width: 760 };
-export const pscVisual: CaseVisual = {
+/* ───────────── Web apps (case): Ay Gold op de monitor ───────────── */
+const AYGOLD_MONITOR = { left: 80, top: 20, width: 760 };
+export const ayGoldVisual: CaseVisual = {
   Visual: () => (
-    <Shot src="/images/projects/psc-desktop.webp" ratio={MONITOR.w / MONITOR.h} {...PSC_MONITOR} />
+    <Shot
+      src="/images/projects/aygold-desktop.webp"
+      ratio={MONITOR.w / MONITOR.h}
+      {...AYGOLD_MONITOR}
+    />
   ),
   points: [
-    bezelPoint("monitor", PSC_MONITOR, "left", 0.2), // menu "Dashboard"
-    bezelPoint("monitor", PSC_MONITOR, "left", 0.7), // rij met "Volgeboekt"
-    bezelPoint("monitor", PSC_MONITOR, "right", 0.16), // knop "Inschrijfmoment starten"
-    bezelPoint("monitor", PSC_MONITOR, "right", 0.82), // grafiek "Ledenevolutie"
+    bezelPoint("monitor", AYGOLD_MONITOR, "left", 0.14), // menu "Overzicht"
+    bezelPoint("monitor", AYGOLD_MONITOR, "left", 0.59), // "Herinneringen"
+    bezelPoint("monitor", AYGOLD_MONITOR, "right", 0.06), // knop "Nieuwe bestelling"
+    bezelPoint("monitor", AYGOLD_MONITOR, "right", 0.8), // blok "Per categorie"
   ],
-  calls: {
-    2: ["Snel inschrijven", "Een inschrijfmoment start je meteen."],
-    3: ["Groei in één grafiek", "Nieuwe leden per maand."],
-  },
 };
 
 /* ───────────── Web apps (voorbeeld): app voor de vakman ───────────── */

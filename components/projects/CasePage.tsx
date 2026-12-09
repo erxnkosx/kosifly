@@ -1,19 +1,56 @@
 import Link from "next/link";
-import { projects, type Project } from "@/lib/projects";
+import { caseHref, projects, type Project, type ProjectFeature } from "@/lib/projects";
 import { Badge } from "@/components/ui/Badge";
 import { HeroBackdrop } from "@/components/ui/HeroBackdrop";
 import { CaseSteps } from "./CaseSteps";
 import { caseScenes } from "./scenes";
 import { BtnArrow } from "@/components/ui/BtnArrow";
 
-export function CasePage({ project }: { project: Project }) {
-  const scenes = caseScenes[project.slug];
+/** Een case in de kring van "Volgende case": de volledige case van een project of een gerichte case. */
+type CaseEntry = { key: string; href: string; name: string; title: string };
+const fullCases: CaseEntry[] = projects.map((p) => ({
+  key: p.slug,
+  href: caseHref(p.slug),
+  name: p.name,
+  title: p.title,
+}));
+const featureCases: CaseEntry[] = projects.flatMap((p) =>
+  p.feature
+    ? [
+        {
+          key: `${p.slug}/${p.feature.slug}`,
+          href: caseHref(p.slug, p.feature),
+          name: `${p.name} · ${p.feature.name}`,
+          title: p.feature.title,
+        },
+      ]
+    : [],
+);
+
+/**
+ * Casepagina van een project. Met `feature`: de gerichte case over dat onderdeel, met dezelfde opbouw
+ * als een compacte case maar eigen tekst, stappen en beelden; "Volgende case" loopt dan door de gerichte cases.
+ */
+export function CasePage({
+  project: full,
+  feature,
+}: {
+  project: Project;
+  feature?: ProjectFeature;
+}) {
+  const project: Project = feature
+    ? { ...full, ...feature, slug: full.slug, name: full.name, kind: "compact" }
+    : full;
+  const key = feature ? `${full.slug}/${feature.slug}` : full.slug;
+  const scenes = caseScenes[key];
   const HeroScene = scenes.hero;
   // Volgende case in een kring: de laatste verwijst terug naar de eerste.
-  const nextIndex = (projects.indexOf(project) + 1) % projects.length;
-  const next = projects[nextIndex];
-  const NextScene = caseScenes[next.slug].hero;
+  const ring = feature ? featureCases : fullCases;
+  const nextIndex = (ring.findIndex((entry) => entry.key === key) + 1) % ring.length;
+  const next = ring[nextIndex];
+  const NextScene = caseScenes[next.key].hero;
   const { link } = project;
+  const title = feature ? `${full.name} · ${feature.name}` : full.name;
   // Compacte case: alleen wat in het opgeleverde ontwerp zichtbaar is, zonder vraag en resultaten.
   const compact = project.kind === "compact";
   return (
@@ -21,7 +58,7 @@ export function CasePage({ project }: { project: Project }) {
       <section className="portfolio-hero case-hero">
         <HeroBackdrop />
         <div className="portfolio-hero-copy page-content">
-          <Badge section="Projecten" page={project.name} />
+          <Badge section="Projecten" page={title} />
           <h1>
             {project.headline.lead}
             <br />
@@ -61,15 +98,21 @@ export function CasePage({ project }: { project: Project }) {
                 {link.label} <BtnArrow />
               </Link>
             )}
-            <Link href="/projecten" className="portfolio-text-link">
-              Alle projecten <BtnArrow />
-            </Link>
+            {feature ? (
+              <Link href={caseHref(full.slug)} className="portfolio-text-link">
+                Volledige case <BtnArrow />
+              </Link>
+            ) : (
+              <Link href="/projecten" className="portfolio-text-link">
+                Alle projecten <BtnArrow />
+              </Link>
+            )}
           </div>
         </div>
         <div
           className="case-hero-art page-content"
           role="img"
-          aria-label={`${project.name}: het opgeleverde ontwerp`}
+          aria-label={`${title}: het opgeleverde ontwerp`}
         >
           <HeroScene />
         </div>
@@ -102,8 +145,16 @@ export function CasePage({ project }: { project: Project }) {
       </section>
       <section className="portfolio-light page-section case-build">
         <div className="portfolio-heading">
-          <span className="section-eyebrow">{compact ? "IN BEELD" : "WAT WE BOUWDEN"}</span>
-          {compact ? (
+          <span className="section-eyebrow">
+            {feature ? "ZO WERKT HET" : compact ? "IN BEELD" : "WAT WE BOUWDEN"}
+          </span>
+          {feature ? (
+            <h2>
+              {feature.stepsHeading.lead}
+              <span>{feature.stepsHeading.accent}</span>
+              {feature.stepsHeading.rest}
+            </h2>
+          ) : compact ? (
             <h2>
               Zo ziet het <span>eruit</span>.
             </h2>
@@ -174,7 +225,7 @@ export function CasePage({ project }: { project: Project }) {
         </section>
       ) : null}
       <section className="portfolio-light page-section case-next" aria-label="Volgende case">
-        <Link href={`/projecten/${next.slug}`} className="next-case">
+        <Link href={next.href} className="next-case">
           <div className="next-case-scene">
             <NextScene lazy />
           </div>
@@ -182,8 +233,7 @@ export function CasePage({ project }: { project: Project }) {
             <span className="next-case-kicker">
               Volgende case
               <em>
-                {String(nextIndex + 1).padStart(2, "0")} /{" "}
-                {String(projects.length).padStart(2, "0")}
+                {String(nextIndex + 1).padStart(2, "0")} / {String(ring.length).padStart(2, "0")}
               </em>
             </span>
             <h2>{next.name}</h2>

@@ -18,7 +18,7 @@ const PHONE: Spec = {
   screen: { x: 17.5, y: 15.5, w: 354, h: 767 },
 };
 
-/** Monitor uit Canva (public/images/projects/psc-desktop.webp, 2592 × 1723), herschaald naar 1292 breed. */
+/** Monitor uit Canva (public/images/projects/aygold-desktop.webp, 2592 × 1723), herschaald naar 1292 breed. */
 export const MONITOR: Geometry = { w: 1292, h: 859, screen: { x: 15.5, y: 14.5, w: 1260, h: 733 } };
 
 /** Afstand van de schermrand tot het midden van de zwarte rand, in frame-pixels. */

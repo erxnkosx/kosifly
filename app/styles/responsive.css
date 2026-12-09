@@ -1153,8 +1153,10 @@
     padding: 0 !important;
     overflow: visible !important;
   }
-  /* Compacte cases hebben twee stappen (desktop en mobiel): twee brede kolommen. */
-  .case-build .case-steps-track:has(> :nth-child(2):last-child) {
+  /* Compacte cases hebben twee stappen (desktop en mobiel): twee brede kolommen.
+     Gerichte cases hebben er vier: twee rijen van twee. */
+  .case-build .case-steps-track:has(> :nth-child(2):last-child),
+  .case-build .case-steps-track:has(> :nth-child(4):last-child) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .case-build .case-steps-track > * {
@@ -1412,6 +1414,11 @@
     margin: 0 !important;
     padding: 0 !important;
     overflow: visible !important;
+  }
+  /* Twee reviews: even breed als bij drie, gecentreerd. */
+  .review-carousel-track:not(:has(> :nth-child(3))) {
+    grid-template-columns: repeat(2, calc((100% - 32px) / 3));
+    justify-content: center;
   }
   .review-carousel-card {
     flex: none !important;
