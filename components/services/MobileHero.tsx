@@ -318,7 +318,7 @@ function AiAutomatisaties() {
           </li>
         ))}
       </ul>
-      <p className="smh-foot">Automatisch · 0 min handwerk</p>
+      <p className="smh-foot">Automatisch · jij keurt enkel goed</p>
     </>
   );
 }

@@ -4,7 +4,8 @@ import { FaqIntro } from "@/components/FaqIntro";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import design from "@/data/services-design.json";
-import { services, serviceHref, type ServiceSlug } from "@/lib/services";
+import { services, serviceCtaHref, serviceHref, type ServiceSlug } from "@/lib/services";
+import { fmt, ONDERHOUD, PACKAGES, SEO } from "@/lib/pricing";
 import { Artwork } from "@/components/ui/Artwork";
 import { ModulePicker, SavingsCalculator, ServiceFaq } from "./Interactions";
 import { ProcessSection } from "./ProcessSection";
@@ -69,6 +70,31 @@ function ProcessHeading({ text, suffix }: { text: string; suffix: string }) {
     </>
   );
 }
+/** Laagste prijs van een reeks pakketten ("geen" telt niet mee), uit dezelfde data als /prijzen. */
+const lowest = (plans: readonly { price: number }[]) =>
+  `€ ${fmt(Math.min(...plans.map((p) => p.price).filter((price) => price > 0)))}`;
+
+/** Trust-rij onder de hero: per dienst enkel feiten die al op de pagina of op /prijzen staan. */
+const TRUST: Record<ServiceSlug, string[]> = {
+  webdesign: [
+    `Vaste prijs, vanaf ${lowest(PACKAGES)}`,
+    "Meestal live in 5 weken",
+    "Je site is volledig van jou",
+  ],
+  "lokale-seo": [`Vanaf ${lowest(SEO)} per maand`, "Opstart in 2 weken", "Elke maand een rapport"],
+  "web-apps": ["Eerst een klikbaar prototype", "De broncode is van jou", "Vaste prijs per fase"],
+  "ai-automatisaties": [
+    "Eerst parallel getest",
+    "Vaste prijs per automatisatie",
+    "Live in 6 weken",
+  ],
+  "onderhoud-hosting": [
+    `Vanaf ${lowest(ONDERHOUD)} per maand`,
+    "Overstappen in 5 werkdagen",
+    "Maandelijks opzegbaar",
+  ],
+};
+
 function clean(t: string) {
   return t.replace(/\s+([.,])/g, "$1").replace(/\s{2,}/g, " ");
 }
@@ -123,35 +149,23 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
                   </Fragment>
                 ))}
                 <span className="hero-line">
-                  <em>{service.accent}</em>
-                  {"after" in service ? service.after : ""}.
+                  <em>{service.accent}</em>.
                 </span>
               </RevealItem>
               <RevealItem as="p">{service.body}</RevealItem>
               <RevealItem className="button-row">
-                <Link
-                  href={
-                    "ctaHref" in service
-                      ? service.ctaHref
-                      : "/contact?dienst=" + encodeURIComponent(service.short)
-                  }
-                  className="button primary"
-                >
+                <Link href={serviceCtaHref(service)} className="button primary">
                   {service.cta} <BtnArrow />
                 </Link>{" "}
-                <a className="projects-link" href="#etalage">
-                  <span className="projects-link-label">Bekijk cases</span>{" "}
+                <a className="projects-link" href={service.secondary.href}>
+                  <span className="projects-link-label">{service.secondary.label}</span>{" "}
                   <span className="projects-link-arrow" aria-hidden="true">
                     →
                   </span>
                 </a>
               </RevealItem>
               <RevealItem as="ul" className="hero-trust">
-                {[
-                  "Antwoord binnen 24 uur",
-                  index === 0 ? "Vaste prijs vooraf" : "Gratis website-audit",
-                  "Geen verplichtingen",
-                ].map((t) => (
+                {TRUST[slug].map((t) => (
                   <li key={t}>
                     <img src="/figma/ffd4b.svg" width="18" height="18" alt="" />
                     {t}
@@ -202,7 +216,7 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
           </div>
           {/* AI: de besparingscalculator; de andere diensten tonen hun eigen uitleg (MobileDifference). */}
           {index === 3 && (
-            <div className="difference-visual">
+            <div className="difference-visual" id="rekentool">
               <SavingsCalculator />
             </div>
           )}
@@ -295,10 +309,8 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
       <ServiceCtaBar
         title={service.bar}
         subtitle="Antwoord in 24 uur"
-        action={index === 0 ? "Gratis audit" : "Plan een gesprek"}
-        href={
-          index === 0 ? "/website-audit" : "/contact?dienst=" + encodeURIComponent(service.short)
-        }
+        action={service.barAction}
+        href={serviceCtaHref(service)}
       />
       <script
         type="application/ld+json"

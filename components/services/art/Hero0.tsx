@@ -103,7 +103,7 @@ export default function Hero0() {
             />
           </div>
         </div>
-        <p className="[word-break:break-word] font-orbitron font-medium leading-[normal] relative shrink-0 text-[11px] text-white tracking-[2.42px] whitespace-pre">{`LIVE  ·  TAXI BORNEM`}</p>
+        <p className="[word-break:break-word] font-orbitron font-medium leading-[normal] relative shrink-0 text-[11px] text-white tracking-[2.42px] whitespace-pre">{`VOORBEELD  ·  TAXI BORNEM`}</p>
       </div>
       <div
         className="absolute backdrop-blur-[12px] bg-[rgba(0,0,0,0.6)] border border-[rgba(255,255,255,0.12)] border-solid content-stretch drop-shadow-[0px_0px_20px_rgba(130,0,18,0.55)] flex gap-[18px] h-[84px] items-center left-[-30px] pl-[22px] pr-[24px] py-[18px] rounded-[18px] top-[474px] w-[440px]"

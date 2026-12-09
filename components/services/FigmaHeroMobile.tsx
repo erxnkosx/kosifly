@@ -319,7 +319,7 @@ function Block({
 function Ai() {
   return (
     <>
-      <span className="fh-chip">Automatisch · 0 min handwerk</span>
+      <span className="fh-chip">Automatisch · jij keurt enkel goed</span>
       <div className="fh-canvas">
         <div className="fh-canvas-head">
           <span>Automatisatie · Nieuwe aanvraag</span>

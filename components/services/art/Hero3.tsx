@@ -427,7 +427,7 @@ export default function Hero3() {
         className="absolute backdrop-blur-[8px] bg-[rgba(255,255,255,0.06)] border border-[rgba(255,255,255,0.2)] border-solid content-stretch flex items-start left-[60px] overflow-clip px-[18px] py-[10px] rounded-[40px] top-0"
         data-name="Chip"
       >
-        <p className="[word-break:break-word] font-orbitron font-medium leading-[normal] relative shrink-0 text-[11px] text-white tracking-[2.42px] whitespace-pre">{`AUTOMATISCH  ·  0 MIN HANDWERK`}</p>
+        <p className="[word-break:break-word] font-orbitron font-medium leading-[normal] relative shrink-0 text-[11px] text-white tracking-[2.42px] whitespace-pre">{`AUTOMATISCH  ·  JIJ KEURT ENKEL GOED`}</p>
       </div>
     </div>
   );
