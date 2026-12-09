@@ -5,51 +5,50 @@ import { SITE } from "@/lib/site";
 import { BtnArrow } from "@/components/ui/BtnArrow";
 import { HeroBackdrop } from "@/components/ui/HeroBackdrop";
 
-/**
- * Shared footer from Figma node 232:455. `home`: slot-cta van de homepage (audit of kennismaking);
- * de andere pagina's houden "Start je project".
- */
-export function Footer({ home = false }: { home?: boolean }) {
+type FooterAction = { label: string; href: string };
+/** Slot-cta boven de footer: kop (met benadrukt slot), tekst en één of twee knoppen. */
+export type FooterCta = {
+  lead: string;
+  emphasis: string;
+  text: string;
+  primary: FooterAction;
+  secondary?: FooterAction;
+};
+
+/** Standaard slot-cta: de versie van de homepage (audit of kennismaking). */
+export const DEFAULT_FOOTER_CTA: FooterCta = {
+  lead: "Laten we een website bouwen die",
+  emphasis: "voor jou werkt.",
+  text: "Heb je al een website? Dan bekijken we je site gratis en zeggen we eerlijk wat beter kan. Nog geen site? Plan een gesprek van 30 minuten. Daarna beslis jij.",
+  primary: { label: "Vraag je gratis website-audit", href: "/website-audit" },
+  secondary: { label: "Plan een kennismaking", href: "/contact" },
+};
+
+/** Shared footer from Figma node 232:455. `cta`: slot-cta per pagina, standaard die van de homepage. */
+export function Footer({ cta = DEFAULT_FOOTER_CTA }: { cta?: FooterCta }) {
   return (
-    <footer className={"site-footer hero-surface" + (home ? " footer-home" : "")}>
+    <footer className={"site-footer hero-surface" + (cta.secondary ? " footer-two-actions" : "")}>
       <HeroBackdrop />
       <div className="footer-inner">
         <div className="footer-invitation">
           <span className="tiny-label">KLAAR OM TE GROEIEN?</span>
           <h2>
-            Laten we een website bouwen die <span>voor jou werkt.</span>
+            {cta.lead} <span>{cta.emphasis}</span>
           </h2>
-          {home ? (
-            <>
-              <p>
-                Heb je al een website? Dan bekijken we je site gratis en zeggen we eerlijk wat beter
-                kan. Nog geen site? Plan een gesprek van 30 minuten. Daarna beslis jij.
-              </p>
-              <div className="button-row">
-                <Link className="button primary" href="/website-audit">
-                  Vraag je gratis website-audit <BtnArrow />
+          <p>{cta.text}</p>
+          <div className="button-row">
+            <Link className="button primary" href={cta.primary.href}>
+              {cta.primary.label} <BtnArrow />
+            </Link>
+            {cta.secondary && (
+              <>
+                {" "}
+                <Link className="button outline" href={cta.secondary.href}>
+                  {cta.secondary.label}
                 </Link>
-                <Link className="button outline" href="/contact">
-                  Plan een kennismaking
-                </Link>
-              </div>
-            </>
-          ) : (
-            <>
-              <p>
-                Een gesprek van 30 minuten. Je vertelt wat je wil bereiken, wij zeggen wat het kost
-                en hoe lang het duurt. Daarna beslis jij.
-              </p>
-              <div className="button-row">
-                <Link className="button primary" href="/contact">
-                  Start je project <BtnArrow />
-                </Link>
-                <Link className="button outline" href="/contact">
-                  Plan een gesprek van 30 min
-                </Link>
-              </div>
-            </>
-          )}
+              </>
+            )}
+          </div>
           <strong>
             Gemiddeld antwoord binnen 24 uur ·{" "}
             <Link href="/website-audit">gratis website-audit</Link> · geen verplichtingen
@@ -58,7 +57,7 @@ export function Footer({ home = false }: { home?: boolean }) {
         <div className="footer-call">
           <div>
             <h3>Liever meteen iemand aan de lijn?</h3>
-            <p>Je spreekt de persoon die je site ook effectief bouwt.</p>
+            <p>Je spreekt de persoon die ook effectief aan je project werkt.</p>
           </div>
           <div className="button-row">
             <a href={SITE.phoneHref} className="button primary">

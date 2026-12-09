@@ -310,7 +310,13 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
           <ServiceFaq items={d.faq} />
         </section>
       </main>
-      <Footer />
+      <Footer
+        cta={
+          "footer" in service
+            ? { ...service.footer, primary: { label: service.cta, href: serviceCtaHref(service) } }
+            : undefined
+        }
+      />
       <ServiceCtaBar
         title={service.bar}
         subtitle="Antwoord in 24 uur"

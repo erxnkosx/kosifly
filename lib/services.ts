@@ -31,6 +31,12 @@ export const services = [
     cta: "Vraag je gratis SEO-check",
     barAction: "Gratis SEO-check",
     secondary: { label: "Bekijk de case", href: "#etalage" },
+    /** Slot-cta onder de pagina (kop: tekst en het benadrukte slot). Zonder footer: de versie van de homepage. */
+    footer: {
+      lead: "Laten we zorgen dat je regio",
+      emphasis: "jou vindt.",
+      text: "In een gratis SEO-check zie je waar je vandaag staat in Google en wat beter kan.",
+    },
   },
   {
     slug: "web-apps",
@@ -46,6 +52,11 @@ export const services = [
     cta: "Bespreek je idee",
     barAction: "Bespreek je idee",
     secondary: { label: "Bekijk de case", href: "#etalage" },
+    footer: {
+      lead: "Laten we je werk",
+      emphasis: "op één plek brengen.",
+      text: "Vertel hoe je vandaag werkt. Na een gesprek van 30 minuten weet je of maatwerk loont en wat de eerste stap kost.",
+    },
   },
   {
     slug: "ai-automatisaties",
@@ -61,6 +72,11 @@ export const services = [
     cta: "Bespreek je idee",
     barAction: "Bespreek je idee",
     secondary: { label: "Bereken wat je verliest", href: "#rekentool" },
+    footer: {
+      lead: "Laten we je handwerk",
+      emphasis: "automatiseren.",
+      text: "Vertel welke taken je het meeste tijd kosten. Na een gesprek van 30 minuten weet je wat automatiseren oplevert.",
+    },
   },
   {
     slug: "onderhoud-hosting",
@@ -76,6 +92,11 @@ export const services = [
     cta: "Vraag een gratis check",
     barAction: "Gratis check",
     secondary: { label: "Bekijk de pakketten", href: "#prijs" },
+    footer: {
+      lead: "Laten we je site",
+      emphasis: "zorgeloos online houden.",
+      text: "We checken je site gratis en zeggen eerlijk of overstappen de moeite waard is.",
+    },
   },
 ] as const;
 export type ServiceSlug = (typeof services)[number]["slug"];

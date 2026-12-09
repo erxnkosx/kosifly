@@ -182,7 +182,7 @@ html:has(main.home-page) {
     gap: 12px;
   }
   .sbtn-row > .sbtn,
-  html:has(main.home-page) .site-footer .footer-invitation .button {
+  .site-footer.footer-two-actions .footer-invitation .button {
     width: 100% !important;
   }
   .home-page .etalage-dots button {

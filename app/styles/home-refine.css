@@ -691,7 +691,7 @@
 }
 
 /* ───────── 10. Slot-cta (enkel homepage): audit en kennismaking ───────── */
-.site-footer.footer-home .footer-invitation .button.outline {
+.site-footer.footer-two-actions .footer-invitation .button.outline {
   display: inline-flex !important;
 }
 
