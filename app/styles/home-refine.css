@@ -657,3 +657,8 @@
   mask: url("/brand/wing.png") center / contain no-repeat;
   opacity: 0.9;
 }
+
+/* ───────── 7. Zo werken we ───────── */
+.home-page .process-action {
+  margin-top: 24px;
+}

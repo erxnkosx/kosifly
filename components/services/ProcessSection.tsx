@@ -11,6 +11,7 @@ export type ProcessStep = {
 /**
  * Processectie van de dienstpagina's en de homepage: intro (op desktop links, blijft staan), de stappen als
  * kaarten met wat jij doet, en een afsluitende notitie met badge.
+ * `action`: optionele knop onder de intro. Zonder `badge` toont de notitie geen badge.
  */
 export function ProcessSection({
   label,
@@ -19,6 +20,7 @@ export function ProcessSection({
   steps,
   note,
   badge,
+  action,
   className,
 }: {
   label: string;
@@ -26,7 +28,8 @@ export function ProcessSection({
   description: string;
   steps: readonly ProcessStep[];
   note: string;
-  badge: string;
+  badge?: string;
+  action?: ReactNode;
   className?: string;
 }) {
   return (
@@ -39,6 +42,7 @@ export function ProcessSection({
         <span className="line-label">{label}</span>
         <h2>{heading}</h2>
         <p>{description}</p>
+        {action && <div className="process-action">{action}</div>}
       </div>
       <ol className="process-steps">
         {steps.map((s) => (
@@ -55,10 +59,12 @@ export function ProcessSection({
       </ol>
       <div className="process-end">
         <p>{note}</p>
-        <span className="live-badge">
-          <img src="/figma/63c5c.svg" width="8" height="8" alt="" />
-          {badge}
-        </span>
+        {badge && (
+          <span className="live-badge">
+            <img src="/figma/63c5c.svg" width="8" height="8" alt="" />
+            {badge}
+          </span>
+        )}
       </div>
     </section>
   );
