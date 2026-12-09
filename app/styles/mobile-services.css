@@ -1390,7 +1390,7 @@
   }
   :is(.service-page, .home-page) .your-step > span {
     display: inline-block;
-    margin-right: 5px;
+    margin-right: 1px;
     font: 700 14px/1.45 var(--font-inter);
     letter-spacing: 0;
     text-transform: lowercase;

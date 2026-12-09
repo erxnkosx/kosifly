@@ -3,7 +3,6 @@ import { CheckCircle } from "@/components/ui/icons";
 import { RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { HeroBackdrop } from "@/components/ui/HeroBackdrop";
 import { HeroFlow } from "./HeroFlow";
-import { HeroVisual } from "./HeroVisual";
 import { BtnArrow } from "@/components/ui/BtnArrow";
 
 export function Hero() {
@@ -43,9 +42,6 @@ export function Hero() {
             ))}
           </RevealItem>
         </RevealGroup>
-        <div className="hero-art">
-          <HeroVisual />
-        </div>
         <HeroFlow />
       </div>
     </section>

@@ -333,11 +333,11 @@
   .etalage-mobile > .section-eyebrow {
     color: #ff8c9e;
   }
-  .etalage-mobile h2 {
+  .etalage-mobile .etalage-mobile-title {
     font: 800 clamp(28px, 6vw, 40px)/1.2 var(--font-manrope);
     text-align: center;
   }
-  .etalage-mobile h2 > span {
+  .etalage-mobile .etalage-mobile-title > span {
     color: #f24a63;
   }
   .etalage-mobile > p,

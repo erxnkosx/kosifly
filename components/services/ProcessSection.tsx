@@ -43,14 +43,11 @@ export function ProcessSection({
       <ol className="process-steps">
         {steps.map((s) => (
           <li key={s.nummer}>
-            <span className="step-number">{s.nummer}</span>
+            <span className="step-number">{s.nummer}</span>{" "}
             <div className="step-card">
-              <span className="step-duration">{s.duur}</span>
-              <h3>{s.titel}</h3>
-              <p>{s.tekst}</p>
+              <span className="step-duration">{s.duur}</span> <h3>{s.titel}</h3> <p>{s.tekst}</p>{" "}
               <div className="your-step">
-                <span>JIJ</span>
-                {s.jij}
+                <span>JIJ</span> {s.jij}
               </div>
             </div>
           </li>

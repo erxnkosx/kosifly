@@ -29,16 +29,18 @@ export function MobileSlide({
   return (
     <div className="etalage-mobile">
       <span className="section-eyebrow">DE ETALAGE</span>
-      <h2>{title}</h2>
+      {/* Geen <h2>: de desktopversie van de slide is de kop in de DOM; deze kopie is enkel op de gsm zichtbaar. */}
+      <div className="etalage-mobile-title" role="heading" aria-level={2}>
+        {title}
+      </div>
       <p>{intro}</p>
       <div className="etalage-mobile-visual">{visual}</div>
       <ol>
         {points.map((point, index) => (
           <li key={point.title}>
-            <span aria-hidden="true">{index + 1}</span>
+            <span aria-hidden="true">{index + 1}</span>{" "}
             <div>
-              <h3>{point.title}</h3>
-              <p>{point.text}</p>
+              <h3>{point.title}</h3> <p>{point.text}</p>
             </div>
           </li>
         ))}

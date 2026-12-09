@@ -46,16 +46,14 @@ export function ReviewCarousel({
           <figure key={review.name} className="review-carousel-card">
             <div className="testimonial-topline">{topline}</div>
             <blockquote>
-              <strong>{review.title}</strong>
-              <p>{review.text}</p>
+              <strong>{review.title}</strong> <p>{review.text}</p>
             </blockquote>
             <figcaption className="testimonial-author">
               <span className="testimonial-avatar" aria-hidden="true">
                 {review.initial}
-              </span>
+              </span>{" "}
               <div>
-                <strong>{review.name}</strong>
-                <span>{review.company}</span>
+                <strong>{review.name}</strong> <span>{review.company}</span>
               </div>
             </figcaption>
           </figure>

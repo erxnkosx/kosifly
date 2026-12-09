@@ -142,7 +142,7 @@ export function DataSlide({ data: source, id }: { data: EtalageData; id: string 
       id={id}
       mobile={<DataMobileSlide data={data} visual={Visual && <Visual />} primary={primary} />}
     >
-      <Fig node={withAccent(data.kop)} />
+      <Fig node={withAccent(data.kop)} as="h2" />
       <Fig node={data.intro} />
       {Visual ? (
         <div

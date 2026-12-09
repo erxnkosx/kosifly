@@ -13,8 +13,7 @@ export function FaqIntro() {
       </h2>
       <div className="faq-contact">
         <strong>
-          Staat jouw vraag er niet bij?
-          <br />
+          Staat jouw vraag er niet bij? <br />
           Stel ze gerust — je krijgt binnen 24 uur antwoord van iemand die het project zelf zou
           bouwen.
         </strong>

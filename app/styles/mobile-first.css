@@ -304,7 +304,7 @@
   .etalage-mobile > ol {
     gap: 10px;
   }
-  .etalage-mobile h2 > span {
+  .etalage-mobile .etalage-mobile-title > span {
     color: inherit;
   }
 
@@ -1069,7 +1069,7 @@
     line-height: 1.15;
     margin: 18px auto 20px;
   }
-  .etalage-mobile h2 .etalage-accent,
+  .etalage-mobile .etalage-mobile-title .etalage-accent,
   .site-footer .footer-invitation h2 span {
     color: #fff;
     background: var(--marker-fill) 0 88% / 100% 30% no-repeat;

@@ -62,8 +62,7 @@ export function Footer() {
               alt=""
             />
             <p>
-              Digitale oplossingen voor KMO’s.
-              <br />
+              Digitale oplossingen voor KMO’s. <br />
               Van website tot AI-automatisatie.
             </p>
           </div>

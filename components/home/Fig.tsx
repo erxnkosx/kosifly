@@ -134,7 +134,8 @@ function boxStyle(n: FigNode): CSSProperties {
   return st;
 }
 
-export function Fig({ node }: { node: FigNode }): ReactNode {
+/** `as`: element voor een tekstlaag, bv. "h2" voor de titel van een etalage. */
+export function Fig({ node, as: Tag = "div" }: { node: FigNode; as?: "div" | "h2" }): ReactNode {
   if (node.t === "G")
     return (
       <>
@@ -176,8 +177,9 @@ export function Fig({ node }: { node: FigNode }): ReactNode {
       st.transformOrigin = "0 0";
     }
     if (node.o !== undefined) st.opacity = node.o;
+    if (Tag !== "div") st.margin = 0;
     return (
-      <div style={st}>
+      <Tag style={st}>
         {node.s?.map((s, i) => (
           <span
             key={i}
@@ -196,7 +198,7 @@ export function Fig({ node }: { node: FigNode }): ReactNode {
             {(s[0] as string).replace("-->", "→")}
           </span>
         ))}
-      </div>
+      </Tag>
     );
   }
   return (
