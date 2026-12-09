@@ -8,10 +8,10 @@ import {
   SOFTWARE_PLANS,
   type Plan,
 } from "@/components/pricing/monthly/MonthlyPlans.data";
-import { WEBSITE_PACKAGES } from "@/components/pricing/websites/Websites.data";
+import { WebsitePriceCards } from "@/components/home/HomePricing";
 import { BtnArrow } from "@/components/ui/BtnArrow";
 import { fmt, ONDERHOUD, SOFTWARE_DATA_GB, SOFTWARE_ONDERHOUD } from "@/lib/pricing";
-import type { ServiceSlug } from "@/lib/services";
+import { services, serviceCtaHref, type ServiceSlug } from "@/lib/services";
 
 /*
  * "Wat kost het?" per dienst (enkel mobiel). Alle bedragen komen uit dezelfde data als /prijzen, zodat de
@@ -24,6 +24,8 @@ type Tier = {
   price: string;
   unit: string;
   note?: string;
+  /** Kernpunten uit /prijzen (MonthlyPlans.data.ts). */
+  points?: readonly string[];
   featured?: boolean;
 };
 type Step = {
@@ -46,6 +48,8 @@ type Compare = {
 type Model = {
   heading: ReactNode;
   intro: string;
+  /** De websitepakketten als kaarten, zoals op de homepage. */
+  cards?: boolean;
   tiers?: Tier[];
   oneOff?: Tier;
   steps?: Step[];
@@ -71,8 +75,20 @@ const offer = (title: string) => {
 const split = (value: string) => value.split(" · ");
 const sentence = (value: string) => value.charAt(0).toUpperCase() + value.slice(1);
 const dienst = (name: string) => "/contact?dienst=" + encodeURIComponent(name);
+/** Primaire knop van de dienst (zelfde label en doel als in de hero en de actiebalk). */
+const primaryAction = (slug: ServiceSlug): Action => {
+  const service = services.find((s) => s.slug === slug)!;
+  return { label: service.cta, href: serviceCtaHref(service) };
+};
 const planTiers = (plans: readonly Plan[], unit: string): Tier[] =>
-  plans.map((p) => ({ name: p.name, meta: p.tagline, price: p.price, unit, featured: p.popular }));
+  plans.map((p) => ({
+    name: p.name,
+    meta: p.tagline,
+    points: p.features.slice(0, 4),
+    price: p.price,
+    unit,
+    featured: p.popular,
+  }));
 /** Laagste maandprijs van een reeks onderhoudspakketten ("geen" telt niet mee). */
 const lowest = (plans: readonly { price: number }[]) =>
   `€ ${fmt(Math.min(...plans.map((p) => p.price).filter((price) => price > 0)))}`;
@@ -103,17 +119,11 @@ function model(slug: ServiceSlug): Model {
         ),
         intro:
           "Alle prijzen zijn vanaf-prijzen, exclusief btw. Je vaste prijs krijg je na een gratis gesprek.",
-        tiers: WEBSITE_PACKAGES.map((p) => ({
-          name: p.title,
-          meta: `${p.features[0]} · levering in ${p.delivery}`,
-          price: `€ ${fmt(p.price)}`,
-          unit: "vanaf · eenmalig",
-          featured: p.featured,
-        })),
+        cards: true,
         footnote:
           "Extra's zoals copywriting, een extra taal of een boekingsmodule vind je op de prijzenpagina.",
-        primary: { label: "Bekijk alle pakketten", href: "/prijzen#websites" },
-        secondary: { label: "Vraag je gratis audit", href: "/website-audit" },
+        primary: primaryAction("webdesign"),
+        secondary: { label: "Bekijk alle pakketten", href: "/prijzen#websites" },
       };
     case "lokale-seo": {
       const monthly = SEO_PLANS.filter((p) => p.unit !== "eenmalig");
@@ -128,7 +138,8 @@ function model(slug: ServiceSlug): Model {
           "Je kiest hoeveel gemeenten en diensten je wil laten groeien. Na een gratis SEO-check weet je precies wat het kost.",
         tiers: monthly.map((p) => ({
           name: p.name,
-          meta: p.features[0],
+          meta: p.tagline,
+          points: p.features.slice(0, 4),
           price: p.price,
           unit: p.unit.replace("/ ", "per "),
           featured: p.popular,
@@ -141,7 +152,7 @@ function model(slug: ServiceSlug): Model {
           note: start.note,
         },
         footnote: "Alle prijzen excl. btw. Maandpakketten betaal je per maand.",
-        primary: { label: "Plan je gratis SEO-check", href: dienst("Lokale SEO") },
+        primary: primaryAction("lokale-seo"),
         secondary: { label: "Alle prijzen", href: "/prijzen#maandpakketten" },
       };
     }
@@ -187,7 +198,7 @@ function model(slug: ServiceSlug): Model {
         addons: [extra("API- of CRM-koppeling op maat")],
         footnote:
           "Alle prijzen excl. btw. De bouw krijgt een vaste prijs in het functioneel plan, het onderhoud betaal je per maand.",
-        primary: { label: o.cta.label, href: dienst("Web apps & maatwerk") },
+        primary: primaryAction("web-apps"),
         secondary: { label: "Alle prijzen", href: "/prijzen#maatwerk" },
       };
     }
@@ -208,6 +219,7 @@ function model(slug: ServiceSlug): Model {
             title: o.entry.title,
             price: entryPrice,
             meta: [entryTime, o.entry.note.replace(/\.$/, "")],
+            includes: o.entry.points,
           },
           {
             kicker: `Stap 2 · ${o.priceLabel}`,
@@ -220,7 +232,7 @@ function model(slug: ServiceSlug): Model {
         ],
         addons: [extra("AI-chatbot op je site"), extra("API- of CRM-koppeling op maat")],
         footnote: "Alle prijzen excl. btw. Je krijgt vooraf een vaste prijs per automatisatie.",
-        primary: { label: "Plan je procesanalyse", href: dienst("AI & automatisaties") },
+        primary: primaryAction("ai-automatisaties"),
         secondary: { label: "Alle prijzen", href: "/prijzen#maatwerk" },
       };
     }
@@ -251,7 +263,7 @@ function model(slug: ServiceSlug): Model {
           ],
         },
         footnote: "Alle prijzen excl. btw. Je betaalt per maand.",
-        primary: { label: "Plan een gesprek", href: dienst("Onderhoud & hosting") },
+        primary: primaryAction("onderhoud-hosting"),
         secondary: { label: "Alle prijzen", href: "/prijzen#maandpakketten" },
       };
   }
@@ -264,6 +276,13 @@ function TierRow({ tier }: { tier: Tier }) {
       <div className="price-tier-copy">
         <strong>{tier.name}</strong> <span>{tier.meta}</span>
         {tier.note && <em>{tier.note}</em>}
+        {tier.points && (
+          <ul className="price-tier-points">
+            {tier.points.map((point) => (
+              <li key={point}>{point}</li>
+            ))}
+          </ul>
+        )}
       </div>
       <div className="price-tier-amount">
         <b>{tier.price}</b> <small>{tier.unit}</small>
@@ -276,6 +295,7 @@ function TierRow({ tier }: { tier: Tier }) {
 function PricingBody({ m }: { m: Model }) {
   return (
     <>
+      {m.cards && <WebsitePriceCards />}
       {m.tiers && (
         <ul className="price-tiers">
           {m.tiers.map((t) => (
@@ -398,9 +418,15 @@ export function ServicePricing({ slug }: { slug: ServiceSlug }) {
  */
 export function PriceLadder({ slug }: { slug: "web-apps" | "ai-automatisaties" }) {
   const m = model(slug);
+  const o = offer(slug === "web-apps" ? "Web apps & maatwerksoftware" : "AI & automatisaties");
+  // Op /prijzen blijven de knoppen van de prijzenpagina staan.
+  const primary =
+    slug === "web-apps"
+      ? { label: o.cta.label, href: dienst("Web apps & maatwerk") }
+      : { label: "Plan je procesanalyse", href: dienst("AI & automatisaties") };
   const secondary =
     slug === "web-apps"
       ? { label: "Meer over web apps", href: "/diensten/web-apps" }
       : { label: "Meer over AI & automatisaties", href: "/diensten/ai-automatisaties" };
-  return <PricingBody m={{ ...m, groups: undefined, secondary }} />;
+  return <PricingBody m={{ ...m, groups: undefined, primary, secondary }} />;
 }

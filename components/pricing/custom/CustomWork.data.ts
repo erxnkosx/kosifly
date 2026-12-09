@@ -8,7 +8,14 @@ export type Offer = {
   priceLabel: string;
   price: string;
   priceNote: string;
-  entry: { label: string; title: string; price: string; note: string };
+  entry: {
+    label: string;
+    title: string;
+    price: string;
+    note: string;
+    /** Kernpunten van de instap (dienstpagina), uit de teksten die al op de site staan. */
+    points?: readonly string[];
+  };
   included: readonly string[];
   cta: { label: string; href: string };
 };
@@ -48,6 +55,11 @@ export const OFFERS: readonly Offer[] = [
       title: "Procesanalyse",
       price: "€ 450 · 1 week",
       note: "We tonen waar de meeste winst zit en wat het je oplevert.",
+      points: [
+        "We zoeken de taken die je het meeste tijd kosten",
+        "We berekenen wat automatiseren je oplevert",
+        "Je krijgt een vaste prijs per automatisatie",
+      ],
     },
     included: [
       "Koppelingen met je bestaande tools",
