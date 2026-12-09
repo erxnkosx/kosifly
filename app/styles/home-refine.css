@@ -476,3 +476,184 @@
     top: 936px;
   }
 }
+
+/* ───────── 6. Prijzen ───────── */
+/* Sheet over de donkere etalage (zoals "Zo werken we" vroeger); die sectie krijgt nu de scheidingslijn. */
+.home-page .home-pricing {
+  position: relative;
+  z-index: 3;
+  margin-top: calc(var(--sheet-overlap, 28px) * -1);
+  border-radius: var(--sheet-radius, 28px) var(--sheet-radius, 28px) 0 0;
+  box-shadow: 0 -12px 32px #0000002e;
+}
+.home-page .home-pricing .section-heading {
+  text-align: center;
+}
+.home-page .home-pricing-grid {
+  display: grid;
+  gap: 16px;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+@media (min-width: 900px) {
+  .home-page .home-pricing-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+.home-page .home-price-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 24px 24px;
+  border: 1px solid var(--home-card-border);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: var(--home-card-shadow);
+}
+.home-page .home-price-card.is-featured {
+  border-color: #81001259;
+  box-shadow:
+    0 1px 2px #0000000a,
+    0 16px 36px #8100121f;
+}
+.home-page .home-price-chip {
+  position: absolute;
+  top: -13px;
+  left: 24px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--brand-fill, #810012);
+  font: 700 12px/1.2 var(--font-inter);
+  letter-spacing: 0.04em;
+  color: #fff;
+}
+.home-page .home-price-card h3 {
+  font: 800 22px/1.2 var(--font-manrope);
+  letter-spacing: -0.02em;
+  color: #111;
+}
+.home-page .home-price-amount {
+  margin-top: 14px;
+  font: 800 36px/1.1 var(--font-manrope);
+  letter-spacing: -0.03em;
+  color: #111;
+}
+.home-page .home-price-amount span {
+  margin-right: 4px;
+  font: 500 15px/1 var(--font-inter);
+  letter-spacing: 0;
+  color: var(--home-body);
+}
+.home-page .home-price-note {
+  margin-top: 6px;
+  font: 500 14px/1.4 var(--font-inter);
+  color: var(--home-body);
+}
+.home-page .home-price-delivery {
+  width: fit-content;
+  margin-top: 14px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: #81001210;
+  font: 600 14px/1.3 var(--font-inter);
+  color: #810012;
+}
+.home-page .home-price-card ul {
+  display: grid;
+  gap: 8px;
+  margin: 18px 0 22px;
+  padding-top: 18px;
+  border-top: 1px solid #eee8e4;
+}
+.home-page .home-price-card li {
+  display: flex;
+  gap: 8px;
+  font: 500 16px/1.45 var(--font-inter);
+  color: #333;
+}
+.home-page .home-price-card li::before {
+  content: "✓";
+  flex: none;
+  font-weight: 700;
+  color: #810012;
+}
+.home-page .home-price-card .sbtn {
+  justify-content: center;
+  margin-top: auto;
+}
+.home-page .home-pricing-more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  max-width: 1120px;
+  margin: 24px auto 0;
+  padding: 20px 24px;
+  border: 1px solid var(--home-card-border);
+  border-radius: 20px;
+  background: #fff;
+}
+.home-page .home-pricing-more p {
+  flex: 1 1 420px;
+  font: 400 16px/1.55 var(--font-inter);
+  color: var(--home-body);
+}
+.home-page .home-pricing-more strong {
+  color: #111;
+}
+.home-page .home-pricing-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+.home-page .home-pricing-textlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 600 15px/1.3 var(--font-inter);
+  color: #810012;
+}
+
+/* "Zo werken we" volgt nu op een lichte sectie: geen sheet meer, wel de scheidingslijn met het vleugeltje. */
+.home-page .home-process {
+  margin-top: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.home-page .home-process::before,
+.home-page .home-process::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  pointer-events: none;
+}
+.home-page .home-process::before {
+  top: 0;
+  width: calc(100% - 40px);
+  height: 1px;
+  translate: -50% 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #81001259 30%,
+    #81001259 calc(50% - 34px),
+    transparent calc(50% - 34px),
+    transparent calc(50% + 34px),
+    #81001259 calc(50% + 34px),
+    #81001259 70%,
+    transparent
+  );
+}
+.home-page .home-process::after {
+  top: -11px;
+  width: 42px;
+  height: 22px;
+  translate: -50% 0;
+  background: #810012;
+  -webkit-mask: url("/brand/wing.png") center / contain no-repeat;
+  mask: url("/brand/wing.png") center / contain no-repeat;
+  opacity: 0.9;
+}

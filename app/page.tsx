@@ -7,6 +7,7 @@ import { DataSlide, type EtalageData } from "@/components/home/etalage/DataSlide
 import { Slide1 } from "@/components/home/etalage/Slide1";
 import { Faq } from "@/components/home/Faq";
 import { Hero } from "@/components/home/Hero";
+import { HomePricing } from "@/components/home/HomePricing";
 import { MobileCtaBar } from "@/components/home/MobileCtaBar";
 import { Reviews } from "@/components/home/Reviews";
 import { WatWeDoen } from "@/components/home/WatWeDoen";
@@ -39,6 +40,7 @@ export default function Home() {
             />
           </div>
         </div>
+        <HomePricing />
         <Werkwijze />
         <Reviews />
         <Faq />
