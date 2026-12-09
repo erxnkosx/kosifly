@@ -348,35 +348,38 @@
     gap: 44px;
   }
 
-  /* Badge: glas met vleugeltje i.p.v. de rode stip. */
-  .home-hero .hero-copy > :first-child > div {
+  /* Eerste regel van de H1 als pill: glas met vleugeltje (zelfde stijl als de badges op de andere pagina's). */
+  .home-hero h1 .hero-kicker {
+    display: flex;
+    align-items: center;
     gap: 8px;
+    width: fit-content;
+    margin-bottom: 24px;
     padding: 7px 14px 7px 12px;
-    border-color: #ffffff1f;
+    border: 1px solid #ffffff1f;
+    border-radius: 40px;
     background: linear-gradient(180deg, #ffffff14, #ffffff05);
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
     box-shadow: inset 0 1px 0 #ffffff1a;
+    font: 500 12px/normal var(--font-inter);
+    letter-spacing: 0.01em;
+    color: #fff;
+    -webkit-text-fill-color: #fff;
   }
-  .home-hero .hero-copy > :first-child > div::before {
+  .home-hero h1 .hero-kicker::before {
     content: "";
+    flex: none;
     width: 18px;
     height: 10px;
     background: linear-gradient(90deg, #a5a5a5, #fff);
     -webkit-mask: url("/brand/wing.png") center / contain no-repeat;
     mask: url("/brand/wing.png") center / contain no-repeat;
   }
-  .home-hero .hero-copy > :first-child > div > span:first-child {
-    display: none;
-  }
-  .home-hero .hero-copy > :first-child span {
-    font-size: 12px;
-    letter-spacing: 0.01em;
-  }
 
   /* Titel: zilveren verloop, strak gezet; accent met een markeerstreep die zich tekent. */
   .home-hero h1 {
-    margin-top: 24px;
+    margin-top: 0;
     font-size: clamp(31px, 9.2vw, 40px);
     line-height: 1.04;
     letter-spacing: -0.04em;

@@ -37,8 +37,12 @@ export function HeroFlow() {
   return (
     <figure
       className="hero-flow"
-      aria-label="Een aanvraag komt binnen via je website, AI verwerkt ze en verstuurt automatisch een offerte, plant een afspraak en volgt de klant op."
+      aria-label="Voorbeeld: een aanvraag komt binnen via je website, AI verwerkt ze en verstuurt automatisch een offerte, plant een afspraak en volgt de klant op."
     >
+      {/* Geïllustreerde flow, geen live koppeling bij Primelabs: daarom het label. */}
+      <span className="hero-flow-sample" aria-hidden="true">
+        Voorbeeld
+      </span>
       <div className="hero-flow-step hero-flow-site" aria-hidden="true">
         <span className="hero-flow-tag">01 · Jouw website</span>
         <div className="hero-flow-device">
@@ -114,6 +118,7 @@ export function HeroFlow() {
           {outputs.map((o) => (
             <li key={o.label}>
               <span>{o.icon}</span>
+              <i className="hero-flow-wait" aria-hidden="true" />
               {o.label}
             </li>
           ))}

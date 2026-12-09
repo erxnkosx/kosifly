@@ -34,3 +34,274 @@
 .home-page .light-section h2 + p {
   color: var(--home-body) !important;
 }
+
+/* ───────── 2. Hero ───────── */
+.home-page .hero-trust li small {
+  margin-left: 2px;
+  font-size: 11px;
+  font-weight: 500;
+  opacity: 0.7;
+}
+
+/* Label bij de geïllustreerde flow: het is een voorbeeld, geen live koppeling. */
+.home-page .hero-flow {
+  position: relative;
+}
+.home-page .hero-flow-sample {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 2;
+  padding: 4px 10px;
+  border: 1px solid #ffffff26;
+  border-radius: 40px;
+  background: #ffffff0d;
+  font: 600 11px/1.3 var(--font-inter);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #ffffffbf;
+}
+
+/* Resultaatkaarten: een bewuste wachtstand (stippelrand, gedimd icoon, laadringetje) in plaats van
+   een half doorzichtige kaart. Zonder animatie (reduced motion) blijft de eindstand staan. */
+.home-page .hero-flow-outputs li {
+  position: relative;
+}
+.home-page .hero-flow-wait {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid #ffffff33;
+  border-top-color: #ffffffb3;
+  border-radius: 50%;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home-page .hero-flow-outputs li {
+    animation: home-out-1 var(--flow-loop, 7s) infinite !important;
+  }
+  .home-page .hero-flow-outputs li:nth-child(2) {
+    animation-name: home-out-2 !important;
+  }
+  .home-page .hero-flow-outputs li:nth-child(3) {
+    animation-name: home-out-3 !important;
+  }
+  .home-page .hero-flow-outputs li > span {
+    animation: home-out-icon-1 var(--flow-loop, 7s) infinite;
+  }
+  .home-page .hero-flow-outputs li:nth-child(2) > span {
+    animation-name: home-out-icon-2;
+  }
+  .home-page .hero-flow-outputs li:nth-child(3) > span {
+    animation-name: home-out-icon-3;
+  }
+  .home-page .hero-flow-wait {
+    animation:
+      home-wait-1 var(--flow-loop, 7s) infinite,
+      home-spin 0.9s linear infinite;
+  }
+  .home-page .hero-flow-outputs li:nth-child(2) .hero-flow-wait {
+    animation-name: home-wait-2, home-spin;
+  }
+  .home-page .hero-flow-outputs li:nth-child(3) .hero-flow-wait {
+    animation-name: home-wait-3, home-spin;
+  }
+}
+/* Wachtstand: stippelrand, transparant, gedimde tekst. Dan oplichten en klaar staan, zoals voorheen. */
+@keyframes home-out-1 {
+  0%,
+  63%,
+  97%,
+  100% {
+    border-style: dashed;
+    border-color: #ffffff33;
+    background: transparent;
+    color: #ffffff80;
+    box-shadow: none;
+    transform: none;
+  }
+  67% {
+    border-style: solid;
+    border-color: #ff4d6a80;
+    transform: scale(1.04);
+  }
+  71%,
+  90% {
+    border-style: solid;
+    border-color: #ffffff1a;
+    transform: none;
+  }
+}
+@keyframes home-out-2 {
+  0%,
+  67%,
+  97%,
+  100% {
+    border-style: dashed;
+    border-color: #ffffff33;
+    background: transparent;
+    color: #ffffff80;
+    box-shadow: none;
+    transform: none;
+  }
+  71% {
+    border-style: solid;
+    border-color: #ff4d6a80;
+    transform: scale(1.04);
+  }
+  75%,
+  90% {
+    border-style: solid;
+    border-color: #ffffff1a;
+    transform: none;
+  }
+}
+@keyframes home-out-3 {
+  0%,
+  71%,
+  97%,
+  100% {
+    border-style: dashed;
+    border-color: #ffffff33;
+    background: transparent;
+    color: #ffffff80;
+    box-shadow: none;
+    transform: none;
+  }
+  75% {
+    border-style: solid;
+    border-color: #ff4d6a80;
+    transform: scale(1.04);
+  }
+  79%,
+  90% {
+    border-style: solid;
+    border-color: #ffffff1a;
+    transform: none;
+  }
+}
+@keyframes home-out-icon-1 {
+  0%,
+  63%,
+  97%,
+  100% {
+    opacity: 0.35;
+    filter: grayscale(1);
+  }
+  67%,
+  90% {
+    opacity: 1;
+    filter: none;
+  }
+}
+@keyframes home-out-icon-2 {
+  0%,
+  67%,
+  97%,
+  100% {
+    opacity: 0.35;
+    filter: grayscale(1);
+  }
+  71%,
+  90% {
+    opacity: 1;
+    filter: none;
+  }
+}
+@keyframes home-out-icon-3 {
+  0%,
+  71%,
+  97%,
+  100% {
+    opacity: 0.35;
+    filter: grayscale(1);
+  }
+  75%,
+  90% {
+    opacity: 1;
+    filter: none;
+  }
+}
+@keyframes home-wait-1 {
+  0%,
+  62%,
+  98%,
+  100% {
+    opacity: 1;
+  }
+  65%,
+  96% {
+    opacity: 0;
+  }
+}
+@keyframes home-wait-2 {
+  0%,
+  66%,
+  98%,
+  100% {
+    opacity: 1;
+  }
+  69%,
+  96% {
+    opacity: 0;
+  }
+}
+@keyframes home-wait-3 {
+  0%,
+  70%,
+  98%,
+  100% {
+    opacity: 1;
+  }
+  73%,
+  96% {
+    opacity: 0;
+  }
+}
+@keyframes home-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* ───────── 3. Klantenstrook onder de hero ───────── */
+.home-page .home-clients {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 28px;
+  width: min(100%, 1320px);
+  margin: 56px auto 0;
+  padding: 20px var(--page-gutter, 20px) 0;
+  border-top: 1px solid #ffffff14;
+}
+.home-page .home-clients-label {
+  font: 600 12px/1.4 var(--font-inter);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffffff8c;
+}
+.home-page .home-clients ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 28px;
+}
+.home-page .home-clients a {
+  font: 700 17px/1.3 var(--font-manrope);
+  letter-spacing: -0.01em;
+  color: #ffffffa6;
+  transition: color 0.2s;
+}
+.home-page .home-clients a:hover,
+.home-page .home-clients a:focus-visible {
+  color: #fff;
+}
+.home-page .home-hero .hero-trust li {
+  text-wrap: balance;
+}
