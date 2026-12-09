@@ -65,8 +65,8 @@ export function HeroFlow() {
               <Image
                 src="/images/primelabs-home.webp"
                 alt=""
-                width={2880}
-                height={1552}
+                width={1440}
+                height={776}
                 sizes="(max-width: 760px) 100vw, 1px"
                 loading="eager"
                 fetchPriority="high"

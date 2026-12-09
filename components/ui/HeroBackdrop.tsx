@@ -46,7 +46,18 @@ const LINES: readonly Line[] = [
   },
 ];
 
-function DiagonalLine({ left, top, width, height, length, angle, src }: Line) {
+type Loading = "lazy" | "eager";
+
+function DiagonalLine({
+  left,
+  top,
+  width,
+  height,
+  length,
+  angle,
+  src,
+  loading,
+}: Line & { loading: Loading }) {
   return (
     <div className="absolute flex items-center justify-center" style={{ left, top, width, height }}>
       <div className="flex-none" style={{ rotate: `${angle}deg` }}>
@@ -57,7 +68,7 @@ function DiagonalLine({ left, top, width, height, length, angle, src }: Line) {
               alt=""
               width={Math.round(length)}
               height={1}
-              loading="lazy"
+              loading={loading}
               decoding="async"
               className="block size-full max-w-none"
             />
@@ -68,7 +79,7 @@ function DiagonalLine({ left, top, width, height, length, angle, src }: Line) {
   );
 }
 
-function BackdropArt() {
+function BackdropArt({ loading }: { loading: Loading }) {
   return (
     <div className="relative h-[1080px] w-[1920px]">
       <img
@@ -76,7 +87,7 @@ function BackdropArt() {
         alt=""
         width={1000}
         height={760}
-        loading="lazy"
+        loading={loading}
         decoding="async"
         className="absolute left-[900px] top-[160px] block h-[760px] w-[1000px] max-w-none"
       />
@@ -86,16 +97,18 @@ function BackdropArt() {
       >
         <img
           src="/figma/443a9.svg"
+          // Gloed en puntraster: het grootste element in de hero (LCP) als `priority`.
+          fetchPriority={loading === "eager" ? "high" : "auto"}
           alt=""
           width={1040}
           height={1080}
-          loading="lazy"
+          loading={loading}
           decoding="async"
           className="absolute inset-0 block size-full max-w-none"
         />
       </div>
       {LINES.map((line) => (
-        <DiagonalLine key={line.src} {...line} />
+        <DiagonalLine key={line.src} {...line} loading={loading} />
       ))}
       <div className="absolute left-px top-[6.5px] h-[240px] w-[667px]">
         <div className="absolute inset-[-0.17%_0_-0.21%_0]">
@@ -104,7 +117,7 @@ function BackdropArt() {
             alt=""
             width={667}
             height={240}
-            loading="lazy"
+            loading={loading}
             decoding="async"
             className="block size-full max-w-none"
           />
@@ -122,9 +135,9 @@ const CANVAS = { width: 1920, height: 1080 };
  * daarboven gloed, puntraster, diagonale lijnen en de gebogen lijn linksboven.
  * Desktop: het canvas vult de hero zoals `background-size: cover`. Smallere schermen: het canvas houdt
  * minstens 75% van zijn ware grootte, zodat het puntraster niet uitvergroot wordt; het verloop vult de rest.
- * Plaats hem als eerste kind in een hero-sectie.
+ * Plaats hem als eerste kind in een hero-sectie. `priority`: boven de vouw (homepage-hero), meteen laden.
  */
-export function HeroBackdrop() {
+export function HeroBackdrop({ priority = false }: { priority?: boolean } = {}) {
   const root = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLDivElement>(null);
 
@@ -153,7 +166,7 @@ export function HeroBackdrop() {
   return (
     <div ref={root} className="hero-backdrop" aria-hidden="true">
       <div ref={canvas} className="hero-backdrop-canvas">
-        <BackdropArt />
+        <BackdropArt loading={priority ? "eager" : "lazy"} />
       </div>
     </div>
   );

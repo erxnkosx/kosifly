@@ -193,12 +193,25 @@ async function check(name, fn) {
     },
   );
   await check(
-    "Homepage FAQ has seven unique questions and opens the first, like the other pages",
+    "Homepage FAQ has nine unique questions and opens the first, like the other pages",
     async () => {
       const { Faq } = require("../components/home/Faq.tsx");
       await mount(Faq);
       const buttons = document.querySelectorAll(".faq-item button");
-      assert.equal(buttons.length, 7);
+      assert.equal(buttons.length, 9);
+      assert.equal(new Set([...buttons].map((b) => b.textContent)).size, 9);
+      // Nieuwe vragen: bedragen uit lib/pricing.ts en het antwoord van /contact.
+      await click(buttons[2]);
+      assert.match(
+        document.querySelector(".faq-item.is-open .faq-answer").textContent,
+        /€ 39.*€ 79.*€ 149/,
+      );
+      await click(buttons[6]);
+      assert.match(
+        document.querySelector(".faq-item.is-open .faq-answer").textContent,
+        /buiten onze regio/,
+      );
+      await click(buttons[0]);
       assert.equal(document.querySelectorAll(".faq-item button[aria-expanded=true]").length, 1);
       assert.match(
         document.querySelector(".faq-item.is-open .faq-answer").textContent,

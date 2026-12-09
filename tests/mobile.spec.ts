@@ -79,11 +79,12 @@ test("every mobile carousel slide is readable and can be selected or swiped", as
   await page.setViewportSize({ width: 320, height: 740 });
   await page.goto("/");
   const carousel = page.locator(".etalage-carousel");
+  const tabs = ["Website", "Lokale SEO", "Software", "AI-offertes", "Maandrapport"];
   for (let i = 0; i < 5; i++) {
-    await carousel.getByRole("button", { name: `Etalage ${i + 1}`, exact: true }).tap();
+    await carousel.getByRole("tab", { name: tabs[i], exact: true }).tap();
     const slide = carousel.locator(".etalage-item").nth(i);
     await expect(slide).toHaveAttribute("aria-hidden", "false");
-    await expect(slide.locator(".etalage-mobile h2")).toBeVisible();
+    await expect(slide.locator(".etalage-mobile .etalage-mobile-title")).toBeVisible();
     for (const link of await slide.locator(".etalage-mobile a").all()) {
       const box = await link.boundingBox();
       expect(box!.height).toBeGreaterThanOrEqual(44);
@@ -92,16 +93,16 @@ test("every mobile carousel slide is readable and can be selected or swiped", as
     }
   }
   await carousel.getByRole("button", { name: "Vorige", exact: true }).tap();
-  await expect(carousel.getByRole("button", { name: "Etalage 4", exact: true })).toHaveAttribute(
-    "aria-pressed",
+  await expect(carousel.getByRole("tab", { name: "AI-offertes", exact: true })).toHaveAttribute(
+    "aria-selected",
     "true",
   );
   // Native horizontal scrolling is the same scroll path used by a touch swipe.
   await carousel
     .locator(".etalage-track")
     .evaluate((el) => el.scrollTo({ left: 0, behavior: "instant" }));
-  await expect(carousel.getByRole("button", { name: "Etalage 1", exact: true })).toHaveAttribute(
-    "aria-pressed",
+  await expect(carousel.getByRole("tab", { name: "Website", exact: true })).toHaveAttribute(
+    "aria-selected",
     "true",
   );
 });
