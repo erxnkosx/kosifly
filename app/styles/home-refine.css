@@ -677,3 +677,11 @@
   font: 600 15px/1.3 var(--font-inter);
   color: #810012;
 }
+
+/* ───────── 9. FAQ: contactkader onder de vragen ───────── */
+.home-page .home-faq-list {
+  min-width: 0;
+}
+.home-page .home-faq-list > .faq-contact {
+  margin-top: 32px;
+}

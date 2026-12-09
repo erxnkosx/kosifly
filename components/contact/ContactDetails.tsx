@@ -25,7 +25,8 @@ const steps = [
     action: "beslist in alle rust",
   },
 ];
-const questions = [
+/** Veelgestelde vragen van /contact (ook gebruikt op de homepage). */
+export const CONTACT_FAQ = [
   {
     q: "Hoe snel krijg ik antwoord?",
     a: "Binnen 24 uur op werkdagen, van de persoon die je project ook effectief bouwt.",
@@ -137,7 +138,7 @@ export function ContactDetails() {
       </section>
       <section className="service-section light-section faq-section contact-faq">
         <FaqIntro />
-        <ServiceFaq items={questions} />
+        <ServiceFaq items={CONTACT_FAQ} />
       </section>
     </>
   );
