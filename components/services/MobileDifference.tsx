@@ -326,7 +326,7 @@ function MonthCalendar() {
   return (
     <div ref={ref} className={"smd-card smd-month" + (inView ? " is-in" : "")}>
       <div className="smd-card-head">
-        <span>Een maand bij Kosifly</span> <small>Voorbeeld</small>
+        <span>Een maand bij Kosifly</span> <small>Voorbeeld · vanaf Plus</small>
       </div>
       <div className="smd-cal" aria-hidden="true">
         {weekdays.map((d) => (
@@ -342,7 +342,7 @@ function MonthCalendar() {
           </span>
         ))}
       </div>
-      <p className="smd-list-title">Elke maand inbegrepen</p>
+      <p className="smd-list-title">Elke maand inbegrepen vanaf Plus</p>
       <ul className="smd-legend">
         {included.map((x) => (
           <li key={x.key} className={"is-" + x.key}>

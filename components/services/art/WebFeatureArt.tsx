@@ -44,6 +44,8 @@ function SeoArt() {
         <strong>Badkamerrenovatie in Mechelen | Jouw Bedrijf</strong>
         <span>Van ontwerp tot laatste tegel, met één vaste prijs vooraf.</span>
       </div>
+      {/* Voorbeeldscores, geen meting van een echte klantensite. */}
+      <span className="etalage-kind is-example wfa-example">Voorbeeld</span>
       <ul className="wfa-scores">
         {scores.map((s) => (
           <li key={s.label}>

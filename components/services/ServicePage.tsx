@@ -236,8 +236,8 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
             </h2>{" "}
             <p>{d.features.description}</p>
             {index === 4 && (
-              <Link className="button primary" href="/contact?dienst=Onderhoud">
-                Plan een gesprek <BtnArrow />
+              <Link className="button primary" href={serviceCtaHref(service)}>
+                {service.cta} <BtnArrow />
               </Link>
             )}
           </div>

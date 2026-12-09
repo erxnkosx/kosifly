@@ -182,7 +182,7 @@ export const SEO_PLANS: readonly Plan[] = [
   {
     id: "opstart",
     name: "Opstart",
-    tagline: "SEO-check, Google-profiel en je eerste lokale pagina's, klaar in twee weken.",
+    tagline: "SEO-analyse, Google-profiel en je eerste lokale pagina's, klaar in twee weken.",
     price: euro(250),
     unit: "eenmalig",
     note: "€ 0 als je site door Kosifly gebouwd is",

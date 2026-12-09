@@ -864,3 +864,11 @@
 .service-page .service-pricing .home-pricing-grid {
   width: 100%;
 }
+/* Label "Voorbeeld" op een lichte achtergrond (scores bij webdesign): bordeaux omlijnd. */
+.service-page .light-section .etalage-kind.is-example {
+  border-color: #81001259;
+  color: #810012;
+}
+.service-page .wfa-example {
+  justify-self: start;
+}

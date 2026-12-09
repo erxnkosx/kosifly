@@ -1,3 +1,9 @@
+import { fmt, ONDERHOUD } from "@/lib/pricing";
+
+const plus = ONDERHOUD.find((p) => p.id === "plus")!;
+const lowest = Math.min(...ONDERHOUD.map((p) => p.price).filter((price) => price > 0));
+
+/** De bon toont het pakket Plus (wekelijkse updates, kleine aanpassingen en maandrapport zitten pas vanaf Plus). */
 const entries = [
   {
     title: "Snelle hosting",
@@ -79,7 +85,8 @@ export default function Receipt() {
         <div className="receipt-heading">
           {/* Gespatieerd voor het oog; screenreaders lezen "Kosifly" (zoals in de footer). */}
           <p aria-hidden="true">K O S I F L Y</p>
-          <span className="sr-only">Kosifly</span> <span>ONDERHOUD & HOSTING · PER MAAND</span>
+          <span className="sr-only">Kosifly</span>{" "}
+          <span>PAKKET {plus.name.toUpperCase()} · PER MAAND</span>
         </div>
         <div className="receipt-divider" aria-hidden="true" />
         <ul className="receipt-lines">
@@ -107,7 +114,8 @@ export default function Receipt() {
         <div className="receipt-total">
           <span>TOTAAL</span>{" "}
           <div>
-            <strong>Eén vast bedrag</strong> <p>per maand, alles hierboven inbegrepen</p>
+            <strong>€ {fmt(plus.price)} per maand</strong>{" "}
+            <p>alles hierboven inbegrepen · pakketten vanaf € {fmt(lowest)} per maand</p>
           </div>
         </div>
         <p className="receipt-note">Geen kleine lettertjes. Geen verrassingen.</p>{" "}
