@@ -38,9 +38,8 @@
     ],
     "process": {
       "heading": "Je ziet vooraf wanneer je live gaat.",
-      "description": "Vijf fases over vijf weken. Dit gebeurt er in welke week — en dit hebben we op dat moment van jou nodig.",
+      "description": "Vier fases over vijf weken. Dit gebeurt er in welke week, en dit hebben we op dat moment van jou nodig.",
       "note": "De SEO-basis zit standaard in elk webpakket: een snelle site, een duidelijke structuur en alles wat Google nodig heeft om je te begrijpen.",
-      "badge": "LIVE IN 5 WEKEN",
       "steps": [
         {
           "duur": "WEEK 1",
@@ -155,40 +154,32 @@
       "heading": "Je ziet vooraf wat er wanneer gebeurt.",
       "description": "Opgestart in twee weken. Daarna werken we elke maand verder aan je vindbaarheid.",
       "note": "Is je site door ons gebouwd? Dan zit de SEO-basis al in je webpakket en starten we meteen met je Google-profiel en je lokale pagina's.",
-      "badge": "OPSTART IN 2 WEKEN",
       "steps": [
         {
           "duur": "WEEK 1",
-          "jij": "vertelt welke diensten en regio's tellen",
+          "jij": "vertelt welke diensten en regio's tellen en bevestigt je profiel bij Google",
           "nummer": "1",
-          "tekst": "We bekijken je site, je Google Bedrijfsprofiel en je concurrenten, en tonen waar de kansen liggen.",
-          "titel": "SEO-check"
-        },
-        {
-          "duur": "WEEK 1",
-          "jij": "bevestigt je profiel bij Google",
-          "nummer": "2",
-          "tekst": "We optimaliseren je Google Bedrijfsprofiel en zetten een vaste flow voor reviews klaar.",
-          "titel": "Google-profiel & reviews"
+          "tekst": "We bekijken je site, je Google Bedrijfsprofiel en je concurrenten. Daarna optimaliseren we je profiel en zetten we een vaste flow voor reviews klaar.",
+          "titel": "SEO-analyse en Google-profiel"
         },
         {
           "duur": "WEEK 2",
           "jij": "keurt de teksten goed",
-          "nummer": "3",
+          "nummer": "2",
           "tekst": "We maken een pagina per dienst en per gemeente waar je gevonden wil worden.",
-          "titel": "Lokale pagina's"
+          "titel": "Je eerste lokale pagina's"
         },
         {
           "duur": "DOORLOPEND",
           "jij": "stuurt na elke klus de reviewlink door",
-          "nummer": "4",
+          "nummer": "3",
           "tekst": "Nieuwe reviews, vermeldingen en content, en bijsturen waar het nodig is.",
           "titel": "Elke maand verder"
         },
         {
           "duur": "ELKE MAAND",
           "jij": "leest je rapport in vijf minuten",
-          "nummer": "5",
+          "nummer": "4",
           "tekst": "Je ziet in gewone taal hoe je scoort, hoeveel mensen belden en wat we volgende maand doen.",
           "titel": "Maandrapport"
         }
@@ -270,7 +261,6 @@
       "heading": "Je ziet vooraf wanneer alles draait.",
       "description": "Vijf fases over zes weken. De eerste automatisatie draait meestal al vanaf week drie.",
       "note": "Waarom we eerst parallel testen: zo loopt er niets mis met echte klanten, en zie je zwart op wit wat het oplevert voor je volledig overschakelt.",
-      "badge": "LIVE IN 6 WEKEN",
       "steps": [
         {
           "duur": "WEEK 1",
@@ -385,7 +375,6 @@
       "heading": "Overstappen is in één week geregeld.",
       "description": "Vijf stappen en je site staat veilig bij ons. Daarna merk je er niets meer van — behalve dat alles werkt.",
       "note": "Een site die niet door ons gebouwd is? Geen probleem. We starten met een gratis check en zeggen eerlijk of overstappen de moeite waard is.",
-      "badge": "OVERGESTAPT IN 5 WERKDAGEN",
       "steps": [
         {
           "duur": "DAG 1",
@@ -500,7 +489,6 @@
       "heading": "Je weet vooraf waar je aan toe bent.",
       "description": "Vijf fases over twaalf weken. Na week vier klik je al door een werkend prototype van je software.",
       "note": "Kleine tools staan er vaak sneller. Grote platformen bouwen we in fases, zodat je snel kan starten en later uitbreidt.",
-      "badge": "LIVE IN 12 WEKEN",
       "steps": [
         {
           "duur": "WEEK 1–2",

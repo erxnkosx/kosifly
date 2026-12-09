@@ -9,6 +9,7 @@ import { fmt, ONDERHOUD, PACKAGES, SEO } from "@/lib/pricing";
 import { Artwork } from "@/components/ui/Artwork";
 import { ModulePicker, SavingsCalculator, ServiceFaq } from "./Interactions";
 import { ProcessSection } from "./ProcessSection";
+import { webdesignPhases } from "./webdesignPhases";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { scaleIn } from "@/components/motion/presets";
 import { HeroBackdrop } from "@/components/ui/HeroBackdrop";
@@ -261,9 +262,13 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
           label="HET PROCES"
           heading={<ProcessHeading text={d.process.heading} suffix={processSuffixes[index]} />}
           description={d.process.description}
-          steps={d.process.steps}
+          steps={slug === "webdesign" ? webdesignPhases : d.process.steps}
           note={d.process.note}
-          badge={d.process.badge}
+          action={
+            <Link href={serviceCtaHref(service)} className="sbtn sbtn-primary">
+              {service.cta} <BtnArrow />
+            </Link>
+          }
         />
         <section id="etalage" className="service-section showcase-section hero-surface">
           <HeroBackdrop />

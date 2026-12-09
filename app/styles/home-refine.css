@@ -663,7 +663,7 @@
 }
 
 /* ───────── 7. Zo werken we ───────── */
-.home-page .process-action {
+:is(.home-page, .service-page) .process-action {
   margin-top: 24px;
 }
 
