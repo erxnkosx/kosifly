@@ -1,7 +1,7 @@
 import { CaseArtwork, websiteVisual } from "@/components/cases/CaseVisuals";
 import { VISUAL_BOX } from "./DataSlide";
 import { MobileSlide } from "./MobileSlide";
-import { Anchor, Shell, Slot } from "./Shell";
+import { Anchor, Callout, Shell, Slot, TitleRow } from "./Shell";
 
 /** Etalage 1 (Taxi Bornem): de Canva-mockups van laptop en gsm, met de uitleg links en rechts. */
 const callouts = [
@@ -49,6 +49,7 @@ export function Slide1() {
       id="taxi-bornem"
       mobile={
         <MobileSlide
+          kind="Klantcase"
           title={
             <>
               Zo ziet een site eruit die <span className="etalage-accent">verkoopt</span>.
@@ -61,11 +62,13 @@ export function Slide1() {
         />
       }
     >
-      <h2 className="absolute left-[432.5px] top-[120px] whitespace-nowrap font-manrope text-[64px] font-extrabold leading-[0] tracking-[-0.5568px] text-white">
-        <span className="leading-[76px]">Zo ziet een site eruit die </span>
-        <span className="etalage-accent leading-[76px]">verkoopt</span>
-        <span className="leading-[76px]">.</span>
-      </h2>
+      <TitleRow kind="Klantcase">
+        <h2 className="m-0 whitespace-nowrap font-manrope text-[64px] font-extrabold leading-[0] tracking-[-0.5568px] text-white">
+          <span className="leading-[76px]">Zo ziet een site eruit die </span>
+          <span className="etalage-accent leading-[76px]">verkoopt</span>
+          <span className="leading-[76px]">.</span>
+        </h2>
+      </TitleRow>
       <p className="absolute left-[747.5px] top-[210px] whitespace-nowrap font-manrope text-[20px] font-normal leading-[30px] text-white/70">
         Taxi Bornem, gebouwd door Kosifly. Dit zit erin.
       </p>
@@ -103,31 +106,18 @@ export function Slide1() {
       ))}
 
       {callouts.map((c) => (
-        <div
+        <Callout
           key={c.n}
-          className="absolute flex items-start gap-[14px] overflow-hidden rounded-[18px] border border-white/12 bg-black/50 py-[16px] pl-[16px] pr-[20px] shadow-[0_0_36px_rgba(130,0,18,0.45)] backdrop-blur-[10px]"
-          style={{ left: c.x, top: c.y }}
-        >
-          <span
-            className="flex size-[28px] shrink-0 items-center justify-center rounded-[14px] font-inter text-[12px] font-bold leading-[normal] text-white"
-            style={{ background: "var(--brand-fill)" }}
-          >
-            {c.n}
-          </span>
-          <span className="flex flex-col items-start gap-[4px] overflow-hidden">
-            <span className="whitespace-nowrap font-inter text-[16px] font-semibold leading-[normal] text-white">
-              {c.t}
-            </span>
-            <span className="w-[236px] font-inter text-[13px] font-normal leading-[19px] text-white/62">
-              {c.d}
-            </span>
-          </span>
-        </div>
+          n={c.n}
+          title={c.t}
+          text={c.d}
+          x={c.x}
+          // Midden van het kader = begin van de verbindingslijn (zie `lines`).
+          centerY={c.y < 500 ? 400 : 660}
+        />
       ))}
 
       <Slot
-        label="Case · Taxi Bornem · Live"
-        live
         primary={{ label: "Bekijk de case", href: "/projecten/taxi-bornem" }}
         secondary={{ label: "Alle cases", href: "/projecten" }}
       />

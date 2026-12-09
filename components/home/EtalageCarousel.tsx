@@ -1,11 +1,31 @@
 "use client";
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 
-/** Swipebare etalage: native scroll-snap (vegen op gsm/trackpad), pijlen, puntjes, toetsenbord en slepen met de muis. */
-export function EtalageCarousel({ slides }: { slides: ReactNode[] }) {
+/**
+ * Swipebare etalage: native scroll-snap (vegen op gsm/trackpad), pijlen, tabs met een naam, toetsenbord
+ * en slepen met de muis. `tabs`: één naam per slide, in dezelfde volgorde.
+ */
+export function EtalageCarousel({ slides, tabs }: { slides: ReactNode[]; tabs: string[] }) {
   const ref = useRef<HTMLDivElement>(null);
+  const tabList = useRef<HTMLDivElement>(null);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const [i, setI] = useState(0);
   const drag = useRef<{ x: number; left: number } | null>(null);
+  const select = (n: number) => {
+    setI(n);
+    go(n);
+  };
+
+  // Op de gsm is de tabrij scrollbaar: hou de actieve tab in beeld (enkel horizontaal, de pagina blijft staan).
+  useEffect(() => {
+    const list = tabList.current;
+    const tab = tabRefs.current[i];
+    if (!list || !tab || list.scrollWidth <= list.clientWidth) return;
+    list.scrollTo({
+      left: tab.offsetLeft - (list.clientWidth - tab.offsetWidth) / 2,
+      behavior: "smooth",
+    });
+  }, [i]);
   const go = (n: number) => {
     const el = ref.current;
     if (el)
@@ -77,9 +97,9 @@ export function EtalageCarousel({ slides }: { slides: ReactNode[] }) {
           <div
             key={index}
             className="etalage-item"
-            role="group"
-            aria-roledescription="dia"
-            aria-label={`${index + 1} van ${slides.length}`}
+            role="tabpanel"
+            id={`etalage-panel-${index}`}
+            aria-labelledby={`etalage-tab-${index}`}
             aria-hidden={index !== i}
             inert={index !== i}
           >
@@ -115,20 +135,45 @@ export function EtalageCarousel({ slides }: { slides: ReactNode[] }) {
         </button>
       ))}
 
-      <div className="etalage-dots absolute bottom-[40px] left-1/2 flex -translate-x-1/2 items-center gap-[10px]">
-        {slides.map((_, n) => (
+      {/* Tabs met een naam in plaats van puntjes; pijltjestoetsen, Home en End wisselen van tab. */}
+      <div ref={tabList} className="etalage-tabs" role="tablist" aria-label="Kies een etalage">
+        {tabs.map((label, n) => (
           <button
-            key={n}
+            key={label}
+            ref={(el) => {
+              tabRefs.current[n] = el;
+            }}
             type="button"
-            aria-label={`Etalage ${n + 1}`}
-            aria-pressed={n === i}
-            onClick={() => go(n)}
-            className={`h-[8px] rounded-full transition-all ${n === i ? "w-[28px] bg-brand-soft shadow-[0_0_10px_rgba(242,74,99,0.8)]" : "w-[8px] bg-white/30"}`}
-          />
+            role="tab"
+            id={`etalage-tab-${n}`}
+            aria-selected={n === i}
+            aria-controls={`etalage-panel-${n}`}
+            tabIndex={n === i ? 0 : -1}
+            onClick={() => select(n)}
+            onKeyDown={(e) => {
+              const last = tabs.length - 1;
+              const next =
+                e.key === "ArrowRight"
+                  ? (n + 1) % tabs.length
+                  : e.key === "ArrowLeft"
+                    ? (n - 1 + tabs.length) % tabs.length
+                    : e.key === "Home"
+                      ? 0
+                      : e.key === "End"
+                        ? last
+                        : null;
+              if (next === null) return;
+              e.preventDefault();
+              select(next);
+              tabRefs.current[next]?.focus();
+            }}
+          >
+            {label}
+          </button>
         ))}
       </div>
       <p className="sr-only" aria-live="polite">
-        Etalage {i + 1} van {slides.length}
+        Etalage {tabs[i]}, {i + 1} van {slides.length}
       </p>
     </div>
   );

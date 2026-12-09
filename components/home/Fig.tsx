@@ -134,8 +134,19 @@ function boxStyle(n: FigNode): CSSProperties {
   return st;
 }
 
-/** `as`: element voor een tekstlaag, bv. "h2" voor de titel van een etalage. */
-export function Fig({ node, as: Tag = "div" }: { node: FigNode; as?: "div" | "h2" }): ReactNode {
+/**
+ * `as`: element voor een tekstlaag, bv. "h2" voor de titel van een etalage.
+ * `flow`: tekstlaag in de normale flow (zonder positie en breedte uit Figma), bv. in een flexrij.
+ */
+export function Fig({
+  node,
+  as: Tag = "div",
+  flow = false,
+}: {
+  node: FigNode;
+  as?: "div" | "h2";
+  flow?: boolean;
+}): ReactNode {
   if (node.t === "G")
     return (
       <>
@@ -178,6 +189,12 @@ export function Fig({ node, as: Tag = "div" }: { node: FigNode; as?: "div" | "h2
     }
     if (node.o !== undefined) st.opacity = node.o;
     if (Tag !== "div") st.margin = 0;
+    if (flow) {
+      st.position = "relative";
+      delete st.left;
+      delete st.top;
+      delete st.width;
+    }
     return (
       <Tag style={st}>
         {node.s?.map((s, i) => (

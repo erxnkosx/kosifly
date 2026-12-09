@@ -28,6 +28,7 @@ export default function Home() {
           <HeroBackdrop />
           <div className="legacy-canvas">
             <EtalageCarousel
+              tabs={["Website", "Lokale SEO", "Software", "AI-offertes", "Maandrapport"]}
               slides={[
                 <Slide1 key={1} />,
                 <DataSlide id="project-2" key={2} data={e2 as unknown as EtalageData} />,

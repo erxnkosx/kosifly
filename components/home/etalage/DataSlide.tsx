@@ -9,7 +9,16 @@ import {
 } from "@/components/cases/CaseVisuals";
 import { DataMobileSlide } from "./MobileSlide";
 import { Fig, type FigNode } from "../Fig";
-import { Anchor, Shell, Slot, type SlotAction } from "./Shell";
+import {
+  Anchor,
+  Callout,
+  ResultLine,
+  Shell,
+  Slot,
+  TitleRow,
+  type EtalageKind,
+  type SlotAction,
+} from "./Shell";
 
 export type EtalageData = {
   kop: FigNode;
@@ -111,19 +120,20 @@ const text = (node: FigNode): string =>
         .trim()
     : (node.k2 ?? []).map(text).join("").trim();
 
-/** "VOORBEELDPROJECT  ·  AANNEMER" → "Voorbeeldproject · Aannemer"; delen met kleine letters (namen) blijven staan. */
-const sentenceCase = (value: string) =>
-  value
-    .split("·")
-    .map((part) =>
-      part.trim() === part.trim().toUpperCase()
-        ? part
-            .trim()
-            .toLowerCase()
-            .replace(/^./, (c) => c.toUpperCase())
-        : part.trim(),
-    )
-    .join(" · ");
+/** Alle tekstlagen van een Figma-node, in volgorde (bv. nummer, titel en uitleg van een uitlegkader). */
+const texts = (node: FigNode): string[] =>
+  node.t === "T" ? [text(node)] : (node.k2 ?? []).flatMap(texts);
+
+/**
+ * Soort etalage en een eventueel resultaat. Enkel echte, op de site gekende resultaten; geen verzonnen cijfers.
+ * Ay Gold heeft (nog) geen gekend resultaat.
+ */
+const META: Record<string, { kind: EtalageKind; result?: string }> = {
+  "project-2": { kind: "Klantcase", result: "Eerste resultaat op “taxi bornem”" },
+  "project-3": { kind: "Klantcase" },
+  "project-4": { kind: "Voorbeeld" },
+  "project-5": { kind: "Voorbeeld" },
+};
 
 /** Etalage 2 t/m 5: tekst en uitlegkaders uit de Figma-lagen (data/etalage-N.json), beeld uit VISUALS. */
 export function DataSlide({ data: source, id }: { data: EtalageData; id: string }) {
@@ -131,19 +141,30 @@ export function DataSlide({ data: source, id }: { data: EtalageData; id: string 
   const data = visual ? withVisual(source, visual) : source;
   const Visual = visual?.Visual;
   const { beeld } = data;
-  // Slot = [label, primaire knop, tekstlink] in Figma; hier als echte knoppen.
-  const [badge, primaryNode, secondaryNode] = data.slot.k2 ?? [];
+  // Slot = [label, primaire knop, tekstlink] in Figma; het label staat nu naast de titel (META).
+  const [, primaryNode, secondaryNode] = data.slot.k2 ?? [];
   const hrefs = LINKS[id] ?? ["/projecten", "/projecten"];
-  const label = badge ? sentenceCase(text(badge)) : "";
+  const { kind, result } = META[id] ?? { kind: "Voorbeeld" };
   const primary: SlotAction = { label: primaryNode ? text(primaryNode) : "", href: hrefs[0] };
   const secondary: SlotAction = { label: secondaryNode ? text(secondaryNode) : "", href: hrefs[1] };
   return (
     <Shell
       id={id}
-      mobile={<DataMobileSlide data={data} visual={Visual && <Visual />} primary={primary} />}
+      mobile={
+        <DataMobileSlide
+          data={data}
+          visual={Visual && <Visual />}
+          primary={primary}
+          kind={kind}
+          result={result}
+        />
+      }
     >
-      <Fig node={withAccent(data.kop)} as="h2" />
+      <TitleRow kind={kind}>
+        <Fig node={withAccent(data.kop)} as="h2" flow />
+      </TitleRow>
       <Fig node={data.intro} />
+      {result && <ResultLine>{result}</ResultLine>}
       {Visual ? (
         <div
           className="absolute"
@@ -160,10 +181,11 @@ export function DataSlide({ data: source, id }: { data: EtalageData; id: string 
       {data.anch.map(([x, y]) => (
         <Anchor key={x + "-" + y} x={x} y={y} />
       ))}
-      {data.call.map((c, i) => (
-        <Fig key={i} node={c} />
-      ))}
-      <Slot label={label} live={/live/i.test(label)} primary={primary} secondary={secondary} />
+      {data.call.map((c, i) => {
+        const [n, title, body] = texts(c);
+        return <Callout key={i} n={n} title={title} text={body} x={c.x} centerY={c.y + c.h / 2} />;
+      })}
+      <Slot primary={primary} secondary={secondary} />
     </Shell>
   );
 }

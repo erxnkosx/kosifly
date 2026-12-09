@@ -25,23 +25,80 @@ export function Anchor({ x, y }: { x: number; y: number }) {
 export type SlotAction = { label: string; href: string };
 
 /** Onderste balk van een etalage: label (case of voorbeeld) + hoofdknop + tekstlink. */
-export function Slot({
-  label,
-  live,
-  primary,
-  secondary,
+/** Soort etalage: een echte klantcase of een voorbeeld van wat kan. */
+export type EtalageKind = "Klantcase" | "Voorbeeld";
+
+/** Label naast de titel: klantcase (gevuld) of voorbeeld (omlijnd). */
+export function EtalageLabel({ kind }: { kind: EtalageKind }) {
+  return (
+    <span className={"etalage-kind " + (kind === "Klantcase" ? "is-case" : "is-example")}>
+      {kind}
+    </span>
+  );
+}
+
+/** Titelrij (canvas): de kop en het label naast elkaar, samen gecentreerd. */
+export function TitleRow({ children, kind }: { children: ReactNode; kind: EtalageKind }) {
+  return (
+    <div className="etalage-title-row absolute left-0 right-0 top-[120px] flex items-center justify-center gap-[24px]">
+      {children} <EtalageLabel kind={kind} />
+    </div>
+  );
+}
+
+/** Opvallende resultaatregel onder de subtitel (enkel bij een echt, gekend resultaat). */
+export function ResultLine({ children }: { children: ReactNode }) {
+  return (
+    <p className="etalage-result absolute left-0 right-0 top-[258px] flex items-center justify-center gap-[12px]">
+      <span aria-hidden="true">✓</span> {children}
+    </p>
+  );
+}
+
+/**
+ * Uitlegkader (canvas): nummer, titel en uitleg. De hoogte volgt de tekst; het kader staat verticaal
+ * gecentreerd op `centerY`, waar de verbindingslijn begint.
+ */
+export function Callout({
+  n,
+  title,
+  text,
+  x,
+  centerY,
 }: {
-  label: string;
-  live?: boolean;
-  primary: SlotAction;
-  secondary: SlotAction;
+  n: number | string;
+  title: string;
+  text: string;
+  x: number;
+  centerY: number;
 }) {
   return (
-    <div className="etalage-slot">
-      <span className={"etalage-slot-badge" + (live ? " is-live" : "")}>
-        <i aria-hidden="true" />
-        {label}
+    <div
+      className="etalage-callout absolute flex w-[316px] items-start gap-[14px] rounded-[18px] border border-white/12 bg-black/50 py-[16px] pl-[16px] pr-[18px] shadow-[0_0_36px_rgba(130,0,18,0.45)] backdrop-blur-[10px]"
+      style={{ left: x, top: centerY, translate: "0 -50%" }}
+    >
+      <span
+        className="flex size-[28px] shrink-0 items-center justify-center rounded-[14px] font-inter text-[12px] font-bold leading-[normal] text-white"
+        style={{ background: "var(--brand-fill)" }}
+      >
+        {n}
+      </span>{" "}
+      <span className="flex min-w-0 flex-col items-start gap-[4px]">
+        <span className="font-inter text-[16px] font-semibold leading-[22px] text-white">
+          {title}
+        </span>{" "}
+        <span className="font-inter text-[15px] font-normal leading-[21px] text-white/80">
+          {text}
+        </span>
       </span>
+    </div>
+  );
+}
+
+/** Onderste balk van een etalage: hoofdknop + tekstlink (het soort staat naast de titel). */
+export function Slot({ primary, secondary }: { primary: SlotAction; secondary: SlotAction }) {
+  return (
+    <div className="etalage-slot">
       <Link href={primary.href} className="sbtn sbtn-light sbtn-lg">
         {primary.label} <BtnArrow />
       </Link>
