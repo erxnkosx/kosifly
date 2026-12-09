@@ -5,10 +5,13 @@ import { SITE } from "@/lib/site";
 import { BtnArrow } from "@/components/ui/BtnArrow";
 import { HeroBackdrop } from "@/components/ui/HeroBackdrop";
 
-/** Shared footer from Figma node 232:455. */
-export function Footer() {
+/**
+ * Shared footer from Figma node 232:455. `home`: slot-cta van de homepage (audit of kennismaking);
+ * de andere pagina's houden "Start je project".
+ */
+export function Footer({ home = false }: { home?: boolean }) {
   return (
-    <footer className="site-footer hero-surface">
+    <footer className={"site-footer hero-surface" + (home ? " footer-home" : "")}>
       <HeroBackdrop />
       <div className="footer-inner">
         <div className="footer-invitation">
@@ -16,18 +19,37 @@ export function Footer() {
           <h2>
             Laten we een website bouwen die <span>voor jou werkt.</span>
           </h2>
-          <p>
-            Een gesprek van 30 minuten. Je vertelt wat je wil bereiken, wij zeggen wat het kost en
-            hoe lang het duurt. Daarna beslis jij.
-          </p>
-          <div className="button-row">
-            <Link className="button primary" href="/contact">
-              Start je project <BtnArrow />
-            </Link>
-            <Link className="button outline" href="/contact">
-              Plan een gesprek van 30 min
-            </Link>
-          </div>
+          {home ? (
+            <>
+              <p>
+                Heb je al een website? Dan bekijken we je site gratis en zeggen we eerlijk wat beter
+                kan. Nog geen site? Plan een gesprek van 30 minuten. Daarna beslis jij.
+              </p>
+              <div className="button-row">
+                <Link className="button primary" href="/website-audit">
+                  Vraag je gratis website-audit <BtnArrow />
+                </Link>
+                <Link className="button outline" href="/contact">
+                  Plan een kennismaking
+                </Link>
+              </div>
+            </>
+          ) : (
+            <>
+              <p>
+                Een gesprek van 30 minuten. Je vertelt wat je wil bereiken, wij zeggen wat het kost
+                en hoe lang het duurt. Daarna beslis jij.
+              </p>
+              <div className="button-row">
+                <Link className="button primary" href="/contact">
+                  Start je project <BtnArrow />
+                </Link>
+                <Link className="button outline" href="/contact">
+                  Plan een gesprek van 30 min
+                </Link>
+              </div>
+            </>
+          )}
           <strong>
             Gemiddeld antwoord binnen 24 uur ·{" "}
             <Link href="/website-audit">gratis website-audit</Link> · geen verplichtingen

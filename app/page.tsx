@@ -45,7 +45,7 @@ export default function Home() {
         <Reviews />
         <Faq />
       </main>
-      <Footer />
+      <Footer home />
       <MobileCtaBar />
     </>
   );
