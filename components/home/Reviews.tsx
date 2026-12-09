@@ -1,6 +1,11 @@
-import Image from "next/image";
 import { Reveal } from "@/components/motion/Reveal";
 import { ReviewCarousel, type ReviewItem } from "./ReviewCarousel";
+
+/**
+ * Link naar het Google-bedrijfsprofiel. Enkel invullen als de reviews hieronder echt op Google staan:
+ * dan verschijnen het Google-logo op de kaarten en de link "Bekijk alle reviews op Google".
+ */
+const GOOGLE_PROFILE_URL: string | null = null;
 
 function GoogleLogo() {
   return (
@@ -71,9 +76,7 @@ export function Reviews() {
       <Reveal className="section-heading">
         <span className="section-eyebrow">REVIEWS</span>
         <h2 className="reviews-heading">
-          Bedrijven die op{" "}
-          <Image src="/brand/kosifly-logo-text-red.png" alt="Kosifly" width={1600} height={194} />{" "}
-          vertrouwen.
+          Wat <span>klanten</span> zeggen.
         </h2>
         <p>Een helder proces, korte lijnen en aandacht voor jouw zaak.</p>
       </Reveal>
@@ -83,10 +86,20 @@ export function Reviews() {
           topline={
             <>
               <Stars />
-              <GoogleLogo />
+              {GOOGLE_PROFILE_URL && <GoogleLogo />}
             </>
           }
         />
+        {GOOGLE_PROFILE_URL && (
+          <a
+            className="home-reviews-google"
+            href={GOOGLE_PROFILE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Bekijk alle reviews op Google
+          </a>
+        )}
       </Reveal>
     </section>
   );
