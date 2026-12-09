@@ -68,7 +68,8 @@ export function HeroFlow() {
                 width={2880}
                 height={1552}
                 sizes="(max-width: 760px) 100vw, 1px"
-                priority
+                loading="eager"
+                fetchPriority="high"
               />
               <span className="hero-flow-click" />
             </div>

@@ -32,6 +32,7 @@ export function ServiceFaq({
                 alt=""
                 width="24"
                 height="24"
+                loading="lazy"
               />
             </button>
           </h3>

@@ -10,11 +10,11 @@ export function FaqContact() {
         bouwen.
       </strong>
       <a href={`mailto:${SITE.email}`}>
-        <img src="/figma/2a629.svg" width="28" height="28" alt="" />
+        <img src="/figma/2a629.svg" width="28" height="28" alt="" loading="lazy" />
         {SITE.email}
       </a>
       <a href={SITE.phoneHref}>
-        <img src="/figma/8996d.svg" width="28" height="28" alt="" />
+        <img src="/figma/8996d.svg" width="28" height="28" alt="" loading="lazy" />
         {SITE.phone}
       </a>
     </div>

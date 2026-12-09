@@ -16,7 +16,11 @@ import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
 import { HeroBackdrop } from "@/components/ui/HeroBackdrop";
 
-export const metadata = { alternates: { canonical: "/" } };
+// Title max. 60 tekens. REGIO is (nog) niet ingevuld: daarom zonder "in …". Description: SITE.description (layout).
+export const metadata = {
+  title: { absolute: "Webdesign, SEO en AI voor KMO's | Kosifly" },
+  alternates: { canonical: "/" },
+};
 
 export default function Home() {
   return (

@@ -55,6 +55,8 @@ function DiagonalLine({ left, top, width, height, length, angle, src }: Line) {
             <img
               src={`/figma/${src}.svg`}
               alt=""
+              width={Math.round(length)}
+              height={1}
               loading="lazy"
               decoding="async"
               className="block size-full max-w-none"
@@ -72,6 +74,8 @@ function BackdropArt() {
       <img
         src="/figma/1cff9.svg"
         alt=""
+        width={1000}
+        height={760}
         loading="lazy"
         decoding="async"
         className="absolute left-[900px] top-[160px] block h-[760px] w-[1000px] max-w-none"
@@ -83,6 +87,8 @@ function BackdropArt() {
         <img
           src="/figma/443a9.svg"
           alt=""
+          width={1040}
+          height={1080}
           loading="lazy"
           decoding="async"
           className="absolute inset-0 block size-full max-w-none"
@@ -96,6 +102,8 @@ function BackdropArt() {
           <img
             src="/figma/965f5.svg"
             alt=""
+            width={667}
+            height={240}
             loading="lazy"
             decoding="async"
             className="block size-full max-w-none"
