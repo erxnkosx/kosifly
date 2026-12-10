@@ -31,11 +31,13 @@ const assert = require("node:assert/strict");
       await footer.scrollIntoViewIfNeeded();
       await page.evaluate(() => document.fonts.ready);
       await footer.locator("img").evaluateAll((imgs) => Promise.all(imgs.map((i) => i.decode())));
+      // De slot-cta (.footer-invitation) verschilt per pagina; het belblok, de kolommen en de onderkant
+      // zijn overal gelijk en worden gemeten vanaf de bovenkant van het belblok.
       const data = await footer.evaluate((el) => {
-        const r = el.getBoundingClientRect();
+        const r = el.querySelector(".footer-call").getBoundingClientRect();
         const geometry = Array.from(
           el.querySelectorAll(
-            "h2,.tiny-label,.footer-invitation>p,.footer-invitation>.button-row,.footer-invitation>strong,.footer-call,.footer-columns,.footer-bottom,.footer-columns>div,.footer-brand>img,.footer-social img,.footer-social-mark",
+            ".footer-call,.footer-columns,.footer-bottom,.footer-columns>div,.footer-brand>img,.footer-social img,.footer-social-mark",
           ),
         ).map((e) => {
           const b = e.getBoundingClientRect();
@@ -50,12 +52,16 @@ const assert = require("node:assert/strict");
         const clipped = Array.from(el.querySelectorAll("h2,p,a,strong,.footer-columns>div"))
           .filter((e) => e.scrollWidth > e.clientWidth + 2)
           .map((e) => e.textContent);
+        const shared = Array.from(
+          el.querySelectorAll(".footer-call,.footer-columns,.footer-bottom"),
+        );
+        const bottom = el.getBoundingClientRect().bottom;
         return {
-          height: r.height,
+          height: +(bottom - r.y).toFixed(2),
           width: r.width,
           geometry,
           clipped,
-          text: el.textContent,
+          text: shared.map((e) => e.textContent).join(" "),
           assets: Array.from(el.querySelectorAll("img")).map((i) => ({
             src: i.getAttribute("src"),
             naturalWidth: i.naturalWidth,
@@ -68,6 +74,12 @@ const assert = require("node:assert/strict");
       assert(!data.overflow, route + " overflow " + width);
       assert.deepEqual(data.clipped, [], route + " clipped " + width);
       assert(data.assets.every((a) => a.naturalWidth > 0));
+      // Elke slot-cta heeft een kop, tekst en minstens één knop.
+      const invitation = await footer.locator(".footer-invitation").evaluate((el) => ({
+        title: el.querySelector("h2")?.textContent.trim(),
+        buttons: el.querySelectorAll(".button-row a").length,
+      }));
+      assert(invitation.title && invitation.buttons >= 1, route + " slot-cta " + width);
       if (!reference) reference = data;
       else assert.deepEqual(data, reference, route + " same footer " + width);
       await page.evaluate(() => document.activeElement?.blur());
@@ -75,7 +87,9 @@ const assert = require("node:assert/strict");
         await footer.screenshot({ path: "tests/artifacts/footer-" + width + ".png" });
       results.push({ route, width, height: data.height, status: "passed" });
     }
-    console.log(width + " px: all eight footers match; no clipped content or broken assets");
+    console.log(
+      width + " px: shared footer parts match on every page; no clipped content or broken assets",
+    );
     if (width === 1920)
       fs.writeFileSync("tests/artifacts/footer-geometry.json", JSON.stringify(reference, null, 2));
   }

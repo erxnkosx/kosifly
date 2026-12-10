@@ -52,8 +52,12 @@ for (const route of routes) {
       assert(text.includes(normalize(item.q)), item.q);
       assert(text.includes(normalize(item.a)), item.a);
     }
-    for (const item of design[slug].process.steps)
-      assert(text.includes(normalize(item.titel)), item.titel);
+    // Webdesign toont de vier fases van de homepage: de twee stappen van week 1 zijn één kaart
+    // (components/services/webdesignPhases.ts).
+    const steps = design[slug].process.steps.map((item) => item.titel);
+    const titles =
+      slug === "webdesign" ? ["Kennismaking, structuur en teksten", ...steps.slice(2)] : steps;
+    for (const titel of titles) assert(text.includes(normalize(titel)), titel);
   }
   const broken = [];
   for (const anchor of document.querySelectorAll('a[href^="/"]')) {

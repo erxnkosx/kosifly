@@ -99,31 +99,31 @@
     },
     {
       "route": "/diensten/webdesign",
-      "h1": "Een website diebezoekers omzet inklanten.",
+      "h1": "Een website die bezoekers omzet in klanten.",
       "mainSections": 8,
       "status": "passed"
     },
     {
       "route": "/diensten/lokale-seo",
-      "h1": "Wie in je regiozoekt, vindtjou eerst.",
+      "h1": "Wie in je regio zoekt, vindt jou.",
       "mainSections": 8,
       "status": "passed"
     },
     {
       "route": "/diensten/ai-automatisaties",
-      "h1": "Minder handwerk.Meer tijd om tegroeien.",
+      "h1": "Minder handwerk. Meer tijd om te groeien.",
       "mainSections": 8,
       "status": "passed"
     },
     {
       "route": "/diensten/onderhoud-hosting",
-      "h1": "Snel, veiligen altijdonline.",
+      "h1": "Snel, veilig en altijd online.",
       "mainSections": 8,
       "status": "passed"
     },
     {
       "route": "/diensten/web-apps",
-      "h1": "Software diepast bij hoe jijwerkt.",
+      "h1": "Software die past bij hoe jij werkt.",
       "mainSections": 8,
       "status": "passed"
     }
