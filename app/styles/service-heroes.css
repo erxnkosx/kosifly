@@ -30,8 +30,9 @@
     grid-column: 2;
     grid-row: 1 / -1;
     align-self: center;
-    /* Zoals in Figma: de visual loopt tot vlak bij de rechterrand. */
-    width: calc(100% + max(24px, (100vw - var(--wrap)) / 2 - 32px)) !important;
+    /* Zoals in Figma: de visual loopt tot vlak bij de rechterrand. Boven 1920px groeit hij niet verder
+     * mee (268px is de uitloop op 1920px), anders schuift hij over de knoppen links. */
+    width: calc(100% + clamp(24px, (100vw - var(--wrap)) / 2 - 32px, 268px)) !important;
     margin: 0 !important;
   }
 }

@@ -1990,3 +1990,58 @@ main.home-page > section .section-heading {
     font-size: 14px !important;
   }
 }
+
+/* ───────────────────────── Breder dan 1920px ─────────────────────────
+ * --edge rekent de zijmarge uit op de volle schermbreedte. Een blok dat daarnaast op 1920px begrensd is,
+ * kreeg zo twee keer marge en werd samengedrukt tot een smalle kolom. Zonder die grens staat de inhoud,
+ * net als in de andere secties, in de kolom van --wrap. */
+@media (min-width: 1921px) {
+  .hero-grid,
+  .footer-inner,
+  .contact-section > div:last-child {
+    max-width: none !important;
+  }
+}
+
+/* ───────────────────────── Lange woorden ─────────────────────────
+ * Montserrat loopt breder dan de vroegere letters. Een woord dat niet in zijn vak past, breekt af
+ * (met een koppelteken waar de browser dat kan) in plaats van eruit te lopen. */
+body {
+  overflow-wrap: break-word;
+}
+@media (max-width: 1099px) {
+  :is(h1, h2, h3, h4, th, li) {
+    hyphens: auto;
+  }
+}
+
+/* ───────────────────────── Smalle telefoons ─────────────────────────
+ * Labels en cijfers in de hero's die op één regel stonden en op 320 tot 430px net uit hun vak liepen. */
+@media (max-width: 480px) {
+  .service-hero .service-breadcrumb > span,
+  .fh-table-head small {
+    white-space: normal !important;
+  }
+  .service-hero .service-breadcrumb {
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+  .service-hero .fh-kpis > span {
+    min-width: 0;
+    padding: 6px 5px !important;
+  }
+  .service-hero .fh-kpis small {
+    display: block;
+    font-size: min(9.5px, 2.35vw) !important;
+    text-overflow: ellipsis;
+  }
+  .service-hero .fh-kpis b {
+    font-size: min(14.5px, 3.1vw) !important;
+  }
+}
+@media (max-width: 340px) {
+  .hero-copy .hero-trust li {
+    font-size: 10.5px !important;
+    letter-spacing: -0.01em !important;
+  }
+}
