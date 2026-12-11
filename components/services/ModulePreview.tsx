@@ -121,15 +121,15 @@ function Dashboards() {
           >
             <defs>
               <linearGradient id="mx-area-fill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stopColor="#6a0523" stopOpacity=".28" />
-                <stop offset="1" stopColor="#6a0523" stopOpacity="0" />
+                <stop offset="0" stopColor="#9b1027" stopOpacity=".28" />
+                <stop offset="1" stopColor="#9b1027" stopOpacity="0" />
               </linearGradient>
             </defs>
             <polygon points={`0,100 ${pts} 100,100`} fill="url(#mx-area-fill)" />
             <polyline
               points={pts}
               fill="none"
-              stroke="#6a0523"
+              stroke="#9b1027"
               strokeWidth="2.2"
               vectorEffect="non-scaling-stroke"
             />

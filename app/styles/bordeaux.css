@@ -9,7 +9,7 @@
   .case-steps-nav button[aria-pressed="true"],
   .module-picker [role="tab"][aria-selected="true"]
 ) {
-  border-color: #6a0523 !important;
+  border-color: #9b1027 !important;
   background: var(--brand-fill) !important;
   color: #fff !important;
   box-shadow: var(--brand-rim-shadow) !important;

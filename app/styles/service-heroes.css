@@ -83,7 +83,7 @@
     flex-shrink: 0;
     place-items: center;
     border-radius: 10px;
-    background-image: linear-gradient(135deg, #7b1230 14.286%, #6a0523 85.714%);
+    background-image: linear-gradient(135deg, #a42135 14.286%, #9b1027 85.714%);
   }
 
   /* Glazen kaarten */
@@ -105,7 +105,7 @@
     gap: 12px;
     padding: 11px 16px 11px 11px;
     border-radius: 16px;
-    box-shadow: 0 0 36px #6a052380;
+    box-shadow: 0 0 36px #9b102780;
     white-space: nowrap;
   }
   .fh-status > span:not(.fh-tile) {
@@ -129,7 +129,7 @@
     gap: 12px;
     padding: 14px 14px 14px 14px;
     border-radius: 18px;
-    filter: drop-shadow(0 0 20px #6a05238c);
+    filter: drop-shadow(0 0 20px #9b10278c);
   }
   .fh-toast .fh-tile {
     border-radius: 12px;
@@ -190,7 +190,7 @@
     width: min(80%, 290px);
     padding: 14px 16px;
     border-radius: 18px;
-    box-shadow: 0 0 40px #6a05238c;
+    box-shadow: 0 0 40px #9b10278c;
   }
   .fh-review-head {
     display: flex;
@@ -214,7 +214,7 @@
     border-radius: 24px;
     background: #120a0c;
     box-shadow:
-      0 0 70px #6a052366,
+      0 0 70px #9b102766,
       0 30px 60px #1a141673;
   }
   /* Kaart op 72%, met de pin van W3BVISION in het midden. */
@@ -262,7 +262,7 @@
   }
   .fh-result.is-you {
     padding-left: 13px;
-    border-left: 3px solid #7b123080;
+    border-left: 3px solid #a4213580;
     background: #f5e9ec;
   }
   .fh-rank {
@@ -277,7 +277,7 @@
     color: #5e6166;
   }
   .is-you .fh-rank {
-    background-image: linear-gradient(135deg, #7b1230 14.286%, #6a0523 85.714%);
+    background-image: linear-gradient(135deg, #a42135 14.286%, #9b1027 85.714%);
     color: #fff;
   }
   .fh-result-info {
@@ -313,14 +313,14 @@
   .fh-result-actions b {
     padding: 6px 10px;
     border-radius: 14px;
-    background: #6a0523;
+    background: #9b1027;
     font: 600 11px/1 var(--font-inter);
     color: #fff;
   }
   .fh-result-actions b + b {
-    border: 1px solid #6a052359;
+    border: 1px solid #9b102759;
     background: #fff;
-    color: #6a0523;
+    color: #9b1027;
   }
   .fh-seo-toast {
     width: 90%;
@@ -365,7 +365,7 @@
     border-radius: 16px;
     background: #fff;
     box-shadow:
-      0 0 80px #6a052380,
+      0 0 80px #9b102780,
       0 30px 60px #1a14168c;
     color: #1a1416;
   }
@@ -383,7 +383,7 @@
     height: 20px;
     margin-bottom: 10px;
     border-radius: 6px;
-    background-image: linear-gradient(135deg, #7b1230 14.286%, #6a0523 85.714%);
+    background-image: linear-gradient(135deg, #a42135 14.286%, #9b1027 85.714%);
   }
   .fh-app-side > span:not(.fh-app-logo) {
     display: grid;
@@ -394,7 +394,7 @@
     opacity: 0.55;
   }
   .fh-app-side > span.is-active {
-    background: #7b123038;
+    background: #a4213538;
     opacity: 1;
   }
   .fh-app-main {
@@ -427,7 +427,7 @@
     width: 26px;
     height: 26px;
     border-radius: 50%;
-    background-image: linear-gradient(135deg, #7b1230 14.286%, #6a0523 85.714%);
+    background-image: linear-gradient(135deg, #a42135 14.286%, #9b1027 85.714%);
     font: 700 9.5px/1 var(--font-inter);
     color: #fff;
   }
@@ -520,8 +520,8 @@
     color: #5e6166;
   }
   .fh-table i.is-busy {
-    background: #7b12301f;
-    color: #6a0523;
+    background: #a421351f;
+    color: #9b1027;
   }
   .fh-table > span > small {
     overflow: hidden;
@@ -545,7 +545,7 @@
     padding: 12px 8px 10px;
     border-radius: 20px;
     background: #1a1416a6;
-    filter: drop-shadow(0 0 20px #6a05238c);
+    filter: drop-shadow(0 0 20px #9b10278c);
   }
   .fh-progress-ring {
     position: relative;
@@ -599,7 +599,7 @@
       url("/figma/e6bec.svg") center / cover,
       #0d0d0feb;
     box-shadow:
-      0 0 80px #6a052373,
+      0 0 80px #9b102773,
       0 30px 60px #1a14168c;
   }
   .fh-canvas-head {
@@ -676,9 +676,9 @@
   .fh-canvas > .fh-block.is-ai {
     width: 80%;
     height: 68px;
-    border-color: #7b1230b3;
-    background-image: linear-gradient(164deg, #40050f 14.286%, #140305 85.714%);
-    box-shadow: 0 0 36px #7b12308c;
+    border-color: #a42135b3;
+    background-image: linear-gradient(164deg, #5e0d10 14.286%, #140305 85.714%);
+    box-shadow: 0 0 36px #a421358c;
   }
   .fh-canvas > .fh-block.is-ai strong {
     font-size: 16px;
@@ -689,7 +689,7 @@
     width: 2px;
     height: 26px;
     margin: 0 auto;
-    background: linear-gradient(#7b123059, #7b1230);
+    background: linear-gradient(#a4213559, #a42135);
   }
   .fh-wire i {
     position: absolute;
@@ -700,8 +700,8 @@
     border-radius: 50%;
     background: #fff;
     box-shadow:
-      0 0 8px #7b1230,
-      0 0 16px #7b1230;
+      0 0 8px #a42135,
+      0 0 16px #a42135;
   }
   .fh-branch {
     position: relative;
@@ -719,11 +719,11 @@
     top: 0;
     width: 2px;
     height: 12px;
-    background: #7b1230;
+    background: #a42135;
   }
   .fh-branch::after {
     inset: 11px 0 0;
-    border: 2px solid #7b1230;
+    border: 2px solid #a42135;
     border-bottom: 0;
     border-radius: 8px 8px 0 0;
   }
@@ -752,7 +752,7 @@
     padding: 14px;
     border-radius: 18px;
     background: #1a1416a6;
-    box-shadow: 0 0 40px #6a05238c;
+    box-shadow: 0 0 40px #9b10278c;
   }
   .fh-chat-head {
     display: flex;
@@ -775,7 +775,7 @@
   }
   .fh-bubble.is-out {
     justify-self: end;
-    background-image: linear-gradient(135deg, #7b1230 14.286%, #6a0523 85.714%);
+    background-image: linear-gradient(135deg, #a42135 14.286%, #9b1027 85.714%);
     color: #fff;
   }
 
@@ -803,7 +803,7 @@
     -webkit-backdrop-filter: blur(15px);
     backdrop-filter: blur(15px);
     box-shadow:
-      0 0 90px #6a05238c,
+      0 0 90px #9b10278c,
       0 30px 60px #1a141680;
   }
   .fh-meter-ring {

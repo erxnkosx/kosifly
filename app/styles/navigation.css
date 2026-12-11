@@ -206,7 +206,7 @@ html:not(#w3bvision-btn) .site-header .mobile-toggle:active {
   }
   .site-header-light .nav-links > a[aria-current="page"],
   .site-header-light .services-menu > button.nav-active {
-    color: #6a0523;
+    color: #9b1027;
   }
 }
 

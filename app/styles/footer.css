@@ -8,7 +8,7 @@
     #1a1416 0.2648%,
     #1a1416 9.241%,
     #2a0808 29.264%,
-    #4a0318 50.221%,
+    #6c0a1b 50.221%,
     #180202 75.066%,
     #1a1416 100%
   );
@@ -39,7 +39,7 @@
   font: 800 calc(90 * var(--footer-scale))/1.211111111 var(--font-inter);
 }
 .site-footer .footer-invitation h2 {
-  background: linear-gradient(90deg, #1a1416, #6a0523 28.845%, #7b1230);
+  background: linear-gradient(90deg, #1a1416, #9b1027 28.845%, #a42135);
   background-clip: text;
 }
 .site-footer .footer-invitation h2 span {
@@ -75,16 +75,16 @@
   width: calc(273 * var(--footer-scale));
   background: linear-gradient(
     96.08316167548146deg,
-    #6a0523 2.2569%,
-    #6a0523 23.184%,
-    #6a0523 54.981%,
-    #4a0318 82.375%
+    #9b1027 2.2569%,
+    #9b1027 23.184%,
+    #9b1027 54.981%,
+    #6c0a1b 82.375%
   );
 }
 .site-footer .button.outline {
   width: calc(358 * var(--footer-scale));
   background: #1a1416;
-  border: 1px solid #6a0523;
+  border: 1px solid #9b1027;
   outline-style: none;
 }
 .site-footer .button:focus-visible {
@@ -109,8 +109,8 @@
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
-  border: 1px solid #6a0523;
-  background: linear-gradient(90deg, #1a1416, #4a0318 35%, #4a0318 70%, #1a1416);
+  border: 1px solid #9b1027;
+  background: linear-gradient(90deg, #1a1416, #6c0a1b 35%, #6c0a1b 70%, #1a1416);
 }
 .site-footer .footer-call h3 {
   font: 900 calc(30 * var(--footer-scale))/1.2 var(--font-inter);

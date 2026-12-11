@@ -161,7 +161,7 @@
     bottom: 6px;
     height: 2px;
     border-radius: 2px;
-    background: #7b1230;
+    background: #a42135;
   }
   .site-header .services-menu > button.nav-active::after {
     right: 32px;
@@ -274,7 +274,7 @@
     padding: 28px 26px !important;
     border: 0 !important;
     border-radius: 14px;
-    background: linear-gradient(139deg, #1a1416 14.286%, #6a0523 50%, #1a1416 85.714%) !important;
+    background: linear-gradient(139deg, #1a1416 14.286%, #9b1027 50%, #1a1416 85.714%) !important;
   }
   .site-header .services-dropdown aside .tiny-label {
     display: block !important;
@@ -801,7 +801,7 @@
     left: -50px !important;
     width: 44px !important;
     height: 2px !important;
-    background: linear-gradient(90deg, #6a052333, #6a0523) !important;
+    background: linear-gradient(90deg, #9b102733, #9b1027) !important;
   }
   .service-pricing .price-step + .price-step::after {
     top: calc(50% - 22px) !important;
@@ -999,7 +999,7 @@
     content: "";
     width: 22px;
     height: 12px;
-    background: #6a0523;
+    background: #9b1027;
     -webkit-mask: url("/brand/w3bvision-icoon-zwart.svg") center / contain no-repeat;
     mask: url("/brand/w3bvision-icoon-zwart.svg") center / contain no-repeat;
   }
@@ -1038,7 +1038,7 @@
   }
   .pricing-page .pricing-canvas #zo-werkt-het > ul > li + li {
     border-top: 0 !important;
-    border-left: 1px solid #6a052314;
+    border-left: 1px solid #9b102714;
   }
 }
 
@@ -1357,7 +1357,7 @@
     right: -10px !important;
     width: auto !important;
     height: 1px !important;
-    background: linear-gradient(90deg, #6a052355, #6a052314) !important;
+    background: linear-gradient(90deg, #9b102755, #9b102714) !important;
   }
   .audit-request .audit-request-grid {
     display: grid !important;
@@ -1401,7 +1401,7 @@
     right: -18px !important;
     width: auto !important;
     height: 2px !important;
-    background: linear-gradient(90deg, #6a052359, #6a052314) !important;
+    background: linear-gradient(90deg, #9b102759, #9b102714) !important;
   }
   .contact-next-steps .step-card {
     height: 100%;
@@ -1469,7 +1469,7 @@
   /* Verloop "Gradient" + overlay "Rectangle 3". */
   background:
     linear-gradient(rgb(4 0 27 / 0.11), rgb(4 0 27 / 0.11)),
-    linear-gradient(66.13deg, #1a1416 0%, #1a1416 30%, #4a0318 50%, #1a1416 75%, #1a1416 100%);
+    linear-gradient(66.13deg, #1a1416 0%, #1a1416 30%, #6c0a1b 50%, #1a1416 75%, #1a1416 100%);
 }
 /* clip i.p.v. hidden: knipt de achtergrond af zonder scrollcontainer te worden, zodat sticky inhoud
  * (bv. de tekst naast het auditformulier) aan het venster blijft hangen. */
@@ -1643,7 +1643,7 @@
 .line-label {
   font-family: var(--font-manrope) !important;
   font-weight: 800 !important;
-  color: #6a0523 !important;
+  color: #9b1027 !important;
 }
 /* Prijzen: zelfde afstand tussen scheiding en label als op de andere pagina's (desktop). */
 @media (min-width: 1100px) {

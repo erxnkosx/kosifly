@@ -14,7 +14,7 @@
   color: #1a1416;
   box-shadow:
     0 30px 70px rgb(0 0 0 / 0.45),
-    0 0 60px rgb(123 18 48 / 0.3);
+    0 0 60px rgb(164 33 53 / 0.3);
 }
 
 /* ───────────── Kop ───────────── */
@@ -52,7 +52,7 @@
 /* Wat uit een calculator is meegekomen */
 .contact-flow .contact-context a {
   font-weight: 600;
-  color: #6a0523;
+  color: #9b1027;
   text-decoration: underline;
 }
 
@@ -84,7 +84,7 @@
   align-items: center;
   gap: 6px;
   font-weight: 600;
-  color: #6a0523;
+  color: #9b1027;
 }
 
 /* Gegevens */
@@ -135,19 +135,19 @@
   color: #9e9e9e;
 }
 .cf-field :is(input, textarea):focus {
-  border-color: #6a0523;
+  border-color: #9b1027;
   background: #fff;
-  box-shadow: 0 0 0 4px rgb(106 5 35 / 0.12);
+  box-shadow: 0 0 0 4px rgb(155 16 39 / 0.12);
 }
 .cf-field :is(input, textarea):user-invalid {
-  border-color: #7b1230;
+  border-color: #a42135;
   background: #fff7f8;
-  box-shadow: 0 0 0 4px rgb(123 18 48 / 0.08);
+  box-shadow: 0 0 0 4px rgb(164 33 53 / 0.08);
 }
 .cf-field:has(> input:user-invalid)::after {
   content: "Vul dit veld in.";
   font: 500 13px/1.3 var(--font-inter);
-  color: #7b1230;
+  color: #a42135;
 }
 .cf-field:has(> input[type="email"]:user-invalid)::after {
   content: "Vul een geldig e-mailadres in.";
@@ -189,11 +189,11 @@
   color: #fff;
 }
 .cf-consent input:focus-visible + span {
-  outline: 3px solid rgb(106 5 35 / 0.35);
+  outline: 3px solid rgb(155 16 39 / 0.35);
   outline-offset: 3px;
 }
 .cf-consent input:user-invalid + span {
-  border: 2px solid #7b1230;
+  border: 2px solid #a42135;
   background: #fff7f8;
 }
 .cf-consent > span:last-child {
@@ -235,16 +235,16 @@
   color: #17532c;
 }
 .cf-status:has(a) {
-  border-color: rgb(123 18 48 / 0.25);
+  border-color: rgb(164 33 53 / 0.25);
   background: #fff5f6;
-  color: #6a0523;
+  color: #9b1027;
 }
 .cf-status p {
   margin: 0;
 }
 .cf-status a {
   font-weight: 600;
-  color: #6a0523;
+  color: #9b1027;
 }
 .cf-privacy {
   display: flex;

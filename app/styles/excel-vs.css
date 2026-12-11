@@ -102,7 +102,7 @@
 }
 .xl-grid .is-err {
   background: #fde7e7;
-  color: #7b1230;
+  color: #a42135;
   font-weight: 700;
 }
 .xl-grid .is-warn {
@@ -139,13 +139,13 @@
   right: 14px;
   bottom: 44px;
   padding: 6px 12px;
-  border: 2px solid #7b1230;
+  border: 2px solid #a42135;
   border-radius: 8px;
   rotate: -8deg;
   font: 800 12px/1 var(--font-manrope);
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #7b1230;
+  color: #a42135;
   background: rgb(255 255 255 / 0.9);
 }
 
@@ -157,8 +157,8 @@
   border-radius: 16px;
   background: #fff;
   box-shadow:
-    0 0 0 1px #6a052314,
-    0 24px 50px #6a05231f;
+    0 0 0 1px #9b102714,
+    0 24px 50px #9b10271f;
 }
 .app-nav {
   display: flex;
@@ -218,7 +218,7 @@
 .app-stats b {
   display: block;
   font: 800 16px/1.2 var(--font-manrope);
-  color: #6a0523;
+  color: #9b1027;
 }
 .app-rows {
   list-style: none;
@@ -258,7 +258,7 @@
 }
 .app-pill.is-busy {
   background: #f5e9ec;
-  color: #6a0523;
+  color: #9b1027;
 }
 .app-pill.is-wait {
   background: #fff4d6;
@@ -274,7 +274,7 @@
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: #2a1418;
+  background: #3f2122;
   color: #fff;
   font-size: 9.5px;
   font-weight: 700;
@@ -349,8 +349,8 @@
 }
 .xvp-points.is-good li {
   box-shadow:
-    0 0 0 1px #6a05231a,
-    0 10px 24px #6a05230f;
+    0 0 0 1px #9b10271a,
+    0 10px 24px #9b10270f;
 }
 .xvp-points.is-good b {
   background: var(--brand-fill);
@@ -364,7 +364,7 @@
   height: 54px;
   border-radius: 50%;
   background: var(--brand-fill);
-  box-shadow: 0 12px 28px #6a05233d;
+  box-shadow: 0 12px 28px #9b10273d;
   rotate: 90deg;
 }
 .xvp-arrow img {
@@ -429,7 +429,7 @@
 }
 @keyframes xvp-blink {
   50% {
-    background: #7b1230;
+    background: #a42135;
     color: #fff;
   }
 }

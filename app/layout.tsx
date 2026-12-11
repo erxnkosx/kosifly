@@ -43,7 +43,7 @@ import { AccentReveal } from "@/components/motion/AccentReveal";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { ORGANIZATION_ID, SITE } from "@/lib/site";
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#6a0523" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#9b1027" };
 
 // Pagina's zetten hun eigen title, description en canonical; Open Graph-afbeelding en iconen komen uit app/.
 export const metadata: Metadata = {

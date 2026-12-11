@@ -106,14 +106,14 @@ export default function Hero0() {
         <p className="[word-break:break-word] font-orbitron font-medium leading-[normal] relative shrink-0 text-[11px] text-white tracking-[2.42px] whitespace-pre">{`VOORBEELD  ·  TAXI BORNEM`}</p>
       </div>
       <div
-        className="absolute backdrop-blur-[12px] bg-[rgba(0,0,0,0.6)] border border-[rgba(255,255,255,0.12)] border-solid content-stretch drop-shadow-[0px_0px_20px_rgba(106,5,35,0.55)] flex gap-[18px] h-[84px] items-center left-[-30px] pl-[22px] pr-[24px] py-[18px] rounded-[18px] top-[474px] w-[440px]"
+        className="absolute backdrop-blur-[12px] bg-[rgba(0,0,0,0.6)] border border-[rgba(255,255,255,0.12)] border-solid content-stretch drop-shadow-[0px_0px_20px_rgba(155,16,39,0.55)] flex gap-[18px] h-[84px] items-center left-[-30px] pl-[22px] pr-[24px] py-[18px] rounded-[18px] top-[474px] w-[440px]"
         data-name="Melding 1 – Nieuwe ritaanvraag"
       >
         <div
           className="content-stretch flex items-center justify-center overflow-clip relative rounded-[12px] shrink-0 size-[48px]"
           style={{
             backgroundImage:
-              "linear-gradient(135deg, rgb(123, 18, 48) 14.286%, rgb(106, 5, 35) 85.714%)",
+              "linear-gradient(135deg, rgb(164, 33, 53) 14.286%, rgb(155, 16, 39) 85.714%)",
           }}
           data-name="Icoon-tegel"
         >
@@ -149,14 +149,14 @@ export default function Hero0() {
         </div>
       </div>
       <div
-        className="absolute backdrop-blur-[12px] bg-[rgba(0,0,0,0.6)] border border-[rgba(255,255,255,0.12)] border-solid content-stretch drop-shadow-[0px_0px_20px_rgba(106,5,35,0.55)] flex gap-[18px] h-[84px] items-center left-[16px] opacity-92 pl-[22px] pr-[24px] py-[18px] rounded-[18px] top-[568px] w-[440px]"
+        className="absolute backdrop-blur-[12px] bg-[rgba(0,0,0,0.6)] border border-[rgba(255,255,255,0.12)] border-solid content-stretch drop-shadow-[0px_0px_20px_rgba(155,16,39,0.55)] flex gap-[18px] h-[84px] items-center left-[16px] opacity-92 pl-[22px] pr-[24px] py-[18px] rounded-[18px] top-[568px] w-[440px]"
         data-name="Melding 2 – Nieuwe Google-review"
       >
         <div
           className="content-stretch flex items-center justify-center overflow-clip relative rounded-[12px] shrink-0 size-[48px]"
           style={{
             backgroundImage:
-              "linear-gradient(135deg, rgb(123, 18, 48) 14.286%, rgb(106, 5, 35) 85.714%)",
+              "linear-gradient(135deg, rgb(164, 33, 53) 14.286%, rgb(155, 16, 39) 85.714%)",
           }}
           data-name="Icoon-tegel"
         >
@@ -192,14 +192,14 @@ export default function Hero0() {
         </div>
       </div>
       <div
-        className="absolute backdrop-blur-[12px] bg-[rgba(0,0,0,0.6)] border border-[rgba(255,255,255,0.12)] border-solid content-stretch drop-shadow-[0px_0px_20px_rgba(106,5,35,0.55)] flex gap-[18px] h-[84px] items-center left-[62px] opacity-80 pl-[22px] pr-[24px] py-[18px] rounded-[18px] top-[662px] w-[440px]"
+        className="absolute backdrop-blur-[12px] bg-[rgba(0,0,0,0.6)] border border-[rgba(255,255,255,0.12)] border-solid content-stretch drop-shadow-[0px_0px_20px_rgba(155,16,39,0.55)] flex gap-[18px] h-[84px] items-center left-[62px] opacity-80 pl-[22px] pr-[24px] py-[18px] rounded-[18px] top-[662px] w-[440px]"
         data-name="Melding 3 – Oproep via de site"
       >
         <div
           className="content-stretch flex items-center justify-center overflow-clip relative rounded-[12px] shrink-0 size-[48px]"
           style={{
             backgroundImage:
-              "linear-gradient(135deg, rgb(123, 18, 48) 14.286%, rgb(106, 5, 35) 85.714%)",
+              "linear-gradient(135deg, rgb(164, 33, 53) 14.286%, rgb(155, 16, 39) 85.714%)",
           }}
           data-name="Icoon-tegel"
         >

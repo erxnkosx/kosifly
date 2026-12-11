@@ -122,10 +122,10 @@ export default function AiFeatures() {
             data-name="Top"
           >
             <div
-              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[14px] shadow-[0px_0px_22px_0px_rgba(123,18,48,0.45)] shrink-0 size-[56px]"
+              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[14px] shadow-[0px_0px_22px_0px_rgba(164,33,53,0.45)] shrink-0 size-[56px]"
               style={{
                 backgroundImage:
-                  "linear-gradient(135deg, rgb(123, 18, 48) 14.286%, rgb(106, 5, 35) 85.714%)",
+                  "linear-gradient(135deg, rgb(164, 33, 53) 14.286%, rgb(155, 16, 39) 85.714%)",
               }}
               data-name="Icoon-tegel"
             >
@@ -156,10 +156,10 @@ export default function AiFeatures() {
             data-name="Top"
           >
             <div
-              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[14px] shadow-[0px_0px_22px_0px_rgba(123,18,48,0.45)] shrink-0 size-[56px]"
+              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[14px] shadow-[0px_0px_22px_0px_rgba(164,33,53,0.45)] shrink-0 size-[56px]"
               style={{
                 backgroundImage:
-                  "linear-gradient(135deg, rgb(123, 18, 48) 14.286%, rgb(106, 5, 35) 85.714%)",
+                  "linear-gradient(135deg, rgb(164, 33, 53) 14.286%, rgb(155, 16, 39) 85.714%)",
               }}
               data-name="Icoon-tegel"
             >
@@ -188,10 +188,10 @@ export default function AiFeatures() {
             data-name="Top"
           >
             <div
-              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[14px] shadow-[0px_0px_22px_0px_rgba(123,18,48,0.45)] shrink-0 size-[56px]"
+              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[14px] shadow-[0px_0px_22px_0px_rgba(164,33,53,0.45)] shrink-0 size-[56px]"
               style={{
                 backgroundImage:
-                  "linear-gradient(135deg, rgb(123, 18, 48) 14.286%, rgb(106, 5, 35) 85.714%)",
+                  "linear-gradient(135deg, rgb(164, 33, 53) 14.286%, rgb(155, 16, 39) 85.714%)",
               }}
               data-name="Icoon-tegel"
             >
@@ -222,10 +222,10 @@ export default function AiFeatures() {
             data-name="Top"
           >
             <div
-              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[14px] shadow-[0px_0px_22px_0px_rgba(123,18,48,0.45)] shrink-0 size-[56px]"
+              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[14px] shadow-[0px_0px_22px_0px_rgba(164,33,53,0.45)] shrink-0 size-[56px]"
               style={{
                 backgroundImage:
-                  "linear-gradient(135deg, rgb(123, 18, 48) 14.286%, rgb(106, 5, 35) 85.714%)",
+                  "linear-gradient(135deg, rgb(164, 33, 53) 14.286%, rgb(155, 16, 39) 85.714%)",
               }}
               data-name="Icoon-tegel"
             >
@@ -256,10 +256,10 @@ export default function AiFeatures() {
             data-name="Top"
           >
             <div
-              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[14px] shadow-[0px_0px_22px_0px_rgba(123,18,48,0.45)] shrink-0 size-[56px]"
+              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[14px] shadow-[0px_0px_22px_0px_rgba(164,33,53,0.45)] shrink-0 size-[56px]"
               style={{
                 backgroundImage:
-                  "linear-gradient(135deg, rgb(123, 18, 48) 14.286%, rgb(106, 5, 35) 85.714%)",
+                  "linear-gradient(135deg, rgb(164, 33, 53) 14.286%, rgb(155, 16, 39) 85.714%)",
               }}
               data-name="Icoon-tegel"
             >
@@ -290,10 +290,10 @@ export default function AiFeatures() {
             data-name="Top"
           >
             <div
-              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[14px] shadow-[0px_0px_22px_0px_rgba(123,18,48,0.45)] shrink-0 size-[56px]"
+              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[14px] shadow-[0px_0px_22px_0px_rgba(164,33,53,0.45)] shrink-0 size-[56px]"
               style={{
                 backgroundImage:
-                  "linear-gradient(135deg, rgb(123, 18, 48) 14.286%, rgb(106, 5, 35) 85.714%)",
+                  "linear-gradient(135deg, rgb(164, 33, 53) 14.286%, rgb(155, 16, 39) 85.714%)",
               }}
               data-name="Icoon-tegel"
             >

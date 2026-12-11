@@ -10,7 +10,7 @@ const imgGroup6 = `${assetPathPrefix}/28dc3.svg`;
 export default function SeoResults() {
   return (
     <div
-      className="seo-results relative bg-white border border-[rgba(106,5,35,0.18)] border-solid h-[740px]  overflow-clip rounded-[24px] shadow-[0px_0px_40px_0px_rgba(106,5,35,0.22)]  w-[1556px]"
+      className="seo-results relative bg-white border border-[rgba(155,16,39,0.18)] border-solid h-[740px]  overflow-clip rounded-[24px] shadow-[0px_0px_40px_0px_rgba(155,16,39,0.22)]  w-[1556px]"
       data-name="Zoekresultaten"
     >
       <div
@@ -49,7 +49,7 @@ export default function SeoResults() {
           className="absolute content-stretch flex items-center justify-center left-0 overflow-clip rounded-[15px] size-[30px] top-0"
           style={{
             backgroundImage:
-              "linear-gradient(135deg, rgb(123, 18, 48) 14.286%, rgb(106, 5, 35) 85.714%)",
+              "linear-gradient(135deg, rgb(164, 33, 53) 14.286%, rgb(155, 16, 39) 85.714%)",
           }}
           data-name="Favicon"
         >
@@ -73,7 +73,7 @@ export default function SeoResults() {
         <p className="[word-break:break-word] absolute font-inter font-normal leading-[normal] left-[42px] not-italic text-[#5e6166] text-[13px] top-[17px] whitespace-nowrap">
           w3bvision.be › lokale-seo › google-bedrijfsprofiel
         </p>
-        <h3 className="[text-underline-position:from-font] [word-break:break-word] absolute decoration-from-font decoration-solid font-manrope font-extrabold leading-[normal] left-0 text-[#6a0523] text-[24px] top-[46px] underline whitespace-nowrap">
+        <h3 className="[text-underline-position:from-font] [word-break:break-word] absolute decoration-from-font decoration-solid font-manrope font-extrabold leading-[normal] left-0 text-[#9b1027] text-[24px] top-[46px] underline whitespace-nowrap">
           Google Bedrijfsprofiel
         </h3>
         <p className="[word-break:break-word] absolute font-manrope font-normal leading-[26px] left-0 text-[#4d4d4d] text-[17px] top-[84px] w-[640px]">{`We richten je profiel volledig in en houden het actief met foto's, berichten en de juiste categorieën.`}</p>
@@ -86,7 +86,7 @@ export default function SeoResults() {
           className="absolute content-stretch flex items-center justify-center left-0 overflow-clip rounded-[15px] size-[30px] top-0"
           style={{
             backgroundImage:
-              "linear-gradient(135deg, rgb(123, 18, 48) 14.286%, rgb(106, 5, 35) 85.714%)",
+              "linear-gradient(135deg, rgb(164, 33, 53) 14.286%, rgb(155, 16, 39) 85.714%)",
           }}
           data-name="Favicon"
         >
@@ -110,7 +110,7 @@ export default function SeoResults() {
         <p className="[word-break:break-word] absolute font-inter font-normal leading-[normal] left-[42px] not-italic text-[#5e6166] text-[13px] top-[17px] whitespace-nowrap">
           w3bvision.be › lokale-seo › zoekwoorden
         </p>
-        <h3 className="[word-break:break-word] absolute font-manrope font-extrabold leading-[normal] left-0 text-[#6a0523] text-[24px] top-[46px] whitespace-nowrap">
+        <h3 className="[word-break:break-word] absolute font-manrope font-extrabold leading-[normal] left-0 text-[#9b1027] text-[24px] top-[46px] whitespace-nowrap">
           Lokale zoekwoorden
         </h3>
         <p className="[word-break:break-word] absolute font-manrope font-normal leading-[26px] left-0 text-[#4d4d4d] text-[17px] top-[84px] w-[640px]">
@@ -126,7 +126,7 @@ export default function SeoResults() {
           className="absolute content-stretch flex items-center justify-center left-0 overflow-clip rounded-[15px] size-[30px] top-0"
           style={{
             backgroundImage:
-              "linear-gradient(135deg, rgb(123, 18, 48) 14.286%, rgb(106, 5, 35) 85.714%)",
+              "linear-gradient(135deg, rgb(164, 33, 53) 14.286%, rgb(155, 16, 39) 85.714%)",
           }}
           data-name="Favicon"
         >
@@ -150,7 +150,7 @@ export default function SeoResults() {
         <p className="[word-break:break-word] absolute font-inter font-normal leading-[normal] left-[42px] not-italic text-[#5e6166] text-[13px] top-[17px] whitespace-nowrap">
           w3bvision.be › lokale-seo › regiopaginas
         </p>
-        <h3 className="[word-break:break-word] absolute font-manrope font-extrabold leading-[normal] left-0 text-[#6a0523] text-[24px] top-[46px] whitespace-nowrap">{`Dienst- & regiopagina's`}</h3>
+        <h3 className="[word-break:break-word] absolute font-manrope font-extrabold leading-[normal] left-0 text-[#9b1027] text-[24px] top-[46px] whitespace-nowrap">{`Dienst- & regiopagina's`}</h3>
         <p className="[word-break:break-word] absolute font-manrope font-normal leading-[26px] left-0 text-[#4d4d4d] text-[17px] top-[84px] w-[640px]">
           Een eigen pagina voor elke dienst en elke regio waar je actief bent, zodat je ook daar
           gevonden wordt.
@@ -164,7 +164,7 @@ export default function SeoResults() {
           className="absolute content-stretch flex items-center justify-center left-0 overflow-clip rounded-[15px] size-[30px] top-0"
           style={{
             backgroundImage:
-              "linear-gradient(135deg, rgb(123, 18, 48) 14.286%, rgb(106, 5, 35) 85.714%)",
+              "linear-gradient(135deg, rgb(164, 33, 53) 14.286%, rgb(155, 16, 39) 85.714%)",
           }}
           data-name="Favicon"
         >
@@ -188,7 +188,7 @@ export default function SeoResults() {
         <p className="[word-break:break-word] absolute font-inter font-normal leading-[normal] left-[42px] not-italic text-[#5e6166] text-[13px] top-[17px] whitespace-nowrap">
           w3bvision.be › lokale-seo › reviews
         </p>
-        <h3 className="[word-break:break-word] absolute font-manrope font-extrabold leading-[normal] left-0 text-[#6a0523] text-[24px] top-[46px] whitespace-nowrap">
+        <h3 className="[word-break:break-word] absolute font-manrope font-extrabold leading-[normal] left-0 text-[#9b1027] text-[24px] top-[46px] whitespace-nowrap">
           Reviews op autopiloot
         </h3>
         <p className="[word-break:break-word] absolute font-manrope font-normal leading-[26px] left-0 text-[#4d4d4d] text-[17px] top-[84px] w-[640px]">
@@ -204,7 +204,7 @@ export default function SeoResults() {
           className="absolute content-stretch flex items-center justify-center left-0 overflow-clip rounded-[15px] size-[30px] top-0"
           style={{
             backgroundImage:
-              "linear-gradient(135deg, rgb(123, 18, 48) 14.286%, rgb(106, 5, 35) 85.714%)",
+              "linear-gradient(135deg, rgb(164, 33, 53) 14.286%, rgb(155, 16, 39) 85.714%)",
           }}
           data-name="Favicon"
         >
@@ -228,7 +228,7 @@ export default function SeoResults() {
         <p className="[word-break:break-word] absolute font-inter font-normal leading-[normal] left-[42px] not-italic text-[#5e6166] text-[13px] top-[17px] whitespace-nowrap">
           w3bvision.be › lokale-seo › vermeldingen
         </p>
-        <h3 className="[word-break:break-word] absolute font-manrope font-extrabold leading-[normal] left-0 text-[#6a0523] text-[24px] top-[46px] whitespace-nowrap">{`Vermeldingen & gidsen`}</h3>
+        <h3 className="[word-break:break-word] absolute font-manrope font-extrabold leading-[normal] left-0 text-[#9b1027] text-[24px] top-[46px] whitespace-nowrap">{`Vermeldingen & gidsen`}</h3>
         <p className="[word-break:break-word] absolute font-manrope font-normal leading-[26px] left-0 text-[#4d4d4d] text-[17px] top-[84px] w-[640px]">
           Je bedrijf staat overal correct en hetzelfde vermeld in online gidsen en platformen,
           precies zoals Google wil.
@@ -242,7 +242,7 @@ export default function SeoResults() {
           className="absolute content-stretch flex items-center justify-center left-0 overflow-clip rounded-[15px] size-[30px] top-0"
           style={{
             backgroundImage:
-              "linear-gradient(135deg, rgb(123, 18, 48) 14.286%, rgb(106, 5, 35) 85.714%)",
+              "linear-gradient(135deg, rgb(164, 33, 53) 14.286%, rgb(155, 16, 39) 85.714%)",
           }}
           data-name="Favicon"
         >
@@ -269,7 +269,7 @@ export default function SeoResults() {
         <p className="[word-break:break-word] absolute font-inter font-normal leading-[normal] left-[42px] not-italic text-[#5e6166] text-[13px] top-[17px] whitespace-nowrap">
           w3bvision.be › lokale-seo › rapportage
         </p>
-        <h3 className="[word-break:break-word] absolute font-manrope font-extrabold leading-[normal] left-0 text-[#6a0523] text-[24px] top-[46px] whitespace-nowrap">
+        <h3 className="[word-break:break-word] absolute font-manrope font-extrabold leading-[normal] left-0 text-[#9b1027] text-[24px] top-[46px] whitespace-nowrap">
           Maandelijks rapport
         </h3>
         <p className="[word-break:break-word] absolute font-manrope font-normal leading-[26px] left-0 text-[#4d4d4d] text-[17px] top-[84px] w-[640px]">

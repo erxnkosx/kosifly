@@ -6,9 +6,9 @@
   padding: 22px;
   border-radius: 28px;
   background:
-    radial-gradient(90% 80% at 100% 0%, #6a052355 0%, transparent 60%),
-    radial-gradient(70% 70% at 0% 100%, #4a031888 0%, transparent 70%), #120709;
-  box-shadow: 0 30px 60px -20px #6a052359;
+    radial-gradient(90% 80% at 100% 0%, #9b102755 0%, transparent 60%),
+    radial-gradient(70% 70% at 0% 100%, #6c0a1b88 0%, transparent 70%), #120709;
+  box-shadow: 0 30px 60px -20px #9b102759;
   color: #fff;
   font-family: var(--font-inter);
   outline-offset: 4px;
@@ -68,7 +68,7 @@
 .mp-copy .mp-takeaway {
   margin-top: 22px;
   padding: 14px 16px;
-  border-left: 3px solid #7b1230;
+  border-left: 3px solid #a42135;
   border-radius: 0 12px 12px 0;
   background: rgb(255 255 255 / 0.06);
   font-size: 14.5px;
@@ -129,7 +129,7 @@
   height: 26px;
   border-radius: 50%;
   background: #f6e9eb;
-  color: #6a0523;
+  color: #9b1027;
   font: 700 10px/1 var(--font-inter);
 }
 .mx-avatar.is-brand,
@@ -179,7 +179,7 @@
 }
 .mx-pill.is-busy {
   background: #f5e9ec;
-  color: #6a0523;
+  color: #9b1027;
 }
 .mx-pill.is-due {
   background: #fff1d6;
@@ -226,7 +226,7 @@
 }
 .mx-steps li.is-done + li::before,
 .mx-steps li.is-now::before {
-  background: #6a0523;
+  background: #9b1027;
 }
 .mx-steps b {
   position: relative;
@@ -250,9 +250,9 @@
 .mx-steps .is-now b {
   background: #fff;
   box-shadow:
-    0 0 0 2px #6a0523,
-    0 0 0 6px #6a052322;
-  color: #6a0523;
+    0 0 0 2px #9b1027,
+    0 0 0 6px #9b102722;
+  color: #9b1027;
 }
 .mx-docs,
 .mx-log {
@@ -284,7 +284,7 @@
   height: 36px;
   border-radius: 5px;
   background: #f5e9ec;
-  color: #6a0523;
+  color: #9b1027;
   font: 800 8.5px/1 var(--font-inter);
   clip-path: polygon(0 0, 72% 0, 100% 22%, 100% 100%, 0 100%);
 }
@@ -310,7 +310,7 @@
   text-align: center;
 }
 .mx-drop b {
-  color: #6a0523;
+  color: #9b1027;
   font-size: 16px;
 }
 .mx-msg {
@@ -365,7 +365,7 @@
   width: 100%;
   height: 18px;
   margin-top: 6px;
-  color: #6a0523;
+  color: #9b1027;
 }
 .mx-grid2 {
   display: grid;
@@ -388,7 +388,7 @@
   height: 82px;
   margin: 10px auto 8px;
   border-radius: 50%;
-  background: conic-gradient(#6a0523 0 52%, #7b1230 52% 83%, #f3c1ca 83% 100%);
+  background: conic-gradient(#9b1027 0 52%, #a42135 52% 83%, #f3cdce 83% 100%);
   mask: radial-gradient(circle, transparent 54%, #1a1416 55%);
 }
 .mx-legend {
@@ -406,13 +406,13 @@
   height: 8px;
   margin-right: 6px;
   border-radius: 2px;
-  background: #6a0523;
+  background: #9b1027;
 }
 .mx-legend li:nth-child(2) i {
-  background: #7b1230;
+  background: #a42135;
 }
 .mx-legend li:nth-child(3) i {
-  background: #f3c1ca;
+  background: #f3cdce;
 }
 
 /* 3 · Boeking & planning */
@@ -444,7 +444,7 @@
 .mx-event {
   overflow: hidden;
   padding: 6px 7px;
-  border-left: 3px solid #6a0523;
+  border-left: 3px solid #9b1027;
   border-radius: 7px;
   background: #f5e9ec;
   color: #5e6166;
@@ -503,7 +503,7 @@
   overflow: visible;
 }
 .mx-hub line {
-  stroke: #c9a3aa;
+  stroke: #cfb3b4;
   stroke-width: 1.5;
   stroke-dasharray: 4 5;
   vector-effect: non-scaling-stroke;
@@ -519,7 +519,7 @@
   padding: 12px 16px;
   border-radius: 16px;
   background: var(--brand-fill);
-  box-shadow: 0 12px 26px #6a05234d;
+  box-shadow: 0 12px 26px #9b10274d;
   color: #fff;
   font: 700 12px/1.2 var(--font-manrope);
   translate: -50% -50%;
@@ -689,7 +689,7 @@
 .is-next .mx-phase-dot {
   background: #fff;
   box-shadow:
-    inset 0 0 0 2px #c9a3aa,
+    inset 0 0 0 2px #cfb3b4,
     0 0 0 4px #fff;
 }
 .mx-phases small {
@@ -705,7 +705,7 @@
   grid-column: 2;
   grid-row: 1 / span 2;
   align-self: center;
-  color: #6a0523;
+  color: #9b1027;
   font-size: 11px;
   font-style: normal;
   font-weight: 600;

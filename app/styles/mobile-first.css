@@ -32,7 +32,7 @@
   left: 52px;
   right: -12px;
   height: 1px;
-  background: linear-gradient(90deg, #6a052355, #6a052314);
+  background: linear-gradient(90deg, #9b102755, #9b102714);
 }
 .process-step:last-child::after {
   display: none;
@@ -43,10 +43,10 @@
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  background: linear-gradient(180deg, #6a0523, #6a0523);
+  background: linear-gradient(180deg, #9b1027, #9b1027);
   box-shadow:
     inset 0 1px 0 #ffffff40,
-    0 6px 16px #6a052340;
+    0 6px 16px #9b102740;
   font: 700 16px/1 var(--font-manrope);
   color: #fff;
 }
@@ -74,12 +74,12 @@
   flex-direction: column;
   margin: 0;
   padding: 28px;
-  border: 1px solid #6a052321;
+  border: 1px solid #9b102721;
   border-radius: 24px;
   background: #fff;
   box-shadow:
     0 1px 2px #1a14160a,
-    0 14px 32px #6a05230f;
+    0 14px 32px #9b10270f;
 }
 .review-carousel-card blockquote {
   flex: 1;
@@ -98,7 +98,7 @@
 }
 .review-carousel-card .testimonial-author {
   padding-top: 16px;
-  border-top: 1px solid #6a052314;
+  border-top: 1px solid #9b102714;
 }
 .review-carousel-dots {
   display: none;
@@ -120,7 +120,7 @@
     right: auto;
     width: 1px;
     height: auto;
-    background: linear-gradient(#6a052355, #6a052314);
+    background: linear-gradient(#9b102755, #9b102714);
   }
   .process-dot {
     flex-shrink: 0;
@@ -174,12 +174,12 @@
     background: linear-gradient(
       90deg,
       transparent,
-      #6a052359 30%,
-      #6a052359 calc(50% - 34px),
+      #9b102759 30%,
+      #9b102759 calc(50% - 34px),
       transparent calc(50% - 34px),
       transparent calc(50% + 34px),
-      #6a052359 calc(50% + 34px),
-      #6a052359 70%,
+      #9b102759 calc(50% + 34px),
+      #9b102759 70%,
       transparent
     );
   }
@@ -189,7 +189,7 @@
     width: 42px;
     height: 22px;
     translate: -50% 0;
-    background: #6a0523;
+    background: #9b1027;
     -webkit-mask: url("/brand/w3bvision-icoon-zwart.svg") center / contain no-repeat;
     mask: url("/brand/w3bvision-icoon-zwart.svg") center / contain no-repeat;
     opacity: 0.9;
@@ -215,7 +215,7 @@
     width: auto;
     margin-inline: auto;
     padding: 7px 14px 7px 12px;
-    border: 1px solid #6a052326;
+    border: 1px solid #9b102726;
     border-radius: 999px;
     background: #ffffffa6;
     font-size: 11px;
@@ -232,7 +232,7 @@
     flex-shrink: 0;
     width: 18px;
     height: 10px;
-    background: #6a0523;
+    background: #9b1027;
     -webkit-mask: url("/brand/w3bvision-icoon-zwart.svg") center / contain no-repeat;
     mask: url("/brand/w3bvision-icoon-zwart.svg") center / contain no-repeat;
   }
@@ -322,9 +322,9 @@
   .home-hero {
     padding-bottom: calc(var(--sheet-overlap) + 56px);
     background:
-      radial-gradient(120% 60% at 100% 0%, #6a052366 0%, transparent 60%),
-      radial-gradient(90% 50% at 0% 62%, #4a031880 0%, transparent 70%),
-      radial-gradient(70% 40% at 50% 100%, #6a052340 0%, transparent 70%), #1a1416;
+      radial-gradient(120% 60% at 100% 0%, #9b102766 0%, transparent 60%),
+      radial-gradient(90% 50% at 0% 62%, #6c0a1b80 0%, transparent 70%),
+      radial-gradient(70% 40% at 50% 100%, #9b102740 0%, transparent 70%), #1a1416;
     overflow: hidden;
   }
   .home-hero .hero-backdrop {
@@ -418,10 +418,10 @@
     min-height: 56px;
     font-size: 15px;
     overflow: hidden;
-    background: linear-gradient(180deg, #6a0523 0%, #6a0523 100%);
+    background: linear-gradient(180deg, #9b1027 0%, #9b1027 100%);
     box-shadow:
       inset 0 1px 0 #ffffff40,
-      0 10px 30px #6a052359,
+      0 10px 30px #9b102759,
       0 0 0 1px #ffffff14;
   }
   .home-hero .hero-copy > .button-row .button::after {
@@ -492,7 +492,7 @@
     content: "";
     position: absolute;
     inset: 30% 0 10%;
-    background: radial-gradient(closest-side, #7b123066, transparent);
+    background: radial-gradient(closest-side, #a4213566, transparent);
     filter: blur(30px);
     z-index: -1;
   }
@@ -669,7 +669,7 @@
     background: #c5c8cc;
     box-shadow:
       0 0 10px #c5c8cc,
-      0 0 22px #7b1230;
+      0 0 22px #a42135;
     opacity: 0;
   }
 
@@ -691,9 +691,9 @@
     width: 44px;
     height: 44px;
     border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #c5c8cc, #6a0523 55%, #4a0318);
+    background: radial-gradient(circle at 35% 30%, #c5c8cc, #9b1027 55%, #6c0a1b);
     box-shadow:
-      0 0 24px #7b123099,
+      0 0 24px #a4213599,
       inset 0 1px 0 #ffffff59;
     color: #fff;
   }
@@ -755,7 +755,7 @@
     width: 34px;
     height: 34px;
     border-radius: 10px;
-    background: linear-gradient(135deg, #7b1230, #6a0523);
+    background: linear-gradient(135deg, #a42135, #9b1027);
     box-shadow: inset 0 1px 0 #ffffff40;
   }
   .hero-flow-outputs svg {
@@ -823,7 +823,7 @@
     gap: 6px;
     margin-top: 14px;
     font: 500 13px/1.4 var(--font-inter);
-    color: #6a0523;
+    color: #9b1027;
   }
   .home-services-grid {
     display: flex;
@@ -847,7 +847,7 @@
     gap: 24px;
     padding: 24px;
     box-shadow:
-      0 0 24px #6a052314,
+      0 0 24px #9b102714,
       0 10px 24px #1a14160d;
   }
   .home-service-copy h3 {
@@ -869,9 +869,9 @@
     padding: 18px;
     border-radius: 20px;
     background:
-      radial-gradient(#6a05231a 1px, transparent 1.4px) 0 0 / 14px 14px,
-      radial-gradient(120% 90% at 50% 0%, #fff 0%, #fbeef0 55%, #f5dfe3 100%);
-    box-shadow: inset 0 0 0 1px #6a052314;
+      radial-gradient(#9b10271a 1px, transparent 1.4px) 0 0 / 14px 14px,
+      radial-gradient(120% 90% at 50% 0%, #fff 0%, #fbeef0 55%, #f6e5e6 100%);
+    box-shadow: inset 0 0 0 1px #9b102714;
     overflow: hidden;
   }
   .home-service-card .home-service-visual > * {
@@ -906,7 +906,7 @@
   }
   .home-service-perks li {
     padding: 6px 11px;
-    border: 1px solid #6a052324;
+    border: 1px solid #9b102724;
     border-radius: 999px;
     background: #fff;
     font: 500 12.5px/1.2 var(--font-inter);
@@ -914,7 +914,7 @@
   }
   .home-service-perks li::before {
     content: "✓ ";
-    color: #6a0523;
+    color: #9b1027;
     font-weight: 700;
   }
   .home-service-card .home-service-copy a {
@@ -988,14 +988,14 @@
     width: 7px;
     height: 7px;
     border-radius: 8px;
-    background: #6a052340;
+    background: #9b102740;
     transition:
       width 0.3s cubic-bezier(0.22, 1, 0.36, 1),
       background 0.3s;
   }
   .review-carousel-dots button[aria-pressed="true"]::after {
     width: 22px;
-    background: #6a0523;
+    background: #9b1027;
   }
 
   /* Etalage-knoppen: identiek op elke dia, volle breedte naast elkaar. */
@@ -1020,7 +1020,7 @@
     padding: 0 8px 0 18px;
     justify-content: space-between;
     background: #fff;
-    color: #6a0523;
+    color: #9b1027;
     box-shadow:
       0 8px 24px #1a14164d,
       inset 0 -1px 0 #1a14160f;
@@ -1031,7 +1031,7 @@
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    background: linear-gradient(180deg, #6a0523, #6a0523);
+    background: linear-gradient(180deg, #9b1027, #9b1027);
     color: #fff;
     font-size: 16px;
   }
@@ -1163,7 +1163,7 @@
     background: none;
     color: inherit !important;
     text-decoration: underline;
-    text-decoration-color: #6a0523;
+    text-decoration-color: #9b1027;
     text-decoration-thickness: 4px;
     text-underline-offset: 7px;
     text-decoration-skip-ink: none;
@@ -1240,10 +1240,10 @@
     flex-shrink: 0;
     padding: 0 18px;
     border-radius: 999px;
-    background: linear-gradient(180deg, #6a0523, #6a0523);
+    background: linear-gradient(180deg, #9b1027, #9b1027);
     box-shadow:
       inset 0 1px 0 #ffffff40,
-      0 6px 18px #6a052366;
+      0 6px 18px #9b102766;
     font: 700 14px/1 var(--font-inter);
     color: #fff;
   }
@@ -1303,8 +1303,8 @@
     overflow: hidden;
     padding-bottom: calc(var(--sheet-overlap) + 48px);
     background:
-      radial-gradient(120% 60% at 100% 0%, #6a052366 0%, transparent 60%),
-      radial-gradient(90% 50% at 0% 70%, #4a031880 0%, transparent 70%), #1a1416;
+      radial-gradient(120% 60% at 100% 0%, #9b102766 0%, transparent 60%),
+      radial-gradient(90% 50% at 0% 70%, #6c0a1b80 0%, transparent 70%), #1a1416;
   }
   .service-hero:not(.home-hero) .hero-backdrop {
     display: none;
@@ -1390,10 +1390,10 @@
     justify-content: center;
     min-height: 56px;
     font-size: 15px;
-    background: linear-gradient(180deg, #6a0523 0%, #6a0523 100%);
+    background: linear-gradient(180deg, #9b1027 0%, #9b1027 100%);
     box-shadow:
       inset 0 1px 0 #ffffff40,
-      0 10px 30px #6a052359,
+      0 10px 30px #9b102759,
       0 0 0 1px #ffffff14;
   }
   .service-hero:not(.home-hero) .projects-link {

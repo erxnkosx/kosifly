@@ -37,14 +37,14 @@ export default function Hero1() {
           </p>
         </div>
         <div
-          className="bg-[#f5e9ec] border-[rgba(123,18,48,0.5)] border-l-3 border-solid content-stretch flex gap-[14px] items-center overflow-clip px-[20px] py-[12px] relative shrink-0 w-full"
+          className="bg-[#f5e9ec] border-[rgba(164,33,53,0.5)] border-l-3 border-solid content-stretch flex gap-[14px] items-center overflow-clip px-[20px] py-[12px] relative shrink-0 w-full"
           data-name="Resultaat 1 – Jouw bedrijf"
         >
           <div
             className="content-stretch flex items-center justify-center overflow-clip relative rounded-[13px] shrink-0 size-[26px]"
             style={{
               backgroundImage:
-                "linear-gradient(135deg, rgb(123, 18, 48) 14.286%, rgb(106, 5, 35) 85.714%)",
+                "linear-gradient(135deg, rgb(164, 33, 53) 14.286%, rgb(155, 16, 39) 85.714%)",
             }}
             data-name="Rang"
           >
@@ -114,7 +114,7 @@ export default function Hero1() {
             data-name="Acties"
           >
             <div
-              className="bg-[#6a0523] content-stretch flex items-start overflow-clip px-[10px] py-[6px] relative rounded-[14px] shrink-0"
+              className="bg-[#9b1027] content-stretch flex items-start overflow-clip px-[10px] py-[6px] relative rounded-[14px] shrink-0"
               data-name="Bellen"
             >
               <p className="[word-break:break-word] font-inter font-semibold leading-[normal] not-italic relative shrink-0 text-[11px] text-white whitespace-nowrap">
@@ -122,10 +122,10 @@ export default function Hero1() {
               </p>
             </div>
             <div
-              className="bg-white border border-[rgba(106,5,35,0.35)] border-solid content-stretch flex items-start overflow-clip px-[10px] py-[6px] relative rounded-[14px] shrink-0"
+              className="bg-white border border-[rgba(155,16,39,0.35)] border-solid content-stretch flex items-start overflow-clip px-[10px] py-[6px] relative rounded-[14px] shrink-0"
               data-name="Route"
             >
-              <p className="[word-break:break-word] font-inter font-semibold leading-[normal] not-italic relative shrink-0 text-[#6a0523] text-[11px] whitespace-nowrap">
+              <p className="[word-break:break-word] font-inter font-semibold leading-[normal] not-italic relative shrink-0 text-[#9b1027] text-[11px] whitespace-nowrap">
                 Route
               </p>
             </div>
@@ -273,7 +273,7 @@ export default function Hero1() {
         </div>
       </div>
       <div
-        className="absolute backdrop-blur-[12px] bg-[rgba(0,0,0,0.6)] border border-[rgba(255,255,255,0.12)] border-solid content-stretch flex flex-col gap-[8px] items-start left-[520px] overflow-clip px-[20px] py-[18px] rounded-[18px] shadow-[0px_0px_40px_0px_rgba(106,5,35,0.55)] top-0 w-[330px]"
+        className="absolute backdrop-blur-[12px] bg-[rgba(0,0,0,0.6)] border border-[rgba(255,255,255,0.12)] border-solid content-stretch flex flex-col gap-[8px] items-start left-[520px] overflow-clip px-[20px] py-[18px] rounded-[18px] shadow-[0px_0px_40px_0px_rgba(155,16,39,0.55)] top-0 w-[330px]"
         data-name="Melding – Nieuwe review"
       >
         <div
@@ -305,14 +305,14 @@ export default function Hero1() {
         </p>
       </div>
       <div
-        className="absolute backdrop-blur-[12px] bg-[rgba(0,0,0,0.6)] border border-[rgba(255,255,255,0.12)] border-solid content-stretch drop-shadow-[0px_0px_20px_rgba(106,5,35,0.55)] flex gap-[18px] h-[84px] items-center left-[330px] pl-[22px] pr-[24px] py-[18px] rounded-[18px] top-[650px] w-[500px]"
+        className="absolute backdrop-blur-[12px] bg-[rgba(0,0,0,0.6)] border border-[rgba(255,255,255,0.12)] border-solid content-stretch drop-shadow-[0px_0px_20px_rgba(155,16,39,0.55)] flex gap-[18px] h-[84px] items-center left-[330px] pl-[22px] pr-[24px] py-[18px] rounded-[18px] top-[650px] w-[500px]"
         data-name="Melding – Route aangevraagd"
       >
         <div
           className="content-stretch flex items-center justify-center overflow-clip relative rounded-[12px] shrink-0 size-[48px]"
           style={{
             backgroundImage:
-              "linear-gradient(135deg, rgb(123, 18, 48) 14.286%, rgb(106, 5, 35) 85.714%)",
+              "linear-gradient(135deg, rgb(164, 33, 53) 14.286%, rgb(155, 16, 39) 85.714%)",
           }}
           data-name="Icoon-tegel"
         >

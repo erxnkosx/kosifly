@@ -37,7 +37,7 @@
 .home-visual.legacy-home {
   max-width: none;
   padding-inline: var(--page-inset);
-  background: linear-gradient(65deg, #1a1416, #3a0006 48%, #1a1416);
+  background: linear-gradient(65deg, #1a1416, #550705 48%, #1a1416);
 }
 
 .services-menu > button {

@@ -6,11 +6,11 @@
 .prijs-page {
   --p-light: #f9f9f8;
   --p-border: #e9e4e0;
-  --p-shadow: 0 1px 2px #1a14160a, 0 10px 28px #6a05230d;
+  --p-shadow: 0 1px 2px #1a14160a, 0 10px 28px #9b10270d;
   --p-ink: #1a1416;
   --p-body: #4d4d4d;
-  --p-brand: #6a0523;
-  --p-deep: #4a0318;
+  --p-brand: #9b1027;
+  --p-deep: #6c0a1b;
   --p-sheet: 28px;
 }
 
@@ -233,10 +233,10 @@
 }
 .prijs-page .prijs-card.is-featured {
   border-color: transparent;
-  background: linear-gradient(160deg, #7a0a2b 0%, var(--p-brand) 45%, var(--p-deep) 100%);
+  background: linear-gradient(160deg, #a6172e 0%, var(--p-brand) 45%, var(--p-deep) 100%);
   box-shadow:
     0 1px 2px #1a14160f,
-    0 22px 44px #6a052340;
+    0 22px 44px #9b102740;
   color: #fff;
 }
 .prijs-page .prijs-card-chip {
@@ -294,7 +294,7 @@
   margin: 14px 0 0;
   padding: 5px 10px;
   border-radius: 8px;
-  background: #6a052310;
+  background: #9b102710;
   font: 600 13px/1.3 var(--font-inter);
   color: var(--p-brand);
 }
@@ -385,7 +385,7 @@
   width: 30%;
 }
 .prijs-page .prijs-compare .is-featured {
-  background: #6a05230a;
+  background: #9b10270a;
 }
 .prijs-page .prijs-compare thead th.is-featured {
   color: var(--p-brand);
@@ -582,7 +582,7 @@
 }
 .prijs-page .prijs-steps li.is-build {
   border-color: transparent;
-  background: linear-gradient(160deg, #7a0a2b 0%, var(--p-brand) 45%, var(--p-deep) 100%);
+  background: linear-gradient(160deg, #a6172e 0%, var(--p-brand) 45%, var(--p-deep) 100%);
   color: #fff;
 }
 /* Pijltje tussen stap 1 en stap 2. */
@@ -593,7 +593,7 @@
   left: 28px;
   width: 2px;
   height: 12px;
-  background: #6a052366;
+  background: #9b102766;
 }
 .prijs-page .prijs-step-kicker {
   font: 700 12px/1.3 var(--font-inter);
@@ -672,7 +672,7 @@
 .prijs-page .prijs-included {
   padding: 24px;
   border-radius: 20px;
-  background: #6a05230a;
+  background: #9b10270a;
 }
 .prijs-page .prijs-included h3 {
   margin: 0 0 16px;
@@ -758,7 +758,7 @@
   margin: 48px auto 0;
   padding: 28px 24px;
   border-radius: 24px;
-  background: linear-gradient(160deg, #2a0a14 0%, var(--p-ink) 60%);
+  background: linear-gradient(160deg, #3e121a 0%, var(--p-ink) 60%);
   color: #fff;
 }
 .prijs-page .prijs-cta h3 {
