@@ -275,7 +275,7 @@ export function ReportDocument() {
       <span className="doc-sheet" aria-hidden="true" />
       <div className="doc-paper doc-report">
         <div className="doc-head">
-          <span className="doc-wordmark">KOSIFLY</span>
+          <span className="doc-wordmark">W3BVISION</span>
           <b className="doc-stamp-small">Voorbeeld</b>
         </div>
         <div className="doc-meta">

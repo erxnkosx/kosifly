@@ -220,7 +220,7 @@ export function CasePage({
               “
             </span>
             <p>{project.conclusion}</p>
-            <span>KOSIFLY · {project.name}</span>
+            <span>W3BVISION · {project.name}</span>
           </div>
         </section>
       ) : null}
