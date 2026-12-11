@@ -19,7 +19,7 @@
 }
 .caption b {
   font-size: 15px;
-  color: #6a0523;
+  color: #9b1027;
 }
 .phone {
   width: 100%;
@@ -34,7 +34,7 @@
 .header {
   height: 72px;
   padding: 0 20px;
-  background: linear-gradient(125deg, #110b0e, #3e0d19 80%, #151013);
+  background: linear-gradient(125deg, #110b0e, #5b1820 80%, #151013);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -69,9 +69,9 @@
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 2px;
-  color: #6a0523;
+  color: #9b1027;
   padding: 7px 14px;
-  border: 1px solid #6a052320;
+  border: 1px solid #9b102720;
   border-radius: 30px;
   background: #ffffffa0;
   display: inline-flex;
@@ -86,7 +86,7 @@
 }
 .heading h1 em {
   font-style: normal;
-  color: #6a0523;
+  color: #9b1027;
 }
 .heading p {
   font-size: 13px;
@@ -113,16 +113,16 @@
 .card {
   flex: 0 0 88%;
   padding: 20px;
-  border: 1px solid #6a052318;
+  border: 1px solid #9b102718;
   border-radius: 22px;
   background: #fff;
-  box-shadow: 0 5px 18px #29071108;
+  box-shadow: 0 5px 18px #3c0e1508;
   scroll-snap-align: start;
 }
 .featured {
   color: #fff;
   border-color: #ffffff20;
-  background: radial-gradient(ellipse at 110% 90%, #6a0523, transparent 90%), #10090c;
+  background: radial-gradient(ellipse at 110% 90%, #9b1027, transparent 90%), #10090c;
 }
 .cardTitle {
   display: flex;
@@ -193,7 +193,7 @@
   padding: 6px 8px;
   border-radius: 20px;
   background: #f5e9ec;
-  color: #6a0523;
+  color: #9b1027;
   white-space: nowrap;
 }
 .featured .delivery {
@@ -233,7 +233,7 @@
   height: 15px;
   margin-top: 1px;
   border-radius: 50%;
-  background: #6a0523;
+  background: #9b1027;
   color: #fff;
   font-size: 9px;
   font-weight: 600;
@@ -247,11 +247,11 @@
   align-items: center;
   gap: 12px;
   min-height: 44px;
-  border: 1px solid #6a05231a;
+  border: 1px solid #9b10271a;
   border-radius: 16px;
   font-size: 13px;
   font-weight: 600;
-  background: linear-gradient(135deg, #4a0318, #6a0523);
+  background: linear-gradient(135deg, #6c0a1b, #9b1027);
   color: #fff;
   margin-top: 15px;
   text-decoration: none;
@@ -314,7 +314,7 @@
 }
 .dots [aria-pressed="true"] span {
   width: 18px;
-  background: #6a0523;
+  background: #9b1027;
 }
 .hint {
   font-size: 11px;
@@ -327,7 +327,7 @@
   display: flex;
   padding: 4px;
   gap: 3px;
-  border: 1px solid #6a052314;
+  border: 1px solid #9b102714;
   border-radius: 16px;
   background: #ffffffa0;
   margin-bottom: 12px;
@@ -346,9 +346,9 @@
   cursor: pointer;
 }
 .tabs button[aria-selected="true"] {
-  background: linear-gradient(135deg, #4a0318, #6a0523);
+  background: linear-gradient(135deg, #6c0a1b, #9b1027);
   color: white;
-  box-shadow: 0 3px 9px #6a052320;
+  box-shadow: 0 3px 9px #9b102720;
 }
 .tabCard {
   padding: 20px;
@@ -363,13 +363,13 @@
   gap: 12px;
 }
 .listCard {
-  border: 1px solid #6a052317;
+  border: 1px solid #9b102717;
   background: #fff;
   border-radius: 20px;
   overflow: hidden;
 }
 .listCard.featured {
-  background: radial-gradient(ellipse at 110% 90%, #6a0523, transparent 90%), #10090c;
+  background: radial-gradient(ellipse at 110% 90%, #9b1027, transparent 90%), #10090c;
 }
 .listCard h2 {
   margin: 0;
@@ -458,10 +458,10 @@
   align-items: center;
   min-height: 44px;
   font-weight: 600;
-  color: #6a0523;
+  color: #9b1027;
 }
 .surface :is(button, a, summary):focus-visible {
-  outline: 2px solid #7b1230;
+  outline: 2px solid #a42135;
   outline-offset: 3px;
 }
 @media (max-width: 450px) {

@@ -24,7 +24,7 @@ export type MockupSet = {
 export const RATIO = { laptop: 2509 / 1552, monitor: 2592 / 1723, phone: 712 / 1452 };
 
 const BACKDROP =
-  "linear-gradient(154.69deg, rgb(0, 0, 0) 14.286%, rgb(106, 5, 35) 50%, rgb(0, 0, 0) 85.714%)";
+  "linear-gradient(154.69deg, rgb(0, 0, 0) 14.286%, rgb(155, 16, 39) 50%, rgb(0, 0, 0) 85.714%)";
 const SHADOW_LIGHT = "drop-shadow(0 28px 36px rgb(0 0 0 / 0.22))";
 const SHADOW_DARK = "drop-shadow(0 24px 40px rgb(0 0 0 / 0.55))";
 

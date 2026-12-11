@@ -6,7 +6,7 @@ export default function NavIcon3() {
     <div
       className="content-stretch flex items-center justify-center overflow-clip relative rounded-[10px] shrink-0 size-[40px]"
       style={{
-        backgroundImage: "linear-gradient(135deg, rgb(74, 3, 24) 14.286%, rgb(106, 5, 35) 85.714%)",
+        backgroundImage: "linear-gradient(135deg, rgb(108, 10, 27) 14.286%, rgb(155, 16, 39) 85.714%)",
       }}
       data-name="Icoon"
     >

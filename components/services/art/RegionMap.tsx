@@ -12,7 +12,7 @@ const imgSchaalbalk = `${assetPathPrefix}/d7bdd.svg`;
 export function RegionMap({ className = "relative" }: { className?: string }) {
   return (
     <div
-      className={`bg-[#120a0c] h-[595px] overflow-clip rounded-[24px] shadow-[0px_0px_70px_0px_rgba(106,5,35,0.4),0px_30px_60px_0px_rgba(0,0,0,0.45)] w-[700px] ${className}`}
+      className={`bg-[#120a0c] h-[595px] overflow-clip rounded-[24px] shadow-[0px_0px_70px_0px_rgba(155,16,39,0.4),0px_30px_60px_0px_rgba(0,0,0,0.45)] w-[700px] ${className}`}
       data-name="Kaart – Klein-Brabant"
     >
       <div
@@ -152,7 +152,7 @@ export function RegionMap({ className = "relative" }: { className?: string }) {
         </div>
       </div>
       <div
-        className="absolute bg-[#6a0523] border border-[rgba(255,255,255,0.45)] border-solid content-stretch flex items-start left-[397px] overflow-clip px-[6px] py-[3px] rounded-[5px] top-[374px]"
+        className="absolute bg-[#9b1027] border border-[rgba(255,255,255,0.45)] border-solid content-stretch flex items-start left-[397px] overflow-clip px-[6px] py-[3px] rounded-[5px] top-[374px]"
         data-name="Wegschild A12"
       >
         <p className="[word-break:break-word] font-inter font-bold leading-[normal] not-italic relative shrink-0 text-[10px] text-white whitespace-nowrap">
@@ -160,7 +160,7 @@ export function RegionMap({ className = "relative" }: { className?: string }) {
         </p>
       </div>
       <div
-        className="absolute bg-[#6a0523] border border-[rgba(255,255,255,0.45)] border-solid content-stretch flex items-start left-[222px] overflow-clip px-[6px] py-[3px] rounded-[5px] top-[114px]"
+        className="absolute bg-[#9b1027] border border-[rgba(255,255,255,0.45)] border-solid content-stretch flex items-start left-[222px] overflow-clip px-[6px] py-[3px] rounded-[5px] top-[114px]"
         data-name="Wegschild E17"
       >
         <p className="[word-break:break-word] font-inter font-bold leading-[normal] not-italic relative shrink-0 text-[10px] text-white whitespace-nowrap">
@@ -168,7 +168,7 @@ export function RegionMap({ className = "relative" }: { className?: string }) {
         </p>
       </div>
       <div
-        className="absolute bg-[#6a0523] border border-[rgba(255,255,255,0.45)] border-solid content-stretch flex items-start left-[566px] overflow-clip px-[6px] py-[3px] rounded-[5px] top-[216px]"
+        className="absolute bg-[#9b1027] border border-[rgba(255,255,255,0.45)] border-solid content-stretch flex items-start left-[566px] overflow-clip px-[6px] py-[3px] rounded-[5px] top-[216px]"
         data-name="Wegschild E19"
       >
         <p className="[word-break:break-word] font-inter font-bold leading-[normal] not-italic relative shrink-0 text-[10px] text-white whitespace-nowrap">
@@ -198,7 +198,7 @@ export function RegionMap({ className = "relative" }: { className?: string }) {
         </div>
       </div>
       <div
-        className="[word-break:break-word] absolute backdrop-blur-[8px] bg-[rgba(0,0,0,0.62)] border border-[rgba(255,255,255,0.18)] border-solid content-stretch flex flex-col gap-[2px] items-start leading-[normal] left-[284.8px] not-italic overflow-clip pl-[13px] pr-[14px] py-[9px] rounded-[12px] shadow-[0px_0px_24px_0px_rgba(123,18,48,0.4)] top-[164.5px] whitespace-nowrap"
+        className="[word-break:break-word] absolute backdrop-blur-[8px] bg-[rgba(0,0,0,0.62)] border border-[rgba(255,255,255,0.18)] border-solid content-stretch flex flex-col gap-[2px] items-start leading-[normal] left-[284.8px] not-italic overflow-clip pl-[13px] pr-[14px] py-[9px] rounded-[12px] shadow-[0px_0px_24px_0px_rgba(164,33,53,0.4)] top-[164.5px] whitespace-nowrap"
         data-name="Label – W3BVISION"
       >
         <p className="font-inter font-semibold relative shrink-0 text-[13px] text-white">

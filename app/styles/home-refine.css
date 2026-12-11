@@ -5,7 +5,7 @@
   /* Effen warm off-white voor de lichte secties, witte kaarten met een zachte rand. */
   --home-light: #f9f9f8;
   --home-card-border: #e9e4e0;
-  --home-card-shadow: 0 1px 2px #1a14160a, 0 10px 28px #6a05230d;
+  --home-card-shadow: 0 1px 2px #1a14160a, 0 10px 28px #9b10270d;
   /* Lopende tekst op licht: minstens 7:1 op wit en op het off-white. */
   --home-body: #4d4d4d;
 }
@@ -349,7 +349,7 @@
   content: "✓";
   display: inline-block;
   width: 18px;
-  color: #6a0523;
+  color: #9b1027;
   font-weight: 700;
 }
 /* Brede webdesignkaart: tekstkolom verticaal gecentreerd naast het beeld, geen lege vlek onder de knop. */
@@ -399,11 +399,11 @@
   color: #fff;
 }
 .home-page .etalage-tabs button[aria-selected="true"] {
-  background: var(--brand-fill, #6a0523);
+  background: var(--brand-fill, #9b1027);
   color: #fff;
   box-shadow:
     inset 0 1px 0 #ffffff33,
-    0 6px 18px #6a052359;
+    0 6px 18px #9b102759;
 }
 .home-page .etalage-tabs button:focus-visible {
   outline: 2px solid #c5c8cc;
@@ -427,7 +427,7 @@
   white-space: nowrap;
 }
 :is(.home-page, .service-page) .etalage-kind.is-case {
-  background: var(--brand-fill, #6a0523);
+  background: var(--brand-fill, #9b1027);
   color: #fff;
   box-shadow: inset 0 1px 0 #ffffff33;
 }
@@ -456,7 +456,7 @@
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: var(--brand-fill, #6a0523);
+  background: var(--brand-fill, #9b1027);
   font-size: 13px;
   color: #fff;
 }
@@ -669,10 +669,10 @@
   box-shadow: var(--home-card-shadow);
 }
 :is(.home-page, .service-page) .home-price-card.is-featured {
-  border-color: #6a052359;
+  border-color: #9b102759;
   box-shadow:
     0 1px 2px #1a14160a,
-    0 16px 36px #6a05231f;
+    0 16px 36px #9b10271f;
 }
 :is(.home-page, .service-page) .home-price-chip {
   position: absolute;
@@ -680,7 +680,7 @@
   left: 24px;
   padding: 5px 12px;
   border-radius: 999px;
-  background: var(--brand-fill, #6a0523);
+  background: var(--brand-fill, #9b1027);
   font: 700 12px/1.2 var(--font-inter);
   letter-spacing: 0.04em;
   color: #fff;
@@ -712,9 +712,9 @@
   margin-top: 14px;
   padding: 5px 10px;
   border-radius: 8px;
-  background: #6a052310;
+  background: #9b102710;
   font: 600 14px/1.3 var(--font-inter);
-  color: #6a0523;
+  color: #9b1027;
 }
 :is(.home-page, .service-page) .home-price-card ul {
   display: grid;
@@ -733,7 +733,7 @@
   content: "✓";
   flex: none;
   font-weight: 700;
-  color: #6a0523;
+  color: #9b1027;
 }
 :is(.home-page, .service-page) .home-price-card .sbtn {
   justify-content: center;
@@ -771,7 +771,7 @@
   align-items: center;
   gap: 6px;
   font: 600 15px/1.3 var(--font-inter);
-  color: #6a0523;
+  color: #9b1027;
 }
 
 /* "Zo werken we" volgt nu op een lichte sectie: geen sheet meer, wel de scheidingslijn met het vleugeltje. */
@@ -795,12 +795,12 @@
   background: linear-gradient(
     90deg,
     transparent,
-    #6a052359 30%,
-    #6a052359 calc(50% - 34px),
+    #9b102759 30%,
+    #9b102759 calc(50% - 34px),
     transparent calc(50% - 34px),
     transparent calc(50% + 34px),
-    #6a052359 calc(50% + 34px),
-    #6a052359 70%,
+    #9b102759 calc(50% + 34px),
+    #9b102759 70%,
     transparent
   );
 }
@@ -809,7 +809,7 @@
   width: 42px;
   height: 22px;
   translate: -50% 0;
-  background: #6a0523;
+  background: #9b1027;
   -webkit-mask: url("/brand/w3bvision-icoon-zwart.svg") center / contain no-repeat;
   mask: url("/brand/w3bvision-icoon-zwart.svg") center / contain no-repeat;
   opacity: 0.9;
@@ -825,14 +825,14 @@
   display: block;
 }
 .home-page .home-reviews .reviews-heading > span {
-  color: #6a0523;
+  color: #9b1027;
 }
 .home-page .home-reviews-google {
   display: block;
   width: fit-content;
   margin: 20px auto 0;
   font: 600 15px/1.3 var(--font-inter);
-  color: #6a0523;
+  color: #9b1027;
 }
 
 /* ───────── 9. FAQ: contactkader onder de vragen ───────── */
@@ -934,7 +934,7 @@
   height: 24px;
   border-radius: 50%;
   /* Zelfde rood als de nummerbolletjes van de punten ernaast. */
-  background: #6a0523;
+  background: #9b1027;
   font-size: 13px;
   color: #fff;
 }
@@ -1002,7 +1002,7 @@
   content: "✓";
   flex: none;
   font-weight: 700;
-  color: #6a0523;
+  color: #9b1027;
 }
 .service-page .price-tier.is-featured .price-tier-points li {
   color: #ffffffd9;
@@ -1019,8 +1019,8 @@
 }
 /* Label "Voorbeeld" op een lichte achtergrond (scores bij webdesign): bordeaux omlijnd. */
 .service-page .light-section .etalage-kind.is-example {
-  border-color: #6a052359;
-  color: #6a0523;
+  border-color: #9b102759;
+  color: #9b1027;
 }
 .service-page .wfa-example {
   justify-self: start;

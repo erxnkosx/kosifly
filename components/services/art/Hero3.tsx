@@ -33,7 +33,7 @@ export default function Hero3() {
   return (
     <div className="relative h-[760px]   w-[860px]" data-name="Hero-scène – Automatisatiecanvas">
       <div
-        className="absolute bg-[rgba(13,13,15,0.92)] border border-[rgba(255,255,255,0.1)] border-solid h-[540px] left-[30px] overflow-clip rounded-[24px] shadow-[0px_0px_80px_0px_rgba(106,5,35,0.45),0px_30px_60px_0px_rgba(0,0,0,0.55)] top-[50px] w-[800px]"
+        className="absolute bg-[rgba(13,13,15,0.92)] border border-[rgba(255,255,255,0.1)] border-solid h-[540px] left-[30px] overflow-clip rounded-[24px] shadow-[0px_0px_80px_0px_rgba(155,16,39,0.45),0px_30px_60px_0px_rgba(0,0,0,0.55)] top-[50px] w-[800px]"
         data-name="Canvas"
       >
         <div className="absolute h-[540px] left-[-1px] top-[-1px] w-[800px]" data-name="Raster">
@@ -129,7 +129,7 @@ export default function Hero3() {
             className="content-stretch flex items-center justify-center overflow-clip relative rounded-[10px] shrink-0 size-[36px]"
             style={{
               backgroundImage:
-                "linear-gradient(135deg, rgb(123, 18, 48) 14.286%, rgb(106, 5, 35) 85.714%)",
+                "linear-gradient(135deg, rgb(164, 33, 53) 14.286%, rgb(155, 16, 39) 85.714%)",
             }}
             data-name="Icoon"
           >
@@ -160,10 +160,10 @@ export default function Hero3() {
           </div>
         </div>
         <div
-          className="absolute border border-[rgba(123,18,48,0.7)] border-solid content-stretch flex gap-[12px] h-[84px] items-center left-[299px] overflow-clip px-[14px] rounded-[14px] shadow-[0px_0px_36px_0px_rgba(123,18,48,0.55)] top-[219px] w-[220px]"
+          className="absolute border border-[rgba(164,33,53,0.7)] border-solid content-stretch flex gap-[12px] h-[84px] items-center left-[299px] overflow-clip px-[14px] rounded-[14px] shadow-[0px_0px_36px_0px_rgba(164,33,53,0.55)] top-[219px] w-[220px]"
           style={{
             backgroundImage:
-              "linear-gradient(164.02021250240978deg, rgb(64, 5, 15) 14.286%, rgb(20, 3, 5) 85.714%)",
+              "linear-gradient(164.02021250240978deg, rgb(94, 13, 16) 14.286%, rgb(20, 3, 5) 85.714%)",
           }}
           data-name="Blok – AI-assistent"
         >
@@ -171,7 +171,7 @@ export default function Hero3() {
             className="content-stretch flex items-center justify-center overflow-clip relative rounded-[10px] shrink-0 size-[44px]"
             style={{
               backgroundImage:
-                "linear-gradient(135deg, rgb(123, 18, 48) 14.286%, rgb(106, 5, 35) 85.714%)",
+                "linear-gradient(135deg, rgb(164, 33, 53) 14.286%, rgb(155, 16, 39) 85.714%)",
             }}
             data-name="Icoon"
           >
@@ -197,7 +197,7 @@ export default function Hero3() {
             className="content-stretch flex items-center justify-center overflow-clip relative rounded-[10px] shrink-0 size-[36px]"
             style={{
               backgroundImage:
-                "linear-gradient(135deg, rgb(123, 18, 48) 14.286%, rgb(106, 5, 35) 85.714%)",
+                "linear-gradient(135deg, rgb(164, 33, 53) 14.286%, rgb(155, 16, 39) 85.714%)",
             }}
             data-name="Icoon"
           >
@@ -236,7 +236,7 @@ export default function Hero3() {
             className="content-stretch flex items-center justify-center overflow-clip relative rounded-[10px] shrink-0 size-[36px]"
             style={{
               backgroundImage:
-                "linear-gradient(135deg, rgb(123, 18, 48) 14.286%, rgb(106, 5, 35) 85.714%)",
+                "linear-gradient(135deg, rgb(164, 33, 53) 14.286%, rgb(155, 16, 39) 85.714%)",
             }}
             data-name="Icoon"
           >
@@ -277,7 +277,7 @@ export default function Hero3() {
             className="content-stretch flex items-center justify-center overflow-clip relative rounded-[10px] shrink-0 size-[36px]"
             style={{
               backgroundImage:
-                "linear-gradient(135deg, rgb(123, 18, 48) 14.286%, rgb(106, 5, 35) 85.714%)",
+                "linear-gradient(135deg, rgb(164, 33, 53) 14.286%, rgb(155, 16, 39) 85.714%)",
             }}
             data-name="Icoon"
           >
@@ -318,7 +318,7 @@ export default function Hero3() {
             className="content-stretch flex items-center justify-center overflow-clip relative rounded-[10px] shrink-0 size-[36px]"
             style={{
               backgroundImage:
-                "linear-gradient(135deg, rgb(123, 18, 48) 14.286%, rgb(106, 5, 35) 85.714%)",
+                "linear-gradient(135deg, rgb(164, 33, 53) 14.286%, rgb(155, 16, 39) 85.714%)",
             }}
             data-name="Icoon"
           >
@@ -358,7 +358,7 @@ export default function Hero3() {
         </div>
       </div>
       <div
-        className="absolute backdrop-blur-[12px] bg-[rgba(0,0,0,0.65)] border border-[rgba(255,255,255,0.12)] border-solid content-stretch flex flex-col gap-[10px] items-start left-[480px] overflow-clip p-[16px] rounded-[18px] shadow-[0px_0px_40px_0px_rgba(106,5,35,0.55)] top-[560px] w-[360px]"
+        className="absolute backdrop-blur-[12px] bg-[rgba(0,0,0,0.65)] border border-[rgba(255,255,255,0.12)] border-solid content-stretch flex flex-col gap-[10px] items-start left-[480px] overflow-clip p-[16px] rounded-[18px] shadow-[0px_0px_40px_0px_rgba(155,16,39,0.55)] top-[560px] w-[360px]"
         data-name="Chat – AI-assistent"
       >
         <div
@@ -369,7 +369,7 @@ export default function Hero3() {
             className="content-stretch flex items-center justify-center overflow-clip relative rounded-[12px] shrink-0 size-[24px]"
             style={{
               backgroundImage:
-                "linear-gradient(135deg, rgb(123, 18, 48) 14.286%, rgb(106, 5, 35) 85.714%)",
+                "linear-gradient(135deg, rgb(164, 33, 53) 14.286%, rgb(155, 16, 39) 85.714%)",
             }}
             data-name="Icoon"
           >
@@ -413,7 +413,7 @@ export default function Hero3() {
             className="content-stretch flex items-start overflow-clip px-[14px] py-[10px] relative rounded-[14px] shrink-0"
             style={{
               backgroundImage:
-                "linear-gradient(173.15722658736905deg, rgb(123, 18, 48) 14.286%, rgb(106, 5, 35) 85.714%)",
+                "linear-gradient(173.15722658736905deg, rgb(164, 33, 53) 14.286%, rgb(155, 16, 39) 85.714%)",
             }}
             data-name="Ballon"
           >

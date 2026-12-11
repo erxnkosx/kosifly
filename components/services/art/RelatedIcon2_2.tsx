@@ -22,10 +22,10 @@ function IconLayout({ className }: { className?: string }) {
 export default function RelatedIcon2_2() {
   return (
     <div
-      className="content-stretch flex items-center justify-center overflow-clip relative rounded-[12px] shadow-[0px_0px_18px_0px_rgba(123,18,48,0.45)] shrink-0 size-[48px]"
+      className="content-stretch flex items-center justify-center overflow-clip relative rounded-[12px] shadow-[0px_0px_18px_0px_rgba(164,33,53,0.45)] shrink-0 size-[48px]"
       style={{
         backgroundImage:
-          "linear-gradient(135deg, rgb(123, 18, 48) 14.286%, rgb(106, 5, 35) 85.714%)",
+          "linear-gradient(135deg, rgb(164, 33, 53) 14.286%, rgb(155, 16, 39) 85.714%)",
       }}
       data-name="Icoon-tegel"
     >

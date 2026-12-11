@@ -47,7 +47,7 @@
   background: rgb(0 0 0 / 0.5);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
-  box-shadow: 0 0 36px rgb(106 5 35 / 0.45);
+  box-shadow: 0 0 36px rgb(155 16 39 / 0.45);
   color: #fff;
 }
 .case-chip > i {
@@ -108,7 +108,7 @@
   font: 700 12px/1.2 var(--font-inter);
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #6a0523;
+  color: #9b1027;
 }
 .scr-card {
   padding: 18px;
@@ -128,7 +128,7 @@
 .scr-bars i {
   width: 12px;
   border-radius: 3px;
-  background: #e8c3ca;
+  background: #eacecf;
 }
 .scr-bars i:last-child {
   background: var(--brand-fill);
@@ -215,11 +215,11 @@
   gap: 8px;
   margin: 0 16px;
   padding: 14px;
-  border: 1.5px dashed #c9a3ab;
+  border: 1.5px dashed #cfb3b5;
   border-radius: 16px;
   font-size: 15px;
   font-weight: 600;
-  color: #6a0523;
+  color: #9b1027;
 }
 .scr-tabbar {
   position: absolute;
@@ -239,7 +239,7 @@
   color: #999;
 }
 .scr-tabbar .is-active {
-  color: #6a0523;
+  color: #9b1027;
 }
 
 /* ───────────── Browservenster (Safari op macOS) ───────────── */
@@ -322,7 +322,7 @@
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   color: #fff;
-  box-shadow: 0 0 36px rgb(106 5 35 / 0.45);
+  box-shadow: 0 0 36px rgb(155 16 39 / 0.45);
 }
 .doc-request p {
   margin: 8px 0 6px;
@@ -332,9 +332,9 @@
 .doc-request mark {
   padding: 0 4px;
   border-radius: 5px;
-  background: #fde3e8;
+  background: #fce8ea;
   font-weight: 600;
-  color: #6a0523;
+  color: #9b1027;
 }
 .doc-request small {
   font-size: 12.5px;
@@ -396,7 +396,7 @@
   align-items: center;
   justify-content: space-between;
   padding-bottom: 14px;
-  border-bottom: 2px solid #6a0523;
+  border-bottom: 2px solid #9b1027;
 }
 .doc-brand {
   display: flex;
@@ -419,7 +419,7 @@
   font: 700 11px/1 var(--font-inter);
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #6a0523;
+  color: #9b1027;
 }
 .doc-meta {
   display: grid;
@@ -470,19 +470,19 @@
 }
 .doc-total strong {
   font: 800 22px/1 var(--font-manrope);
-  color: #6a0523;
+  color: #9b1027;
 }
 .doc-stamp {
   align-self: flex-start;
   margin-top: 16px;
   padding: 6px 10px;
-  border: 1.5px solid #7b1230;
+  border: 1.5px solid #a42135;
   border-radius: 8px;
   font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #7b1230;
+  color: #a42135;
   rotate: -3deg;
 }
 .doc-lines {
@@ -552,17 +552,17 @@
 .doc-wordmark {
   font: 600 13px/1 var(--font-orbitron);
   letter-spacing: 0.3em;
-  color: #6a0523;
+  color: #9b1027;
 }
 .doc-stamp-small {
   padding: 4px 8px;
-  border: 1.5px solid #7b1230;
+  border: 1.5px solid #a42135;
   border-radius: 6px;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #7b1230;
+  color: #a42135;
   rotate: 4deg;
 }
 .doc-stats {
@@ -583,7 +583,7 @@
 .doc-stats dd {
   margin: 3px 0 0;
   font: 800 16px/1 var(--font-manrope);
-  color: #6a0523;
+  color: #9b1027;
 }
 .doc-label {
   margin-bottom: 8px;

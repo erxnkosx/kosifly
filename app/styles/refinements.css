@@ -304,11 +304,11 @@ html {
   justify-content: space-between;
   gap: 32px;
   padding: clamp(24px, 1.82vw, 35px);
-  border: 1px solid #6a052329;
+  border: 1px solid #9b102729;
   border-radius: 28px;
   background: linear-gradient(#fff, #fbfafa);
   box-shadow:
-    0 0 40px #6a052324,
+    0 0 40px #9b102724,
     0 18px 40px #1a14160f;
 }
 .home-service-card-0 {
@@ -327,7 +327,7 @@ html {
 .home-service-copy > span {
   font: 500 clamp(9px, 0.52vw, 10px)/1.6 var(--font-orbitron);
   letter-spacing: 0.16em;
-  color: #6a0523;
+  color: #9b1027;
 }
 .home-service-copy h3 {
   font: 800 clamp(22px, 1.56vw, 30px)/1.2 var(--font-manrope);
@@ -344,7 +344,7 @@ html {
   align-items: center;
   gap: 8px;
   font: 600 clamp(14px, 0.781vw, 15px)/1.4 var(--font-inter);
-  color: #6a0523;
+  color: #9b1027;
   margin-top: 16px;
 }
 .home-service-visual {
@@ -371,11 +371,11 @@ html {
   width: auto;
   height: 0.75em;
   box-sizing: content-box;
-  border-bottom: 3px solid #6a0523;
+  border-bottom: 3px solid #9b1027;
   padding-bottom: 0.1em;
   transform: translateY(0.12em);
-  filter: drop-shadow(0.5px 0 0 #6a0523) drop-shadow(-0.5px 0 0 #6a0523)
-    drop-shadow(0 0.35px 0 #6a0523) drop-shadow(0 -0.35px 0 #6a0523);
+  filter: drop-shadow(0.5px 0 0 #9b1027) drop-shadow(-0.5px 0 0 #9b1027)
+    drop-shadow(0 0.35px 0 #9b1027) drop-shadow(0 -0.35px 0 #9b1027);
 }
 /* Contact can be taller than one screen: fields remain readable and scroll naturally. */
 .contact-section {
@@ -634,7 +634,7 @@ html {
   .home-service-card:hover {
     transform: translateY(-4px);
     box-shadow:
-      0 0 40px #6a052340,
+      0 0 40px #9b102740,
       0 20px 40px #1a141612;
   }
   .home-service-copy a:hover svg,

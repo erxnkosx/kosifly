@@ -58,7 +58,7 @@ export const CheckSmall = ({ className, size = 14 }: P) => (
 );
 export const CheckCircle = ({ size = 18 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 18 18" fill="none">
-    <circle cx="9" cy="9" r="9" fill="#7b1230" fillOpacity="0.22" />
+    <circle cx="9" cy="9" r="9" fill="#a42135" fillOpacity="0.22" />
     <path
       d="m5 9.3 2.6 2.6L13 6.5"
       stroke="#c5c8cc"
@@ -93,10 +93,10 @@ export const Star = ({ size = 13 }: { size?: number }) => (
 );
 export const DashedArrow = () => (
   <svg width="64" height="12" viewBox="0 0 64 12" fill="none" className="shrink-0">
-    <path d="M2 6h54" stroke="#7b1230" strokeWidth="2" strokeDasharray="4 4" />
+    <path d="M2 6h54" stroke="#a42135" strokeWidth="2" strokeDasharray="4 4" />
     <path
       d="M54 2l6 4-6 4"
-      stroke="#7b1230"
+      stroke="#a42135"
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"

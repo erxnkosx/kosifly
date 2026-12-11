@@ -5,7 +5,7 @@ export default function BentoArt1() {
       data-name="Illustratie – Gsm"
     >
       <div
-        className="absolute bg-[#1a1416] h-[440px] left-[135px] rounded-[34px] shadow-[0px_0px_40px_0px_rgba(106,5,35,0.35)] top-[30px] w-[230px]"
+        className="absolute bg-[#1a1416] h-[440px] left-[135px] rounded-[34px] shadow-[0px_0px_40px_0px_rgba(155,16,39,0.35)] top-[30px] w-[230px]"
         data-name="Toestel"
       />
       <div
@@ -37,7 +37,7 @@ export default function BentoArt1() {
         data-name="Tekst 2"
       />
       <div
-        className="absolute bg-[#6a0523] content-stretch flex items-start left-[163px] overflow-clip px-[14px] py-[8px] rounded-[15px] top-[182px]"
+        className="absolute bg-[#9b1027] content-stretch flex items-start left-[163px] overflow-clip px-[14px] py-[8px] rounded-[15px] top-[182px]"
         data-name="Knop"
       >
         <p className="[word-break:break-word] font-inter font-semibold leading-[normal] not-italic relative shrink-0 text-[11px] text-white whitespace-nowrap">
@@ -48,7 +48,7 @@ export default function BentoArt1() {
         className="absolute h-[110px] left-[163px] rounded-[12px] top-[228px] w-[174px]"
         style={{
           backgroundImage:
-            "linear-gradient(147.69958448959738deg, rgb(123, 18, 48) 14.286%, rgb(106, 5, 35) 85.714%)",
+            "linear-gradient(147.69958448959738deg, rgb(164, 33, 53) 14.286%, rgb(155, 16, 39) 85.714%)",
         }}
         data-name="Beeld"
       />

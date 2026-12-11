@@ -22,7 +22,7 @@ export default function Hero4() {
         </div>
       </div>
       <div
-        className="absolute backdrop-blur-[15px] bg-[rgba(0,0,0,0.6)] border border-[rgba(255,255,255,0.1)] border-solid left-[220px] rounded-[220px] shadow-[0px_0px_90px_0px_rgba(106,5,35,0.55),0px_30px_60px_0px_rgba(0,0,0,0.5)] size-[440px] top-[120px]"
+        className="absolute backdrop-blur-[15px] bg-[rgba(0,0,0,0.6)] border border-[rgba(255,255,255,0.1)] border-solid left-[220px] rounded-[220px] shadow-[0px_0px_90px_0px_rgba(155,16,39,0.55),0px_30px_60px_0px_rgba(0,0,0,0.5)] size-[440px] top-[120px]"
         data-name="Uptime-meter"
       >
         <div className="absolute left-[19px] size-[400px] top-[19px]" data-name="Ring">
@@ -66,14 +66,14 @@ export default function Hero4() {
         </p>
       </div>
       <div
-        className="absolute backdrop-blur-[12px] bg-[rgba(0,0,0,0.62)] border border-[rgba(255,255,255,0.12)] border-solid content-stretch flex gap-[12px] items-center left-[30px] overflow-clip pl-[12px] pr-[18px] py-[12px] rounded-[16px] shadow-[0px_0px_36px_0px_rgba(106,5,35,0.5)] top-[90px]"
+        className="absolute backdrop-blur-[12px] bg-[rgba(0,0,0,0.62)] border border-[rgba(255,255,255,0.12)] border-solid content-stretch flex gap-[12px] items-center left-[30px] overflow-clip pl-[12px] pr-[18px] py-[12px] rounded-[16px] shadow-[0px_0px_36px_0px_rgba(155,16,39,0.5)] top-[90px]"
         data-name="Status – Back-up gelukt"
       >
         <div
           className="content-stretch flex items-center justify-center overflow-clip relative rounded-[10px] shrink-0 size-[36px]"
           style={{
             backgroundImage:
-              "linear-gradient(135deg, rgb(123, 18, 48) 14.286%, rgb(106, 5, 35) 85.714%)",
+              "linear-gradient(135deg, rgb(164, 33, 53) 14.286%, rgb(155, 16, 39) 85.714%)",
           }}
           data-name="Icoon"
         >
@@ -107,14 +107,14 @@ export default function Hero4() {
         </div>
       </div>
       <div
-        className="absolute backdrop-blur-[12px] bg-[rgba(0,0,0,0.62)] border border-[rgba(255,255,255,0.12)] border-solid content-stretch flex gap-[12px] items-center left-[560px] overflow-clip pl-[12px] pr-[18px] py-[12px] rounded-[16px] shadow-[0px_0px_36px_0px_rgba(106,5,35,0.5)] top-[50px]"
+        className="absolute backdrop-blur-[12px] bg-[rgba(0,0,0,0.62)] border border-[rgba(255,255,255,0.12)] border-solid content-stretch flex gap-[12px] items-center left-[560px] overflow-clip pl-[12px] pr-[18px] py-[12px] rounded-[16px] shadow-[0px_0px_36px_0px_rgba(155,16,39,0.5)] top-[50px]"
         data-name="Status – SSL-certificaat"
       >
         <div
           className="content-stretch flex items-center justify-center overflow-clip relative rounded-[10px] shrink-0 size-[36px]"
           style={{
             backgroundImage:
-              "linear-gradient(135deg, rgb(123, 18, 48) 14.286%, rgb(106, 5, 35) 85.714%)",
+              "linear-gradient(135deg, rgb(164, 33, 53) 14.286%, rgb(155, 16, 39) 85.714%)",
           }}
           data-name="Icoon"
         >
@@ -148,14 +148,14 @@ export default function Hero4() {
         </div>
       </div>
       <div
-        className="absolute backdrop-blur-[12px] bg-[rgba(0,0,0,0.62)] border border-[rgba(255,255,255,0.12)] border-solid content-stretch flex gap-[12px] items-center left-[10px] overflow-clip pl-[12px] pr-[18px] py-[12px] rounded-[16px] shadow-[0px_0px_36px_0px_rgba(106,5,35,0.5)] top-[520px]"
+        className="absolute backdrop-blur-[12px] bg-[rgba(0,0,0,0.62)] border border-[rgba(255,255,255,0.12)] border-solid content-stretch flex gap-[12px] items-center left-[10px] overflow-clip pl-[12px] pr-[18px] py-[12px] rounded-[16px] shadow-[0px_0px_36px_0px_rgba(155,16,39,0.5)] top-[520px]"
         data-name="Status – 3 updates"
       >
         <div
           className="content-stretch flex items-center justify-center overflow-clip relative rounded-[10px] shrink-0 size-[36px]"
           style={{
             backgroundImage:
-              "linear-gradient(135deg, rgb(123, 18, 48) 14.286%, rgb(106, 5, 35) 85.714%)",
+              "linear-gradient(135deg, rgb(164, 33, 53) 14.286%, rgb(155, 16, 39) 85.714%)",
           }}
           data-name="Icoon"
         >
@@ -186,14 +186,14 @@ export default function Hero4() {
         </div>
       </div>
       <div
-        className="absolute backdrop-blur-[12px] bg-[rgba(0,0,0,0.62)] border border-[rgba(255,255,255,0.12)] border-solid content-stretch flex gap-[12px] items-center left-[570px] overflow-clip pl-[12px] pr-[18px] py-[12px] rounded-[16px] shadow-[0px_0px_36px_0px_rgba(106,5,35,0.5)] top-[560px]"
+        className="absolute backdrop-blur-[12px] bg-[rgba(0,0,0,0.62)] border border-[rgba(255,255,255,0.12)] border-solid content-stretch flex gap-[12px] items-center left-[570px] overflow-clip pl-[12px] pr-[18px] py-[12px] rounded-[16px] shadow-[0px_0px_36px_0px_rgba(155,16,39,0.5)] top-[560px]"
         data-name="Status – Monitoring 24/7"
       >
         <div
           className="content-stretch flex items-center justify-center overflow-clip relative rounded-[10px] shrink-0 size-[36px]"
           style={{
             backgroundImage:
-              "linear-gradient(135deg, rgb(123, 18, 48) 14.286%, rgb(106, 5, 35) 85.714%)",
+              "linear-gradient(135deg, rgb(164, 33, 53) 14.286%, rgb(155, 16, 39) 85.714%)",
           }}
           data-name="Icoon"
         >

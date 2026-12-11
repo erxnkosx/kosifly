@@ -35,7 +35,7 @@ export default function Hero2() {
   return (
     <div className="relative h-[760px]   w-[860px]" data-name="Hero-scène – Klantenportaal">
       <div
-        className="absolute bg-white h-[480px] left-[60px] overflow-clip rounded-[16px] shadow-[0px_0px_80px_0px_rgba(106,5,35,0.5),0px_30px_60px_0px_rgba(0,0,0,0.55)] top-[60px] w-[760px]"
+        className="absolute bg-white h-[480px] left-[60px] overflow-clip rounded-[16px] shadow-[0px_0px_80px_0px_rgba(155,16,39,0.5),0px_30px_60px_0px_rgba(0,0,0,0.55)] top-[60px] w-[760px]"
         data-name="Appvenster"
       >
         <div className="absolute bg-[#121213] h-[480px] left-0 top-0 w-[170px]" data-name="Zijbalk">
@@ -43,7 +43,7 @@ export default function Hero2() {
             className="absolute left-[20px] rounded-[6px] size-[22px] top-[22px]"
             style={{
               backgroundImage:
-                "linear-gradient(135deg, rgb(123, 18, 48) 14.286%, rgb(106, 5, 35) 85.714%)",
+                "linear-gradient(135deg, rgb(164, 33, 53) 14.286%, rgb(155, 16, 39) 85.714%)",
             }}
             data-name="Logo"
           />
@@ -70,7 +70,7 @@ export default function Hero2() {
             Overzicht
           </p>
           <div
-            className="absolute bg-[rgba(123,18,48,0.22)] h-[34px] left-[10px] rounded-[8px] top-[111px] w-[150px]"
+            className="absolute bg-[rgba(164,33,53,0.22)] h-[34px] left-[10px] rounded-[8px] top-[111px] w-[150px]"
             data-name="Actief"
           />
           <div
@@ -301,10 +301,10 @@ export default function Hero2() {
             Peeters Bouw
           </p>
           <div
-            className="absolute bg-[rgba(123,18,48,0.12)] content-stretch flex items-start left-[219px] overflow-clip px-[9px] py-[4px] rounded-[10px] top-[37px]"
+            className="absolute bg-[rgba(164,33,53,0.12)] content-stretch flex items-start left-[219px] overflow-clip px-[9px] py-[4px] rounded-[10px] top-[37px]"
             data-name="Status – In behandeling"
           >
-            <p className="[word-break:break-word] font-inter font-semibold leading-[normal] not-italic relative shrink-0 text-[#6a0523] text-[10px] whitespace-nowrap">
+            <p className="[word-break:break-word] font-inter font-semibold leading-[normal] not-italic relative shrink-0 text-[#9b1027] text-[10px] whitespace-nowrap">
               In behandeling
             </p>
           </div>
@@ -330,14 +330,14 @@ export default function Hero2() {
         </div>
       </div>
       <div
-        className="absolute backdrop-blur-[12px] bg-[rgba(0,0,0,0.6)] border border-[rgba(255,255,255,0.12)] border-solid content-stretch drop-shadow-[0px_0px_20px_rgba(106,5,35,0.55)] flex gap-[18px] h-[84px] items-center left-0 pl-[22px] pr-[24px] py-[18px] rounded-[18px] top-[500px] w-[500px]"
+        className="absolute backdrop-blur-[12px] bg-[rgba(0,0,0,0.6)] border border-[rgba(255,255,255,0.12)] border-solid content-stretch drop-shadow-[0px_0px_20px_rgba(155,16,39,0.55)] flex gap-[18px] h-[84px] items-center left-0 pl-[22px] pr-[24px] py-[18px] rounded-[18px] top-[500px] w-[500px]"
         data-name="Melding – Document ontvangen"
       >
         <div
           className="content-stretch flex items-center justify-center overflow-clip relative rounded-[12px] shrink-0 size-[48px]"
           style={{
             backgroundImage:
-              "linear-gradient(135deg, rgb(123, 18, 48) 14.286%, rgb(106, 5, 35) 85.714%)",
+              "linear-gradient(135deg, rgb(164, 33, 53) 14.286%, rgb(155, 16, 39) 85.714%)",
           }}
           data-name="Icoon-tegel"
         >
@@ -380,7 +380,7 @@ export default function Hero2() {
           className="content-stretch flex items-center justify-center overflow-clip relative rounded-[10px] shrink-0 size-[36px]"
           style={{
             backgroundImage:
-              "linear-gradient(135deg, rgb(123, 18, 48) 14.286%, rgb(106, 5, 35) 85.714%)",
+              "linear-gradient(135deg, rgb(164, 33, 53) 14.286%, rgb(155, 16, 39) 85.714%)",
           }}
           data-name="Icoon"
         >
@@ -411,7 +411,7 @@ export default function Hero2() {
         </div>
       </div>
       <div
-        className="absolute backdrop-blur-[12px] bg-[rgba(0,0,0,0.65)] border border-[rgba(255,255,255,0.12)] border-solid drop-shadow-[0px_0px_20px_rgba(106,5,35,0.55)] left-[690px] rounded-[22px] size-[170px] top-[400px]"
+        className="absolute backdrop-blur-[12px] bg-[rgba(0,0,0,0.65)] border border-[rgba(255,255,255,0.12)] border-solid drop-shadow-[0px_0px_20px_rgba(155,16,39,0.55)] left-[690px] rounded-[22px] size-[170px] top-[400px]"
         data-name="Voortgang – Afgerond"
       >
         <div className="absolute left-[29px] size-[110px] top-[17px]" data-name="Ring">

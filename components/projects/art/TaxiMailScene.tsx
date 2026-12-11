@@ -7,10 +7,10 @@ export function TaxiMailScene() {
   return (
     <Artwork width={920} height={580}>
       <div
-        className="relative h-[580px]  overflow-clip rounded-[28px] shadow-[0px_20px_50px_0px_rgba(106,5,35,0.3)]  w-[920px]"
+        className="relative h-[580px]  overflow-clip rounded-[28px] shadow-[0px_20px_50px_0px_rgba(155,16,39,0.3)]  w-[920px]"
         style={{
           backgroundImage:
-            "linear-gradient(154.69399348021966deg, rgb(0, 0, 0) 14.286%, rgb(106, 5, 35) 50%, rgb(0, 0, 0) 85.714%)",
+            "linear-gradient(154.69399348021966deg, rgb(0, 0, 0) 14.286%, rgb(155, 16, 39) 50%, rgb(0, 0, 0) 85.714%)",
         }}
       >
         <div className="absolute h-[460px] left-[80px] top-[60px] w-[760px]">
@@ -34,7 +34,7 @@ export function TaxiMailScene() {
               src={imgVerbindingen}
             />
           </div>
-          <div className="absolute bg-[#0a0a0b] border-[1.163px] border-[rgba(255,255,255,0.14)] border-solid h-[350.443px] left-0 overflow-clip rounded-[27.911px] shadow-[0px_0px_54.272px_0px_rgba(106,5,35,0.4),0px_20.158px_43.418px_0px_rgba(0,0,0,0.5)] top-[80.63px] w-[170.57px]">
+          <div className="absolute bg-[#0a0a0b] border-[1.163px] border-[rgba(255,255,255,0.14)] border-solid h-[350.443px] left-0 overflow-clip rounded-[27.911px] shadow-[0px_0px_54.272px_0px_rgba(155,16,39,0.4),0px_20.158px_43.418px_0px_rgba(0,0,0,0.5)] top-[80.63px] w-[170.57px]">
             <div className="absolute bg-white h-[339.589px] left-[4.26px] overflow-clip rounded-[23.259px] top-[4.26px] w-[159.715px]">
               <div className="absolute bg-[#1a1416] h-[14.731px] left-[52.72px] rounded-[7.753px] top-[7.75px] w-[54.272px]" />
               <p className="[word-break:break-word] absolute font-inter font-bold leading-[normal] left-[12.41px] not-italic text-[#1a1416] text-[7.753px] top-[34.11px] whitespace-nowrap">
@@ -85,17 +85,17 @@ export function TaxiMailScene() {
             </div>
           </div>
           <div
-            className="absolute border-[0.775px] border-[rgba(123,18,48,0.7)] border-solid content-stretch flex gap-[7.753px] items-center left-[195.38px] overflow-clip pl-[9.304px] pr-[12.405px] py-[9.304px] rounded-[12.405px] shadow-[0px_0px_27.911px_0px_rgba(123,18,48,0.55)] top-[234.15px]"
+            className="absolute border-[0.775px] border-[rgba(164,33,53,0.7)] border-solid content-stretch flex gap-[7.753px] items-center left-[195.38px] overflow-clip pl-[9.304px] pr-[12.405px] py-[9.304px] rounded-[12.405px] shadow-[0px_0px_27.911px_0px_rgba(164,33,53,0.55)] top-[234.15px]"
             style={{
               backgroundImage:
-                "linear-gradient(167.8829016128896deg, rgb(64, 5, 15) 14.286%, rgb(20, 3, 5) 85.714%)",
+                "linear-gradient(167.8829016128896deg, rgb(94, 13, 16) 14.286%, rgb(20, 3, 5) 85.714%)",
             }}
           >
             <div
               className="content-stretch flex items-center justify-center overflow-clip relative rounded-[7.753px] shrink-0 size-[27.911px]"
               style={{
                 backgroundImage:
-                  "linear-gradient(135deg, rgb(123, 18, 48) 14.286%, rgb(106, 5, 35) 85.714%)",
+                  "linear-gradient(135deg, rgb(164, 33, 53) 14.286%, rgb(155, 16, 39) 85.714%)",
               }}
             >
               <div className="overflow-clip relative shrink-0 size-[14.886px]">
@@ -121,7 +121,7 @@ export function TaxiMailScene() {
               </p>
             </div>
           </div>
-          <div className="absolute bg-white h-[232.595px] left-[379.9px] overflow-clip rounded-[12.405px] shadow-[0px_0px_54.272px_0px_rgba(106,5,35,0.4),0px_20.158px_43.418px_0px_rgba(0,0,0,0.5)] top-0 w-[294.62px]">
+          <div className="absolute bg-white h-[232.595px] left-[379.9px] overflow-clip rounded-[12.405px] shadow-[0px_0px_54.272px_0px_rgba(155,16,39,0.4),0px_20.158px_43.418px_0px_rgba(0,0,0,0.5)] top-0 w-[294.62px]">
             <p className="[word-break:break-word] absolute font-inter font-normal leading-[normal] left-[15.51px] not-italic text-[#737373] text-[8.528px] top-[12.4px] whitespace-pre">{`Van: Taxi Bornem  ·  Aan: Sarah`}</p>
             <p className="[word-break:break-word] absolute font-inter font-semibold leading-[normal] left-[15.51px] not-italic text-[#1a1416] text-[10.854px] top-[26.36px] whitespace-nowrap">
               We hebben je ritaanvraag ontvangen
@@ -159,7 +159,7 @@ export function TaxiMailScene() {
               </p>
             </div>
           </div>
-          <div className="absolute bg-white h-[232.595px] left-[410.92px] overflow-clip rounded-[12.405px] shadow-[0px_0px_54.272px_0px_rgba(106,5,35,0.4),0px_20.158px_43.418px_0px_rgba(0,0,0,0.5)] top-[257.4px] w-[294.62px]">
+          <div className="absolute bg-white h-[232.595px] left-[410.92px] overflow-clip rounded-[12.405px] shadow-[0px_0px_54.272px_0px_rgba(155,16,39,0.4),0px_20.158px_43.418px_0px_rgba(0,0,0,0.5)] top-[257.4px] w-[294.62px]">
             <p className="[word-break:break-word] absolute font-inter font-normal leading-[normal] left-[15.51px] not-italic text-[#737373] text-[8.528px] top-[12.41px] whitespace-pre">{`Van: Website  ·  Aan: Taxi Bornem`}</p>
             <p className="[word-break:break-word] absolute font-inter font-semibold leading-[normal] left-[15.51px] not-italic text-[#1a1416] text-[10.854px] top-[26.36px] whitespace-nowrap">
               Nieuwe ritaanvraag – vr 14 nov, 06:30

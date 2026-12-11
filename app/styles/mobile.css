@@ -169,7 +169,7 @@
   .pricing-canvas #vergelijking > div:last-child {
     height: auto;
     overflow-x: auto;
-    border: 1px solid #ead5d8;
+    border: 1px solid #ecdcdc;
   }
   .pricing-canvas #vergelijking table {
     width: 900px;
@@ -380,7 +380,7 @@
     width: 28px;
     height: 28px;
     border-radius: 50%;
-    background: #6a0523;
+    background: #9b1027;
     font-size: 13px;
   }
   .etalage-mobile > ol h3 {

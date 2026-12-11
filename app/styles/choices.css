@@ -58,12 +58,12 @@
   border-color: #c9c9cf;
 }
 .choice.is-on {
-  border-color: #6a0523;
+  border-color: #9b1027;
   background: #f5e9ec;
-  box-shadow: 0 0 0 1px #6a0523;
+  box-shadow: 0 0 0 1px #9b1027;
 }
 .choice:has(input:focus-visible) {
-  outline: 3px solid rgb(106 5 35 / 0.35);
+  outline: 3px solid rgb(155 16 39 / 0.35);
   outline-offset: 2px;
 }
 .choice label {
@@ -150,7 +150,7 @@
 .choice-price {
   flex-shrink: 0;
   font: 600 14px/1.3 var(--font-inter);
-  color: #6a0523;
+  color: #9b1027;
   text-align: right;
   white-space: nowrap;
 }
