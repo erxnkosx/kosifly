@@ -18,7 +18,7 @@ const ON_DARK = {
 const TONES = {
   light: {
     card: "bg-white drop-shadow-[0_20px_25px_rgba(0,0,0,0.35)]",
-    kind: "text-[#810012]",
+    kind: "text-[#6a0523]",
     name: "text-ink",
     tagline: "text-grey",
     price: "text-ink",
@@ -32,7 +32,7 @@ const TONES = {
   },
   featured: {
     ...ON_DARK,
-    card: "bg-[linear-gradient(to_bottom_right,var(--brand-gradient-stops))] drop-shadow-[0_0_30px_rgba(232,51,79,0.45)]",
+    card: "bg-[linear-gradient(to_bottom_right,var(--brand-gradient-stops))] drop-shadow-[0_0_30px_rgba(123,18,48,0.45)]",
   },
   outline: {
     ...ON_DARK,

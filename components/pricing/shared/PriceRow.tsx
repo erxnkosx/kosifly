@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 type PriceRowProps = {
   label: string;
   price: ReactNode;
-  /** Groen label naast de omschrijving, bv. "bij een Kosifly-site". */
+  /** Groen label naast de omschrijving, bv. "bij een W3BVISION-site". */
   tag?: string;
   /** Kleur van de omschrijving; de waarde is altijd wit. */
   labelClassName: string;

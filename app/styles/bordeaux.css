@@ -9,7 +9,7 @@
   .case-steps-nav button[aria-pressed="true"],
   .module-picker [role="tab"][aria-selected="true"]
 ) {
-  border-color: #7e0c1e !important;
+  border-color: #6a0523 !important;
   background: var(--brand-fill) !important;
   color: #fff !important;
   box-shadow: var(--brand-rim-shadow) !important;
@@ -80,8 +80,8 @@
   background:
     linear-gradient(
       90deg,
-      rgb(17 17 17 / 0) calc(var(--accent-fill) - 15%),
-      #111 var(--accent-fill)
+      rgb(26 20 22 / 0) calc(var(--accent-fill) - 15%),
+      #1a1416 var(--accent-fill)
     ),
     var(--accent-text-fill) !important;
   -webkit-background-clip: text !important;

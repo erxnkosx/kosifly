@@ -7,13 +7,13 @@ import { Artwork } from "@/components/ui/Artwork";
  */
 
 const BACKDROP =
-  "linear-gradient(154.69deg, rgb(0, 0, 0) 14.286%, rgb(151, 3, 3) 50%, rgb(0, 0, 0) 85.714%)";
+  "linear-gradient(154.69deg, rgb(0, 0, 0) 14.286%, rgb(106, 5, 35) 50%, rgb(0, 0, 0) 85.714%)";
 
 function ScreenScene({ src }: { src: string }) {
   return (
     <Artwork width={920} height={580}>
       <div
-        className="relative h-[580px] w-[920px] overflow-clip rounded-[28px] shadow-[0px_20px_50px_0px_rgba(130,0,18,0.3)]"
+        className="relative h-[580px] w-[920px] overflow-clip rounded-[28px] shadow-[0px_20px_50px_0px_rgba(106,5,35,0.3)]"
         style={{ backgroundImage: BACKDROP }}
       >
         <div className="absolute left-[80px] top-[60px] h-[460px] w-[760px]">

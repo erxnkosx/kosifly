@@ -10,13 +10,13 @@
 
 @media all /* was (max-width: 760px) */ {
   .pricing-page {
-    --pp-card-border: #81001221;
-    --pp-card-shadow: 0 1px 2px #0000000a, 0 14px 32px #8100120f;
+    --pp-card-border: #6a052321;
+    --pp-card-shadow: 0 1px 2px #1a14160a, 0 14px 32px #6a05230f;
     --pp-red: var(--brand-fill);
     --pp-light-bg: linear-gradient(90deg, #c4c4c4 0%, #fff 30%, #fff 70%, #c4c4c4 100%);
     --pp-dark-bg:
-      radial-gradient(110% 40% at 100% 0%, #8a0a1f59 0%, transparent 60%),
-      radial-gradient(90% 40% at 0% 75%, #5c000f73 0%, transparent 70%), #080304;
+      radial-gradient(110% 40% at 100% 0%, #6a052359 0%, transparent 60%),
+      radial-gradient(90% 40% at 0% 75%, #4a031873 0%, transparent 70%), #080304;
   }
 
   /* ---------- Hero: leesbaar voorbeeldvoorstel i.p.v. de geschaalde desktopscène ---------- */
@@ -30,7 +30,7 @@
     margin-top: calc(var(--sheet-overlap) * -1);
   }
   .pricing-page .pricing-canvas {
-    background: linear-gradient(transparent var(--sheet-overlap), #070405 var(--sheet-overlap));
+    background: linear-gradient(transparent var(--sheet-overlap), #1a1416 var(--sheet-overlap));
   }
   .pricing-page .pricing-canvas > section {
     position: relative;
@@ -80,7 +80,7 @@
   .pricing-page :is(#maandpakketten, #maatwerk, #bereken-je-prijs, #zo-werkt-het) {
     margin-top: -28px;
     border-radius: 28px 28px 0 0;
-    box-shadow: 0 -12px 32px #0000002e;
+    box-shadow: 0 -12px 32px #1a14162e;
   }
   .pricing-page .pricing-canvas > :is(#vergelijking, #maandpakketten, #extras, #bereken-je-prijs) {
     padding-bottom: 92px;
@@ -107,12 +107,12 @@
     background: linear-gradient(
       90deg,
       transparent,
-      #81001259 30%,
-      #81001259 calc(50% - 34px),
+      #6a052359 30%,
+      #6a052359 calc(50% - 34px),
       transparent calc(50% - 34px),
       transparent calc(50% + 34px),
-      #81001259 calc(50% + 34px),
-      #81001259 70%,
+      #6a052359 calc(50% + 34px),
+      #6a052359 70%,
       transparent
     );
   }
@@ -120,9 +120,9 @@
     top: -11px;
     width: 42px;
     height: 22px;
-    background: #810012;
-    -webkit-mask: url("/brand/wing.png") center / contain no-repeat;
-    mask: url("/brand/wing.png") center / contain no-repeat;
+    background: #6a0523;
+    -webkit-mask: url("/brand/w3bvision-icoon-zwart.svg") center / contain no-repeat;
+    mask: url("/brand/w3bvision-icoon-zwart.svg") center / contain no-repeat;
     opacity: 0.9;
   }
 
@@ -140,13 +140,13 @@
     height: auto;
     margin: 0;
     padding: 7px 14px 7px 12px;
-    border: 1px solid #81001226;
+    border: 1px solid #6a052326;
     border-radius: 999px;
     background: #ffffffa6;
     font: 700 0 / 1.2 var(--font-inter);
     white-space: normal;
     text-transform: uppercase;
-    color: #810012;
+    color: #6a0523;
     transform: none;
     translate: none;
   }
@@ -157,9 +157,9 @@
     width: 18px;
     height: 10px;
     margin-right: 8px;
-    background: #810012;
-    -webkit-mask: url("/brand/wing.png") center / contain no-repeat;
-    mask: url("/brand/wing.png") center / contain no-repeat;
+    background: #6a0523;
+    -webkit-mask: url("/brand/w3bvision-icoon-zwart.svg") center / contain no-repeat;
+    mask: url("/brand/w3bvision-icoon-zwart.svg") center / contain no-repeat;
   }
   .pricing-page .pricing-section-heading > p:first-child > span:not([aria-hidden]),
   .pricing-page #faq > div:first-child > p:first-child > span:not([aria-hidden]) {
@@ -191,7 +191,7 @@
   .pricing-page #faq .pricing-faq-accent {
     color: inherit;
     text-decoration: underline;
-    text-decoration-color: #810012;
+    text-decoration-color: #6a0523;
     text-decoration-thickness: 4px;
     text-underline-offset: 7px;
     text-decoration-skip-ink: none;
@@ -262,14 +262,14 @@
     width: 7px;
     height: 7px;
     border-radius: 8px;
-    background: #81001240;
+    background: #6a052340;
     transition:
       width 0.3s cubic-bezier(0.22, 1, 0.36, 1),
       background 0.3s;
   }
   .pricing-page .pricing-swipe-dots button[aria-pressed="true"]::after {
     width: 22px;
-    background: #810012;
+    background: #6a0523;
   }
   .pricing-page .pricing-swipe-dots-dark button::after {
     background: #ffffff40;
@@ -278,7 +278,7 @@
     background: #fff;
   }
   .pricing-page .pricing-swipe-dots button:focus-visible {
-    outline: 2px solid #810012;
+    outline: 2px solid #6a0523;
     outline-offset: -6px;
     border-radius: 12px;
   }
@@ -301,7 +301,7 @@
   }
   .pricing-page .pricing-package.is-featured {
     box-shadow:
-      0 18px 40px #81001247,
+      0 18px 40px #6a052347,
       inset 0 1px 0 #ffffff1f;
   }
   .pricing-page .pricing-package h3 {
@@ -410,7 +410,7 @@
   }
   .pricing-page #vergelijking thead th.is-featured {
     border-radius: 0;
-    background: #f2d2d659;
+    background: #f5e9ec59;
   }
   .pricing-page #vergelijking thead th > span:not(.absolute) {
     font-size: clamp(14.5px, 4.25vw, 16px);
@@ -437,7 +437,7 @@
     font-size: 13px;
     font-weight: 700;
     line-height: 1.3;
-    color: #111;
+    color: #1a1416;
   }
   .pricing-page #vergelijking tbody tr:first-child > th {
     box-shadow: none;
@@ -448,7 +448,7 @@
   }
   .pricing-page #vergelijking tbody td:nth-of-type(2),
   .pricing-page #vergelijking tfoot td:nth-of-type(3) {
-    background: #f2d2d640;
+    background: #f5e9ec40;
   }
   .pricing-page #vergelijking tbody td > div {
     flex-wrap: wrap;
@@ -505,11 +505,11 @@
     min-height: 44px;
     margin-top: 16px;
     padding: 0 20px;
-    border: 1px solid #81001240;
+    border: 1px solid #6a052340;
     border-radius: 999px;
     background: #fff;
     font: 600 14px/1 var(--font-inter);
-    color: #810012;
+    color: #6a0523;
   }
 
   /* ---------- Maandpakketten: schakelaar + één swipe-rij ---------- */
@@ -543,7 +543,7 @@
     transition: color 0.3s;
   }
   .plan-group-toggle button[aria-pressed="true"] {
-    color: #111;
+    color: #1a1416;
   }
   .plan-group-toggle button:focus-visible {
     outline: 2px solid #fff;
@@ -557,7 +557,7 @@
     height: calc(100% - 8px);
     border-radius: 999px;
     background: #fff;
-    box-shadow: 0 6px 16px #0000004d;
+    box-shadow: 0 6px 16px #1a14164d;
     transition: translate 0.4s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .pricing-page #maandpakketten[data-group="seo"] .plan-group-toggle-thumb {
@@ -606,11 +606,11 @@
     filter: none;
   }
   .pricing-page .pricing-plan-light {
-    box-shadow: 0 18px 40px #00000059;
+    box-shadow: 0 18px 40px #1a141659;
   }
   .pricing-page .pricing-plan-featured {
     box-shadow:
-      0 18px 40px #a6122d59,
+      0 18px 40px #6a052359,
       inset 0 1px 0 #ffffff33;
   }
   .pricing-page .pricing-plan-outline {
@@ -662,7 +662,7 @@
     gap: 12px;
     padding: 24px 22px 26px;
     box-shadow:
-      0 18px 40px #81001247,
+      0 18px 40px #6a052347,
       inset 0 1px 0 #ffffff1f;
   }
   .pricing-page .pricing-offer > span:first-child {
@@ -816,7 +816,7 @@
     left: 20px;
     width: 2px;
     border-radius: 2px;
-    background: linear-gradient(#81001259, #81001214);
+    background: linear-gradient(#6a052359, #6a052314);
   }
   .pricing-page #zo-werkt-het ol > li:last-child {
     padding-bottom: 0;
@@ -830,7 +830,7 @@
     background: var(--pp-red);
     box-shadow:
       inset 0 1px 0 #ffffff40,
-      0 6px 16px #a6122d40;
+      0 6px 16px #6a052340;
     font-size: 16px;
   }
   .pricing-page #zo-werkt-het ol > li > div {
@@ -890,7 +890,7 @@
     white-space: normal;
   }
   .pricing-page .pricing-canvas #zo-werkt-het > ul > li + li {
-    border-top: 1px solid #81001214;
+    border-top: 1px solid #6a052314;
   }
   .pricing-page #zo-werkt-het > ul > li::before {
     content: "";
@@ -899,7 +899,7 @@
     height: 7px;
     margin-top: 7px;
     border-radius: 50%;
-    background: #810012;
+    background: #6a0523;
   }
 
   /* ---------- Veelgestelde vragen ---------- */
@@ -918,7 +918,7 @@
   }
   .pricing-page .pricing-canvas #faq h2 {
     margin: 18px 0 0;
-    color: #111;
+    color: #1a1416;
   }
   .pricing-page .pricing-canvas #faq > div:first-child > div {
     display: none;
@@ -1009,21 +1009,21 @@
   font: 700 12px/1 var(--font-inter);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #810012;
+  color: #6a0523;
 }
 .pricing-page #maatwerk .software-plans-kicker::before {
   content: "";
   flex-shrink: 0;
   width: 22px;
   height: 12px;
-  background: #810012;
-  -webkit-mask: url("/brand/wing.png") center / contain no-repeat;
-  mask: url("/brand/wing.png") center / contain no-repeat;
+  background: #6a0523;
+  -webkit-mask: url("/brand/w3bvision-icoon-zwart.svg") center / contain no-repeat;
+  mask: url("/brand/w3bvision-icoon-zwart.svg") center / contain no-repeat;
 }
 .pricing-page #maatwerk .software-plans-head h3 {
   font: 800 26px/1.2 var(--font-manrope);
   letter-spacing: -0.02em;
-  color: #111;
+  color: #1a1416;
 }
 .pricing-page #maatwerk .software-plans-head p {
   max-width: 640px;
@@ -1054,11 +1054,11 @@
 }
 .software-plans-switch {
   margin-top: 4px;
-  color: #810012;
-  text-decoration-color: #81001259;
+  color: #6a0523;
+  text-decoration-color: #6a052359;
 }
 .software-plans-switch:hover {
-  text-decoration-color: #810012;
+  text-decoration-color: #6a0523;
 }
 .pricing-page #maandpakketten .pricing-plan-group > [data-reveal] {
   flex-wrap: wrap;
@@ -1096,7 +1096,7 @@
     gap: 4px;
     margin-bottom: 22px;
     padding: 4px;
-    border: 1px solid rgb(129 0 18 / 0.1);
+    border: 1px solid rgb(106 5 35 / 0.1);
     border-radius: 999px;
     background: #f4eff0;
   }
@@ -1115,13 +1115,13 @@
   }
   .custom-toggle button[aria-pressed="true"] {
     background: #fff;
-    color: #810012;
+    color: #6a0523;
     box-shadow:
       0 1px 2px rgb(0 0 0 / 0.06),
-      0 4px 12px rgb(129 0 18 / 0.14);
+      0 4px 12px rgb(106 5 35 / 0.14);
   }
   .custom-toggle button:focus-visible {
-    outline: 3px solid #810012;
+    outline: 3px solid #6a0523;
     outline-offset: 2px;
   }
 }

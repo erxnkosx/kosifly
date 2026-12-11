@@ -18,7 +18,7 @@ export type Project = {
   tags: string[];
   categories: string[];
   note: string;
-  /** Hoofdknop bovenaan de casepagina: de live site (nieuw tabblad) of een pagina van Kosifly. */
+  /** Hoofdknop bovenaan de casepagina: de live site (nieuw tabblad) of een pagina van W3BVISION. */
   link: { href: string; label: string; external?: boolean };
   /** Vijfde gegeven naast klant, sector, regio en diensten. */
   highlight: { label: string; value: string };
@@ -30,7 +30,7 @@ export type Project = {
   steps: { label: string; title: string; description: string; points: string[] }[];
   /** `note`: kleine regel onder het label, bv. wanneer een meting nog volgt. Zonder metingen: geen resultaatsectie. */
   metrics?: { value: string; label: string; note?: string }[];
-  /** Slotzin van Kosifly onder het resultaat. */
+  /** Slotzin van W3BVISION onder het resultaat. */
   conclusion?: string;
   /**
    * Gerichte case over één onderdeel van het project (bv. een AI-functie), op /projecten/{slug}/{feature.slug}.

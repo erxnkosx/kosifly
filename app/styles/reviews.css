@@ -8,7 +8,7 @@
   align-items: center;
   gap: 14px;
   padding-top: 22px;
-  border-top: 1px solid #11111115;
+  border-top: 1px solid #1a141615;
 }
 .testimonial-avatar {
   display: grid;
@@ -17,8 +17,8 @@
   height: 46px;
   flex-shrink: 0;
   border-radius: 50%;
-  background: #8100120d;
-  color: #810012;
+  background: #6a05230d;
+  color: #6a0523;
   font-size: 17px;
   font-weight: 600;
 }

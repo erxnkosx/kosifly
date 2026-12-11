@@ -1,6 +1,6 @@
 /** Domein en bedrijfsgegevens: de enige bron voor metadata, structured data en contactgegevens op de site. */
 export const SITE = {
-  name: "Kosifly",
+  name: "W3BVISION",
   url: "https://kosifly.be",
   description:
     "Websites die klanten opleveren, software op maat en AI-automatisaties die je tijd besparen. Vaste prijs vooraf en één aanspreekpunt.",

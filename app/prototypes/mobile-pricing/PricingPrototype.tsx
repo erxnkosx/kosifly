@@ -85,9 +85,8 @@ export function PricingPrototype() {
       </aside>
       <div className={s.phone}>
         <header className={s.header}>
-          <a href="/" aria-label="Kosifly home">
-            <img src="/brand/wing.png" alt="" />
-            <img src="/brand/kosifly-logo-text.png" alt="Kosifly" />
+          <a href="/" aria-label="W3BVISION home">
+            <img src="/brand/w3bvision-woordmerk-donker.svg" alt="W3BVISION" />
           </a>
           <a className={s.headerLink} href="/prijzen">
             Prijzen ↗

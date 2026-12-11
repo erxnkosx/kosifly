@@ -4,7 +4,7 @@ const imgEllipse = `${assetPathPrefix}/46e2e.svg`;
 const imgEllipse1 = `${assetPathPrefix}/cdf55.svg`;
 const imgPuls = `${assetPathPrefix}/a1bff.svg`;
 const imgPuls1 = `${assetPathPrefix}/9413d.svg`;
-const imgPinKosiflyPuurs = `${assetPathPrefix}/a9ad8.svg`;
+const imgPinBureauPuurs = `${assetPathPrefix}/a9ad8.svg`;
 const imgFrame = `${assetPathPrefix}/d6c24.svg`;
 const imgSchaalbalk = `${assetPathPrefix}/d7bdd.svg`;
 
@@ -12,7 +12,7 @@ const imgSchaalbalk = `${assetPathPrefix}/d7bdd.svg`;
 export function RegionMap({ className = "relative" }: { className?: string }) {
   return (
     <div
-      className={`bg-[#120a0c] h-[595px] overflow-clip rounded-[24px] shadow-[0px_0px_70px_0px_rgba(153,5,20,0.4),0px_30px_60px_0px_rgba(0,0,0,0.45)] w-[700px] ${className}`}
+      className={`bg-[#120a0c] h-[595px] overflow-clip rounded-[24px] shadow-[0px_0px_70px_0px_rgba(106,5,35,0.4),0px_30px_60px_0px_rgba(0,0,0,0.45)] w-[700px] ${className}`}
       data-name="Kaart – Klein-Brabant"
     >
       <div
@@ -112,47 +112,47 @@ export function RegionMap({ className = "relative" }: { className?: string }) {
       <p className="[word-break:break-word] absolute font-inter font-semibold leading-[normal] left-[520px] not-italic text-[13px] text-[rgba(255,255,255,0.75)] top-[6px] whitespace-pre">{`Antwerpen  ↑`}</p>
       <div className="absolute flex h-[28.124px] items-center justify-center left-[16px] top-[360.24px] w-[52.521px]">
         <div className="-rotate-18 flex-none">
-          <p className="[word-break:break-word] font-inter font-medium leading-[normal] not-italic relative text-[11px] text-[rgba(217,115,135,0.8)] tracking-[1.32px] whitespace-nowrap">
+          <p className="[word-break:break-word] font-inter font-medium leading-[normal] not-italic relative text-[11px] text-[rgba(197,200,204,0.8)] tracking-[1.32px] whitespace-nowrap">
             Schelde
           </p>
         </div>
       </div>
-      <p className="[word-break:break-word] absolute font-inter font-medium leading-[normal] left-[282px] not-italic text-[11px] text-[rgba(217,115,135,0.8)] top-[156px] tracking-[1.32px] whitespace-nowrap">
+      <p className="[word-break:break-word] absolute font-inter font-medium leading-[normal] left-[282px] not-italic text-[11px] text-[rgba(197,200,204,0.8)] top-[156px] tracking-[1.32px] whitespace-nowrap">
         Schelde
       </p>
       <div className="absolute flex items-center justify-center left-[414.81px] size-[33.941px] top-[204px]">
         <div className="flex-none rotate-45">
-          <p className="[word-break:break-word] font-inter font-medium leading-[normal] not-italic relative text-[11px] text-[rgba(217,115,135,0.8)] tracking-[1.32px] whitespace-nowrap">
+          <p className="[word-break:break-word] font-inter font-medium leading-[normal] not-italic relative text-[11px] text-[rgba(197,200,204,0.8)] tracking-[1.32px] whitespace-nowrap">
             Rupel
           </p>
         </div>
       </div>
-      <p className="[word-break:break-word] absolute font-inter font-medium leading-[normal] left-[66px] not-italic text-[11px] text-[rgba(217,115,135,0.8)] top-[206px] tracking-[1.32px] whitespace-nowrap">
+      <p className="[word-break:break-word] absolute font-inter font-medium leading-[normal] left-[66px] not-italic text-[11px] text-[rgba(197,200,204,0.8)] top-[206px] tracking-[1.32px] whitespace-nowrap">
         Durme
       </p>
       <div className="absolute flex h-[30.563px] items-center justify-center left-[575.1px] top-[342px] w-[26.153px]">
         <div className="flex-none rotate-57">
-          <p className="[word-break:break-word] font-inter font-medium leading-[normal] not-italic relative text-[11px] text-[rgba(217,115,135,0.8)] tracking-[1.32px] whitespace-nowrap">
+          <p className="[word-break:break-word] font-inter font-medium leading-[normal] not-italic relative text-[11px] text-[rgba(197,200,204,0.8)] tracking-[1.32px] whitespace-nowrap">
             Dijle
           </p>
         </div>
       </div>
       <div className="absolute flex h-[25.914px] items-center justify-center left-[606px] top-[209.46px] w-[32.541px]">
         <div className="-rotate-29 flex-none">
-          <p className="[word-break:break-word] font-inter font-medium leading-[normal] not-italic relative text-[11px] text-[rgba(217,115,135,0.8)] tracking-[1.32px] whitespace-nowrap">
+          <p className="[word-break:break-word] font-inter font-medium leading-[normal] not-italic relative text-[11px] text-[rgba(197,200,204,0.8)] tracking-[1.32px] whitespace-nowrap">
             Nete
           </p>
         </div>
       </div>
       <div className="absolute flex h-[66.286px] items-center justify-center left-[452px] top-[482.19px] w-[25.164px]">
         <div className="-rotate-79 flex-none">
-          <p className="[word-break:break-word] font-inter font-medium leading-[normal] not-italic relative text-[11px] text-[rgba(217,115,135,0.8)] tracking-[1.32px] whitespace-nowrap">
+          <p className="[word-break:break-word] font-inter font-medium leading-[normal] not-italic relative text-[11px] text-[rgba(197,200,204,0.8)] tracking-[1.32px] whitespace-nowrap">
             Zeekanaal
           </p>
         </div>
       </div>
       <div
-        className="absolute bg-[#810012] border border-[rgba(255,255,255,0.45)] border-solid content-stretch flex items-start left-[397px] overflow-clip px-[6px] py-[3px] rounded-[5px] top-[374px]"
+        className="absolute bg-[#6a0523] border border-[rgba(255,255,255,0.45)] border-solid content-stretch flex items-start left-[397px] overflow-clip px-[6px] py-[3px] rounded-[5px] top-[374px]"
         data-name="Wegschild A12"
       >
         <p className="[word-break:break-word] font-inter font-bold leading-[normal] not-italic relative shrink-0 text-[10px] text-white whitespace-nowrap">
@@ -160,7 +160,7 @@ export function RegionMap({ className = "relative" }: { className?: string }) {
         </p>
       </div>
       <div
-        className="absolute bg-[#810012] border border-[rgba(255,255,255,0.45)] border-solid content-stretch flex items-start left-[222px] overflow-clip px-[6px] py-[3px] rounded-[5px] top-[114px]"
+        className="absolute bg-[#6a0523] border border-[rgba(255,255,255,0.45)] border-solid content-stretch flex items-start left-[222px] overflow-clip px-[6px] py-[3px] rounded-[5px] top-[114px]"
         data-name="Wegschild E17"
       >
         <p className="[word-break:break-word] font-inter font-bold leading-[normal] not-italic relative shrink-0 text-[10px] text-white whitespace-nowrap">
@@ -168,7 +168,7 @@ export function RegionMap({ className = "relative" }: { className?: string }) {
         </p>
       </div>
       <div
-        className="absolute bg-[#810012] border border-[rgba(255,255,255,0.45)] border-solid content-stretch flex items-start left-[566px] overflow-clip px-[6px] py-[3px] rounded-[5px] top-[216px]"
+        className="absolute bg-[#6a0523] border border-[rgba(255,255,255,0.45)] border-solid content-stretch flex items-start left-[566px] overflow-clip px-[6px] py-[3px] rounded-[5px] top-[216px]"
         data-name="Wegschild E19"
       >
         <p className="[word-break:break-word] font-inter font-bold leading-[normal] not-italic relative shrink-0 text-[10px] text-white whitespace-nowrap">
@@ -191,22 +191,24 @@ export function RegionMap({ className = "relative" }: { className?: string }) {
       </div>
       <div
         className="absolute h-[52px] left-[330.3px] top-[237.5px] w-[40px]"
-        data-name="Pin – Kosifly (Puurs)"
+        data-name="Pin – W3BVISION (Puurs)"
       >
         <div className="absolute inset-[-33.1%_-45.54%_-37.9%_-45.54%]">
-          <img alt="" className="block max-w-none size-full" src={imgPinKosiflyPuurs} />
+          <img alt="" className="block max-w-none size-full" src={imgPinBureauPuurs} />
         </div>
       </div>
       <div
-        className="[word-break:break-word] absolute backdrop-blur-[8px] bg-[rgba(0,0,0,0.62)] border border-[rgba(255,255,255,0.18)] border-solid content-stretch flex flex-col gap-[2px] items-start leading-[normal] left-[284.8px] not-italic overflow-clip pl-[13px] pr-[14px] py-[9px] rounded-[12px] shadow-[0px_0px_24px_0px_rgba(232,51,79,0.4)] top-[164.5px] whitespace-nowrap"
-        data-name="Label – Kosifly"
+        className="[word-break:break-word] absolute backdrop-blur-[8px] bg-[rgba(0,0,0,0.62)] border border-[rgba(255,255,255,0.18)] border-solid content-stretch flex flex-col gap-[2px] items-start leading-[normal] left-[284.8px] not-italic overflow-clip pl-[13px] pr-[14px] py-[9px] rounded-[12px] shadow-[0px_0px_24px_0px_rgba(123,18,48,0.4)] top-[164.5px] whitespace-nowrap"
+        data-name="Label – W3BVISION"
       >
-        <p className="font-inter font-semibold relative shrink-0 text-[13px] text-white">Kosifly</p>
+        <p className="font-inter font-semibold relative shrink-0 text-[13px] text-white">
+          W3BVISION
+        </p>
         <p className="font-inter font-normal relative shrink-0 text-[11px] text-[rgba(255,255,255,0.62)]">
           Puurs-Sint-Amands
         </p>
       </div>
-      <p className="[word-break:break-word] absolute font-inter font-semibold leading-[normal] left-[496.3px] not-italic text-[10px] text-[rgba(242,74,99,0.8)] top-[135.5px] tracking-[1px] whitespace-nowrap">
+      <p className="[word-break:break-word] absolute font-inter font-semibold leading-[normal] left-[496.3px] not-italic text-[10px] text-[rgba(197,200,204,0.8)] top-[135.5px] tracking-[1px] whitespace-nowrap">
         10 km
       </p>
       <p className="[word-break:break-word] absolute font-orbitron font-medium leading-[normal] left-[24px] text-[11px] text-[rgba(255,255,255,0.75)] top-[12px] tracking-[2.42px] whitespace-pre">{`KOSIFLY  ·  HIER ZITTEN WE`}</p>

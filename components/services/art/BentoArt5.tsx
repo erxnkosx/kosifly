@@ -22,11 +22,11 @@ export default function BentoArt5() {
           src={imgSchakelaar}
         />
       </div>
-      <p className="[word-break:break-word] absolute font-inter font-semibold leading-[normal] left-[52px] not-italic text-[#111] text-[11px] top-[10px] whitespace-nowrap">
+      <p className="[word-break:break-word] absolute font-inter font-semibold leading-[normal] left-[52px] not-italic text-[#1a1416] text-[11px] top-[10px] whitespace-nowrap">
         Bewerkmodus
       </p>
       <div
-        className="absolute bg-[#810012] content-stretch flex items-start left-[349px] overflow-clip px-[10px] py-[5px] rounded-[12px] top-[7px]"
+        className="absolute bg-[#6a0523] content-stretch flex items-start left-[349px] overflow-clip px-[10px] py-[5px] rounded-[12px] top-[7px]"
         data-name="Publiceren"
       >
         <p className="[word-break:break-word] font-inter font-semibold leading-[normal] not-italic relative shrink-0 text-[11px] text-white whitespace-nowrap">
@@ -35,15 +35,15 @@ export default function BentoArt5() {
       </div>
       <div className="absolute bg-[#ebebeb] h-px left-0 top-[34px] w-[440px]" data-name="Lijn" />
       <p className="[word-break:break-word] absolute font-inter font-normal leading-[normal] left-[20px] not-italic text-[#737373] text-[9px] top-[46px] whitespace-pre">{`Wagens  ›  Nieuwe wagen`}</p>
-      <p className="[word-break:break-word] absolute font-manrope font-extrabold leading-[normal] left-[20px] text-[#111] text-[20px] top-[64px] whitespace-nowrap">
+      <p className="[word-break:break-word] absolute font-manrope font-extrabold leading-[normal] left-[20px] text-[#1a1416] text-[20px] top-[64px] whitespace-nowrap">
         Nieuwe wagen
       </p>
       <div
-        className="absolute border-[#e8334f] border-[1.5px] border-dashed h-[34px] left-[14px] rounded-[6px] top-[60px] w-[174px]"
+        className="absolute border-[#7b1230] border-[1.5px] border-dashed h-[34px] left-[14px] rounded-[6px] top-[60px] w-[174px]"
         data-name="Bewerkkader – tekst"
       />
       <div
-        className="absolute bg-[#e8334f] content-stretch flex items-start left-[150px] overflow-clip px-[6px] py-[2px] rounded-[6px] top-[52px]"
+        className="absolute bg-[#7b1230] content-stretch flex items-start left-[150px] overflow-clip px-[6px] py-[2px] rounded-[6px] top-[52px]"
         data-name="Label – Tekst"
       >
         <p className="[word-break:break-word] font-inter font-semibold leading-[normal] not-italic relative shrink-0 text-[8px] text-white whitespace-nowrap">
@@ -120,7 +120,7 @@ export default function BentoArt5() {
         className="absolute h-[140px] left-[228px] overflow-clip rounded-[10px] top-[48px] w-[196px]"
         style={{
           backgroundImage:
-            "linear-gradient(144.46232220802563deg, rgb(232, 51, 79) 14.286%, rgb(59, 5, 15) 85.714%)",
+            "linear-gradient(144.46232220802563deg, rgb(123, 18, 48) 14.286%, rgb(59, 5, 15) 85.714%)",
         }}
         data-name="Hoofdfoto"
       >
@@ -150,17 +150,17 @@ export default function BentoArt5() {
               src={imgFrame2}
             />
           </div>
-          <p className="[word-break:break-word] font-inter font-semibold leading-[normal] not-italic relative shrink-0 text-[#111] text-[11px] whitespace-nowrap">
+          <p className="[word-break:break-word] font-inter font-semibold leading-[normal] not-italic relative shrink-0 text-[#1a1416] text-[11px] whitespace-nowrap">
             Foto vervangen
           </p>
         </div>
       </div>
       <div
-        className="absolute border-2 border-[#e8334f] border-solid h-[144px] left-[226px] rounded-[11px] top-[46px] w-[200px]"
+        className="absolute border-2 border-[#7b1230] border-solid h-[144px] left-[226px] rounded-[11px] top-[46px] w-[200px]"
         data-name="Selectie – foto"
       />
       <div
-        className="absolute bg-[#e8334f] content-stretch flex items-start left-[392px] overflow-clip px-[6px] py-[2px] rounded-[6px] top-[38px]"
+        className="absolute bg-[#7b1230] content-stretch flex items-start left-[392px] overflow-clip px-[6px] py-[2px] rounded-[6px] top-[38px]"
         data-name="Label – Foto"
       >
         <p className="[word-break:break-word] font-inter font-semibold leading-[normal] not-italic relative shrink-0 text-[8px] text-white whitespace-nowrap">
@@ -177,7 +177,7 @@ export default function BentoArt5() {
         />
       </div>
       <div
-        className="absolute bg-[#111] content-stretch flex gap-[8px] items-center left-[20px] overflow-clip pl-[10px] pr-[14px] py-[7px] rounded-[20px] top-[200px]"
+        className="absolute bg-[#1a1416] content-stretch flex gap-[8px] items-center left-[20px] overflow-clip pl-[10px] pr-[14px] py-[7px] rounded-[20px] top-[200px]"
         data-name="Melding"
       >
         <div className="relative shrink-0 size-[16px]" data-name="Frame">

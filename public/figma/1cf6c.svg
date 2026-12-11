@@ -2,8 +2,8 @@
 <circle cx="14" cy="14" r="14" fill="url(#paint0_linear_395_1638)"/>
 <defs>
 <linearGradient id="paint0_linear_395_1638" x1="4" y1="4" x2="24" y2="24" gradientUnits="userSpaceOnUse">
-<stop stop-color="#E8334F"/>
-<stop offset="1" stop-color="#7E0C1E"/>
+<stop stop-color="#7b1230"/>
+<stop offset="1" stop-color="#6a0523"/>
 </linearGradient>
 </defs>
 </svg>

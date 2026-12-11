@@ -17,7 +17,7 @@ const outsideRegion = CONTACT_FAQ.find((f) => f.q.startsWith("Werken jullie ook 
 const items = [
   { q: "Hoelang duurt het voordat mijn website live gaat?", a: design.webdesign.faq[2].a },
   // Zelfde bedragen als de prijssectie hierboven (lib/pricing.ts).
-  { q: "Wat kost een website bij Kosifly?", a: design.webdesign.faq[0].a },
+  { q: "Wat kost een website bij W3BVISION?", a: design.webdesign.faq[0].a },
   {
     q: "Wat kost onderhoud per maand?",
     a: `Een onderhoudspakket kost ${planList} per maand, excl. btw. Daarin zitten hosting, updates en back-ups. Alle details staan op de prijzenpagina.`,

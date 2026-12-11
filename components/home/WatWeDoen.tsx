@@ -20,7 +20,7 @@ function Visual0() {
   return (
     <Artwork width={500} height={340} className="!overflow-visible">
       <div style={{ position: "absolute", left: -479, top: -51, width: 1032, height: 440 }}>
-        <div className="absolute left-[479px] top-[51px] h-[316px] w-[500px] overflow-hidden rounded-[14px] border border-white/18 bg-[#141417] shadow-[0_12px_24px_-10px_rgba(126,12,30,0.24),0_6px_12px_-6px_rgba(0,0,0,0.16)]">
+        <div className="absolute left-[479px] top-[51px] h-[316px] w-[500px] overflow-hidden rounded-[14px] border border-white/18 bg-[#141417] shadow-[0_12px_24px_-10px_rgba(106,5,35,0.24),0_6px_12px_-6px_rgba(0,0,0,0.16)]">
           {[13, 27, 41].map((l) => (
             <span
               key={l}
@@ -54,8 +54,8 @@ function Visual1() {
             <span className="font-inter text-[15px] font-semibold leading-[normal] text-ink">
               Taxi Bornem
             </span>
-            {/* Het profiel van een klant, niet de score van Kosifly. */}
-            <span className="ml-auto rounded-[14px] bg-[#81001214] px-[10px] py-[4px] font-inter text-[11px] font-semibold leading-[normal] text-brand">
+            {/* Het profiel van een klant, niet de score van W3BVISION. */}
+            <span className="ml-auto rounded-[14px] bg-[#6a052314] px-[10px] py-[4px] font-inter text-[11px] font-semibold leading-[normal] text-brand">
               Klantvoorbeeld
             </span>
           </div>
@@ -160,7 +160,7 @@ function Visual3() {
                     {s.i}
                   </span>
                 )}
-                <span className="font-inter text-[13px] font-medium leading-[normal] text-[rgba(17,17,17,0.7)]">
+                <span className="font-inter text-[13px] font-medium leading-[normal] text-[rgba(26,20,22,0.7)]">
                   {s.n}
                 </span>
               </div>
@@ -181,7 +181,7 @@ function Visual4() {
           viewBox="0 0 150 150"
           fill="none"
         >
-          <circle cx="75" cy="75" r="60" stroke="rgba(17,17,17,0.08)" strokeWidth="12" />
+          <circle cx="75" cy="75" r="60" stroke="rgba(26,20,22,0.08)" strokeWidth="12" />
           <path
             d="M75 15A60 60 0 1 1 69.8 15.2"
             stroke={accent}
@@ -196,7 +196,7 @@ function Visual4() {
           {["Back-up gelukt", "Updates getest", "SSL geldig"].map((t) => (
             <li
               key={t}
-              className="flex items-center gap-[8px] font-inter text-[14px] font-medium leading-[normal] text-[rgba(17,17,17,0.75)]"
+              className="flex items-center gap-[8px] font-inter text-[14px] font-medium leading-[normal] text-[rgba(26,20,22,0.75)]"
             >
               <Dot />
               {t}

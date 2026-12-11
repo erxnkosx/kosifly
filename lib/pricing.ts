@@ -41,7 +41,7 @@ export const SERVICES = [
 ] as const;
 
 export const WEBSHOP_PRICE = 1900;
-/** Lokale SEO-opstart; gratis als de website ook door Kosifly gebouwd wordt. */
+/** Lokale SEO-opstart; gratis als de website ook door W3BVISION gebouwd wordt. */
 const SEO_SETUP_PRICE = 250;
 /** Vanaf-prijzen van maatwerk; een exact bedrag volgt pas na analyse. */
 export const MAATWERK_FROM = { "Web app": 2500, Automatisatie: 1200 } as const;
@@ -94,7 +94,7 @@ export type QuoteLine = {
   kind: "pakket" | "extra" | "maatwerk" | "opstart" | "maandelijks";
   label: string;
   price: number;
-  /** Prijs is € 0 omdat de website door Kosifly gebouwd wordt. */
+  /** Prijs is € 0 omdat de website door W3BVISION gebouwd wordt. */
   bundled?: boolean;
 };
 

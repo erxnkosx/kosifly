@@ -55,7 +55,7 @@ export function Slide1() {
               Zo ziet een site eruit die <span className="etalage-accent">verkoopt</span>.
             </>
           }
-          intro="Taxi Bornem, gebouwd door Kosifly. Dit zit erin."
+          intro="Taxi Bornem, gebouwd door W3BVISION. Dit zit erin."
           visual={<CaseArtwork visual={websiteVisual} label="Taxi Bornem op laptop en gsm" />}
           points={callouts.map((c) => ({ title: c.t, text: c.d }))}
           primary={{ label: "Bekijk de case", href: "/projecten/taxi-bornem" }}
@@ -70,7 +70,7 @@ export function Slide1() {
         </h2>
       </TitleRow>
       <p className="absolute left-[747.5px] top-[210px] whitespace-nowrap font-manrope text-[20px] font-normal leading-[30px] text-white/70">
-        Taxi Bornem, gebouwd door Kosifly. Dit zit erin.
+        Taxi Bornem, gebouwd door W3BVISION. Dit zit erin.
       </p>
 
       <div

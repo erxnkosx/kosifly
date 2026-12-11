@@ -122,10 +122,10 @@ export default function AiFeatures() {
             data-name="Top"
           >
             <div
-              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[14px] shadow-[0px_0px_22px_0px_rgba(232,51,79,0.45)] shrink-0 size-[56px]"
+              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[14px] shadow-[0px_0px_22px_0px_rgba(123,18,48,0.45)] shrink-0 size-[56px]"
               style={{
                 backgroundImage:
-                  "linear-gradient(135deg, rgb(232, 51, 79) 14.286%, rgb(126, 12, 30) 85.714%)",
+                  "linear-gradient(135deg, rgb(123, 18, 48) 14.286%, rgb(106, 5, 35) 85.714%)",
               }}
               data-name="Icoon-tegel"
             >
@@ -139,10 +139,10 @@ export default function AiFeatures() {
             className="[word-break:break-word] content-stretch flex flex-col gap-[10px] items-start overflow-clip relative shrink-0 w-full"
             data-name="Inhoud"
           >
-            <h3 className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[#111] text-[26px] tracking-[-0.2262px] w-full">
+            <h3 className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[#1a1416] text-[26px] tracking-[-0.2262px] w-full">
               Leadopvolging
             </h3>
-            <p className="font-manrope font-normal leading-[28px] relative shrink-0 text-[#6b6b6b] text-[19px] w-full">
+            <p className="font-manrope font-normal leading-[28px] relative shrink-0 text-[#5e6166] text-[19px] w-full">
               Elke aanvraag komt meteen in je CRM, krijgt een persoonlijke bevestiging en een
               herinnering als niemand reageert.
             </p>
@@ -156,10 +156,10 @@ export default function AiFeatures() {
             data-name="Top"
           >
             <div
-              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[14px] shadow-[0px_0px_22px_0px_rgba(232,51,79,0.45)] shrink-0 size-[56px]"
+              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[14px] shadow-[0px_0px_22px_0px_rgba(123,18,48,0.45)] shrink-0 size-[56px]"
               style={{
                 backgroundImage:
-                  "linear-gradient(135deg, rgb(232, 51, 79) 14.286%, rgb(126, 12, 30) 85.714%)",
+                  "linear-gradient(135deg, rgb(123, 18, 48) 14.286%, rgb(106, 5, 35) 85.714%)",
               }}
               data-name="Icoon-tegel"
             >
@@ -173,8 +173,8 @@ export default function AiFeatures() {
             className="[word-break:break-word] content-stretch flex flex-col gap-[10px] items-start overflow-clip relative shrink-0 w-full"
             data-name="Inhoud"
           >
-            <h3 className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[#111] text-[26px] tracking-[-0.2262px] w-full">{`Offertes & facturen`}</h3>
-            <p className="font-manrope font-normal leading-[28px] relative shrink-0 text-[#6b6b6b] text-[19px] w-full">
+            <h3 className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[#1a1416] text-[26px] tracking-[-0.2262px] w-full">{`Offertes & facturen`}</h3>
+            <p className="font-manrope font-normal leading-[28px] relative shrink-0 text-[#5e6166] text-[19px] w-full">
               Offertes en facturen die zichzelf opmaken op basis van een formulier of je planning.
               Jij keurt enkel nog goed.
             </p>
@@ -188,10 +188,10 @@ export default function AiFeatures() {
             data-name="Top"
           >
             <div
-              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[14px] shadow-[0px_0px_22px_0px_rgba(232,51,79,0.45)] shrink-0 size-[56px]"
+              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[14px] shadow-[0px_0px_22px_0px_rgba(123,18,48,0.45)] shrink-0 size-[56px]"
               style={{
                 backgroundImage:
-                  "linear-gradient(135deg, rgb(232, 51, 79) 14.286%, rgb(126, 12, 30) 85.714%)",
+                  "linear-gradient(135deg, rgb(123, 18, 48) 14.286%, rgb(106, 5, 35) 85.714%)",
               }}
               data-name="Icoon-tegel"
             >
@@ -205,10 +205,10 @@ export default function AiFeatures() {
             className="[word-break:break-word] content-stretch flex flex-col gap-[10px] items-start overflow-clip relative shrink-0 w-full"
             data-name="Inhoud"
           >
-            <h3 className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[#111] text-[26px] tracking-[-0.2262px] w-full">
+            <h3 className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[#1a1416] text-[26px] tracking-[-0.2262px] w-full">
               AI-assistent
             </h3>
-            <p className="font-manrope font-normal leading-[28px] relative shrink-0 text-[#6b6b6b] text-[19px] w-full">
+            <p className="font-manrope font-normal leading-[28px] relative shrink-0 text-[#5e6166] text-[19px] w-full">
               Een chatbot die je diensten en prijzen kent, vragen beantwoordt en afspraken inplant.
               Ook om middernacht.
             </p>
@@ -222,10 +222,10 @@ export default function AiFeatures() {
             data-name="Top"
           >
             <div
-              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[14px] shadow-[0px_0px_22px_0px_rgba(232,51,79,0.45)] shrink-0 size-[56px]"
+              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[14px] shadow-[0px_0px_22px_0px_rgba(123,18,48,0.45)] shrink-0 size-[56px]"
               style={{
                 backgroundImage:
-                  "linear-gradient(135deg, rgb(232, 51, 79) 14.286%, rgb(126, 12, 30) 85.714%)",
+                  "linear-gradient(135deg, rgb(123, 18, 48) 14.286%, rgb(106, 5, 35) 85.714%)",
               }}
               data-name="Icoon-tegel"
             >
@@ -239,10 +239,10 @@ export default function AiFeatures() {
             className="[word-break:break-word] content-stretch flex flex-col gap-[10px] items-start overflow-clip relative shrink-0 w-full"
             data-name="Inhoud"
           >
-            <h3 className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[#111] text-[26px] tracking-[-0.2262px] w-full">
+            <h3 className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[#1a1416] text-[26px] tracking-[-0.2262px] w-full">
               E-mailflows
             </h3>
-            <p className="font-manrope font-normal leading-[28px] relative shrink-0 text-[#6b6b6b] text-[19px] w-full">
+            <p className="font-manrope font-normal leading-[28px] relative shrink-0 text-[#5e6166] text-[19px] w-full">
               Automatische mails na een aanvraag, een offerte of een afgeronde klus. Persoonlijk en
               op het juiste moment.
             </p>
@@ -256,10 +256,10 @@ export default function AiFeatures() {
             data-name="Top"
           >
             <div
-              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[14px] shadow-[0px_0px_22px_0px_rgba(232,51,79,0.45)] shrink-0 size-[56px]"
+              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[14px] shadow-[0px_0px_22px_0px_rgba(123,18,48,0.45)] shrink-0 size-[56px]"
               style={{
                 backgroundImage:
-                  "linear-gradient(135deg, rgb(232, 51, 79) 14.286%, rgb(126, 12, 30) 85.714%)",
+                  "linear-gradient(135deg, rgb(123, 18, 48) 14.286%, rgb(106, 5, 35) 85.714%)",
               }}
               data-name="Icoon-tegel"
             >
@@ -273,10 +273,10 @@ export default function AiFeatures() {
             className="[word-break:break-word] content-stretch flex flex-col gap-[10px] items-start overflow-clip relative shrink-0 w-full"
             data-name="Inhoud"
           >
-            <h3 className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[#111] text-[26px] tracking-[-0.2262px] w-full">
+            <h3 className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[#1a1416] text-[26px] tracking-[-0.2262px] w-full">
               Tools die samenwerken
             </h3>
-            <p className="font-manrope font-normal leading-[28px] relative shrink-0 text-[#6b6b6b] text-[19px] w-full">
+            <p className="font-manrope font-normal leading-[28px] relative shrink-0 text-[#5e6166] text-[19px] w-full">
               Je formulieren, agenda, boekhouding en CRM wisselen zelf gegevens uit. Overtypen hoort
               bij het verleden.
             </p>
@@ -290,10 +290,10 @@ export default function AiFeatures() {
             data-name="Top"
           >
             <div
-              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[14px] shadow-[0px_0px_22px_0px_rgba(232,51,79,0.45)] shrink-0 size-[56px]"
+              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[14px] shadow-[0px_0px_22px_0px_rgba(123,18,48,0.45)] shrink-0 size-[56px]"
               style={{
                 backgroundImage:
-                  "linear-gradient(135deg, rgb(232, 51, 79) 14.286%, rgb(126, 12, 30) 85.714%)",
+                  "linear-gradient(135deg, rgb(123, 18, 48) 14.286%, rgb(106, 5, 35) 85.714%)",
               }}
               data-name="Icoon-tegel"
             >
@@ -307,10 +307,10 @@ export default function AiFeatures() {
             className="[word-break:break-word] content-stretch flex flex-col gap-[10px] items-start overflow-clip relative shrink-0 w-full"
             data-name="Inhoud"
           >
-            <h3 className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[#111] text-[26px] tracking-[-0.2262px] w-full">
+            <h3 className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[#1a1416] text-[26px] tracking-[-0.2262px] w-full">
               Live rapportage
             </h3>
-            <p className="font-manrope font-normal leading-[28px] relative shrink-0 text-[#6b6b6b] text-[19px] w-full">
+            <p className="font-manrope font-normal leading-[28px] relative shrink-0 text-[#5e6166] text-[19px] w-full">
               Een overzicht dat zichzelf bijwerkt: aanvragen, opvolging en omzet, zonder dat iemand
               een lijst bijhoudt.
             </p>

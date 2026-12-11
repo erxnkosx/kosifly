@@ -38,7 +38,7 @@ import { OFFERS } from "../custom/CustomWork.data";
  * - software op maat en AI & automatisatie: vragen die de offerte voorbereiden, met de vanaf-prijs.
  *   De antwoorden gaan als bericht mee naar het contactformulier; prijsopslagen per antwoord bestaan niet.
  */
-export const OPEN_PRICE_WIZARD = "kosifly:prijsberekenaar";
+export const OPEN_PRICE_WIZARD = "w3bvision:prijsberekenaar";
 
 export type Track = "website" | "software" | "ai";
 

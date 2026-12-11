@@ -86,7 +86,7 @@ export function ContactDetails() {
           width={700}
           height={595}
           outsets={{ top: 40, right: 40, bottom: 40, left: 40 }}
-          label="Kosifly in Puurs-Sint-Amands, tussen Sint-Niklaas, Dendermonde en Mechelen"
+          label="W3BVISION in Puurs-Sint-Amands, tussen Sint-Niklaas, Dendermonde en Mechelen"
         >
           <RegionMap />
         </Artwork>

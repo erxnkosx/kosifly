@@ -77,7 +77,7 @@ function homePaint(value: string): string {
       /rgba?\(\s*(\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\s*\)/g,
       (original, r, g, b, alpha) => {
         const rgb = `${r},${g},${b}`;
-        if (ACCENT_RGB.has(rgb)) return alpha ? `rgba(129,0,18,${alpha})` : "var(--home-accent)";
+        if (ACCENT_RGB.has(rgb)) return alpha ? `rgba(106,5,35,${alpha})` : "var(--home-accent)";
         return NEUTRAL_RGB.get(rgb) ?? original;
       },
     );

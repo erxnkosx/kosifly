@@ -15,7 +15,7 @@ import { WEBSITE_PACKAGES, type WebsitePackage } from "./Websites.data";
 
 const TONES = {
   light: {
-    card: "h-[781px] border border-brand/18 bg-white drop-shadow-[0_0_20px_rgba(130,0,18,0.22)]",
+    card: "h-[781px] border border-brand/18 bg-white drop-shadow-[0_0_20px_rgba(106,5,35,0.22)]",
     title: "text-ink",
     description: "text-grey",
     label: "text-grey",
@@ -30,7 +30,7 @@ const TONES = {
     check: "brand",
   },
   featured: {
-    card: "h-[780px] bg-[linear-gradient(130.521deg,var(--dark-card-gradient-stops))] drop-shadow-[0_0_30px_rgba(130,0,18,0.5)]",
+    card: "h-[780px] bg-[linear-gradient(130.521deg,var(--dark-card-gradient-stops))] drop-shadow-[0_0_30px_rgba(106,5,35,0.5)]",
     title: "text-white",
     description: "text-white/75",
     label: "text-white/70",

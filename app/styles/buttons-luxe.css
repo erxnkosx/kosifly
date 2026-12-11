@@ -1,33 +1,28 @@
 /*
- * Knoppen "minimal luxe" voor de hele site (laadt als allerlaatste stylesheet).
- * Eén vorm voor elke knop: ronde hoeken (28px, kleine knoppen 24px), een dunne pijl direct na het label
- * en een subtiele schaduw. Vier kleuren:
- *   rood  (hoofdactie)                 bordeaux verloop (--brand-fill) met een lichtrand (--brand-rim)
- *   wit   (hoofdactie op donker)       wit vlak, donkere tekst
- *   glas  (tweede actie op donker)     doorschijnend vlak met een dunne lichtrand
- *   lijn  (tweede actie op licht)      wit vlak met een dunne grijze rand
+ * Knoppen volgens het W3BVISION brandbook, voor de hele site (laadt als allerlaatste stylesheet).
+ * Eén vorm voor elke knop: radius 6px, Montserrat Bold 15px, effen vlak, geen schaduw. Vier kleuren:
+ *   bordeaux (hoofdactie)              effen bordeaux, witte tekst; hover diep bordeaux
+ *   wit      (hoofdactie op donker)    wit vlak, bordeaux tekst
+ *   lijn wit (tweede actie op donker)  transparant met een witte rand
+ *   lijn     (tweede actie op licht)   wit vlak met een bordeaux rand
  * Overschrijft de vorm uit mobile-system.css, buttons.css en bordeaux.css; maten (hoogtes) blijven.
  */
 
 :root {
-  --btn-r: 28px;
-  --btn-r-sm: 24px;
-  --btn-ink: #0b0b0d;
-  --btn-shadow-red:
-    inset 0 1px 0 rgb(255 255 255 / 0.12), 0 1px 1px rgb(0 0 0 / 0.4),
-    0 10px 28px -14px rgb(200 30 60 / 0.95);
-  --btn-shadow-red-hover:
-    inset 0 1px 0 rgb(255 255 255 / 0.16), 0 1px 1px rgb(0 0 0 / 0.4),
-    0 16px 34px -14px rgb(220 40 70 / 1);
+  --btn-r: 6px;
+  --btn-r-sm: 6px;
+  --btn-ink: #1a1416;
+  --btn-shadow-red: none;
+  --btn-shadow-red-hover: none;
   --btn-arrow-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");
   --btn-arrow-up-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7M9 7h8v8'/%3E%3C/svg%3E");
   --btn-arrow-left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 12H5M11 6l-6 6 6 6'/%3E%3C/svg%3E");
   --btn-arrow-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M6 13l6 6 6-6'/%3E%3C/svg%3E");
 }
 
-/* Alle regels hieronder staan binnen html:not(#kosifly-btn): die selector telt als een id en wint zo
+/* Alle regels hieronder staan binnen html:not(#w3bvision-btn): die selector telt als een id en wint zo
  * van de oudere, sterk gespecificeerde homepage-regels (html:has(main.home-page) …) in buttons.css en home-accent.css. */
-html:not(#kosifly-btn) {
+html:not(#w3bvision-btn) {
   /* ───────────── Vorm: elke knop ───────────── */
   :is(
     .button,
@@ -46,11 +41,12 @@ html:not(#kosifly-btn) {
     .btn-outline
   ) {
     border-radius: var(--btn-r) !important;
-    font-weight: 600 !important;
-    letter-spacing: -0.01em !important;
+    font-family: var(--font-kop) !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.02em !important;
     transition:
       transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 0.25s,
       background-color 0.25s,
       color 0.2s !important;
   }
@@ -148,28 +144,21 @@ html:not(#kosifly-btn) {
     .project-card-bottom > a,
     .pill-brand
   ) {
-    /* De lichtrand (tweede laag) is alleen in de transparante rand van 1px zichtbaar; de onderste laag
-     * vult die rand met bordeaux, zodat een lichte achtergrond er niet door schijnt. */
-    border: 1px solid transparent !important;
-    background:
-      var(--brand-fill) padding-box,
-      var(--brand-rim) border-box,
-      var(--brand-fill) border-box !important;
+    border: 0 !important;
+    background: var(--bordeaux) !important;
     color: #fff !important;
-    box-shadow: var(--btn-shadow-red) !important;
+    box-shadow: none !important;
   }
 
   /* ───────────── Wit: hoofdactie op een donkere achtergrond ───────────── */
   :is(.button.white, .sbtn-light, .etalage-action-primary, .pill-white) {
     border: 0 !important;
     background: #fff !important;
-    color: var(--btn-ink) !important;
-    box-shadow:
-      0 1px 1px rgb(0 0 0 / 0.2),
-      0 10px 28px -14px rgb(0 0 0 / 0.6) !important;
+    color: var(--bordeaux) !important;
+    box-shadow: none !important;
   }
 
-  /* ───────────── Glas: tweede actie op een donkere achtergrond ───────────── */
+  /* ───────────── Lijn wit: tweede actie op een donkere achtergrond ───────────── */
   :is(
     .projects-link,
     .portfolio-text-link,
@@ -179,21 +168,19 @@ html:not(#kosifly-btn) {
     .site-header .mobile-toggle
   ) {
     border: 0 !important;
-    background: rgb(255 255 255 / 0.05) !important;
+    background: transparent !important;
     color: #fff !important;
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.15) !important;
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
+    box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.7) !important;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 
   /* ───────────── Lijn: tweede actie op een lichte achtergrond ───────────── */
   :is(.pill-outline, .btn-outline, .sbtn-outline) {
     border: 0 !important;
     background: #fff !important;
-    color: var(--btn-ink) !important;
-    box-shadow:
-      inset 0 0 0 1px #e4e4e7,
-      0 1px 2px rgb(0 0 0 / 0.05) !important;
+    color: var(--bordeaux) !important;
+    box-shadow: inset 0 0 0 2px var(--bordeaux) !important;
   }
 
   /* ───────────── Interactie ───────────── */
@@ -212,7 +199,6 @@ html:not(#kosifly-btn) {
       .pill-button,
       .btn-outline
     ):hover {
-      transform: translateY(-1px) !important;
       filter: none !important;
     }
     :is(
@@ -226,12 +212,11 @@ html:not(#kosifly-btn) {
       .project-card-bottom > a,
       .pill-brand
     ):hover {
-      box-shadow: var(--btn-shadow-red-hover) !important;
+      background: var(--bordeaux-diep) !important;
     }
     :is(.button.white, .sbtn-light, .etalage-action-primary, .pill-white):hover {
-      box-shadow:
-        0 1px 1px rgb(0 0 0 / 0.2),
-        0 16px 32px -14px rgb(0 0 0 / 0.7) !important;
+      background: var(--blush) !important;
+      color: var(--bordeaux-diep) !important;
     }
     :is(
       .projects-link,
@@ -240,13 +225,13 @@ html:not(#kosifly-btn) {
       .sbtn-outline-dark,
       .site-footer .button.outline
     ):hover {
-      background: rgb(255 255 255 / 0.09) !important;
-      box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.24) !important;
+      background: rgb(255 255 255 / 0.1) !important;
+      box-shadow: inset 0 0 0 2px #fff !important;
     }
     :is(.pill-outline, .btn-outline, .sbtn-outline):hover {
-      box-shadow:
-        inset 0 0 0 1px #d4d4d8,
-        0 6px 16px -10px rgb(0 0 0 / 0.25) !important;
+      background: var(--blush) !important;
+      color: var(--bordeaux-diep) !important;
+      box-shadow: inset 0 0 0 2px var(--bordeaux-diep) !important;
     }
     :hover > :is(.btn-arrow, .projects-link-arrow) {
       translate: 3px 0 !important;
@@ -276,7 +261,7 @@ html:not(#kosifly-btn) {
     .pill-button,
     .btn-outline
   ):active {
-    transform: translateY(0) scale(0.98) !important;
+    transform: scale(0.98) !important;
   }
   @media (prefers-reduced-motion: reduce) {
     :is(

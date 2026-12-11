@@ -19,7 +19,7 @@ function OfferCard({ offer }: { offer: Offer }) {
   const { title, description, glyph, priceLabel, price, priceNote, entry, included, cta } = offer;
 
   return (
-    <article className="pricing-offer flex h-[689px] w-[764px] shrink-0 flex-col items-start gap-[18px] overflow-clip rounded-[24px] bg-[linear-gradient(145.927deg,var(--dark-card-gradient-stops))] p-[44px] shadow-[0_0_60px_rgba(130,0,18,0.45)]">
+    <article className="pricing-offer flex h-[689px] w-[764px] shrink-0 flex-col items-start gap-[18px] overflow-clip rounded-[24px] bg-[linear-gradient(145.927deg,var(--dark-card-gradient-stops))] p-[44px] shadow-[0_0_60px_rgba(106,5,35,0.45)]">
       <GradientIconTile glyph={glyph} glyphBox={24} className="size-[52px] rounded-[14px]" />
       <h3 className="whitespace-nowrap font-manrope text-[30px] font-extrabold leading-[normal] tracking-[-0.261px] text-white">
         {title}
@@ -34,7 +34,7 @@ function OfferCard({ offer }: { offer: Offer }) {
       </p>
 
       <div className="flex w-full flex-col gap-[6px] rounded-[16px] border border-white/14 bg-white/8 px-[24px] py-[22px]">
-        <p className={`${ORBITRON_LABEL.small} text-[#ff8c9e]`}>{entry.label}</p>
+        <p className={`${ORBITRON_LABEL.small} text-[#c5c8cc]`}>{entry.label}</p>
         <div className="flex w-full items-center justify-between whitespace-nowrap text-white">
           <p className="font-inter text-[18px] font-semibold leading-[22px]">{entry.title}</p>
           <p className="font-manrope text-[22px] font-extrabold leading-[normal]">{entry.price}</p>

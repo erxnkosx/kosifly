@@ -2,7 +2,7 @@ export default function BentoArt0() {
   return (
     <div className="relative h-[220px]   w-[440px]" data-name="Illustratie – Sitemap">
       <div
-        className="absolute bg-[#e8334f] h-[25px] left-[219.25px] top-[38px] w-[1.5px]"
+        className="absolute bg-[#7b1230] h-[25px] left-[219.25px] top-[38px] w-[1.5px]"
         data-name="Pad naar actie"
       />
       <div
@@ -10,7 +10,7 @@ export default function BentoArt0() {
         data-name="Lijn"
       />
       <div
-        className="absolute bg-[#e8334f] h-[1.5px] left-[220px] top-[62.25px] w-[160.75px]"
+        className="absolute bg-[#7b1230] h-[1.5px] left-[220px] top-[62.25px] w-[160.75px]"
         data-name="Pad naar actie"
       />
       <div
@@ -22,7 +22,7 @@ export default function BentoArt0() {
         data-name="Lijn"
       />
       <div
-        className="absolute bg-[#e8334f] h-[25px] left-[379.25px] top-[63px] w-[1.5px]"
+        className="absolute bg-[#7b1230] h-[25px] left-[379.25px] top-[63px] w-[1.5px]"
         data-name="Pad naar actie"
       />
       <div
@@ -42,7 +42,7 @@ export default function BentoArt0() {
         data-name="Lijn"
       />
       <div
-        className="absolute bg-[#e8334f] h-[50px] left-[379.25px] top-[126px] w-[1.5px]"
+        className="absolute bg-[#7b1230] h-[50px] left-[379.25px] top-[126px] w-[1.5px]"
         data-name="Pad naar actie"
       />
       <div
@@ -94,10 +94,10 @@ export default function BentoArt0() {
         </p>
       </div>
       <div
-        className="absolute content-stretch flex items-start left-[341px] overflow-clip px-[16px] py-[9px] rounded-[10px] shadow-[0px_0px_16px_0px_rgba(232,51,79,0.5)] top-[176px]"
+        className="absolute content-stretch flex items-start left-[341px] overflow-clip px-[16px] py-[9px] rounded-[10px] shadow-[0px_0px_16px_0px_rgba(123,18,48,0.5)] top-[176px]"
         style={{
           backgroundImage:
-            "linear-gradient(156.44773632710536deg, rgb(232, 51, 79) 14.286%, rgb(126, 12, 30) 85.714%)",
+            "linear-gradient(156.44773632710536deg, rgb(123, 18, 48) 14.286%, rgb(106, 5, 35) 85.714%)",
         }}
         data-name="Pagina – Offerte"
       >

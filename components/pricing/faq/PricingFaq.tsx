@@ -54,7 +54,7 @@ export function PricingFaq() {
         <div className="relative mt-[145px] h-[278px] w-[592px] rounded-[15px] border border-brand px-[33px] pt-[27px]">
           <span
             aria-hidden
-            className="pointer-events-none absolute left-1/2 top-1/2 grid h-[1078px] w-[1392px] -translate-x-1/2 -translate-y-1/2 place-items-center [mask-composite:exclude] [mask-image:linear-gradient(#000,#000),linear-gradient(#000,#000)] [mask-position:0_0,center] [mask-repeat:no-repeat] [mask-size:100%_100%,592px_278px]"
+            className="pointer-events-none absolute left-1/2 top-1/2 grid h-[1078px] w-[1392px] -translate-x-1/2 -translate-y-1/2 place-items-center [mask-composite:exclude] [mask-image:linear-gradient(#1a1416,#1a1416),linear-gradient(#1a1416,#1a1416)] [mask-position:0_0,center] [mask-repeat:no-repeat] [mask-size:100%_100%,592px_278px]"
           >
             <span className="h-[298px] w-[612px] rounded-[25px] border-[21px] border-brand blur-[125px]" />
           </span>

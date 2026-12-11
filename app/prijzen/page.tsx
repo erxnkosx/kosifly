@@ -16,7 +16,7 @@ import { PriceWizard } from "@/components/pricing/wizard/PriceWizard";
 import { PriceWizardTeaser } from "@/components/pricing/wizard/PriceWizardTeaser";
 
 export const metadata: Metadata = {
-  title: "Prijzen | Websites, SEO, onderhoud en maatwerk | Kosifly",
+  title: "Prijzen | Websites, SEO, onderhoud en maatwerk | W3BVISION",
   description:
     "Vaste prijzen voor websites, lokale SEO, onderhoud en maatwerk voor KMO's. Bereken in één minuut je eigen prijsindicatie.",
   alternates: { canonical: "/prijzen" },

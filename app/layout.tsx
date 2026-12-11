@@ -1,20 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { GeistSans } from "geist/font/sans";
+// Zelf gehost, enkel de gewichten uit het brandbook.
 import "@fontsource/inter/400.css";
 import "@fontsource/inter/500.css";
 import "@fontsource/inter/600.css";
-import "@fontsource/inter/700.css";
-import "@fontsource/inter/800.css";
-import "@fontsource/inter/800-italic.css";
-import "@fontsource/inter/900.css";
-import "@fontsource/manrope/200.css";
-import "@fontsource/manrope/400.css";
-import "@fontsource/manrope/500.css";
-import "@fontsource/manrope/600.css";
-import "@fontsource/manrope/700.css";
-import "@fontsource/manrope/800.css";
-import "@fontsource/orbitron/500.css";
-import "@fontsource/michroma/400.css";
+import "@fontsource/montserrat/500.css";
+import "@fontsource/montserrat/600.css";
+import "@fontsource/montserrat/700.css";
+import "@fontsource/montserrat/800.css";
 import "./globals.css";
 import "./styles/services.css";
 import "./styles/refinements.css";
@@ -50,12 +42,12 @@ import { AccentReveal } from "@/components/motion/AccentReveal";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { ORGANIZATION_ID, SITE } from "@/lib/site";
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#0b0b0d" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#6a0523" };
 
 // Pagina's zetten hun eigen title, description en canonical; Open Graph-afbeelding en iconen komen uit app/.
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: "Kosifly · Websites, software en AI voor KMO's",
+  title: "Webdesign, SEO en AI | W3BVISION",
   description: SITE.description,
   applicationName: SITE.name,
   openGraph: { siteName: SITE.name, locale: "nl_BE", type: "website" },
@@ -69,7 +61,7 @@ const organization = {
   "@id": ORGANIZATION_ID,
   name: SITE.name,
   url: SITE.url,
-  logo: `${SITE.url}/icon.png`,
+  logo: `${SITE.url}/brand/w3bvision-logo-primair.svg`,
   image: `${SITE.url}/opengraph-image.png`,
   description: SITE.description,
   email: SITE.email,
@@ -86,7 +78,7 @@ const organization = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="nl-BE" className={GeistSans.variable} data-scroll-behavior="smooth">
+    <html lang="nl-BE" data-scroll-behavior="smooth">
       <body>
         <script
           type="application/ld+json"

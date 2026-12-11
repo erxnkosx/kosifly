@@ -8,7 +8,7 @@ import { BtnArrow } from "@/components/ui/BtnArrow";
 import { HeroBackdrop } from "@/components/ui/HeroBackdrop";
 
 export const metadata: Metadata = {
-  title: "Gratis website-audit | Kosifly",
+  title: "Gratis website-audit | W3BVISION",
   description:
     "Laat je website gratis nakijken: snelheid, gebruik op de gsm, vindbaarheid in Google en hoe makkelijk bezoekers contact opnemen. Antwoord binnen 24 uur, zonder verplichtingen.",
   alternates: { canonical: "/website-audit" },
@@ -68,7 +68,7 @@ const faq = [
     a: "Alleen het adres van je website en hoe we je kunnen bereiken. Inloggegevens of toegang tot je site zijn niet nodig.",
   },
   {
-    q: "Mijn website is niet door Kosifly gemaakt. Kan dat?",
+    q: "Mijn website is niet door W3BVISION gemaakt. Kan dat?",
     a: "Natuurlijk. We bekijken elke website, ongeacht wie ze gebouwd heeft of met welk platform.",
   },
   {

@@ -30,7 +30,7 @@ const outputs = [
 ];
 
 /**
- * Mobiele hero-visual: in één lus zie je wat Kosifly doet.
+ * Mobiele hero-visual: in één lus zie je wat W3BVISION doet.
  * Een aanvraag komt binnen via de website, AI verwerkt ze en levert meteen resultaat op.
  */
 export function HeroFlow() {

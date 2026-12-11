@@ -24,7 +24,7 @@ export function Hero() {
             </span>
           </RevealItem>
           <RevealItem as="p">
-            Kosifly bouwt websites die gevonden worden en automatisaties die je offertes en
+            W3BVISION bouwt websites die gevonden worden en automatisaties die je offertes en
             opvolging regelen. Met een vaste prijs en één aanspreekpunt.
           </RevealItem>
           <RevealItem className="sbtn-row hero-actions">
