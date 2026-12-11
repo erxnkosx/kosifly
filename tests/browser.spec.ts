@@ -147,7 +147,9 @@ for (const width of [390, 1440]) {
     for (const route of ["/", "/prijzen", "/diensten/webdesign"]) {
       await page.goto(route);
       await expect(page.locator("h1")).toBeVisible();
-      const sections = page.locator(".home-service-card, .feature-card, .faq-item, [data-reveal]");
+      const sections = page.locator(
+        ".home-service-card, .feature-card, .faq-item, .prijs-card, [data-reveal]",
+      );
       expect(await sections.count()).toBeGreaterThan(0);
       for (const element of await sections.all()) {
         await expect(element).toHaveCSS("opacity", "1");
@@ -176,10 +178,11 @@ for (const width of [320, 360, 430, 768]) {
       );
     }
     await page.goto("/prijzen");
-    await expect(page.locator(".pricing-canvas")).toHaveCSS("zoom", "1");
-    // De sectie "Bereken je prijs" opent de prijsberekenaar meteen bij de gekozen dienst.
-    await page.locator("#bereken-je-prijs .pwt-banner-list button", { hasText: "Website" }).click();
+    // "Bereken je prijs" in de hero opent de prijsberekenaar; kies eerst de dienst Website.
+    await page.locator(".prijs-hero-actions a", { hasText: "Bereken je prijs" }).click();
     const wizard = page.locator("dialog.price-wizard");
+    await wizard.locator('input[name="dienst"][value="website"]').locator("..").click();
+    await wizard.locator(".pw-foot .sbtn-primary").click();
     const packages = wizard.locator('input[name="pakket"]');
     await packages.last().locator("..").click();
     await expect(packages.last()).toBeChecked();

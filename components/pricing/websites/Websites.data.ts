@@ -1,14 +1,12 @@
 import { deliveryLabel, PACKAGES, type PackageId } from "@/lib/pricing";
 
 /**
- * Inhoud van de statische websitekaarten (ook gebruikt door de vergelijkingstabel).
- * De calculator in `lib/pricing.ts` rekent met dezelfde bedragen; pas ze dus op beide plaatsen aan.
+ * Inhoud van de websitekaarten (prijzenpagina, homepage en dienstpagina webdesign). Prijs, pagina's en levertijd
+ * komen uit `lib/pricing.ts`, dezelfde bron als de calculator.
  */
 
 type PackageContent = {
   title: string;
-  /** Richtprijs in euro excl. btw, zoals getoond in het ontwerp. */
-  price: number;
   description: string;
   /** Uitgelicht pakket: donkere kaart met het label "Meest gekozen". */
   featured?: boolean;
@@ -17,45 +15,40 @@ type PackageContent = {
 
 const CONTENT: Record<PackageId, PackageContent> = {
   starter: {
-    price: 850,
     title: "Starter",
-    description: "Voor starters en kleine bedrijven die professioneel zichtbaar willen zijn.",
+    description: "Voor zelfstandigen en starters die er meteen professioneel willen staan.",
     features: [
-      "1-3 pagina’s",
+      "Tot 5 pagina's",
       "Design op maat, mobiel eerst",
-      "Professionele online aanwezigheid",
       "Contactformulier",
-      "SEO-basis",
-      "SSL certificaat",
+      "SEO-basis en snelle hosting klaar",
+      "1 feedbackronde",
       "30 dagen nazorg",
     ],
   },
   bedrijfssite: {
-    price: 1250,
     title: "Professioneel",
-    description: "Voor KMO's die een volwaardige site willen die aanvragen oplevert.",
+    description: "Voor KMO's die een site willen die elke week aanvragen oplevert.",
     featured: true,
     features: [
-      "Tot 8 pagina's",
+      "Tot 10 pagina's",
       "Strategie, structuur en design op maat",
+      "We schrijven mee aan je teksten",
       "Formulieren met automatische bevestiging",
-      "SEO-basis en Google Bedrijfsprofiel",
-      "Analytics en 2 feedbackrondes",
-      "Training en 30 dagen nazorg",
+      "Google Bedrijfsprofiel en analytics",
+      "2 feedbackrondes en een korte training",
     ],
   },
   groei: {
-    price: 2500,
     title: "Groei",
-    description:
-      "Voor bedrijven die actief groeien, meerdere diensten aanbieden of meerdere regio's bedienen.",
+    description: "Voor bedrijven met meerdere diensten, regio's of talen.",
     features: [
       "Tot 20 pagina's",
       "Alles van Professioneel",
-      "Meertalig (NL, FR, EN)",
+      "Alle teksten door ons geschreven",
+      "Drietalig: NL, FR en EN",
       "Boekings- of offertemodule",
-      "Koppeling met je CRM",
-      "Lokale landingspagina's",
+      "Lokale landingspagina's per regio",
     ],
   },
 };
@@ -65,6 +58,7 @@ const CONTENT: Record<PackageId, PackageContent> = {
 export const WEBSITE_PACKAGES = PACKAGES.map((pkg) => ({
   id: pkg.id,
   ...CONTENT[pkg.id],
+  price: pkg.price,
   delivery: deliveryLabel(pkg),
 }));
 

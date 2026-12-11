@@ -4,7 +4,7 @@ import { ServiceFaq } from "@/components/services/Interactions";
 import design from "@/data/services-design.json";
 import { ONDERHOUD } from "@/lib/pricing";
 
-/** Onderhoudspakketten met prijs, uit dezelfde bron als /prijzen ("Basis € 39, Plus € 79 of Partner € 149"). */
+/** Onderhoudspakketten met prijs, uit dezelfde bron als /prijzen ("Basis € 49, Plus € 99 of Partner € 199"). */
 const plans = ONDERHOUD.filter((p) => p.price > 0);
 const planList = plans
   .map((p, i) => `${i === plans.length - 1 ? "of " : ""}${p.name} (€ ${p.price})`)

@@ -1,4 +1,11 @@
+import { fmt, MAATWERK_FROM, MAATWERK_START, WEB_APP_RANGE } from "@/lib/pricing";
 import { calculatorHref } from "../wizard/calculatorHref";
+
+const euro = (n: number) => `€ ${fmt(n)}`;
+const range = (from: number, to: number) =>
+  from === to ? euro(from) : `${euro(from)} – ${euro(to)}`;
+const app = MAATWERK_START["Web app"];
+const ai = MAATWERK_START.Automatisatie;
 import type { Glyph } from "../shared";
 
 export type Offer = {
@@ -28,12 +35,12 @@ export const OFFERS: readonly Offer[] = [
     description: "Klantenportalen, dashboards en boekingssystemen op maat.",
     glyph: { src: `${ICON_DIR}/fe132.svg`, width: 20, height: 20, left: 2, top: 2 },
     priceLabel: "Typisch project",
-    price: "€ 2.500 – € 6.000",
+    price: range(WEB_APP_RANGE.from, WEB_APP_RANGE.to),
     priceNote: "excl. btw · afhankelijk van wat de software moet kunnen",
     entry: {
       label: "Instappen met een vaste prijs",
       title: "Analyse & klikbaar prototype",
-      price: "€ 750 – € 1.050 · 2 weken",
+      price: `${range(app.from, app.to)} · ${app.weeks} weken`,
       note: "Wordt volledig verrekend als je verder bouwt.",
     },
     included: [
@@ -48,12 +55,12 @@ export const OFFERS: readonly Offer[] = [
     description: "Leadopvolging, offertes, opvolgmails en AI-assistenten.",
     glyph: { src: `${ICON_DIR}/1fa32.svg`, width: 19, height: 18.5, left: 3, top: 2.5 },
     priceLabel: "Per automatisatie",
-    price: "vanaf € 1.200",
+    price: `vanaf ${euro(MAATWERK_FROM.Automatisatie)}`,
     priceNote: "excl. btw · afhankelijk van stappen en koppelingen",
     entry: {
       label: "Instappen met een vaste prijs",
       title: "Procesanalyse",
-      price: "€ 450 · 1 week",
+      price: `${range(ai.from, ai.to)} · ${ai.weeks} week`,
       note: "We tonen waar de meeste winst zit en wat het je oplevert.",
       points: [
         "We zoeken de taken die je het meeste tijd kosten",

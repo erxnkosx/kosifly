@@ -2,42 +2,39 @@ import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
 import {
-  Comparison,
-  CustomWork,
-  Extras,
-  HowItWorks,
-  MonthlyPlans,
-  PricingFaq,
-  PricingHero,
-  Websites,
-} from "@/components/pricing";
-import { DesignCanvas } from "@/components/ui/DesignCanvas";
+  CustomSection,
+  ExtrasSection,
+  MonthlySection,
+  PrijsFaq,
+  PrijsHero,
+  ProcessSection,
+  WebsitePlans,
+} from "@/components/pricing/page/PricingSections";
 import { PriceWizard } from "@/components/pricing/wizard/PriceWizard";
-import { PriceWizardTeaser } from "@/components/pricing/wizard/PriceWizardTeaser";
 
 export const metadata: Metadata = {
   title: "Prijzen | Websites, SEO, onderhoud en maatwerk | W3BVISION",
   description:
-    "Vaste prijzen voor websites, lokale SEO, onderhoud en maatwerk voor KMO's. Bereken in één minuut je eigen prijsindicatie.",
+    "Vaste prijzen voor websites, lokale SEO, onderhoud en software op maat voor KMO's. Bereken in één minuut je eigen prijsindicatie.",
   alternates: { canonical: "/prijzen" },
 };
 
+/**
+ * Prijzenpagina: gewone secties in de stijl van de homepage (geen geschaald canvas). Alle bedragen komen uit
+ * lib/pricing.ts, dezelfde bron als de prijsberekenaar, de homepage en de dienstpagina's.
+ */
 export default function PricingPage() {
   return (
     <>
       <Navbar active="Pricing" />
-      <main id="main-content" className="pricing-page">
-        <PricingHero />
-        <DesignCanvas>
-          <Websites />
-          <Comparison />
-          <MonthlyPlans />
-          <CustomWork />
-          <Extras />
-          <PriceWizardTeaser />
-          <HowItWorks />
-          <PricingFaq />
-        </DesignCanvas>
+      <main id="main-content" className="prijs-page">
+        <PrijsHero />
+        <WebsitePlans />
+        <MonthlySection />
+        <CustomSection />
+        <ExtrasSection />
+        <ProcessSection />
+        <PrijsFaq />
         <PriceWizard />
       </main>
       <Footer />
