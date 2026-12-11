@@ -1,7 +1,16 @@
 import { CaseArtwork, websiteVisual } from "@/components/cases/CaseVisuals";
-import { VISUAL_BOX } from "./DataSlide";
 import { MobileSlide } from "./MobileSlide";
-import { Anchor, Callout, Shell, Slot, TitleRow } from "./Shell";
+import {
+  Anchor,
+  anchorAt,
+  Callout,
+  etalageY,
+  lineStart,
+  Shell,
+  Slot,
+  TitleRow,
+  VisualBox,
+} from "./Shell";
 
 /** Etalage 1 (Taxi Bornem): de Canva-mockups van laptop en gsm, met de uitleg links en rechts. */
 const callouts = [
@@ -28,25 +37,32 @@ const callouts = [
   },
   { n: 4, x: 1490, y: 622, t: "WhatsApp met één tik", d: "Voor wie liever een berichtje stuurt." },
 ];
-/** Midden van het bolletje t.o.v. de ankercoördinaat (zie Anchor in Shell.tsx). */
-const ANCHOR_CENTER = 6;
-const anchors = websiteVisual.points.map(([x, y]) => [
-  VISUAL_BOX.x + x - ANCHOR_CENTER,
-  VISUAL_BOX.y + y - ANCHOR_CENTER,
-]);
-/** Lijn vanaf het uitlegkader (links eindigt het op x 430, rechts begint het op x 1490) naar het anker. */
+/**
+ * De bolletjes staan op wat het kader uitlegt (punten in het toestellenvak, 920 × 560): de kop en de knoppen in
+ * de hero van de laptop, "Boek uw rit" en de WhatsApp-knop op de gsm.
+ */
+const points = [
+  [100, 264],
+  [100, 372],
+  [822, 148],
+  [860, 476],
+] as const;
+const anchors = points.map(anchorAt);
+/** Midden van het kader in Figma-maten (zie Callout): boven op 400, onder op 660. */
+const centerY = (c: (typeof callouts)[number]) => (c.y < 500 ? 400 : 660);
+/** Lijn vanaf de rand van het uitlegkader naar het midden van het bolletje. */
 const lines = callouts.map((c, i) => {
-  const [ax, ay] = anchors[i].map((v) => v + ANCHOR_CENTER);
-  const left = c.x < 960;
-  const [sx, kx] = left ? [430, 464] : [1490, 1456];
-  const y = c.y < 500 ? 400 : 660;
-  return `M${sx} ${y}H${kx}L${ax.toFixed(1)} ${ay.toFixed(1)}`;
+  const [ax, ay] = anchors[i].map((v) => v + 6);
+  const [sx, kx] = lineStart(c.x < 960);
+  const y = etalageY(centerY(c));
+  return `M${sx} ${y.toFixed(1)}H${kx}L${ax.toFixed(1)} ${ay.toFixed(1)}`;
 });
 
 export function Slide1() {
   return (
     <Shell
       id="taxi-bornem"
+      kind="Klantcase"
       mobile={
         <MobileSlide
           kind="Klantcase"
@@ -62,7 +78,7 @@ export function Slide1() {
         />
       }
     >
-      <TitleRow kind="Klantcase">
+      <TitleRow>
         <h2 className="m-0 whitespace-nowrap font-manrope text-[64px] font-extrabold leading-[0] tracking-[-0.5568px] text-white">
           <span className="leading-[76px]">Zo ziet een site eruit die </span>
           <span className="etalage-accent leading-[76px]">verkoopt</span>
@@ -73,17 +89,13 @@ export function Slide1() {
         Taxi Bornem, gebouwd door W3BVISION. Dit zit erin.
       </p>
 
-      <div
-        className="absolute"
-        style={{ left: VISUAL_BOX.x, top: VISUAL_BOX.y, width: VISUAL_BOX.w, height: VISUAL_BOX.h }}
-        role="img"
-        aria-label="Taxi Bornem op laptop en gsm"
-      >
+      <VisualBox label="Taxi Bornem op laptop en gsm">
         <websiteVisual.Visual />
-      </div>
+      </VisualBox>
 
+      {/* Boven de toestellen: de lijnen lopen tot op het scherm. De donkere rand houdt ze zichtbaar op wit. */}
       <svg
-        className="absolute left-0 top-0"
+        className="absolute left-0 top-0 z-[1]"
         width="1920"
         height="1120"
         viewBox="0 0 1920 1120"
@@ -91,14 +103,10 @@ export function Slide1() {
         aria-hidden
       >
         {lines.map((d) => (
-          <path
-            key={d}
-            d={d}
-            stroke="white"
-            strokeOpacity="0.42"
-            strokeWidth="1.5"
-            strokeLinejoin="round"
-          />
+          <g key={d} strokeLinejoin="round">
+            <path d={d} stroke="#4a0318" strokeOpacity="0.9" strokeWidth="4.5" />
+            <path d={d} stroke="white" strokeOpacity="0.7" strokeWidth="1.5" />
+          </g>
         ))}
       </svg>
       {anchors.map(([x, y]) => (
@@ -113,7 +121,7 @@ export function Slide1() {
           text={c.d}
           x={c.x}
           // Midden van het kader = begin van de verbindingslijn (zie `lines`).
-          centerY={c.y < 500 ? 400 : 660}
+          centerY={centerY(c)}
         />
       ))}
 

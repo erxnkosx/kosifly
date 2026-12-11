@@ -66,6 +66,27 @@ export function EtalageCarousel({ slides, tabs }: { slides: ReactNode[]; tabs: s
     go(Math.round(el.scrollLeft / el.clientWidth));
   };
 
+  const arrow = (label: string, left: number, d: -1 | 1, path: string) => (
+    <button
+      type="button"
+      aria-label={label}
+      onClick={() => go(i + d)}
+      disabled={(d < 0 && i === 0) || (d > 0 && i === slides.length - 1)}
+      className={`etalage-arrow etalage-arrow-${d < 0 ? "prev" : "next"} absolute top-[532px] flex size-[56px] items-center justify-center rounded-full border border-white/16 bg-white/6 text-white backdrop-blur-[12px] transition-opacity disabled:opacity-25`}
+      style={{ left }}
+    >
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <path
+          d={path}
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </button>
+  );
+
   return (
     <div className="etalage-carousel relative mx-auto h-[1120px] w-[1920px]">
       <div
@@ -108,69 +129,50 @@ export function EtalageCarousel({ slides, tabs }: { slides: ReactNode[]; tabs: s
         ))}
       </div>
 
-      {(
-        [
-          ["Vorige", 40, -1, "M12 4 6 10l6 6"],
-          ["Volgende", 1824, 1, "M8 4l6 6-6 6"],
-        ] as const
-      ).map(([label, left, d, path]) => (
-        <button
-          key={label}
-          type="button"
-          aria-label={label}
-          onClick={() => go(i + d)}
-          disabled={(d < 0 && i === 0) || (d > 0 && i === slides.length - 1)}
-          className={`etalage-arrow etalage-arrow-${d < 0 ? "prev" : "next"} absolute top-[532px] flex size-[56px] items-center justify-center rounded-full border border-white/16 bg-white/6 text-white backdrop-blur-[12px] transition-opacity disabled:opacity-25`}
-          style={{ left }}
-        >
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-            <path
-              d={path}
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </button>
-      ))}
-
-      {/* Tabs met een naam in plaats van puntjes; pijltjestoetsen, Home en End wisselen van tab. */}
-      <div ref={tabList} className="etalage-tabs" role="tablist" aria-label="Kies een etalage">
-        {tabs.map((label, n) => (
-          <button
-            key={label}
-            ref={(el) => {
-              tabRefs.current[n] = el;
-            }}
-            type="button"
-            role="tab"
-            id={`etalage-tab-${n}`}
-            aria-selected={n === i}
-            aria-controls={`etalage-panel-${n}`}
-            tabIndex={n === i ? 0 : -1}
-            onClick={() => select(n)}
-            onKeyDown={(e) => {
-              const last = tabs.length - 1;
-              const next =
-                e.key === "ArrowRight"
-                  ? (n + 1) % tabs.length
-                  : e.key === "ArrowLeft"
-                    ? (n - 1 + tabs.length) % tabs.length
-                    : e.key === "Home"
-                      ? 0
-                      : e.key === "End"
-                        ? last
-                        : null;
-              if (next === null) return;
-              e.preventDefault();
-              select(next);
-              tabRefs.current[next]?.focus();
-            }}
-          >
-            {label}
-          </button>
-        ))}
+      {/*
+        Pijlen en tabs in één rij. Op desktop staat die rij onder de knoppen; op gsm en tablet is de wrapper
+        display: contents en houden pijlen en tabs hun eigen plaats in de carrousel.
+      */}
+      <div className="etalage-nav">
+        {arrow("Vorige", 40, -1, "M12 4 6 10l6 6")}
+        {/* Tabs met een naam in plaats van puntjes; pijltjestoetsen, Home en End wisselen van tab. */}
+        <div ref={tabList} className="etalage-tabs" role="tablist" aria-label="Kies een etalage">
+          {tabs.map((label, n) => (
+            <button
+              key={label}
+              ref={(el) => {
+                tabRefs.current[n] = el;
+              }}
+              type="button"
+              role="tab"
+              id={`etalage-tab-${n}`}
+              aria-selected={n === i}
+              aria-controls={`etalage-panel-${n}`}
+              tabIndex={n === i ? 0 : -1}
+              onClick={() => select(n)}
+              onKeyDown={(e) => {
+                const last = tabs.length - 1;
+                const next =
+                  e.key === "ArrowRight"
+                    ? (n + 1) % tabs.length
+                    : e.key === "ArrowLeft"
+                      ? (n - 1 + tabs.length) % tabs.length
+                      : e.key === "Home"
+                        ? 0
+                        : e.key === "End"
+                          ? last
+                          : null;
+                if (next === null) return;
+                e.preventDefault();
+                select(next);
+                tabRefs.current[next]?.focus();
+              }}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        {arrow("Volgende", 1824, 1, "M8 4l6 6-6 6")}
       </div>
       <p className="sr-only" aria-live="polite">
         Etalage {tabs[i]}, {i + 1} van {slides.length}
