@@ -18,7 +18,7 @@ import { HeroBackdrop } from "@/components/ui/HeroBackdrop";
 
 // Title max. 60 tekens. REGIO is (nog) niet ingevuld: daarom zonder "in …". Description: SITE.description (layout).
 export const metadata = {
-  title: { absolute: "Webdesign, SEO en AI voor KMO's | Kosifly" },
+  title: { absolute: "Webdesign, SEO en AI voor KMO's | W3BVISION" },
   alternates: { canonical: "/" },
 };
 

@@ -331,14 +331,14 @@
     padding: 48px var(--page-gutter) 24px;
   }
   .etalage-mobile > .section-eyebrow {
-    color: #ff8c9e;
+    color: #c5c8cc;
   }
   .etalage-mobile .etalage-mobile-title {
     font: 800 clamp(28px, 6vw, 40px)/1.2 var(--font-manrope);
     text-align: center;
   }
   .etalage-mobile .etalage-mobile-title > span {
-    color: #f24a63;
+    color: #c5c8cc;
   }
   .etalage-mobile > p,
   .etalage-mobile > ol p {
@@ -370,7 +370,7 @@
     gap: 12px;
     border: 1px solid #ffffff26;
     border-radius: 16px;
-    background: #0005;
+    background: #1a141655;
     padding: 16px;
   }
   .etalage-mobile > ol > li > span {
@@ -380,7 +380,7 @@
     width: 28px;
     height: 28px;
     border-radius: 50%;
-    background: #a6122d;
+    background: #6a0523;
     font-size: 13px;
   }
   .etalage-mobile > ol h3 {
@@ -429,17 +429,17 @@
   }
   .etalage-dots button[aria-pressed="true"]::after {
     width: 22px;
-    background: #f24a63;
+    background: #c5c8cc;
   }
   .etalage-track:focus-visible {
-    outline: 2px solid #f24a63;
+    outline: 2px solid #c5c8cc;
     outline-offset: -3px;
   }
   .pricing-canvas .pricing-section-heading {
     padding-top: 0;
   }
   .pricing-canvas .pricing-section-heading-dark > p:first-child {
-    color: #ff8c9e;
+    color: #c5c8cc;
   }
   .pricing-canvas .pricing-section-heading > p:first-child span {
     margin: 0;
@@ -448,7 +448,7 @@
   .pricing-canvas .comparison-scroll-hint {
     display: block;
     margin-top: 24px;
-    color: #6b6b6b;
+    color: #5e6166;
     font-size: 14px;
     line-height: 1.5;
     text-align: center;
@@ -506,7 +506,7 @@
     white-space: nowrap;
   }
   .site-footer .footer-invitation h2 span {
-    color: #ff607c;
+    color: #c5c8cc;
   }
   .site-footer .footer-columns {
     font-family: var(--font-inter);
@@ -529,7 +529,7 @@
   .case-results .section-eyebrow,
   .about-expertise .section-eyebrow,
   .showcase-section .section-eyebrow {
-    color: #ff8c9e;
+    color: #c5c8cc;
   }
   .case-meta dd,
   .case-result-note p {

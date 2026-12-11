@@ -161,7 +161,7 @@
     bottom: 6px;
     height: 2px;
     border-radius: 2px;
-    background: #e8334f;
+    background: #7b1230;
   }
   .site-header .services-menu > button.nav-active::after {
     right: 32px;
@@ -203,7 +203,7 @@
     background: rgb(18 18 20 / 0.96) !important;
     -webkit-backdrop-filter: blur(15px);
     backdrop-filter: blur(15px);
-    box-shadow: 0 24px 60px #0009 !important;
+    box-shadow: 0 24px 60px #1a141699 !important;
     color: #fff !important;
   }
   .site-header .services-dropdown::before {
@@ -274,7 +274,7 @@
     padding: 28px 26px !important;
     border: 0 !important;
     border-radius: 14px;
-    background: linear-gradient(139deg, #000 14.286%, #970303 50%, #000 85.714%) !important;
+    background: linear-gradient(139deg, #1a1416 14.286%, #6a0523 50%, #1a1416 85.714%) !important;
   }
   .site-header .services-dropdown aside .tiny-label {
     display: block !important;
@@ -526,10 +526,10 @@
   .site-header-light .nav-links,
   .site-header-light .nav-links > a:not(.button),
   .site-header-light .services-menu > button {
-    color: #111 !important;
+    color: #1a1416 !important;
   }
   .site-header-light .services-chevron {
-    border-color: #111 !important;
+    border-color: #1a1416 !important;
   }
 }
 
@@ -792,7 +792,7 @@
     left: -50px !important;
     width: 44px !important;
     height: 2px !important;
-    background: linear-gradient(90deg, #81001233, #810012) !important;
+    background: linear-gradient(90deg, #6a052333, #6a0523) !important;
   }
   .service-pricing .price-step + .price-step::after {
     top: calc(50% - 22px) !important;
@@ -984,15 +984,15 @@
     margin: 0 0 18px;
     font: 800 24px/1.2 var(--font-manrope);
     letter-spacing: -0.02em;
-    color: #111;
+    color: #1a1416;
   }
   .pricing-page #maatwerk .custom-ladder-title::before {
     content: "";
     width: 22px;
     height: 12px;
-    background: #810012;
-    -webkit-mask: url("/brand/wing.png") center / contain no-repeat;
-    mask: url("/brand/wing.png") center / contain no-repeat;
+    background: #6a0523;
+    -webkit-mask: url("/brand/w3bvision-icoon-zwart.svg") center / contain no-repeat;
+    mask: url("/brand/w3bvision-icoon-zwart.svg") center / contain no-repeat;
   }
   /* Zo werkt het: drie stappen naast elkaar met een verbindingslijn. */
   .pricing-page .pricing-canvas #zo-werkt-het ol {
@@ -1029,7 +1029,7 @@
   }
   .pricing-page .pricing-canvas #zo-werkt-het > ul > li + li {
     border-top: 0 !important;
-    border-left: 1px solid #81001214;
+    border-left: 1px solid #6a052314;
   }
 }
 
@@ -1343,7 +1343,7 @@
     right: -10px !important;
     width: auto !important;
     height: 1px !important;
-    background: linear-gradient(90deg, #81001255, #81001214) !important;
+    background: linear-gradient(90deg, #6a052355, #6a052314) !important;
   }
   .audit-request .audit-request-grid {
     display: grid !important;
@@ -1387,7 +1387,7 @@
     right: -18px !important;
     width: auto !important;
     height: 2px !important;
-    background: linear-gradient(90deg, #81001259, #81001214) !important;
+    background: linear-gradient(90deg, #6a052359, #6a052314) !important;
   }
   .contact-next-steps .step-card {
     height: 100%;
@@ -1437,7 +1437,7 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: #000 !important;
+  background: #1a1416 !important;
 }
 :is(.service-hero, .portfolio-hero)::before {
   content: none !important;
@@ -1455,7 +1455,7 @@
   /* Verloop "Gradient" + overlay "Rectangle 3". */
   background:
     linear-gradient(rgb(4 0 27 / 0.11), rgb(4 0 27 / 0.11)),
-    linear-gradient(66.13deg, #000 0%, #000 30%, #47000a 50%, #000 75%, #000 100%);
+    linear-gradient(66.13deg, #1a1416 0%, #1a1416 30%, #4a0318 50%, #1a1416 75%, #1a1416 100%);
 }
 /* clip i.p.v. hidden: knipt de achtergrond af zonder scrollcontainer te worden, zodat sticky inhoud
  * (bv. de tekst naast het auditformulier) aan het venster blijft hangen. */
@@ -1689,8 +1689,8 @@
     width: 24px;
     height: 13px;
     background: linear-gradient(90deg, #a5a5a5, #fff);
-    -webkit-mask: url("/brand/wing.png") center / contain no-repeat;
-    mask: url("/brand/wing.png") center / contain no-repeat;
+    -webkit-mask: url("/brand/w3bvision-icoon-zwart.svg") center / contain no-repeat;
+    mask: url("/brand/w3bvision-icoon-zwart.svg") center / contain no-repeat;
   }
   .home-page .etalage-slide .etalage-accent {
     color: #fff !important;
@@ -1715,7 +1715,7 @@
 .line-label {
   font-family: var(--font-manrope) !important;
   font-weight: 800 !important;
-  color: #810012 !important;
+  color: #6a0523 !important;
 }
 /* Prijzen: zelfde afstand tussen scheiding en label als op de andere pagina's (desktop). */
 @media (min-width: 1100px) {
@@ -1841,8 +1841,8 @@ main.home-page > section .section-heading {
     width: 9px;
     height: 9px;
     border-radius: 50%;
-    background: #f24a63;
-    box-shadow: 0 0 10px rgb(242 74 99 / 0.8);
+    background: #c5c8cc;
+    box-shadow: 0 0 10px rgb(197 200 204 / 0.8);
   }
   .etalage-slot-badge.is-live > i {
     background: #1fd959;
@@ -1985,7 +1985,7 @@ main.home-page > section .section-heading {
     margin-top: 14px;
     gap: 10px !important;
   }
-  html:not(#kosifly-btn) .service-page .sms > .sms-actions > a {
+  html:not(#w3bvision-btn) .service-page .sms > .sms-actions > a {
     padding-inline: 18px !important;
     font-size: 14px !important;
   }

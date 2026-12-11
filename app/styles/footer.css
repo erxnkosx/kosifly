@@ -5,12 +5,12 @@
   color: #fff;
   background: linear-gradient(
     246.77548252122955deg,
-    #000 0.2648%,
-    #000 9.241%,
+    #1a1416 0.2648%,
+    #1a1416 9.241%,
     #2a0808 29.264%,
-    #47000a 50.221%,
+    #4a0318 50.221%,
     #180202 75.066%,
-    #000 100%
+    #1a1416 100%
   );
 }
 .footer-inner {
@@ -39,7 +39,7 @@
   font: 800 calc(90 * var(--footer-scale))/1.211111111 var(--font-inter);
 }
 .site-footer .footer-invitation h2 {
-  background: linear-gradient(90deg, #000, #780000 28.845%, #cb0000);
+  background: linear-gradient(90deg, #1a1416, #6a0523 28.845%, #7b1230);
   background-clip: text;
 }
 .site-footer .footer-invitation h2 span {
@@ -75,16 +75,16 @@
   width: calc(273 * var(--footer-scale));
   background: linear-gradient(
     96.08316167548146deg,
-    #a70000 2.2569%,
-    #8e0000 23.184%,
-    #8a0000 54.981%,
-    #5c0000 82.375%
+    #6a0523 2.2569%,
+    #6a0523 23.184%,
+    #6a0523 54.981%,
+    #4a0318 82.375%
   );
 }
 .site-footer .button.outline {
   width: calc(358 * var(--footer-scale));
-  background: #000;
-  border: 1px solid #810012;
+  background: #1a1416;
+  border: 1px solid #6a0523;
   outline-style: none;
 }
 .site-footer .button:focus-visible {
@@ -109,8 +109,8 @@
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
-  border: 1px solid #810012;
-  background: linear-gradient(90deg, #000, #580000 35%, #580000 70%, #000);
+  border: 1px solid #6a0523;
+  background: linear-gradient(90deg, #1a1416, #4a0318 35%, #4a0318 70%, #1a1416);
 }
 .site-footer .footer-call h3 {
   font: 900 calc(30 * var(--footer-scale))/1.2 var(--font-inter);
@@ -153,10 +153,10 @@
 }
 .site-footer .footer-brand > img {
   display: block;
-  width: calc(350 * var(--footer-scale));
+  /* Logo met tagline: nooit smaller dan 260px (brandbook). */
+  width: max(260px, calc(350 * var(--footer-scale)));
   max-width: none;
   height: auto;
-  border-radius: calc(5 * var(--footer-scale));
 }
 .site-footer .footer-brand p {
   margin-top: calc(41 * var(--footer-scale));

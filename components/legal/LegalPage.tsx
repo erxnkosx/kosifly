@@ -23,7 +23,7 @@ export function LegalPage({
         <section className="portfolio-hero legal-hero">
           <HeroBackdrop />
           <div className="portfolio-hero-copy page-content">
-            <Badge section="Kosifly" page="Juridisch" />
+            <Badge section="W3BVISION" page="Juridisch" />
             <h1>{title}</h1>
             <p>{intro}</p>
           </div>

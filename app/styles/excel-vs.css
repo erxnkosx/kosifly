@@ -102,7 +102,7 @@
 }
 .xl-grid .is-err {
   background: #fde7e7;
-  color: #c4141f;
+  color: #7b1230;
   font-weight: 700;
 }
 .xl-grid .is-warn {
@@ -139,13 +139,13 @@
   right: 14px;
   bottom: 44px;
   padding: 6px 12px;
-  border: 2px solid #c4141f;
+  border: 2px solid #7b1230;
   border-radius: 8px;
   rotate: -8deg;
   font: 800 12px/1 var(--font-manrope);
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #c4141f;
+  color: #7b1230;
   background: rgb(255 255 255 / 0.9);
 }
 
@@ -157,8 +157,8 @@
   border-radius: 16px;
   background: #fff;
   box-shadow:
-    0 0 0 1px #81001214,
-    0 24px 50px #8100121f;
+    0 0 0 1px #6a052314,
+    0 24px 50px #6a05231f;
 }
 .app-nav {
   display: flex;
@@ -218,7 +218,7 @@
 .app-stats b {
   display: block;
   font: 800 16px/1.2 var(--font-manrope);
-  color: #810012;
+  color: #6a0523;
 }
 .app-rows {
   list-style: none;
@@ -244,7 +244,7 @@
 .app-name strong {
   display: block;
   font-size: 12.5px;
-  color: #111;
+  color: #1a1416;
 }
 .app-pill {
   padding: 4px 9px;
@@ -257,8 +257,8 @@
   color: #1f7a45;
 }
 .app-pill.is-busy {
-  background: #fbe9ec;
-  color: #810012;
+  background: #f5e9ec;
+  color: #6a0523;
 }
 .app-pill.is-wait {
   background: #fff4d6;
@@ -290,7 +290,7 @@
   margin-top: 12px;
   padding: 10px 12px;
   border-radius: 12px;
-  background: #111;
+  background: #1a1416;
   color: rgb(255 255 255 / 0.7);
   font-size: 11px;
 }
@@ -332,7 +332,7 @@
 .xvp-points strong {
   display: block;
   font: 700 15px/1.35 var(--font-manrope);
-  color: #111;
+  color: #1a1416;
 }
 .xvp-points b {
   display: grid;
@@ -349,8 +349,8 @@
 }
 .xvp-points.is-good li {
   box-shadow:
-    0 0 0 1px #8100121a,
-    0 10px 24px #8100120f;
+    0 0 0 1px #6a05231a,
+    0 10px 24px #6a05230f;
 }
 .xvp-points.is-good b {
   background: var(--brand-fill);
@@ -364,7 +364,7 @@
   height: 54px;
   border-radius: 50%;
   background: var(--brand-fill);
-  box-shadow: 0 12px 28px #8100123d;
+  box-shadow: 0 12px 28px #6a05233d;
   rotate: 90deg;
 }
 .xvp-arrow img {
@@ -429,7 +429,7 @@
 }
 @keyframes xvp-blink {
   50% {
-    background: #c4141f;
+    background: #7b1230;
     color: #fff;
   }
 }

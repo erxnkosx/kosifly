@@ -7,10 +7,10 @@ export function TaxiMailScene() {
   return (
     <Artwork width={920} height={580}>
       <div
-        className="relative h-[580px]  overflow-clip rounded-[28px] shadow-[0px_20px_50px_0px_rgba(130,0,18,0.3)]  w-[920px]"
+        className="relative h-[580px]  overflow-clip rounded-[28px] shadow-[0px_20px_50px_0px_rgba(106,5,35,0.3)]  w-[920px]"
         style={{
           backgroundImage:
-            "linear-gradient(154.69399348021966deg, rgb(0, 0, 0) 14.286%, rgb(151, 3, 3) 50%, rgb(0, 0, 0) 85.714%)",
+            "linear-gradient(154.69399348021966deg, rgb(0, 0, 0) 14.286%, rgb(106, 5, 35) 50%, rgb(0, 0, 0) 85.714%)",
         }}
       >
         <div className="absolute h-[460px] left-[80px] top-[60px] w-[760px]">
@@ -34,41 +34,41 @@ export function TaxiMailScene() {
               src={imgVerbindingen}
             />
           </div>
-          <div className="absolute bg-[#0a0a0b] border-[1.163px] border-[rgba(255,255,255,0.14)] border-solid h-[350.443px] left-0 overflow-clip rounded-[27.911px] shadow-[0px_0px_54.272px_0px_rgba(153,5,20,0.4),0px_20.158px_43.418px_0px_rgba(0,0,0,0.5)] top-[80.63px] w-[170.57px]">
+          <div className="absolute bg-[#0a0a0b] border-[1.163px] border-[rgba(255,255,255,0.14)] border-solid h-[350.443px] left-0 overflow-clip rounded-[27.911px] shadow-[0px_0px_54.272px_0px_rgba(106,5,35,0.4),0px_20.158px_43.418px_0px_rgba(0,0,0,0.5)] top-[80.63px] w-[170.57px]">
             <div className="absolute bg-white h-[339.589px] left-[4.26px] overflow-clip rounded-[23.259px] top-[4.26px] w-[159.715px]">
-              <div className="absolute bg-[#111] h-[14.731px] left-[52.72px] rounded-[7.753px] top-[7.75px] w-[54.272px]" />
-              <p className="[word-break:break-word] absolute font-inter font-bold leading-[normal] left-[12.41px] not-italic text-[#111] text-[7.753px] top-[34.11px] whitespace-nowrap">
+              <div className="absolute bg-[#1a1416] h-[14.731px] left-[52.72px] rounded-[7.753px] top-[7.75px] w-[54.272px]" />
+              <p className="[word-break:break-word] absolute font-inter font-bold leading-[normal] left-[12.41px] not-italic text-[#1a1416] text-[7.753px] top-[34.11px] whitespace-nowrap">
                 TAXI BORNEM
               </p>
               <div className="absolute bg-[#ffc73d] h-[2.326px] left-[12.41px] rounded-[1.551px] top-[44.97px] w-[23.259px]" />
-              <p className="[word-break:break-word] absolute font-manrope font-extrabold leading-[normal] left-[12.41px] text-[#111] text-[14.731px] top-[57.37px] whitespace-nowrap">
+              <p className="[word-break:break-word] absolute font-manrope font-extrabold leading-[normal] left-[12.41px] text-[#1a1416] text-[14.731px] top-[57.37px] whitespace-nowrap">
                 Rit aanvragen
               </p>
               <p className="[word-break:break-word] absolute font-inter font-medium leading-[normal] left-[12.41px] not-italic text-[#737373] text-[7.753px] top-[86.84px] whitespace-nowrap">
                 Ophaaladres
               </p>
               <div className="absolute bg-[#f5f5f5] h-[24.81px] left-[12.41px] rounded-[6.203px] top-[97.69px] w-[134.905px]" />
-              <p className="[word-break:break-word] absolute font-inter font-normal leading-[normal] left-[21.71px] not-italic text-[#111] text-[9.304px] top-[104.67px] whitespace-nowrap">
+              <p className="[word-break:break-word] absolute font-inter font-normal leading-[normal] left-[21.71px] not-italic text-[#1a1416] text-[9.304px] top-[104.67px] whitespace-nowrap">
                 Kerkstraat 1, Bornem
               </p>
               <p className="[word-break:break-word] absolute font-inter font-medium leading-[normal] left-[12.41px] not-italic text-[#737373] text-[7.753px] top-[127.15px] whitespace-nowrap">
                 Bestemming
               </p>
               <div className="absolute bg-[#f5f5f5] h-[24.81px] left-[12.41px] rounded-[6.203px] top-[138.01px] w-[134.905px]" />
-              <p className="[word-break:break-word] absolute font-inter font-normal leading-[normal] left-[21.71px] not-italic text-[#111] text-[9.304px] top-[144.98px] whitespace-nowrap">
+              <p className="[word-break:break-word] absolute font-inter font-normal leading-[normal] left-[21.71px] not-italic text-[#1a1416] text-[9.304px] top-[144.98px] whitespace-nowrap">
                 Brussels Airport
               </p>
               <p className="[word-break:break-word] absolute font-inter font-medium leading-[normal] left-[12.41px] not-italic text-[#737373] text-[7.753px] top-[167.47px] whitespace-nowrap">{`Datum & uur`}</p>
               <div className="absolute bg-[#f5f5f5] h-[24.81px] left-[12.41px] rounded-[6.203px] top-[178.32px] w-[134.905px]" />
-              <p className="[word-break:break-word] absolute font-inter font-normal leading-[normal] left-[21.71px] not-italic text-[#111] text-[9.304px] top-[185.3px] whitespace-nowrap">
+              <p className="[word-break:break-word] absolute font-inter font-normal leading-[normal] left-[21.71px] not-italic text-[#1a1416] text-[9.304px] top-[185.3px] whitespace-nowrap">
                 Vr 14 nov · 06:30
               </p>
-              <div className="absolute bg-[#111] content-stretch flex h-[31.013px] items-center justify-center left-[12.41px] overflow-clip rounded-[15.506px] top-[220.19px] w-[134.905px]">
+              <div className="absolute bg-[#1a1416] content-stretch flex h-[31.013px] items-center justify-center left-[12.41px] overflow-clip rounded-[15.506px] top-[220.19px] w-[134.905px]">
                 <p className="[word-break:break-word] font-inter font-semibold leading-[normal] not-italic relative shrink-0 text-[10.079px] text-white whitespace-nowrap">
                   Rit aanvragen
                 </p>
               </div>
-              <div className="absolute bg-[#111] content-stretch flex gap-[6.203px] items-center left-[25.59px] overflow-clip pl-[9.304px] pr-[10.854px] py-[6.978px] rounded-[13.956px] top-[279.11px]">
+              <div className="absolute bg-[#1a1416] content-stretch flex gap-[6.203px] items-center left-[25.59px] overflow-clip pl-[9.304px] pr-[10.854px] py-[6.978px] rounded-[13.956px] top-[279.11px]">
                 <div className="relative shrink-0 size-[12.405px]">
                   <img
                     loading="lazy"
@@ -85,7 +85,7 @@ export function TaxiMailScene() {
             </div>
           </div>
           <div
-            className="absolute border-[0.775px] border-[rgba(232,51,79,0.7)] border-solid content-stretch flex gap-[7.753px] items-center left-[195.38px] overflow-clip pl-[9.304px] pr-[12.405px] py-[9.304px] rounded-[12.405px] shadow-[0px_0px_27.911px_0px_rgba(232,51,79,0.55)] top-[234.15px]"
+            className="absolute border-[0.775px] border-[rgba(123,18,48,0.7)] border-solid content-stretch flex gap-[7.753px] items-center left-[195.38px] overflow-clip pl-[9.304px] pr-[12.405px] py-[9.304px] rounded-[12.405px] shadow-[0px_0px_27.911px_0px_rgba(123,18,48,0.55)] top-[234.15px]"
             style={{
               backgroundImage:
                 "linear-gradient(167.8829016128896deg, rgb(64, 5, 15) 14.286%, rgb(20, 3, 5) 85.714%)",
@@ -95,7 +95,7 @@ export function TaxiMailScene() {
               className="content-stretch flex items-center justify-center overflow-clip relative rounded-[7.753px] shrink-0 size-[27.911px]"
               style={{
                 backgroundImage:
-                  "linear-gradient(135deg, rgb(232, 51, 79) 14.286%, rgb(126, 12, 30) 85.714%)",
+                  "linear-gradient(135deg, rgb(123, 18, 48) 14.286%, rgb(106, 5, 35) 85.714%)",
               }}
             >
               <div className="overflow-clip relative shrink-0 size-[14.886px]">
@@ -121,14 +121,14 @@ export function TaxiMailScene() {
               </p>
             </div>
           </div>
-          <div className="absolute bg-white h-[232.595px] left-[379.9px] overflow-clip rounded-[12.405px] shadow-[0px_0px_54.272px_0px_rgba(153,5,20,0.4),0px_20.158px_43.418px_0px_rgba(0,0,0,0.5)] top-0 w-[294.62px]">
+          <div className="absolute bg-white h-[232.595px] left-[379.9px] overflow-clip rounded-[12.405px] shadow-[0px_0px_54.272px_0px_rgba(106,5,35,0.4),0px_20.158px_43.418px_0px_rgba(0,0,0,0.5)] top-0 w-[294.62px]">
             <p className="[word-break:break-word] absolute font-inter font-normal leading-[normal] left-[15.51px] not-italic text-[#737373] text-[8.528px] top-[12.4px] whitespace-pre">{`Van: Taxi Bornem  ·  Aan: Sarah`}</p>
-            <p className="[word-break:break-word] absolute font-inter font-semibold leading-[normal] left-[15.51px] not-italic text-[#111] text-[10.854px] top-[26.36px] whitespace-nowrap">
+            <p className="[word-break:break-word] absolute font-inter font-semibold leading-[normal] left-[15.51px] not-italic text-[#1a1416] text-[10.854px] top-[26.36px] whitespace-nowrap">
               We hebben je ritaanvraag ontvangen
             </p>
             <div className="absolute bg-[#e8e8e8] h-[0.775px] left-0 top-[48.07px] w-[294.62px]" />
             <div className="absolute bg-[#ffc73d] h-[31.013px] left-[15.51px] rounded-[7.753px] top-[60.47px] w-[263.608px]" />
-            <p className="[word-break:break-word] absolute font-inter font-bold leading-[normal] left-[26.36px] not-italic text-[#111] text-[8.528px] top-[71.33px] whitespace-nowrap">
+            <p className="[word-break:break-word] absolute font-inter font-bold leading-[normal] left-[26.36px] not-italic text-[#1a1416] text-[8.528px] top-[71.33px] whitespace-nowrap">
               TAXI BORNEM
             </p>
             <p className="[word-break:break-word] absolute font-inter font-normal leading-[13.956px] left-[15.51px] not-italic text-[#4d4d4d] text-[9.304px] top-[102.34px] w-[263.608px]">
@@ -138,30 +138,30 @@ export function TaxiMailScene() {
             <p className="[word-break:break-word] absolute font-inter font-medium leading-[normal] left-[15.51px] not-italic text-[#737373] text-[8.528px] top-[148.86px] whitespace-nowrap">
               Ophalen
             </p>
-            <p className="[word-break:break-word] absolute font-inter font-semibold leading-[normal] left-[85.28px] not-italic text-[#111] text-[9.304px] top-[148.09px] whitespace-nowrap">
+            <p className="[word-break:break-word] absolute font-inter font-semibold leading-[normal] left-[85.28px] not-italic text-[#1a1416] text-[9.304px] top-[148.09px] whitespace-nowrap">
               Vr 14 nov · 06:30
             </p>
             <p className="[word-break:break-word] absolute font-inter font-medium leading-[normal] left-[15.51px] not-italic text-[#737373] text-[8.528px] top-[165.92px] whitespace-nowrap">
               Van
             </p>
-            <p className="[word-break:break-word] absolute font-inter font-semibold leading-[normal] left-[85.28px] not-italic text-[#111] text-[9.304px] top-[165.14px] whitespace-nowrap">
+            <p className="[word-break:break-word] absolute font-inter font-semibold leading-[normal] left-[85.28px] not-italic text-[#1a1416] text-[9.304px] top-[165.14px] whitespace-nowrap">
               Kerkstraat 1, Bornem
             </p>
             <p className="[word-break:break-word] absolute font-inter font-medium leading-[normal] left-[15.51px] not-italic text-[#737373] text-[8.528px] top-[182.97px] whitespace-nowrap">
               Naar
             </p>
-            <p className="[word-break:break-word] absolute font-inter font-semibold leading-[normal] left-[85.28px] not-italic text-[#111] text-[9.304px] top-[182.2px] whitespace-nowrap">
+            <p className="[word-break:break-word] absolute font-inter font-semibold leading-[normal] left-[85.28px] not-italic text-[#1a1416] text-[9.304px] top-[182.2px] whitespace-nowrap">
               Brussels Airport
             </p>
-            <div className="absolute bg-[#111] content-stretch flex items-start left-[15.51px] overflow-clip px-[10.854px] py-[6.203px] rounded-[12.405px] top-[203.13px]">
+            <div className="absolute bg-[#1a1416] content-stretch flex items-start left-[15.51px] overflow-clip px-[10.854px] py-[6.203px] rounded-[12.405px] top-[203.13px]">
               <p className="[word-break:break-word] font-inter font-semibold leading-[normal] not-italic relative shrink-0 text-[8.528px] text-white whitespace-nowrap">
                 Rit bekijken
               </p>
             </div>
           </div>
-          <div className="absolute bg-white h-[232.595px] left-[410.92px] overflow-clip rounded-[12.405px] shadow-[0px_0px_54.272px_0px_rgba(153,5,20,0.4),0px_20.158px_43.418px_0px_rgba(0,0,0,0.5)] top-[257.4px] w-[294.62px]">
+          <div className="absolute bg-white h-[232.595px] left-[410.92px] overflow-clip rounded-[12.405px] shadow-[0px_0px_54.272px_0px_rgba(106,5,35,0.4),0px_20.158px_43.418px_0px_rgba(0,0,0,0.5)] top-[257.4px] w-[294.62px]">
             <p className="[word-break:break-word] absolute font-inter font-normal leading-[normal] left-[15.51px] not-italic text-[#737373] text-[8.528px] top-[12.41px] whitespace-pre">{`Van: Website  ·  Aan: Taxi Bornem`}</p>
-            <p className="[word-break:break-word] absolute font-inter font-semibold leading-[normal] left-[15.51px] not-italic text-[#111] text-[10.854px] top-[26.36px] whitespace-nowrap">
+            <p className="[word-break:break-word] absolute font-inter font-semibold leading-[normal] left-[15.51px] not-italic text-[#1a1416] text-[10.854px] top-[26.36px] whitespace-nowrap">
               Nieuwe ritaanvraag – vr 14 nov, 06:30
             </p>
             <div className="absolute bg-[#e8e8e8] h-[0.775px] left-0 top-[48.07px] w-[294.62px]" />
@@ -169,42 +169,42 @@ export function TaxiMailScene() {
             <p className="[word-break:break-word] absolute font-inter font-medium leading-[normal] left-[18.61px] not-italic text-[#737373] text-[9.304px] top-[62.03px] whitespace-nowrap">
               Naam
             </p>
-            <p className="[word-break:break-word] absolute font-inter font-semibold leading-[normal] left-[100.79px] not-italic text-[#111] text-[9.304px] top-[62.03px] whitespace-nowrap">
+            <p className="[word-break:break-word] absolute font-inter font-semibold leading-[normal] left-[100.79px] not-italic text-[#1a1416] text-[9.304px] top-[62.03px] whitespace-nowrap">
               Sarah Peeters
             </p>
             <p className="[word-break:break-word] absolute font-inter font-medium leading-[normal] left-[18.61px] not-italic text-[#737373] text-[9.304px] top-[86.84px] whitespace-nowrap">
               Telefoon
             </p>
-            <p className="[word-break:break-word] absolute font-inter font-semibold leading-[normal] left-[100.79px] not-italic text-[#111] text-[9.304px] top-[86.84px] whitespace-nowrap">
+            <p className="[word-break:break-word] absolute font-inter font-semibold leading-[normal] left-[100.79px] not-italic text-[#1a1416] text-[9.304px] top-[86.84px] whitespace-nowrap">
               0470 12 34 56
             </p>
             <div className="absolute bg-[#f9f9f9] h-[23.259px] left-[9.3px] rounded-[4.652px] top-[106.99px] w-[276.013px]" />
             <p className="[word-break:break-word] absolute font-inter font-medium leading-[normal] left-[18.61px] not-italic text-[#737373] text-[9.304px] top-[111.65px] whitespace-nowrap">
               Ophalen
             </p>
-            <p className="[word-break:break-word] absolute font-inter font-semibold leading-[normal] left-[100.79px] not-italic text-[#111] text-[9.304px] top-[111.65px] whitespace-nowrap">
+            <p className="[word-break:break-word] absolute font-inter font-semibold leading-[normal] left-[100.79px] not-italic text-[#1a1416] text-[9.304px] top-[111.65px] whitespace-nowrap">
               Kerkstraat 1, Bornem
             </p>
             <p className="[word-break:break-word] absolute font-inter font-medium leading-[normal] left-[18.61px] not-italic text-[#737373] text-[9.304px] top-[136.46px] whitespace-nowrap">
               Naar
             </p>
-            <p className="[word-break:break-word] absolute font-inter font-semibold leading-[normal] left-[100.79px] not-italic text-[#111] text-[9.304px] top-[136.46px] whitespace-nowrap">
+            <p className="[word-break:break-word] absolute font-inter font-semibold leading-[normal] left-[100.79px] not-italic text-[#1a1416] text-[9.304px] top-[136.46px] whitespace-nowrap">
               Brussels Airport
             </p>
             <div className="absolute bg-[#f9f9f9] h-[23.259px] left-[9.3px] rounded-[4.652px] top-[156.61px] w-[276.013px]" />
             <p className="[word-break:break-word] absolute font-inter font-medium leading-[normal] left-[18.61px] not-italic text-[#737373] text-[9.304px] top-[161.27px] whitespace-nowrap">
               Passagiers
             </p>
-            <p className="[word-break:break-word] absolute font-inter font-semibold leading-[normal] left-[100.79px] not-italic text-[#111] text-[9.304px] top-[161.27px] whitespace-nowrap">
+            <p className="[word-break:break-word] absolute font-inter font-semibold leading-[normal] left-[100.79px] not-italic text-[#1a1416] text-[9.304px] top-[161.27px] whitespace-nowrap">
               2
             </p>
-            <div className="absolute bg-[#111] content-stretch flex items-start left-[15.51px] overflow-clip px-[10.854px] py-[6.203px] rounded-[12.405px] top-[192.28px]">
+            <div className="absolute bg-[#1a1416] content-stretch flex items-start left-[15.51px] overflow-clip px-[10.854px] py-[6.203px] rounded-[12.405px] top-[192.28px]">
               <p className="[word-break:break-word] font-inter font-semibold leading-[normal] not-italic relative shrink-0 text-[8.528px] text-white whitespace-nowrap">
                 Bevestigen
               </p>
             </div>
-            <div className="absolute border-[#111] border-[0.93px] border-solid content-stretch flex items-start left-[99.24px] overflow-clip px-[10.854px] py-[6.203px] rounded-[12.405px] top-[192.28px]">
-              <p className="[word-break:break-word] font-inter font-semibold leading-[normal] not-italic relative shrink-0 text-[#111] text-[8.528px] whitespace-nowrap">
+            <div className="absolute border-[#1a1416] border-[0.93px] border-solid content-stretch flex items-start left-[99.24px] overflow-clip px-[10.854px] py-[6.203px] rounded-[12.405px] top-[192.28px]">
+              <p className="[word-break:break-word] font-inter font-semibold leading-[normal] not-italic relative shrink-0 text-[#1a1416] text-[8.528px] whitespace-nowrap">
                 Bellen
               </p>
             </div>

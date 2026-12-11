@@ -15,8 +15,8 @@
     overflow: hidden;
     padding-bottom: calc(var(--sheet-overlap) + 44px);
     background:
-      radial-gradient(120% 60% at 100% 0%, #8a0a1f66 0%, transparent 60%),
-      radial-gradient(90% 50% at 0% 70%, #5c000f80 0%, transparent 70%), #070405;
+      radial-gradient(120% 60% at 100% 0%, #6a052366 0%, transparent 60%),
+      radial-gradient(90% 50% at 0% 70%, #4a031880 0%, transparent 70%), #1a1416;
   }
   .legal-hero .hero-backdrop,
   .contact-section .hero-backdrop {
@@ -31,8 +31,8 @@
       linear-gradient(#ffffff08 1px, transparent 1px),
       linear-gradient(90deg, #ffffff08 1px, transparent 1px);
     background-size: 32px 32px;
-    -webkit-mask-image: radial-gradient(80% 45% at 50% 22%, #000 0%, transparent 100%);
-    mask-image: radial-gradient(80% 45% at 50% 22%, #000 0%, transparent 100%);
+    -webkit-mask-image: radial-gradient(80% 45% at 50% 22%, #1a1416 0%, transparent 100%);
+    mask-image: radial-gradient(80% 45% at 50% 22%, #1a1416 0%, transparent 100%);
   }
   .legal-hero .portfolio-hero-copy {
     min-height: 0;
@@ -59,8 +59,8 @@
     width: 18px;
     height: 10px;
     background: linear-gradient(90deg, #a5a5a5, #fff);
-    -webkit-mask: url("/brand/wing.png") center / contain no-repeat;
-    mask: url("/brand/wing.png") center / contain no-repeat;
+    -webkit-mask: url("/brand/w3bvision-icoon-zwart.svg") center / contain no-repeat;
+    mask: url("/brand/w3bvision-icoon-zwart.svg") center / contain no-repeat;
   }
   .legal-hero .portfolio-hero-copy > div:first-child > span:first-child,
   .contact-copy > div:first-child > div > span:first-child {
@@ -114,10 +114,10 @@
     justify-content: center;
     min-height: 56px;
     font-size: 15px;
-    background: linear-gradient(180deg, #b0122f 0%, #810012 100%);
+    background: linear-gradient(180deg, #6a0523 0%, #6a0523 100%);
     box-shadow:
       inset 0 1px 0 #ffffff40,
-      0 10px 30px #a6122d59,
+      0 10px 30px #6a052359,
       0 0 0 1px #ffffff14;
   }
 
@@ -136,7 +136,7 @@
   .about-principles {
     margin-top: calc(var(--sheet-overlap) * -1);
     border-radius: var(--sheet-radius) var(--sheet-radius) 0 0;
-    box-shadow: 0 -12px 32px #0000002e;
+    box-shadow: 0 -12px 32px #1a14162e;
   }
   .about-who {
     z-index: 1;
@@ -176,12 +176,12 @@
     background: linear-gradient(
       90deg,
       transparent,
-      #81001259 30%,
-      #81001259 calc(50% - 34px),
+      #6a052359 30%,
+      #6a052359 calc(50% - 34px),
       transparent calc(50% - 34px),
       transparent calc(50% + 34px),
-      #81001259 calc(50% + 34px),
-      #81001259 70%,
+      #6a052359 calc(50% + 34px),
+      #6a052359 70%,
       transparent
     );
   }
@@ -189,9 +189,9 @@
     top: -11px;
     width: 42px;
     height: 22px;
-    background: #810012;
-    -webkit-mask: url("/brand/wing.png") center / contain no-repeat;
-    mask: url("/brand/wing.png") center / contain no-repeat;
+    background: #6a0523;
+    -webkit-mask: url("/brand/w3bvision-icoon-zwart.svg") center / contain no-repeat;
+    mask: url("/brand/w3bvision-icoon-zwart.svg") center / contain no-repeat;
     opacity: 0.9;
   }
 
@@ -214,7 +214,7 @@
   .about-work .portfolio-heading h2 span {
     color: inherit;
     text-decoration: underline;
-    text-decoration-color: #810012;
+    text-decoration-color: #6a0523;
     text-decoration-thickness: 4px;
     text-underline-offset: 7px;
     text-decoration-skip-ink: none;
@@ -233,7 +233,7 @@
     align-items: center;
     gap: 8px;
     padding: 7px 14px 7px 12px;
-    border: 1px solid #81001226;
+    border: 1px solid #6a052326;
     border-radius: 999px;
     background: #ffffffa6;
     font: 700 12px/1.2 var(--font-inter);
@@ -244,9 +244,9 @@
     flex-shrink: 0;
     width: 18px;
     height: 10px;
-    background: #810012;
-    -webkit-mask: url("/brand/wing.png") center / contain no-repeat;
-    mask: url("/brand/wing.png") center / contain no-repeat;
+    background: #6a0523;
+    -webkit-mask: url("/brand/w3bvision-icoon-zwart.svg") center / contain no-repeat;
+    mask: url("/brand/w3bvision-icoon-zwart.svg") center / contain no-repeat;
   }
   .about-expertise .portfolio-heading .section-eyebrow,
   .contact-location .tiny-label {
@@ -267,7 +267,7 @@
     margin-top: 18px;
     font: 800 clamp(28px, 8.4vw, 34px) / 1.15 var(--font-manrope);
     letter-spacing: -0.02em;
-    color: #111;
+    color: #1a1416;
   }
   .about-who .about-who-copy p {
     margin: 0;
@@ -279,7 +279,7 @@
   }
   .about-who h2 span {
     text-decoration: underline;
-    text-decoration-color: #810012;
+    text-decoration-color: #6a0523;
     text-decoration-thickness: 4px;
     text-underline-offset: 7px;
     text-decoration-skip-ink: none;
@@ -338,10 +338,10 @@
     width: 48px;
     height: 48px;
     border-radius: 14px;
-    background: linear-gradient(180deg, #b0122f, #810012);
+    background: linear-gradient(180deg, #6a0523, #6a0523);
     box-shadow:
       inset 0 1px 0 #ffffff40,
-      0 8px 20px #a6122d4d;
+      0 8px 20px #6a05234d;
   }
 
   /* Bolletjes onder swipebare rijen. */
@@ -365,14 +365,14 @@
     width: 7px;
     height: 7px;
     border-radius: 8px;
-    background: #81001240;
+    background: #6a052340;
     transition:
       width 0.3s cubic-bezier(0.22, 1, 0.36, 1),
       background 0.3s;
   }
   .swipe-dots button[aria-pressed="true"]::after {
     width: 22px;
-    background: #810012;
+    background: #6a0523;
   }
   .about-expertise .swipe-dots button::after {
     background: #ffffff38;
@@ -390,11 +390,11 @@
     grid-template-columns: 48px minmax(0, 1fr);
     column-gap: 16px;
     padding: 20px;
-    border: 1px solid #81001221;
+    border: 1px solid #6a052321;
     border-radius: 20px;
     box-shadow:
-      0 1px 2px #0000000a,
-      0 14px 32px #8100120f;
+      0 1px 2px #1a14160a,
+      0 14px 32px #6a05230f;
   }
   .about-principle-card > div {
     grid-row: 1 / span 2;
@@ -431,11 +431,11 @@
     position: relative;
     flex: 0 0 calc(100% - 28px);
     scroll-snap-align: start;
-    border-color: #81001221;
+    border-color: #6a052321;
     border-radius: 22px;
     box-shadow:
-      0 1px 2px #0000000a,
-      0 14px 32px #8100120f;
+      0 1px 2px #1a14160a,
+      0 14px 32px #6a05230f;
   }
   .about-work > .button {
     width: 100%;
@@ -482,10 +482,10 @@
     width: 44px;
     height: 44px;
     border-radius: 12px;
-    background-image: linear-gradient(180deg, #b0122f, #810012);
+    background-image: linear-gradient(180deg, #6a0523, #6a0523);
     box-shadow:
       inset 0 1px 0 #ffffff40,
-      0 8px 20px #a6122d4d;
+      0 8px 20px #6a05234d;
   }
   .contact-copy > div:nth-child(4) > a > span:nth-child(2) {
     min-width: 0;
@@ -527,7 +527,7 @@
     border-left: 1px solid #ffffff14;
   }
   .contact-section .contact-copy > ul svg circle {
-    fill: #a6122d;
+    fill: #6a0523;
     fill-opacity: 1;
   }
   .contact-section .contact-copy > ul svg path {
@@ -541,7 +541,7 @@
     position: relative;
     margin-top: calc(var(--sheet-overlap) * -1);
     padding: 72px 20px 64px;
-    box-shadow: 0 -12px 32px #0000002e;
+    box-shadow: 0 -12px 32px #1a14162e;
   }
   .contact-next-steps {
     z-index: 1;
@@ -570,7 +570,7 @@
   .contact-next-steps .section-heading h2 > span {
     color: inherit;
     text-decoration: underline;
-    text-decoration-color: #810012;
+    text-decoration-color: #6a0523;
     text-decoration-thickness: 4px;
     text-underline-offset: 7px;
     text-decoration-skip-ink: none;
@@ -599,7 +599,7 @@
     left: 19px;
     width: 2px;
     border-radius: 2px;
-    background: linear-gradient(#81001259, #81001214);
+    background: linear-gradient(#6a052359, #6a052314);
   }
   .contact-next-steps .process-steps li:last-child::after {
     display: none;
@@ -608,24 +608,24 @@
     width: 40px;
     height: 40px;
     border: 3px solid #fff;
-    background: linear-gradient(180deg, #b0122f, #810012);
-    box-shadow: 0 6px 16px #a6122d40;
+    background: linear-gradient(180deg, #6a0523, #6a0523);
+    box-shadow: 0 6px 16px #6a052340;
     font-size: 16px;
   }
   .contact-next-steps .step-card {
     gap: 8px;
     min-height: 0;
     padding: 18px;
-    border-color: #81001221;
+    border-color: #6a052321;
     border-radius: 20px;
     box-shadow:
-      0 1px 2px #0000000a,
-      0 14px 32px #8100120f;
+      0 1px 2px #1a14160a,
+      0 14px 32px #6a05230f;
     transform: none;
   }
   .contact-next-steps .step-duration {
     padding: 5px 10px;
-    background: #8100120f;
+    background: #6a05230f;
     font: 700 12px/1.2 var(--font-inter);
     letter-spacing: 0.1em;
   }
@@ -650,7 +650,7 @@
     flex-shrink: 0;
     padding: 3px 8px;
     border-radius: 6px;
-    background: #810012;
+    background: #6a0523;
     font: 700 12px/1.3 var(--font-inter);
     letter-spacing: 0.08em;
     color: #fff;
@@ -678,8 +678,8 @@
     flex-shrink: 0;
     width: 18px;
     height: 10px;
-    -webkit-mask: url("/brand/wing.png") center / contain no-repeat;
-    mask: url("/brand/wing.png") center / contain no-repeat;
+    -webkit-mask: url("/brand/w3bvision-icoon-zwart.svg") center / contain no-repeat;
+    mask: url("/brand/w3bvision-icoon-zwart.svg") center / contain no-repeat;
   }
   .contact-location h2 {
     margin: 18px 0 24px;
@@ -783,7 +783,7 @@
     margin-top: calc(var(--sheet-overlap) * -1);
     padding: 40px 20px 56px;
     border-radius: var(--sheet-radius);
-    box-shadow: 0 -12px 32px #0000002e;
+    box-shadow: 0 -12px 32px #1a14162e;
   }
   .legal-content .legal-toc {
     display: none;
@@ -793,12 +793,12 @@
   .legal-content .legal-jump {
     display: block;
     margin-bottom: 24px;
-    border: 1px solid #81001221;
+    border: 1px solid #6a052321;
     border-radius: 20px;
     background: #fff;
     box-shadow:
-      0 1px 2px #0000000a,
-      0 14px 32px #8100120f;
+      0 1px 2px #1a14160a,
+      0 14px 32px #6a05230f;
   }
   .legal-jump summary {
     display: flex;
@@ -809,7 +809,7 @@
     list-style: none;
     cursor: pointer;
     font: 700 16px/1.2 var(--font-manrope);
-    color: #111;
+    color: #1a1416;
   }
   .legal-jump summary::-webkit-details-marker {
     display: none;
@@ -817,15 +817,15 @@
   .legal-jump summary small {
     margin-left: auto;
     font: 500 13px/1 var(--font-inter);
-    color: #6b6b6b;
+    color: #5e6166;
   }
   .legal-jump summary::after {
     content: "";
     width: 8px;
     height: 8px;
     margin: -4px 2px 0 4px;
-    border-right: 2px solid #810012;
-    border-bottom: 2px solid #810012;
+    border-right: 2px solid #6a0523;
+    border-bottom: 2px solid #6a0523;
     rotate: 45deg;
     transition: rotate 0.25s cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -837,7 +837,7 @@
     display: flex;
     flex-direction: column;
     padding: 0 8px 8px;
-    border-top: 1px solid #8100121a;
+    border-top: 1px solid #6a05231a;
   }
   .legal-jump nav a {
     display: flex;
@@ -846,11 +846,11 @@
     padding: 6px 10px;
     border-radius: 10px;
     font: 500 15px/1.35 var(--font-inter);
-    color: #810012;
+    color: #6a0523;
     text-decoration: none;
   }
   .legal-jump nav a:active {
-    background: #8100120f;
+    background: #6a05230f;
   }
 
   /* Leestekst: 16px/1.7, duidelijke koppen, rustige scheidingen. */
@@ -873,7 +873,7 @@
     scroll-margin-top: calc(var(--nav-height) + 20px);
     margin-top: 36px;
     padding-top: 28px;
-    border-top: 1px solid #8100121a;
+    border-top: 1px solid #6a05231a;
   }
   .legal-article > section:first-of-type {
     border-top: 0;
@@ -890,7 +890,7 @@
   }
   .legal-article a {
     overflow-wrap: anywhere;
-    text-decoration-color: #81001266;
+    text-decoration-color: #6a052366;
   }
   .legal-article ul,
   .legal-article ol {
@@ -901,23 +901,23 @@
     margin-top: 36px;
     padding-top: 18px;
     font-size: 13px;
-    color: #6b6b6b;
+    color: #5e6166;
   }
   .legal-content .legal-help {
     display: block;
     margin-top: 24px;
     padding: 20px;
-    border: 1px solid #81001221;
+    border: 1px solid #6a052321;
     border-radius: 20px;
     background: #fff;
     box-shadow:
-      0 1px 2px #0000000a,
-      0 14px 32px #8100120f;
+      0 1px 2px #1a14160a,
+      0 14px 32px #6a05230f;
   }
   .legal-help strong {
     display: block;
     font: 800 18px/1.25 var(--font-manrope);
-    color: #111;
+    color: #1a1416;
   }
   .legal-content .legal-help p {
     margin: 6px 0 16px;
@@ -928,10 +928,10 @@
     display: flex;
     width: 100%;
     min-height: 52px;
-    border: 1px solid #81001240;
+    border: 1px solid #6a052340;
     background: #fff;
     box-shadow: none;
-    color: #810012;
+    color: #6a0523;
     text-decoration: none;
   }
 

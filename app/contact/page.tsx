@@ -5,7 +5,7 @@ import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
 
 export const metadata: Metadata = {
-  title: "Contact | Plan een gratis gesprek | Kosifly",
+  title: "Contact | Plan een gratis gesprek | W3BVISION",
   description:
     "Vertel ons wat je wil bereiken en krijg binnen 24 uur antwoord. Plan een gratis gesprek of bereken eerst je prijs.",
   alternates: { canonical: "/contact" },

@@ -41,7 +41,7 @@ function Icon({ name, size = 19.2 }: { name: IconName; size?: number }) {
   );
 }
 
-/** Rode icoontegel (verloop 135°, #e8334f → #7e0c1e). */
+/** Rode icoontegel (verloop 135°, #7b1230 → #6a0523). */
 function Tile({ name, size = 36, icon }: { name: IconName; size?: number; icon?: number }) {
   return (
     <span className="fh-tile" style={{ width: size, height: size } as CSSProperties}>

@@ -25,10 +25,10 @@ function IconUserCircle({ className }: { className?: string }) {
 export default function ModuleIcon0() {
   return (
     <div
-      className="content-stretch flex items-center justify-center overflow-clip relative rounded-[12px] shadow-[0px_0px_18px_0px_rgba(232,51,79,0.45)] shrink-0 size-[48px]"
+      className="content-stretch flex items-center justify-center overflow-clip relative rounded-[12px] shadow-[0px_0px_18px_0px_rgba(123,18,48,0.45)] shrink-0 size-[48px]"
       style={{
         backgroundImage:
-          "linear-gradient(135deg, rgb(232, 51, 79) 14.286%, rgb(126, 12, 30) 85.714%)",
+          "linear-gradient(135deg, rgb(123, 18, 48) 14.286%, rgb(106, 5, 35) 85.714%)",
       }}
       data-name="Icoon"
     >

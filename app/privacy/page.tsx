@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { LegalPage, type LegalSection } from "@/components/legal/LegalPage";
 import { SITE } from "@/lib/site";
 export const metadata: Metadata = {
-  title: "Privacy | Kosifly",
-  description: "Informatie over je contactgegevens, privacy en rechten bij Kosifly.",
+  title: "Privacy | W3BVISION",
+  description: "Informatie over je contactgegevens, privacy en rechten bij W3BVISION.",
   robots: { index: false, follow: true },
 };
 const sections: LegalSection[] = [
@@ -13,7 +13,7 @@ const sections: LegalSection[] = [
     content: (
       <>
         <p>
-          Voor vragen over persoonsgegevens kan je Kosifly bereiken via{" "}
+          Voor vragen over persoonsgegevens kan je W3BVISION bereiken via{" "}
           <a href={`mailto:${SITE.email}`}>{SITE.email}</a> of{" "}
           <a href={SITE.phoneHref}>{SITE.phone}</a>.
         </p>

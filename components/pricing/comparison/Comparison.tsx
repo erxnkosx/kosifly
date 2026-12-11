@@ -100,11 +100,11 @@ export function Comparison() {
         aria-label="Pakketten vergelijken"
         tabIndex={0}
         data-reveal
-        className="relative mx-[182px] mt-[70px] h-[1090px] w-[1556px] overflow-clip rounded-[24px] bg-white drop-shadow-[0_0_40px_rgba(130,0,18,0.22)] after:pointer-events-none after:absolute after:inset-0 after:rounded-[24px] after:border after:border-brand/18"
+        className="relative mx-[182px] mt-[70px] h-[1090px] w-[1556px] overflow-clip rounded-[24px] bg-white drop-shadow-[0_0_40px_rgba(106,5,35,0.22)] after:pointer-events-none after:absolute after:inset-0 after:rounded-[24px] after:border after:border-brand/18"
       >
         <div
           aria-hidden
-          className="absolute left-[889px] top-0 h-full w-[333px] bg-[rgba(242,210,214,0.35)]"
+          className="absolute left-[889px] top-0 h-full w-[333px] bg-[rgba(245,233,236,0.35)]"
         />
         <table className="relative w-full table-fixed border-separate border-spacing-0 [&_tr>:last-child]:pr-px">
           <caption className="sr-only">Vergelijking van de websitepakketten</caption>

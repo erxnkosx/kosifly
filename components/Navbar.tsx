@@ -1,5 +1,4 @@
 "use client";
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -124,14 +123,17 @@ export function Navbar({ active, tone = "dark" }: { active: string; tone?: "dark
       }}
     >
       <div className="nav-inner">
-        <Link className="site-logo" href="/" aria-label="Kosifly — home">
-          <Image src="/brand/wing.png" alt="" width={58} height={31} priority />
-          <Image
-            src="/brand/kosifly-logo-text.png"
-            alt="Kosifly"
-            width={217}
-            height={26}
-            priority
+        <Link className="site-logo" href="/" aria-label="W3BVISION — home">
+          {/* Woordmerk zonder tagline (brandbook: navigatiebalk); op de donkere balk de donkere versie. */}
+          <img
+            src={
+              tone === "light"
+                ? "/brand/w3bvision-woordmerk-primair.svg"
+                : "/brand/w3bvision-woordmerk-donker.svg"
+            }
+            alt="W3BVISION"
+            width={214}
+            height={30}
           />
         </Link>
         <button

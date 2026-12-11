@@ -27,7 +27,7 @@
   position: absolute;
   left: calc(50% - 51.5px * var(--k));
   width: calc(103px * var(--k));
-  background: #050505;
+  background: #1a1416;
 }
 .device-phone .device-cutout {
   top: calc(26px * var(--k));
@@ -47,7 +47,7 @@
   background: rgb(0 0 0 / 0.5);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
-  box-shadow: 0 0 36px rgb(130 0 18 / 0.45);
+  box-shadow: 0 0 36px rgb(106 5 35 / 0.45);
   color: #fff;
 }
 .case-chip > i {
@@ -79,7 +79,7 @@
   position: relative;
   overflow: hidden;
   font-family: var(--font-inter);
-  color: #111;
+  color: #1a1416;
 }
 .scr-shot {
   display: block;
@@ -94,7 +94,7 @@
   height: 54px;
   padding: 6px 30px 0 40px;
   font: 600 16px/1 var(--font-inter);
-  color: #111;
+  color: #1a1416;
 }
 .scr-status-icons {
   display: flex;
@@ -108,7 +108,7 @@
   font: 700 12px/1.2 var(--font-inter);
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #810012;
+  color: #6a0523;
 }
 .scr-card {
   padding: 18px;
@@ -168,7 +168,7 @@
 }
 .scr-crew-job .scr-crew-time {
   font-weight: 700;
-  color: #111;
+  color: #1a1416;
 }
 .scr-crew-actions {
   display: grid;
@@ -219,7 +219,7 @@
   border-radius: 16px;
   font-size: 15px;
   font-weight: 600;
-  color: #810012;
+  color: #6a0523;
 }
 .scr-tabbar {
   position: absolute;
@@ -239,7 +239,7 @@
   color: #999;
 }
 .scr-tabbar .is-active {
-  color: #810012;
+  color: #6a0523;
 }
 
 /* ───────────── Browservenster (Safari op macOS) ───────────── */
@@ -311,7 +311,7 @@
   padding: 16px 18px;
   border-radius: 18px;
   background: #fff;
-  color: #111;
+  color: #1a1416;
   font-family: var(--font-inter);
   box-shadow: 0 24px 50px rgb(0 0 0 / 0.55);
 }
@@ -322,7 +322,7 @@
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   color: #fff;
-  box-shadow: 0 0 36px rgb(130 0 18 / 0.45);
+  box-shadow: 0 0 36px rgb(106 5 35 / 0.45);
 }
 .doc-request p {
   margin: 8px 0 6px;
@@ -334,14 +334,14 @@
   border-radius: 5px;
   background: #fde3e8;
   font-weight: 600;
-  color: #810012;
+  color: #6a0523;
 }
 .doc-request small {
   font-size: 12.5px;
   color: #777;
 }
 .doc-extract .scr-tag {
-  color: #ff8c9e;
+  color: #c5c8cc;
 }
 .doc-extract dl {
   display: grid;
@@ -385,7 +385,7 @@
   padding: 26px 26px 22px;
   border-radius: 6px;
   background: #fff;
-  color: #111;
+  color: #1a1416;
   font-family: var(--font-inter);
   box-shadow:
     0 30px 60px rgb(0 0 0 / 0.55),
@@ -396,7 +396,7 @@
   align-items: center;
   justify-content: space-between;
   padding-bottom: 14px;
-  border-bottom: 2px solid #810012;
+  border-bottom: 2px solid #6a0523;
 }
 .doc-brand {
   display: flex;
@@ -419,7 +419,7 @@
   font: 700 11px/1 var(--font-inter);
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #810012;
+  color: #6a0523;
 }
 .doc-meta {
   display: grid;
@@ -470,19 +470,19 @@
 }
 .doc-total strong {
   font: 800 22px/1 var(--font-manrope);
-  color: #810012;
+  color: #6a0523;
 }
 .doc-stamp {
   align-self: flex-start;
   margin-top: 16px;
   padding: 6px 10px;
-  border: 1.5px solid #c4122e;
+  border: 1.5px solid #7b1230;
   border-radius: 8px;
   font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #c4122e;
+  color: #7b1230;
   rotate: -3deg;
 }
 .doc-lines {
@@ -552,17 +552,17 @@
 .doc-wordmark {
   font: 600 13px/1 var(--font-orbitron);
   letter-spacing: 0.3em;
-  color: #810012;
+  color: #6a0523;
 }
 .doc-stamp-small {
   padding: 4px 8px;
-  border: 1.5px solid #c4122e;
+  border: 1.5px solid #7b1230;
   border-radius: 6px;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #c4122e;
+  color: #7b1230;
   rotate: 4deg;
 }
 .doc-stats {
@@ -583,7 +583,7 @@
 .doc-stats dd {
   margin: 3px 0 0;
   font: 800 16px/1 var(--font-manrope);
-  color: #810012;
+  color: #6a0523;
 }
 .doc-label {
   margin-bottom: 8px;

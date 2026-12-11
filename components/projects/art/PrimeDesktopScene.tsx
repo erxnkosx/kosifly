@@ -5,10 +5,10 @@ export function PrimeDesktopScene() {
   return (
     <Artwork width={920} height={580}>
       <div
-        className="relative h-[580px]  overflow-clip rounded-[28px] shadow-[0px_20px_50px_0px_rgba(130,0,18,0.3)]  w-[920px]"
+        className="relative h-[580px]  overflow-clip rounded-[28px] shadow-[0px_20px_50px_0px_rgba(106,5,35,0.3)]  w-[920px]"
         style={{
           backgroundImage:
-            "linear-gradient(154.69399348021966deg, rgb(0, 0, 0) 14.286%, rgb(151, 3, 3) 50%, rgb(0, 0, 0) 85.714%)",
+            "linear-gradient(154.69399348021966deg, rgb(0, 0, 0) 14.286%, rgb(106, 5, 35) 50%, rgb(0, 0, 0) 85.714%)",
         }}
       >
         <div className="absolute h-[460px] left-[80px] top-[60px] w-[760px]">

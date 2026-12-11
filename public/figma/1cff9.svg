@@ -2,8 +2,8 @@
 <ellipse cx="500" cy="380" rx="500" ry="380" fill="url(#paint0_radial_281_1136)"/>
 <defs>
 <radialGradient id="paint0_radial_281_1136" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(500 380) scale(500 380)">
-<stop stop-color="#BF081A" stop-opacity="0.55"/>
-<stop offset="1" stop-color="#BF081A" stop-opacity="0"/>
+<stop stop-color="#7b1230" stop-opacity="0.55"/>
+<stop offset="1" stop-color="#7b1230" stop-opacity="0"/>
 </radialGradient>
 </defs>
 </svg>

@@ -185,7 +185,7 @@ export const SEO_PLANS: readonly Plan[] = [
     tagline: "SEO-analyse, Google-profiel en je eerste lokale pagina's, klaar in twee weken.",
     price: euro(250),
     unit: "eenmalig",
-    note: "€ 0 als je site door Kosifly gebouwd is",
+    note: "€ 0 als je site door W3BVISION gebouwd is",
     cta: { label: "Plan je gratis SEO-check", href: "/contact" },
     tone: "outline",
     features: [

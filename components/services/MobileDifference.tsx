@@ -238,14 +238,14 @@ function ExcelVsPlatform() {
       </div>
 
       <div className="xvp-arrow" aria-hidden="true">
-        <img src="/brand/wing.png" alt="" width={26} height={14} />
+        <img src="/brand/w3bvision-icoon-negatief.svg" alt="" width={14} height={14} />
       </div>
 
       <div className="xvp-side xvp-after">
-        <span className="xvp-label is-brand">Met Kosifly</span>{" "}
+        <span className="xvp-label is-brand">Met W3BVISION</span>{" "}
         <div className="app" aria-hidden="true">
           <aside className="app-nav">
-            <img src="/brand/wing.png" alt="" width={22} height={12} />
+            <img src="/brand/w3bvision-icoon-negatief.svg" alt="" width={12} height={12} />
             <i className="is-on" />
             <i />
             <i />
@@ -326,7 +326,7 @@ function MonthCalendar() {
   return (
     <div ref={ref} className={"smd-card smd-month" + (inView ? " is-in" : "")}>
       <div className="smd-card-head">
-        <span>Een maand bij Kosifly</span> <small>Voorbeeld · vanaf Plus</small>
+        <span>Een maand bij W3BVISION</span> <small>Voorbeeld · vanaf Plus</small>
       </div>
       <div className="smd-cal" aria-hidden="true">
         {weekdays.map((d) => (

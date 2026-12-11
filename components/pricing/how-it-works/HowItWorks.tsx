@@ -6,7 +6,7 @@ function Step({ number, duration, title, text, you }: StepData & { number: numbe
     <li className="flex flex-col items-center gap-[20px]">
       <span
         aria-hidden
-        className="flex size-[56px] shrink-0 items-center justify-center rounded-[28px] bg-brand-gradient font-manrope text-[20px] font-extrabold leading-[normal] text-white shadow-[0_0_0_4px_#fff,0_0_20px_4px_rgba(232,51,79,0.45)]"
+        className="flex size-[56px] shrink-0 items-center justify-center rounded-[28px] bg-brand-gradient font-manrope text-[20px] font-extrabold leading-[normal] text-white shadow-[0_0_0_4px_#fff,0_0_20px_4px_rgba(123,18,48,0.45)]"
       >
         {number}
       </span>
@@ -52,7 +52,7 @@ export function HowItWorks() {
       <div className="relative mt-[50px] h-[330px] w-[1740px]">
         <span
           aria-hidden
-          className="absolute left-[260px] top-[26px] h-[4px] w-[1220px] rounded-[2px] bg-linear-to-r from-[#f2d1d6] to-[#e8334f]"
+          className="absolute left-[260px] top-[26px] h-[4px] w-[1220px] rounded-[2px] bg-linear-to-r from-[#f2d1d6] to-[#7b1230]"
         />
         <ol data-reveal-group className="relative grid h-full grid-cols-3 gap-x-[90px]">
           {STEPS.map((step, index) => (
@@ -64,7 +64,7 @@ export function HowItWorks() {
         {PAYMENT_TERMS.map((term) => (
           <li
             key={term}
-            className="whitespace-nowrap rounded-[30px] border border-[rgba(129,0,18,0.2)] bg-white px-[18px] py-[12px] font-inter text-[15px] font-semibold leading-[normal] text-ink"
+            className="whitespace-nowrap rounded-[30px] border border-[rgba(106,5,35,0.2)] bg-white px-[18px] py-[12px] font-inter text-[15px] font-semibold leading-[normal] text-ink"
           >
             {term}
           </li>

@@ -121,15 +121,15 @@ function Dashboards() {
           >
             <defs>
               <linearGradient id="mx-area-fill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stopColor="#a40c25" stopOpacity=".28" />
-                <stop offset="1" stopColor="#a40c25" stopOpacity="0" />
+                <stop offset="0" stopColor="#6a0523" stopOpacity=".28" />
+                <stop offset="1" stopColor="#6a0523" stopOpacity="0" />
               </linearGradient>
             </defs>
             <polygon points={`0,100 ${pts} 100,100`} fill="url(#mx-area-fill)" />
             <polyline
               points={pts}
               fill="none"
-              stroke="#810012"
+              stroke="#6a0523"
               strokeWidth="2.2"
               vectorEffect="non-scaling-stroke"
             />
@@ -243,7 +243,7 @@ function Integrations() {
           ))}
         </svg>
         <div className="mx-core">
-          <img src="/brand/wing.png" alt="" width={26} height={14} />
+          <img src="/brand/w3bvision-icoon-negatief.svg" alt="" width={14} height={14} />
           Jouw platform
         </div>
         {nodes.map(([title, sub, col, row], n) => (

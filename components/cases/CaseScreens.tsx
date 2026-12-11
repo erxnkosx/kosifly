@@ -326,7 +326,7 @@ export function MailCard() {
         <Icon d={ICON.inbox} size={20} />
       </i>
       <span>
-        <small>Kosifly · nu</small>
+        <small>W3BVISION · nu</small>
         <strong>Je maandrapport van november</strong>
         <span className="doc-attachment">
           <Icon d={ICON.file} size={14} /> Maandrapport-november.pdf

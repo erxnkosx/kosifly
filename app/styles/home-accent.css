@@ -2,7 +2,7 @@
  * The route selector also scopes the shared navigation, footer and mobile CTA.
  */
 html:has(main.home-page) {
-  --home-accent: #810012;
+  --home-accent: #6a0523;
   --color-brand-soft: var(--home-accent);
   --sbtn-pearl: #fff;
   --sbtn-ring: var(--home-accent);
@@ -50,7 +50,7 @@ html:has(main.home-page) {
 
 /* The hero flow keeps its timing and uses the same solid accent throughout. */
 .home-page .hero-flow::before {
-  background: radial-gradient(closest-side, rgb(129 0 18 / 0.4), transparent);
+  background: radial-gradient(closest-side, rgb(106 5 35 / 0.4), transparent);
 }
 .home-page .hero-flow-orb {
   filter: none !important;
@@ -61,7 +61,7 @@ html:has(main.home-page) {
 }
 .home-page .hero-flow-wire i {
   background: var(--home-accent);
-  box-shadow: 0 0 16px rgb(129 0 18 / 0.6);
+  box-shadow: 0 0 16px rgb(106 5 35 / 0.6);
 }
 .home-page .hero-trust circle {
   fill: var(--home-accent);
@@ -72,15 +72,15 @@ html:has(main.home-page) {
 }
 .home-page .etalage-slot-badge:not(.is-live) > i {
   background: var(--home-accent);
-  box-shadow: 0 0 10px rgb(129 0 18 / 0.5);
+  box-shadow: 0 0 10px rgb(106 5 35 / 0.5);
 }
 
 /* Scoped recolouring of the shared line icons; client imagery keeps its own colours. */
-.home-page [stroke="#E8334F" i],
-.home-page [stroke="#F24A63" i] {
+.home-page [stroke="#7b1230" i],
+.home-page [stroke="#c5c8cc" i] {
   stroke: var(--home-accent);
 }
-.home-page [fill="#E8334F" i],
-.home-page [fill="#F24A63" i] {
+.home-page [fill="#7b1230" i],
+.home-page [fill="#c5c8cc" i] {
   fill: var(--home-accent);
 }

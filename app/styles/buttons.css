@@ -5,7 +5,7 @@
   --sbtn-gradient: var(--brand-fill);
   --sbtn-pearl: linear-gradient(145deg, #fff 15%, #f7eef0 68%, #ead8df 100%);
   --sbtn-glass: linear-gradient(145deg, rgb(255 255 255 / 0.12), rgb(255 255 255 / 0.025));
-  --sbtn-ring: #a6122d;
+  --sbtn-ring: #6a0523;
   --sbtn-ring-dark: #f8bccb;
 }
 

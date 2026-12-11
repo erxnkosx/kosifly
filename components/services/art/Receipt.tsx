@@ -83,9 +83,9 @@ export default function Receipt() {
     <div className="maintenance-receipt">
       <div className="receipt-paper">
         <div className="receipt-heading">
-          {/* Gespatieerd voor het oog; screenreaders lezen "Kosifly" (zoals in de footer). */}
-          <p aria-hidden="true">K O S I F L Y</p>
-          <span className="sr-only">Kosifly</span>{" "}
+          {/* Gespatieerd voor het oog; screenreaders lezen "W3BVISION" (zoals in de footer). */}
+          <p aria-hidden="true">W 3 B V I S I O N</p>
+          <span className="sr-only">W3BVISION</span>{" "}
           <span>PAKKET {plus.name.toUpperCase()} · PER MAAND</span>
         </div>
         <div className="receipt-divider" aria-hidden="true" />

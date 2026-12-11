@@ -77,7 +77,7 @@
 <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_292_1167" result="shape"/>
 </filter>
 <linearGradient id="paint0_linear_292_1167" x1="216" y1="16" x2="216" y2="416" gradientUnits="userSpaceOnUse">
-<stop stop-color="#F24A63"/>
+<stop stop-color="#c5c8cc"/>
 <stop offset="1" stop-color="#9E0A22"/>
 </linearGradient>
 <clipPath id="clip0_292_1167">

@@ -14,7 +14,7 @@ export function Anchor({ x, y }: { x: number; y: number }) {
       fill="none"
       aria-hidden
     >
-      <g style={{ filter: "drop-shadow(0 0 5px rgba(129,0,18,0.5))" }}>
+      <g style={{ filter: "drop-shadow(0 0 5px rgba(106,5,35,0.5))" }}>
         <circle cx="16" cy="16" r="6" fill="white" />
         <circle cx="16" cy="16" r="4.5" stroke="var(--home-accent)" strokeWidth="3" />
       </g>
@@ -74,7 +74,7 @@ export function Callout({
 }) {
   return (
     <div
-      className="etalage-callout absolute flex w-[316px] items-start gap-[14px] rounded-[18px] border border-white/12 bg-black/50 py-[16px] pl-[16px] pr-[18px] shadow-[0_0_36px_rgba(130,0,18,0.45)] backdrop-blur-[10px]"
+      className="etalage-callout absolute flex w-[316px] items-start gap-[14px] rounded-[18px] border border-white/12 bg-black/50 py-[16px] pl-[16px] pr-[18px] shadow-[0_0_36px_rgba(106,5,35,0.45)] backdrop-blur-[10px]"
       style={{ left: x, top: centerY, translate: "0 -50%" }}
     >
       <span
@@ -123,7 +123,7 @@ export function Shell({
       className="etalage-slide relative h-[1120px] w-[1920px] shrink-0 snap-start overflow-hidden"
       style={{
         backgroundImage:
-          "linear-gradient(242deg, #000 0%, #000 9%, #2a0808 29.0764%, #47000a 50.0891%, #180202 75%, #000 100%)",
+          "linear-gradient(242deg, #1a1416 0%, #1a1416 9%, #2a0808 29.0764%, #4a0318 50.0891%, #180202 75%, #1a1416 100%)",
       }}
     >
       {mobile}

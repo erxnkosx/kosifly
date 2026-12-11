@@ -6,7 +6,7 @@ const CLIENTS = ["taxi-bornem", "primelabs", "ay-gold", "bloem-en-belofte"]
   .map((slug) => projects.find((p) => p.slug === slug))
   .filter((p) => p !== undefined);
 
-/** Smalle strook onder de hero: voor wie Kosifly al bouwde. */
+/** Smalle strook onder de hero: voor wie W3BVISION al bouwde. */
 export function ClientStrip() {
   return (
     <div className="home-clients">

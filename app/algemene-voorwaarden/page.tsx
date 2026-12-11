@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { LegalPage, type LegalSection } from "@/components/legal/LegalPage";
 import { SITE } from "@/lib/site";
 export const metadata: Metadata = {
-  title: "Algemene voorwaarden | Kosifly",
-  description: "Conceptafspraken over offertes, projecten, oplevering en onderhoud bij Kosifly.",
+  title: "Algemene voorwaarden | W3BVISION",
+  description: "Conceptafspraken over offertes, projecten, oplevering en onderhoud bij W3BVISION.",
   robots: { index: false, follow: true },
 };
 const sections: LegalSection[] = [
@@ -13,7 +13,7 @@ const sections: LegalSection[] = [
     content: (
       <>
         <p>
-          Kosifly bouwt digitale oplossingen voor KMO&apos;s. Je bereikt ons via{" "}
+          W3BVISION bouwt digitale oplossingen voor KMO&apos;s. Je bereikt ons via{" "}
           <a href={`mailto:${SITE.email}`}>{SITE.email}</a> of{" "}
           <a href={SITE.phoneHref}>{SITE.phone}</a>.
         </p>
@@ -87,8 +87,8 @@ const sections: LegalSection[] = [
     content: (
       <p>
         We spreken af wie toegang nodig heeft tot projectgegevens en hoe vertrouwelijke informatie
-        wordt behandeld. Als Kosifly persoonsgegevens namens een klant verwerkt, worden de relevante
-        afspraken in een afzonderlijke verwerkersovereenkomst vastgelegd. Lees ook de{" "}
+        wordt behandeld. Als W3BVISION persoonsgegevens namens een klant verwerkt, worden de
+        relevante afspraken in een afzonderlijke verwerkersovereenkomst vastgelegd. Lees ook de{" "}
         <a href="/privacy">privacyverklaring</a>.
       </p>
     ),

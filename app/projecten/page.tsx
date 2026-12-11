@@ -4,7 +4,7 @@ import { Footer } from "@/components/Footer";
 import { ProjectsOverview } from "@/components/projects/ProjectsOverview";
 import { projectSummaries } from "@/lib/projects";
 export const metadata: Metadata = {
-  title: "Cases | Kosifly",
+  title: "Cases | W3BVISION",
   description:
     "Bekijk ons werk voor Taxi Bornem, Vteck, Primelabs, Bloem & Belofte, Futsalytix en Ay Gold: websites en software voor echte bedrijven.",
   alternates: { canonical: "/projecten" },

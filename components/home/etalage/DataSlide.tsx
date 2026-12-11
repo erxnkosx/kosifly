@@ -98,7 +98,7 @@ function withVisual(data: EtalageData, { points, calls = {} }: CaseVisual): Etal
   };
 }
 
-const ACCENT = "rgb(242,74,99)";
+const ACCENT = "rgb(197,200,204)";
 
 /** Titel met het accentwoord als markeerstreep (zelfde regel als de andere donkere secties). */
 function withAccent(kop: FigNode): FigNode {

@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { services } from "@/lib/services";
 import { SITE } from "@/lib/site";
@@ -71,16 +70,20 @@ export function Footer({ cta = DEFAULT_FOOTER_CTA }: { cta?: FooterCta }) {
         <div className="footer-columns">
           <div className="footer-brand">
             <span className="footer-brand-mark">
-              <Image src="/brand/wing.png" alt="" width={58} height={31} />
-              <Image src="/brand/kosifly-logo-text.png" alt="Kosifly" width={217} height={26} />
+              <img
+                src="/brand/w3bvision-woordmerk-donker.svg"
+                alt="W3BVISION"
+                width={214}
+                height={30}
+              />
             </span>
             <img
               className="footer-brand-art"
-              src="/figma/footer/43147.png"
-              width="1536"
-              height="1024"
+              src="/brand/w3bvision-logo-donker.svg"
+              width="566"
+              height="115"
               loading="lazy"
-              alt=""
+              alt="W3BVISION: web, software, AI"
             />
             <p>
               Digitale oplossingen voor KMO’s. <br />
@@ -150,8 +153,8 @@ export function Footer({ cta = DEFAULT_FOOTER_CTA }: { cta?: FooterCta }) {
             loading="lazy"
           />
           <span>
-            <span className="sr-only">© {new Date().getFullYear()} Kosifly</span>
-            <span aria-hidden="true">© {new Date().getFullYear()}　 K O S I F L Y</span>
+            <span className="sr-only">© {new Date().getFullYear()} W3BVISION</span>
+            <span aria-hidden="true">© {new Date().getFullYear()}　 W 3 B V I S I O N</span>
           </span>
           <span className="footer-legal">
             <Link href="/algemene-voorwaarden">Algemene voorwaarden</Link>

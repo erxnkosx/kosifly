@@ -1,66 +1,76 @@
 @import "tailwindcss";
 
-/* Design tokens, overgenomen uit het Figma-bestand */
+/* Design tokens uit het W3BVISION brandbook (versie 1.0): twee merkkleuren, neutrale tinten, twee lettertypes. */
 @theme {
-  --color-brand: #810012; /* Rood (primair) */
-  --color-brand-bright: #e8334f; /* Bright rood */
-  --color-brand-soft: #f24a63; /* Accent op donker */
-  --color-ink: #111111; /* Donker */
-  --color-grey: #6b6b6b; /* Grijs */
-  --color-pink: #f2d2d6; /* Pink */
-  --color-night: #050505; /* Donkere hero-achtergrond */
+  --color-brand: #6a0523; /* Bordeaux: knoppen, accenten, VISION */
+  --color-brand-deep: #4a0318; /* Diep bordeaux: hover en ingedrukt */
+  --color-brand-bright: #7b1230; /* Lichtere bordeauxtint voor decoratie op bordeaux */
+  --color-brand-soft: #c5c8cc; /* Zilver: accent op donker */
+  --color-ink: #1a1416; /* Inkt: tekst en donkere vlakken */
+  --color-grey: #5e6166; /* Leigrijs: secundaire tekst */
+  --color-logo-grey: #93979c; /* Logogrijs: enkel logo en decoratie, niet voor tekst */
+  --color-silver: #c5c8cc; /* Zilver: W3B op donker, lijnen */
+  --color-mist: #ecedee; /* Mist: lichte vlakken */
+  --color-paper: #f9f9f8; /* Papier: achtergrond */
+  --color-pink: #f5e9ec; /* Blush: zachte accentvlakken */
+  --color-night: #1a1416; /* Donkere hero-achtergrond */
+  --color-black: #1a1416; /* Zwart bestaat niet in het palet: donker is altijd inkt */
 
-  --font-geist: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif; /* hero H1 */
-  --font-manrope: "Manrope", ui-sans-serif, system-ui, sans-serif; /* koppen */
-  --font-michroma: "Michroma", ui-sans-serif, system-ui, sans-serif; /* FAQ, footer */
-  --font-inter: "Inter", ui-sans-serif, system-ui, sans-serif; /* body, knoppen */
-  --font-orbitron: "Orbitron", ui-sans-serif, system-ui, sans-serif; /* chips, labels */
+  --font-kop: "Montserrat", system-ui, sans-serif; /* koppen, labels, knoppen */
+  --font-tekst: "Inter", system-ui, sans-serif; /* lopende tekst, interface */
+  /* Oude namen uit het Figma-bestand, nu allemaal op de twee merkletters. */
+  --font-geist: var(--font-kop);
+  --font-manrope: var(--font-kop);
+  --font-michroma: var(--font-kop);
+  --font-orbitron: var(--font-kop);
+  --font-inter: var(--font-tekst);
 }
 
 html {
-  background: #050505;
+  background: #1a1416;
+  /* Enkel de gewichten uit het brandbook zijn geladen (Inter 400-600, Montserrat 500-800): geen nagemaakt vet. */
+  font-synthesis-weight: none;
 }
 body {
-  font-family: var(--font-inter);
+  font-family: var(--font-tekst);
   color: #fff;
   -webkit-font-smoothing: antialiased;
 }
+h1,
+h2,
+h3,
+h4 {
+  /* Elke kop staat in Montserrat, ook waar een oudere regel of utility Inter vroeg. */
+  font-family: var(--font-kop) !important;
+}
 
-/* Verloopstops van de prijzenpagina; de hoek verschilt per element, dus gebruik ze via var() of bg-brand-gradient (135deg). */
 :root {
-  --brand-gradient-stops: #e8334f 14.286%, #7e0c1e 85.714%;
-  --dark-card-gradient-stops: #000 14.286%, #970303 50%, #000 85.714%;
+  --bordeaux: #6a0523;
+  --bordeaux-diep: #4a0318;
+  --grijs: #93979c;
+  --zilver: #c5c8cc;
+  --inkt: #1a1416;
+  --leigrijs: #5e6166;
+  --mist: #ecedee;
+  --papier: #f9f9f8;
+  --blush: #f5e9ec;
 
-  /* Bordeaux vlak voor knoppen en rode elementen: exact het verloop van de icoontegels in het
-   * dienstenmenu (NavIcon*). Knoppen krijgen daarbovenop een rode gloed die bij hover sterker wordt. */
-  --brand-fill: linear-gradient(135deg, #450a13 14.286%, #7e0c1e 85.714%);
-  --brand-glow:
-    inset 0 1px 0 rgb(255 255 255 / 0.1), 0 0 0 1px rgb(126 12 30 / 0.45),
-    0 6px 18px -6px rgb(190 24 52 / 0.55), 0 0 28px -4px rgb(190 24 52 / 0.4);
-  --brand-glow-hover:
-    inset 0 1px 0 rgb(255 255 255 / 0.14), 0 0 0 1px rgb(126 12 30 / 0.6),
-    0 8px 24px -6px rgb(190 24 52 / 0.7), 0 0 40px -2px rgb(190 24 52 / 0.55);
+  --brand-gradient-stops: #6a0523 0%, #6a0523 100%;
+  --dark-card-gradient-stops: #1a1416 14.286%, #6a0523 50%, #1a1416 85.714%;
 
-  /* Lichtrand op het bordeaux: linksboven vangt de rand het licht, rechtsonder gloeit hij rood na.
-   * Knoppen tekenen hem als verlopende rand (--brand-rim, achter een transparante border van 1px);
-   * kleinere rode elementen benaderen hem met inset-schaduwen (--brand-rim-shadow), zodat hun maat gelijk blijft. */
-  --brand-rim: linear-gradient(
-    155deg,
-    rgb(255 255 255 / 0.6) 0%,
-    rgb(255 255 255 / 0.12) 30%,
-    rgb(255 255 255 / 0) 55%,
-    rgb(255 120 140 / 0.45) 100%
-  );
-  --brand-rim-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.32), inset 1px 0 0 rgb(255 255 255 / 0.1),
-    inset 0 -1px 0 rgb(255 120 140 / 0.3), inset -1px 0 0 rgb(255 120 140 / 0.1);
+  /* Bordeaux vlak voor knoppen en rode elementen: effen, zoals in het brandbook. De namen van de vroegere
+   * gloed en lichtrand blijven bestaan, zodat oudere regels ernaar kunnen verwijzen, maar ze doen niets meer. */
+  --brand-fill: linear-gradient(#6a0523, #6a0523);
+  --brand-glow: none;
+  --brand-glow-hover: none;
+  --brand-rim: linear-gradient(#6a0523, #6a0523);
+  --brand-rim-shadow: none;
 
-  /* Accentwoorden in koppen op lichte secties ("diep robijn"): helderder dan --brand-fill, dat als tekst
-   * bijna zwart begint. Van links naar rechts, zodat het verloop over het woord loopt. */
-  --accent-text-fill: linear-gradient(90deg, #6b0b1b 0%, #a3122e 100%);
+  /* Accentwoorden in koppen op lichte secties: effen bordeaux. */
+  --accent-text-fill: linear-gradient(#6a0523, #6a0523);
 
   /* Markeerstreep achter een accentwoord in koppen op donkere achtergrond (hero's, etalage, CTA). */
-  --marker-fill: linear-gradient(90deg, #a6122d, #d11a3a);
+  --marker-fill: linear-gradient(#6a0523, #6a0523);
 }
 
 @utility bg-accent-gradient {
@@ -70,19 +80,10 @@ body {
   background-image: var(--brand-fill);
 }
 @utility bg-cta-gradient {
-  background-image: linear-gradient(
-    96.083deg,
-    rgb(167, 0, 0) 2.2569%,
-    rgb(142, 0, 0) 23.184%,
-    rgb(138, 0, 0) 54.981%,
-    rgb(92, 0, 0) 82.375%
-  );
+  background-image: linear-gradient(#6a0523, #6a0523);
 }
 @utility text-accent-gradient {
-  background-image: linear-gradient(90deg, #f24a63 0%, #c4122e 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: #c5c8cc;
 }
 
 /* Spamveld in formulieren (components/ui/Honeypot.tsx): buiten beeld, maar niet type="hidden" zodat bots het invullen. */

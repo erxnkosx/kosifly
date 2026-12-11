@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!found) return {};
   const { project, feature } = found;
   return {
-    title: `${project.name} ${feature.name} — ${feature.title.replace(/\.$/, "")} | Kosifly`,
+    title: `${project.name} ${feature.name} — ${feature.title.replace(/\.$/, "")} | W3BVISION`,
     description: feature.intro,
     alternates: { canonical: caseHref(project.slug, feature) },
   };

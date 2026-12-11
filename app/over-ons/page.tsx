@@ -22,7 +22,7 @@ import { projectSummaries } from "@/lib/projects";
 import { BtnArrow } from "@/components/ui/BtnArrow";
 
 export const metadata: Metadata = {
-  title: "Over ons | Kosifly",
+  title: "Over ons | W3BVISION",
   description:
     "Een digitaal bureau voor KMO's in Puurs-Sint-Amands. Websites, lokale SEO, maatwerksoftware en automatisaties met een vaste prijs en één aanspreekpunt.",
   alternates: { canonical: "/over-ons" },
@@ -67,14 +67,14 @@ export default function AboutPage() {
         <section className="portfolio-hero overview-hero">
           <HeroBackdrop />
           <div className="portfolio-hero-copy page-content">
-            <Badge section="Over ons" page="Kosifly" />
+            <Badge section="Over ons" page="W3BVISION" />
             <h1>
               We bouwen wat je
               <br />
               bedrijf <span>vooruit</span> helpt.
             </h1>
             <p>
-              Kosifly is een digitaal bureau voor KMO&apos;s. Van website tot automatisatie:
+              W3BVISION is een digitaal bureau voor KMO&apos;s. Van website tot automatisatie:
               <br className="desktop-break" /> we bouwen oplossingen die meetbaar bijdragen aan je
               resultaat.
             </p>
@@ -100,7 +100,7 @@ export default function AboutPage() {
             </div>
             <div>
               <p>
-                Kosifly helpt KMO&apos;s groeien met websites, lokale SEO, maatwerksoftware en
+                W3BVISION helpt KMO&apos;s groeien met websites, lokale SEO, maatwerksoftware en
                 automatisaties. Elk project vertrekt vanuit één vraag: wat moet dit opleveren voor
                 je bedrijf?
               </p>
