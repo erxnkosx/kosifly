@@ -233,7 +233,7 @@ export default function WebsiteAudit() {
           <ServiceFaq items={faq} initialOpen={null} />
         </section>
       </main>
-      <Footer />
+      <Footer cta={null} />
     </>
   );
 }

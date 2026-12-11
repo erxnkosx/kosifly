@@ -215,7 +215,7 @@ async function check(name, fn) {
       assert.equal(document.querySelectorAll(".faq-item button[aria-expanded=true]").length, 1);
       assert.match(
         document.querySelector(".faq-item.is-open .faq-answer").textContent,
-        /vijf weken/,
+        /4 tot 6 weken voor Professioneel/,
       );
       await click(buttons[1]);
       assert.match(

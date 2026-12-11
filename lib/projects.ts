@@ -30,7 +30,7 @@ export type Project = {
   steps: { label: string; title: string; description: string; points: string[] }[];
   /** `note`: kleine regel onder het label, bv. wanneer een meting nog volgt. Zonder metingen: geen resultaatsectie. */
   metrics?: { value: string; label: string; note?: string }[];
-  /** Slotzin van W3BVISION onder het resultaat. */
+  /** Samenvatting van W3BVISION onder het resultaat (geen citaat van de klant). */
   conclusion?: string;
   /**
    * Gerichte case over één onderdeel van het project (bv. een AI-functie), op /projecten/{slug}/{feature.slug}.
@@ -131,7 +131,6 @@ export const projects: readonly Project[] = [
     metrics: [
       { value: "4,9 / 5", label: "Google-score · 50+ reviews" },
       { value: "24/7", label: "online een rit aanvragen" },
-      { value: "—", label: "aanvragen per maand", note: "Metingen volgen" },
     ],
     conclusion: "Een snelle, heldere website met een duidelijke weg naar een ritaanvraag.",
   },
@@ -308,7 +307,6 @@ export const projects: readonly Project[] = [
     metrics: [
       { value: "5", label: "stappen van aanvraag tot rapport" },
       { value: "PDF", label: "rapport na elke inspectie" },
-      { value: "—", label: "inspectieaanvragen per maand", note: "Metingen volgen" },
     ],
     conclusion: "Een snelle, heldere website met een duidelijke weg naar een inspectieaanvraag.",
   },

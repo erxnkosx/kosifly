@@ -80,7 +80,7 @@ const lowest = (plans: readonly { price: number }[]) =>
 const TRUST: Record<ServiceSlug, string[]> = {
   webdesign: [
     `Vaste prijs, vanaf ${lowest(PACKAGES)}`,
-    "Meestal live in 5 weken",
+    `Live in ${PACKAGES[0].weeks} tot ${PACKAGES[PACKAGES.length - 1].weeksMax} weken`,
     "Je site is volledig van jou",
   ],
   "lokale-seo": [`Vanaf ${lowest(SEO)} per maand`, "Opstart in 2 weken", "Elke maand een rapport"],

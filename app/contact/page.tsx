@@ -19,7 +19,7 @@ export default function ContactPage() {
         <ContactHero />
         <ContactDetails />
       </main>
-      <Footer />
+      <Footer cta={null} />
     </>
   );
 }
