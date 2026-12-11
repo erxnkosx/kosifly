@@ -71,7 +71,7 @@ export function Footer({ cta = DEFAULT_FOOTER_CTA }: { cta?: FooterCta }) {
           <div className="footer-brand">
             <span className="footer-brand-mark">
               <img
-                src="/brand/w3bvision-woordmerk-bordeaux-wit.svg"
+                src="/brand/w3bvision-woordmerk-wit.svg"
                 alt="W3BVISION"
                 width={214}
                 height={30}
@@ -79,7 +79,7 @@ export function Footer({ cta = DEFAULT_FOOTER_CTA }: { cta?: FooterCta }) {
             </span>
             <img
               className="footer-brand-art"
-              src="/brand/w3bvision-logo-bordeaux-wit.svg"
+              src="/brand/w3bvision-logo-wit.svg"
               width="566"
               height="115"
               loading="lazy"
