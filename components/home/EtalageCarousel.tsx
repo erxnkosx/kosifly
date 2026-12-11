@@ -66,14 +66,13 @@ export function EtalageCarousel({ slides, tabs }: { slides: ReactNode[]; tabs: s
     go(Math.round(el.scrollLeft / el.clientWidth));
   };
 
-  const arrow = (label: string, left: number, d: -1 | 1, path: string) => (
+  const arrow = (label: string, d: -1 | 1, path: string) => (
     <button
       type="button"
       aria-label={label}
       onClick={() => go(i + d)}
       disabled={(d < 0 && i === 0) || (d > 0 && i === slides.length - 1)}
-      className={`etalage-arrow etalage-arrow-${d < 0 ? "prev" : "next"} absolute top-[532px] flex size-[56px] items-center justify-center rounded-full border border-white/16 bg-white/6 text-white backdrop-blur-[12px] transition-opacity disabled:opacity-25`}
-      style={{ left }}
+      className={`etalage-arrow etalage-arrow-${d < 0 ? "prev" : "next"} absolute flex size-[56px] items-center justify-center rounded-full border border-white/16 bg-white/6 text-white backdrop-blur-[12px] transition-opacity disabled:opacity-25`}
     >
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
         <path
@@ -88,7 +87,7 @@ export function EtalageCarousel({ slides, tabs }: { slides: ReactNode[]; tabs: s
   );
 
   return (
-    <div className="etalage-carousel relative mx-auto h-[1120px] w-[1920px]">
+    <div className="etalage-carousel relative w-full">
       <div
         ref={ref}
         tabIndex={0}
@@ -130,11 +129,11 @@ export function EtalageCarousel({ slides, tabs }: { slides: ReactNode[]; tabs: s
       </div>
 
       {/*
-        Pijlen en tabs in één rij. Op desktop staat die rij onder de knoppen; op gsm en tablet is de wrapper
-        display: contents en houden pijlen en tabs hun eigen plaats in de carrousel.
+        Pijlen en tabs. De wrapper is display: contents: op de gsm staan de tabs bovenaan en de pijlen onderaan,
+        vanaf tablet staan de tabs boven de etalage en vallen de pijlen weg (zie home-refine.css).
       */}
       <div className="etalage-nav">
-        {arrow("Vorige", 40, -1, "M12 4 6 10l6 6")}
+        {arrow("Vorige", -1, "M12 4 6 10l6 6")}
         {/* Tabs met een naam in plaats van puntjes; pijltjestoetsen, Home en End wisselen van tab. */}
         <div ref={tabList} className="etalage-tabs" role="tablist" aria-label="Kies een etalage">
           {tabs.map((label, n) => (
@@ -172,7 +171,7 @@ export function EtalageCarousel({ slides, tabs }: { slides: ReactNode[]; tabs: s
             </button>
           ))}
         </div>
-        {arrow("Volgende", 1824, 1, "M8 4l6 6-6 6")}
+        {arrow("Volgende", 1, "M8 4l6 6-6 6")}
       </div>
       <p className="sr-only" aria-live="polite">
         Etalage {tabs[i]}, {i + 1} van {slides.length}
