@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { CollapsibleSteps } from "./CollapsibleSteps";
 
 export type ProcessStep = {
   nummer: string;
@@ -10,7 +11,7 @@ export type ProcessStep = {
 
 /**
  * Processectie van de dienstpagina's en de homepage: intro (op desktop links, blijft staan), de stappen als
- * kaarten met wat jij doet, en een afsluitende notitie met badge.
+ * kaarten met wat jij doet (op de gsm ingeklapt tot hun titel), en een afsluitende notitie met badge.
  * `action`: optionele knop onder de intro. Zonder `badge` toont de notitie geen badge.
  */
 export function ProcessSection({
@@ -44,19 +45,7 @@ export function ProcessSection({
         <p>{description}</p>
         {action && <div className="process-action">{action}</div>}
       </div>
-      <ol className="process-steps">
-        {steps.map((s) => (
-          <li key={s.nummer}>
-            <span className="step-number">{s.nummer}</span>{" "}
-            <div className="step-card">
-              <span className="step-duration">{s.duur}</span> <h3>{s.titel}</h3> <p>{s.tekst}</p>{" "}
-              <div className="your-step">
-                <span>JIJ</span> {s.jij}
-              </div>
-            </div>
-          </li>
-        ))}
-      </ol>
+      <CollapsibleSteps steps={steps} />
       <div className="process-end">
         <p>{note}</p>
         {badge && (

@@ -313,7 +313,7 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
         </section>
         <section className="service-section light-section faq-section">
           <FaqIntro />
-          <ServiceFaq items={d.faq} />
+          <ServiceFaq items={d.faq} limitOnPhone />
         </section>
       </main>
       <Footer

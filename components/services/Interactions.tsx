@@ -6,53 +6,68 @@ import { AnimatedNumber } from "@/components/motion/AnimatedNumber";
 import { EASE } from "@/components/motion/presets";
 import { BtnArrow } from "@/components/ui/BtnArrow";
 export { ModulePicker } from "./ModulePicker";
+/** Op de gsm toont een ingekorte FAQ eerst zoveel vragen, met een knop voor de rest (zie mobile-services.css). */
+const PHONE_FAQ_LIMIT = 4;
+
 export function ServiceFaq({
   items,
   initialOpen = 0,
+  limitOnPhone = false,
 }: {
   items: { q: string; a: string }[];
   initialOpen?: number | null;
+  /** Op de gsm eerst vier vragen tonen, met "Toon alle vragen" eronder. */
+  limitOnPhone?: boolean;
 }) {
   const [open, setOpen] = useState<number | null>(initialOpen);
+  const [showAll, setShowAll] = useState(false);
   const instance = useId();
+  const limited = limitOnPhone && !showAll && items.length > PHONE_FAQ_LIMIT;
   return (
-    <div className="faq-items">
-      {items.map((x, i) => (
-        <div key={x.q} className={"faq-item " + (open === i ? "is-open" : "")}>
-          <h3>
-            <button
-              id={instance + "-question-" + i}
-              aria-expanded={open === i}
-              aria-controls={instance + "-answer-" + i}
-              onClick={() => setOpen(open === i ? null : i)}
+    <>
+      <div className={"faq-items" + (limited ? " is-limited" : "")}>
+        {items.map((x, i) => (
+          <div key={x.q} className={"faq-item " + (open === i ? "is-open" : "")}>
+            <h3>
+              <button
+                id={instance + "-question-" + i}
+                aria-expanded={open === i}
+                aria-controls={instance + "-answer-" + i}
+                onClick={() => setOpen(open === i ? null : i)}
+              >
+                {x.q}
+                <img
+                  src={open === i ? "/figma/0ad4c.svg" : "/figma/9ff98.svg"}
+                  alt=""
+                  width="24"
+                  height="24"
+                  loading="lazy"
+                />
+              </button>
+            </h3>
+            <motion.div
+              id={instance + "-answer-" + i}
+              className="faq-answer"
+              role="region"
+              aria-labelledby={instance + "-question-" + i}
+              inert={open !== i}
+              initial={false}
+              animate={{ height: open === i ? "auto" : 0, opacity: open === i ? 1 : 0 }}
+              transition={{ duration: 0.35, ease: EASE }}
             >
-              {x.q}
-              <img
-                src={open === i ? "/figma/0ad4c.svg" : "/figma/9ff98.svg"}
-                alt=""
-                width="24"
-                height="24"
-                loading="lazy"
-              />
-            </button>
-          </h3>
-          <motion.div
-            id={instance + "-answer-" + i}
-            className="faq-answer"
-            role="region"
-            aria-labelledby={instance + "-question-" + i}
-            inert={open !== i}
-            initial={false}
-            animate={{ height: open === i ? "auto" : 0, opacity: open === i ? 1 : 0 }}
-            transition={{ duration: 0.35, ease: EASE }}
-          >
-            <div>
-              <p>{x.a}</p>
-            </div>
-          </motion.div>
-        </div>
-      ))}
-    </div>
+              <div>
+                <p>{x.a}</p>
+              </div>
+            </motion.div>
+          </div>
+        ))}
+      </div>
+      {limited && (
+        <button type="button" className="faq-more" onClick={() => setShowAll(true)}>
+          Toon alle {items.length} vragen
+        </button>
+      )}
+    </>
   );
 }
 const fmt = (n: number) => Math.round(n).toLocaleString("nl-BE");
