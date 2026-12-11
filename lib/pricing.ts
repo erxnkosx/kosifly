@@ -3,9 +3,9 @@
  * extra's en maatwerk), zodat een berekening altijd klopt met wat de bezoeker ziet. Alle bedragen excl. btw.
  */
 export const PACKAGES = [
-  { id: "starter", name: "Starter", price: 850, pages: 3, weeks: 3, weeksMax: 3 },
-  { id: "bedrijfssite", name: "Professioneel", price: 1250, pages: 8, weeks: 5, weeksMax: 5 },
-  { id: "groei", name: "Groei", price: 2500, pages: 20, weeks: 6, weeksMax: 8 },
+  { id: "starter", name: "Starter", price: 1450, pages: 5, weeks: 3, weeksMax: 4 },
+  { id: "bedrijfssite", name: "Professioneel", price: 2750, pages: 10, weeks: 4, weeksMax: 6 },
+  { id: "groei", name: "Groei", price: 4950, pages: 20, weeks: 6, weeksMax: 8 },
 ] as const;
 
 /** Levertijd van een pakket zoals op de kaarten en in de vergelijking, bv. "5 weken" of "6–8 weken". */
@@ -14,23 +14,26 @@ export function deliveryLabel(pkg: { weeks: number; weeksMax: number }) {
 }
 export const ONDERHOUD = [
   { id: "geen", name: "Geen", price: 0 },
-  { id: "basis", name: "Basis", price: 39 },
-  { id: "plus", name: "Plus", price: 79 },
-  { id: "partner", name: "Partner", price: 149 },
+  { id: "basis", name: "Basis", price: 49 },
+  { id: "plus", name: "Plus", price: 99 },
+  { id: "partner", name: "Partner", price: 199 },
 ] as const;
 export const SEO = [
   { id: "geen", name: "Geen", price: 0 },
-  { id: "lokaal", name: "Lokaal", price: 145 },
-  { id: "regio", name: "Regio", price: 290 },
+  { id: "lokaal", name: "Lokaal", price: 249 },
+  { id: "regio", name: "Regio", price: 449 },
 ] as const;
 export const EXTRAS = [
-  { id: "copywriting", name: "Copywriting", unit: 60, perPage: true },
-  { id: "taal", name: "Extra taal", unit: 175, perLanguage: true },
-  { id: "boeking", name: "Boekings- of offertemodule", unit: 300, from: true },
-  { id: "logo", name: "Logo & huisstijl", unit: 350, from: true },
-  { id: "chatbot", name: "AI-chatbot", unit: 400, from: true },
-  { id: "nieuwsbrief", name: "Nieuwsbriefkoppeling", unit: 90 },
+  { id: "copywriting", name: "Copywriting", unit: 90, perPage: true },
+  { id: "taal", name: "Extra taal", unit: 350, perLanguage: true },
+  { id: "boeking", name: "Boekings- of offertemodule", unit: 600, from: true },
+  { id: "logo", name: "Logo & huisstijl", unit: 650, from: true },
+  { id: "chatbot", name: "AI-chatbot", unit: 750, from: true },
+  { id: "nieuwsbrief", name: "Nieuwsbriefkoppeling", unit: 150 },
 ] as const;
+/** Extra's die niet in de calculator zitten maar wel op /prijzen staan. */
+export const EXTRA_PAGE_PRICE = 150;
+export const INTEGRATION_FROM = 950;
 export const SERVICES = [
   "Website",
   "Webshop",
@@ -40,23 +43,30 @@ export const SERVICES = [
   "Automatisatie",
 ] as const;
 
-export const WEBSHOP_PRICE = 1900;
+export const WEBSHOP_PRICE = 2450;
 /** Lokale SEO-opstart; gratis als de website ook door W3BVISION gebouwd wordt. */
-const SEO_SETUP_PRICE = 250;
+export const SEO_SETUP_PRICE = 450;
 /** Vanaf-prijzen van maatwerk; een exact bedrag volgt pas na analyse. */
-export const MAATWERK_FROM = { "Web app": 2500, Automatisatie: 1200 } as const;
+export const MAATWERK_FROM = { "Web app": 6000, Automatisatie: 1500 } as const;
+/** Instap met een vaste prijs: analyse en klikbaar prototype (web app) of procesanalyse (AI). */
+export const MAATWERK_START = {
+  "Web app": { from: 1250, to: 1950, weeks: 2 },
+  Automatisatie: { from: 650, to: 650, weeks: 1 },
+} as const;
+/** Typische bouwprijs van een web app na de analyse. */
+export const WEB_APP_RANGE = { from: 6000, to: 18000 } as const;
 /**
- * Hosting & onderhoud voor software op maat, per app en per maand: het dubbele van het websiteonderhoud
- * (ONDERHOUD), afgerond op de 9, met dezelfde inbegrepen uren. Hosting in de EU tot SOFTWARE_DATA_GB,
- * daarboven aan kostprijs. "geen": de klant host zelf.
+ * Hosting & onderhoud voor software op maat, per app en per maand. Eigen namen, zodat ze niet verward worden met
+ * het websiteonderhoud (Basis, Plus, Partner). Hosting in de EU tot SOFTWARE_DATA_GB, daarboven aan kostprijs.
+ * "geen": de klant host zelf. De ids blijven basis/plus/partner voor bestaande links.
  */
 export const SOFTWARE_ONDERHOUD = [
   { id: "geen", name: "Zelf hosten", price: 0 },
-  { id: "basis", name: "Basis", price: 79 },
-  { id: "plus", name: "Plus", price: 159 },
-  { id: "partner", name: "Partner", price: 299 },
+  { id: "basis", name: "Essentieel", price: 149 },
+  { id: "plus", name: "Actief", price: 299 },
+  { id: "partner", name: "Kritisch", price: 549 },
 ] as const;
-export const SOFTWARE_DATA_GB = 10;
+export const SOFTWARE_DATA_GB = 25;
 export type SoftwareHostingId = (typeof SOFTWARE_ONDERHOUD)[number]["id"];
 export const QUANTITY_LIMITS = { pages: 50, languages: 5 } as const;
 

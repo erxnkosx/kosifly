@@ -1,10 +1,15 @@
-import { fmt, ONDERHOUD, SOFTWARE_DATA_GB, SOFTWARE_ONDERHOUD, type SeoId } from "@/lib/pricing";
+import {
+  fmt,
+  ONDERHOUD,
+  SEO,
+  SEO_SETUP_PRICE,
+  SOFTWARE_DATA_GB,
+  SOFTWARE_ONDERHOUD,
+  type SeoId,
+} from "@/lib/pricing";
 import { calculatorHref } from "../wizard/calculatorHref";
 
-/**
- * Inhoud van de maandkaarten. De onderhoudsplannen lezen hun prijs uit `lib/pricing.ts`; de SEO-bedragen hieronder
- * zijn dezelfde als die in `lib/pricing.ts` (SEO en SEO_SETUP_PRICE); pas ze op beide plaatsen aan.
- */
+/** Inhoud van de maandkaarten. Alle bedragen komen uit `lib/pricing.ts`, dezelfde bron als de calculator. */
 
 export type PlanTone = "light" | "featured" | "outline";
 
@@ -33,11 +38,11 @@ const MAINTENANCE_DETAILS = {
     note: "excl. btw · per website",
     tone: "light",
     features: [
-      "Snelle hosting met SSL",
+      "Snelle hosting in de EU met SSL",
       "Dagelijkse back-ups",
       "Maandelijkse updates",
       "Uptime-monitoring",
-      "Support via e-mail",
+      "Antwoord binnen 2 werkdagen",
     ],
   },
   plus: {
@@ -47,9 +52,9 @@ const MAINTENANCE_DETAILS = {
     popular: true,
     features: [
       "Alles van Basis",
-      "Wekelijkse updates en tests",
-      "24/7 monitoring",
-      "1 uur kleine aanpassingen per maand",
+      "Wekelijkse updates, eerst getest",
+      "1 uur aanpassingen per maand",
+      "Antwoord binnen 1 werkdag",
       "Maandrapport",
     ],
   },
@@ -61,7 +66,7 @@ const MAINTENANCE_DETAILS = {
       "Alles van Plus",
       "3 uur aanpassingen per maand",
       "Antwoord dezelfde werkdag",
-      "Snelheidsoptimalisatie",
+      "Snelheid en conversie opgevolgd",
       "Kwartaalgesprek",
     ],
   },
@@ -103,9 +108,9 @@ const SOFTWARE_DETAILS = {
     tone: "featured",
     popular: true,
     features: [
-      "Alles van Basis",
-      "1 uur aanpassingen per maand",
-      "Koppelingen gecontroleerd",
+      "Alles van Essentieel",
+      "2 uur aanpassingen per maand",
+      "Koppelingen dagelijks gecontroleerd",
       "Antwoord binnen 1 werkdag",
       "Maandrapport",
     ],
@@ -115,10 +120,10 @@ const SOFTWARE_DETAILS = {
     note: "excl. btw · per app",
     tone: "light",
     features: [
-      "Alles van Plus",
-      "3 uur aanpassingen per maand",
-      "Antwoord dezelfde werkdag",
-      "Prestaties opgevolgd",
+      "Alles van Actief",
+      "5 uur aanpassingen per maand",
+      "Antwoord binnen 4 werkuren",
+      "Prestaties en kosten opgevolgd",
       "Kwartaalgesprek",
     ],
   },
@@ -140,6 +145,8 @@ export const SOFTWARE_PLANS: readonly Plan[] = SOFTWARE_ONDERHOUD.flatMap(({ id,
       ],
 );
 
+const seoPrice = (id: SeoId) => SEO.find((s) => s.id === id)?.price ?? 0;
+
 const seoCta = (id: Exclude<SeoId, "geen">, name: string) => ({
   label: `Kies ${name}`,
   href: calculatorHref({ seo: id }),
@@ -150,7 +157,7 @@ export const SEO_PLANS: readonly Plan[] = [
     id: "lokaal",
     name: "Lokaal",
     tagline: "Voor één vestiging die in de eigen gemeente gevonden wil worden.",
-    price: euro(145),
+    price: euro(seoPrice("lokaal")),
     unit: "/ maand",
     note: "excl. btw",
     cta: seoCta("lokaal", "Lokaal"),
@@ -166,7 +173,7 @@ export const SEO_PLANS: readonly Plan[] = [
     id: "regio",
     name: "Regio",
     tagline: "Voor KMO's die in de hele regio klanten willen.",
-    price: euro(290),
+    price: euro(seoPrice("regio")),
     unit: "/ maand",
     note: "excl. btw",
     cta: seoCta("regio", "Regio"),
@@ -183,7 +190,7 @@ export const SEO_PLANS: readonly Plan[] = [
     id: "opstart",
     name: "Opstart",
     tagline: "SEO-analyse, Google-profiel en je eerste lokale pagina's, klaar in twee weken.",
-    price: euro(250),
+    price: euro(SEO_SETUP_PRICE),
     unit: "eenmalig",
     note: "€ 0 als je site door W3BVISION gebouwd is",
     cta: { label: "Plan je gratis SEO-check", href: "/contact" },

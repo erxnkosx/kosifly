@@ -110,7 +110,7 @@ test("every mobile carousel slide is readable and can be selected or swiped", as
 test("mobile price controls, comparison scroll and quote handoff", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 740 });
   await page.goto("/prijzen");
-  for (const heading of await page.locator(".pricing-section-heading").all()) {
+  for (const heading of await page.locator(".prijs-heading").all()) {
     const bounds = await heading.boundingBox();
     expect(bounds!.x).toBeGreaterThanOrEqual(0);
     expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(320);
@@ -121,8 +121,10 @@ test("mobile price controls, comparison scroll and quote handoff", async ({ page
   expect((await table.boundingBox())!.x + (await table.boundingBox())!.width).toBeLessThanOrEqual(
     320,
   );
-  await page.locator("#bereken-je-prijs .pwt-banner-list button", { hasText: "Website" }).tap();
+  await page.locator(".prijs-hero-actions a", { hasText: "Bereken je prijs" }).tap();
   const wizard = page.locator("dialog.price-wizard");
+  await wizard.locator('input[name="dienst"][value="website"]').locator("..").tap();
+  await wizard.locator(".pw-foot .sbtn-primary").tap();
   // Professioneel: bij Groei zit copywriting al in het pakket en staat de kaart er niet.
   await wizard.locator('input[name="pakket"][value="bedrijfssite"]').locator("..").tap();
   await wizard.locator(".pw-foot .sbtn-primary").tap();

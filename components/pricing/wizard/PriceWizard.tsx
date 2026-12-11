@@ -15,6 +15,7 @@ import {
   EXTRAS,
   INCLUDED_EXTRAS,
   MAATWERK_FROM,
+  PACKAGES,
   ONDERHOUD,
   QUANTITY_LIMITS,
   SEO,
@@ -59,7 +60,7 @@ const TRACKS = [
     id: "website",
     title: "Website",
     text: "Een nieuwe website, eventueel met webshop",
-    price: "vanaf € 850",
+    price: `vanaf € ${fmt(PACKAGES[0].price)}`,
   },
   {
     id: "software",
@@ -196,8 +197,8 @@ const SOFTWARE_START = {
 /** Uitleg bij de hostingpakketten voor software (prijzen in SOFTWARE_ONDERHOUD, lib/pricing.ts). */
 const HOSTING_TEXT: Record<string, string> = {
   basis: "Hosting, back-ups, beveiliging en bugfixes",
-  plus: "Plus 1 uur aanpassingen per maand, antwoord binnen 1 werkdag",
-  partner: "Plus 3 uur aanpassingen per maand, antwoord dezelfde werkdag",
+  plus: "Plus 2 uur aanpassingen per maand, antwoord binnen 1 werkdag",
+  partner: "Plus 5 uur aanpassingen per maand, antwoord binnen 4 werkuren",
   geen: "Jij beheert de server, back-ups en updates; wij helpen per uur",
 };
 const hostingPlan = (id: string) => SOFTWARE_ONDERHOUD.find((plan) => plan.id === id);

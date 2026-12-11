@@ -204,7 +204,7 @@ async function check(name, fn) {
       await click(buttons[2]);
       assert.match(
         document.querySelector(".faq-item.is-open .faq-answer").textContent,
-        /€ 39.*€ 79.*€ 149/,
+        /€ 49.*€ 99.*€ 199/,
       );
       await click(buttons[6]);
       assert.match(
