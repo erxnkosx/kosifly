@@ -39,6 +39,7 @@ import "./styles/excel-vs.css";
 import "./styles/module-picker.css";
 import "./styles/home-refine.css";
 import "./styles/prijzen.css";
+import "./styles/home-hero.css";
 import { AccentReveal } from "@/components/motion/AccentReveal";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { ORGANIZATION_ID, SITE } from "@/lib/site";
