@@ -1,10 +1,10 @@
 /** Domein en bedrijfsgegevens: de enige bron voor metadata, structured data en contactgegevens op de site. */
 export const SITE = {
   name: "W3BVISION",
-  url: "https://kosifly.be",
+  url: "https://w3bvision.be",
   description:
     "Websites die klanten opleveren, software op maat en AI-automatisaties die je tijd besparen. Vaste prijs vooraf en één aanspreekpunt.",
-  email: "info@kosifly.com",
+  email: "info@w3bvision.com",
   phone: "+32 483 69 04 26",
   phoneHref: "tel:+32483690426",
   locality: "Puurs-Sint-Amands",

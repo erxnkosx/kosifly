@@ -211,7 +211,7 @@ export function RegionMap({ className = "relative" }: { className?: string }) {
       <p className="[word-break:break-word] absolute font-inter font-semibold leading-[normal] left-[496.3px] not-italic text-[10px] text-[rgba(197,200,204,0.8)] top-[135.5px] tracking-[1px] whitespace-nowrap">
         10 km
       </p>
-      <p className="[word-break:break-word] absolute font-orbitron font-medium leading-[normal] left-[24px] text-[11px] text-[rgba(255,255,255,0.75)] top-[12px] tracking-[2.42px] whitespace-pre">{`KOSIFLY  ·  HIER ZITTEN WE`}</p>
+      <p className="[word-break:break-word] absolute font-orbitron font-medium leading-[normal] left-[24px] text-[11px] text-[rgba(255,255,255,0.75)] top-[12px] tracking-[2.42px] whitespace-pre">{`W3BVISION  ·  HIER ZITTEN WE`}</p>
       <div
         className="absolute bg-[rgba(0,0,0,0.55)] border border-[rgba(255,255,255,0.18)] border-solid left-[646px] overflow-clip rounded-[18px] size-[36px] top-[18px]"
         data-name="Kompas"

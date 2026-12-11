@@ -1,4 +1,4 @@
-# Kosifly — website
+# W3BVISION — website
 
 Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · Framer Motion.
 De site wordt als **statische export** gebouwd (`out/`) en draait op **Cloudflare Pages**. Het contact- en
@@ -30,14 +30,14 @@ npm run test:browser   # Playwright op de gebouwde site (eerst: npx playwright i
 
 ## Deploy (Cloudflare Pages)
 
-| Instelling       | Waarde                                                                        |
-| ---------------- | ----------------------------------------------------------------------------- |
-| Build command    | `npm run build`                                                               |
-| Output directory | `out`                                                                         |
-| Node-versie      | 22 (`.nvmrc`, of variabele `NODE_VERSION=22`)                                 |
-| Functions        | `functions/` wordt automatisch opgepikt (`/api/contact`)                      |
-| Variabele        | `CONTACT_WEBHOOK_URL` (versleuteld, voor Production én Preview)               |
-| Domein           | `kosifly.be`; stuur `www.kosifly.be` en `*.pages.dev` door via Redirect Rules |
+| Instelling       | Waarde                                                                            |
+| ---------------- | --------------------------------------------------------------------------------- |
+| Build command    | `npm run build`                                                                   |
+| Output directory | `out`                                                                             |
+| Node-versie      | 22 (`.nvmrc`, of variabele `NODE_VERSION=22`)                                     |
+| Functions        | `functions/` wordt automatisch opgepikt (`/api/contact`)                          |
+| Variabele        | `CONTACT_WEBHOOK_URL` (versleuteld, voor Production én Preview)                   |
+| Domein           | `w3bvision.be`; stuur `www.w3bvision.be` en `*.pages.dev` door via Redirect Rules |
 
 `public/_headers` zet HSTS, een Content-Security-Policy, framing- en referrerregels en caching. Wie
 externe scripts of iframes toevoegt (bv. een agenda-widget of Turnstile), moet die domeinen daar toelaten.

@@ -457,7 +457,7 @@ export function PriceWizard() {
             </svg>
           </span>
           <div className="pw-head-text">
-            <span className="pw-eyebrow">KOSIFLY</span>
+            <span className="pw-eyebrow">W3BVISION</span>
             <h2 id="pw-title">Prijsberekenaar</h2>
             <p>{step === "resultaat" ? "Klaar" : `Stap ${index + 1} van ${inputSteps}`}</p>
           </div>
