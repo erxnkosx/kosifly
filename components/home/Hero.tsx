@@ -3,7 +3,7 @@ import { RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { HeroBackdrop } from "@/components/ui/HeroBackdrop";
 import { fmt, PACKAGES } from "@/lib/pricing";
 import { ClientStrip } from "./ClientStrip";
-import { HeroShowcase } from "./HeroShowcase";
+import { HeroWidgets } from "./HeroWidgets";
 import { BtnArrow } from "@/components/ui/BtnArrow";
 
 /** Laagste vanaf-prijs van een website, uit dezelfde bron als /prijzen. */
@@ -52,7 +52,7 @@ export function Hero() {
             </li>
           </RevealItem>
         </RevealGroup>
-        <HeroShowcase />
+        <HeroWidgets />
       </div>
       <ClientStrip />
     </section>

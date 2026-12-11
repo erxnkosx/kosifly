@@ -1,4 +1,4 @@
-/* ═══════════════ Homepage-hero: tekst links, Taxi Bornem op laptop en gsm rechts ═══════════════
+/* ═══════════════ Homepage-hero: tekst links, zwevende kaartjes met ons werk rechts ═══════════════
    Laadt als laatste, zodat deze regels de oudere hero-stijlen (mobile-first, responsive) overschrijven.
    De achtergrond (HeroBackdrop en de mobiele gloed) blijft zoals hij was. */
 
@@ -59,97 +59,305 @@
   opacity: 0.75;
 }
 
-/* Beeld: laptop met de gsm ervoor en één melding. Maten in procent, zodat het meeschaalt. */
-.home-page .home-hero .hero-showcase {
+/* Beeld rechts: zwevende kaartjes (website, automatisatie, PageSpeed, AI-visualiser).
+   Alles schaalt mee met de breedte van het beeld: --u is één pixel van een ontwerp van 600 breed. */
+.home-page .home-hero .hero-widgets {
+  --u: calc(100cqw / 600);
+  --card: #1c1519;
+  --line: #ffffff17;
+  --soft: #ffffffa8;
+  --ok: #3ccf7f;
   position: relative;
+  container-type: inline-size;
   width: 100%;
-  aspect-ratio: 1000 / 690;
-  margin: 0;
+  aspect-ratio: 600 / 490;
+  order: 2;
 }
-.home-page .home-hero .hero-showcase::before {
+.home-page .home-hero .hero-widgets::before {
   content: "";
   position: absolute;
-  inset: 14% 4% 4% 16%;
-  background: radial-gradient(closest-side, #9b102773, transparent);
-  filter: blur(40px);
+  inset: 8% 6% 4% 4%;
+  background: radial-gradient(closest-side, #9b10278c, transparent);
+  filter: blur(48px);
   pointer-events: none;
 }
-.home-page .home-hero .hero-showcase img {
+.home-page .home-hero .hw {
   position: absolute;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: calc(16 * var(--u));
+  background: linear-gradient(180deg, #241b20, var(--card));
+  box-shadow:
+    0 calc(28 * var(--u)) calc(56 * var(--u)) calc(-14 * var(--u)) #000000c7,
+    0 calc(2 * var(--u)) calc(6 * var(--u)) #00000059;
+  color: #fff;
+  font: 400 calc(12 * var(--u)) / 1.35 var(--font-inter);
+  text-align: left;
+}
+.home-page .home-hero .hw strong {
   display: block;
-  max-width: none;
-  height: auto;
-  filter: drop-shadow(0 30px 40px rgb(0 0 0 / 0.5));
+  font: 650 calc(13.5 * var(--u)) / 1.25 var(--font-manrope);
+  letter-spacing: -0.01em;
 }
-.home-page .home-hero .hero-showcase-laptop {
-  top: 6%;
-  left: 7%;
-  width: 93%;
+.home-page .home-hero .hw small {
+  display: block;
+  color: var(--soft);
+  font-size: calc(11.5 * var(--u));
 }
-.home-page .home-hero .hero-showcase-phone {
-  top: 30%;
-  left: 0;
-  width: 22%;
-}
-.home-page .home-hero .hero-showcase-note {
-  position: absolute;
-  top: 0;
-  right: -1%;
+.home-page .home-hero .hw .hw-head {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 12px 16px 12px 12px;
-  border-radius: 14px;
-  background: #fff;
-  box-shadow: 0 20px 40px #00000066;
-  color: #1a1416;
+  justify-content: space-between;
+  gap: calc(10 * var(--u));
 }
-.home-page .home-hero .hero-showcase-note i {
+.home-page .home-hero .hw .hw-head > span {
+  font: 650 calc(13.5 * var(--u)) / 1.2 var(--font-manrope);
+}
+
+/* Website in een browservenster. */
+.home-page .home-hero .hw-browser {
+  top: 14%;
+  left: 0;
+  width: 74%;
+  overflow: hidden;
+  border-radius: calc(14 * var(--u));
+  background: #f6f4f1;
+}
+.home-page .home-hero .hw-chrome {
+  display: flex;
+  align-items: center;
+  gap: calc(6 * var(--u));
+  height: calc(30 * var(--u));
+  padding: 0 calc(12 * var(--u));
+  background: #201a1d;
+  border-bottom: 1px solid var(--line);
+}
+.home-page .home-hero .hw-chrome i {
+  width: calc(8 * var(--u));
+  height: calc(8 * var(--u));
+  border-radius: 50%;
+  background: #ffffff2e;
+}
+.home-page .home-hero .hw-url {
+  display: flex;
+  align-items: center;
+  gap: calc(6 * var(--u));
+  margin: 0 auto;
+  padding: calc(4 * var(--u)) calc(14 * var(--u));
+  border-radius: calc(7 * var(--u));
+  background: #ffffff0f;
+  color: #ffffffb8;
+  font-size: calc(11 * var(--u));
+  transform: translateX(calc(-16 * var(--u)));
+}
+.home-page .home-hero .hw-url svg {
+  width: calc(11 * var(--u));
+  height: calc(11 * var(--u));
+}
+.home-page .home-hero .hw-browser img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Automatisatie: drie stappen die na elkaar binnenkomen. */
+.home-page .home-hero .hw-flow {
+  top: 0;
+  right: 0;
+  width: 43%;
+  padding: calc(16 * var(--u)) calc(16 * var(--u)) calc(8 * var(--u));
+}
+.home-page .home-hero .hw-flow .hw-head em {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(6 * var(--u));
+  padding: calc(3 * var(--u)) calc(9 * var(--u));
+  border-radius: 99px;
+  background: #3ccf7f1f;
+  color: #8ee6b4;
+  font: 600 calc(11 * var(--u)) / 1.3 var(--font-inter);
+  font-style: normal;
+}
+.home-page .home-hero .hw-flow .hw-head em::before {
+  content: "";
+  width: calc(6 * var(--u));
+  height: calc(6 * var(--u));
+  border-radius: 50%;
+  background: var(--ok);
+}
+.home-page .home-hero .hw-flow ol {
+  margin: calc(12 * var(--u)) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.home-page .home-hero .hw-flow li {
+  position: relative;
   display: grid;
-  flex: none;
+  grid-template-columns: calc(30 * var(--u)) 1fr auto;
+  align-items: center;
+  gap: calc(11 * var(--u));
+  padding: calc(9 * var(--u)) 0;
+}
+.home-page .home-hero .hw-flow li + li {
+  border-top: 1px solid #ffffff0d;
+}
+.home-page .home-hero .hw-flow li > i {
+  display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
+  width: calc(30 * var(--u));
+  height: calc(30 * var(--u));
+  border-radius: calc(8 * var(--u));
   background: #9b1027;
   color: #fff;
 }
-.home-page .home-hero .hero-showcase-note svg {
-  width: 18px;
-  height: 18px;
+.home-page .home-hero .hw-flow li > i svg {
+  width: calc(15 * var(--u));
+  height: calc(15 * var(--u));
 }
-.home-page .home-hero .hero-showcase-note strong {
-  display: block;
-  font: 700 15px/1.25 var(--font-manrope);
-}
-.home-page .home-hero .hero-showcase-note small {
-  display: block;
-  margin-top: 2px;
-  font: 400 13px/1.3 var(--font-inter);
-  color: #6b6266;
-}
-.home-page .home-hero .hero-showcase-note em {
-  align-self: flex-start;
-  margin-left: 4px;
-  font: 500 12px/1.3 var(--font-inter);
-  font-style: normal;
-  color: #8a8185;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .home-page .home-hero .hero-showcase-note {
-    animation: hero-note-in 0.6s 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  }
-}
-@keyframes hero-note-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px) scale(0.96);
-  }
+.home-page .home-hero .hw-flow time {
+  align-self: start;
+  margin-top: calc(2 * var(--u));
+  color: #ffffff80;
+  font-size: calc(10.5 * var(--u));
+  font-variant-numeric: tabular-nums;
 }
 
-/* Onder 1100px is de tekst `display: contents` (mobile-first.css): beeld na de knoppen, vinkjes erna. */
-.home-page .home-hero .hero-showcase {
-  order: 2;
+/* Echte PageSpeed-scores van taxibornem.be. */
+.home-page .home-hero .hw-speed {
+  top: 70%;
+  left: 6%;
+  width: 58%;
+  padding: calc(16 * var(--u)) calc(18 * var(--u)) calc(14 * var(--u));
+}
+.home-page .home-hero .hw-speed .hw-head {
+  justify-content: flex-start;
+}
+.home-page .home-hero .hw-speed .hw-head small {
+  margin-left: auto;
+}
+.home-page .home-hero .hw-speed ul {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: calc(8 * var(--u));
+  margin: calc(14 * var(--u)) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.home-page .home-hero .hw-speed li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(7 * var(--u));
+  text-align: center;
+}
+.home-page .home-hero .hw-ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: calc(48 * var(--u));
+  height: calc(48 * var(--u));
+}
+.home-page .home-hero .hw-ring svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.home-page .home-hero .hw-ring circle {
+  fill: none;
+  stroke: #ffffff17;
+  stroke-width: 3.5;
+}
+.home-page .home-hero .hw-ring circle + circle {
+  stroke: var(--ok);
+  stroke-linecap: round;
+}
+.home-page .home-hero .hw-ring b {
+  font: 700 calc(14 * var(--u)) / 1 var(--font-manrope);
+  color: #8ee6b4;
+  font-variant-numeric: tabular-nums;
+}
+.home-page .home-hero .hw-speed li > small {
+  font-size: calc(10.5 * var(--u));
+  white-space: nowrap;
+}
+
+/* AI-visualiser van Vteck: voor en na op een eigen foto. */
+.home-page .home-hero .hw-ai {
+  top: 47%;
+  right: 0;
+  width: 32%;
+  padding: calc(8 * var(--u));
+}
+.home-page .home-hero .hw-ai-photo {
+  overflow: hidden;
+  border-radius: calc(10 * var(--u));
+}
+.home-page .home-hero .hw-ai-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.home-page .home-hero .hw-ai figcaption {
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--u));
+  padding: calc(10 * var(--u)) calc(4 * var(--u)) calc(4 * var(--u));
+}
+.home-page .home-hero .hw-ai figcaption > i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: calc(28 * var(--u));
+  height: calc(28 * var(--u));
+  border-radius: calc(8 * var(--u));
+  background: #9b1027;
+  font: 700 calc(11 * var(--u)) / 1 var(--font-manrope);
+  font-style: normal;
+}
+.home-page .home-hero .hw-ai figcaption small {
+  font-size: calc(10.5 * var(--u));
+}
+
+/* Binnenkomen: elk kaartje schuift scherp in beeld, daarna lopen de stappen en de ringen vol. */
+@media (prefers-reduced-motion: no-preference) {
+  .home-page .home-hero .hw {
+    animation: hw-in 1s var(--d, 0s) cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .home-page .home-hero .hw-flow li {
+    animation: hw-step 0.7s calc(var(--d, 0s) + 0.55s + var(--i) * 0.45s) cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .home-page .home-hero .hw-ring circle + circle {
+    animation: hw-ring 1.4s calc(var(--d, 0s) + 0.3s) cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .home-page .home-hero .hw-flow .hw-head em::before {
+    animation: hw-live 2.4s 2.5s ease-in-out infinite;
+  }
+}
+@keyframes hw-in {
+  from {
+    opacity: 0;
+    transform: translateY(calc(24 * var(--u))) scale(0.97);
+    filter: blur(8px);
+  }
+}
+@keyframes hw-step {
+  from {
+    opacity: 0;
+    transform: translateX(calc(-10 * var(--u)));
+  }
+}
+@keyframes hw-ring {
+  from {
+    stroke-dashoffset: 119.38;
+  }
+}
+@keyframes hw-live {
+  50% {
+    box-shadow: 0 0 0 calc(4 * var(--u)) #3ccf7f00;
+    opacity: 0.55;
+  }
 }
 
 /* Desktop: beeld in de rechterkolom, verticaal gecentreerd naast de tekst. De hero is samen met de
@@ -159,7 +367,7 @@
     min-height: clamp(0px, calc(100svh - 360px), 760px) !important;
     align-content: center;
   }
-  .home-page .home-hero .hero-showcase {
+  .home-page .home-hero .hero-widgets {
     grid-column: 2;
     grid-row: 1 / -1;
     align-self: center;
@@ -176,9 +384,9 @@
   }
 }
 @media (min-width: 761px) and (max-width: 1099px) {
-  .home-page .home-hero .hero-showcase {
-    width: min(100%, 720px);
-    margin: 48px auto 0;
+  .home-page .home-hero .hero-widgets {
+    width: min(100%, 640px);
+    margin: 56px auto 0;
   }
 }
 
@@ -189,32 +397,40 @@
     margin-top: 22px !important;
     font-size: 13px !important;
   }
-  .home-page .home-hero .hero-showcase {
+  /* Gsm: website bovenaan, automatisatie en scores eronder; de AI-visualiser valt weg. */
+  .home-page .home-hero .hero-widgets {
+    --u: calc(100cqw / 400);
+    aspect-ratio: 400 / 500;
     margin-top: 44px;
   }
-  .home-page .home-hero .hero-showcase-note {
-    top: -4%;
-    right: 0;
-    gap: 9px;
-    padding: 9px 12px 9px 9px;
-    border-radius: 12px;
+  .home-page .home-hero .hw-browser {
+    top: 0;
+    width: 90%;
   }
-  .home-page .home-hero .hero-showcase-note i {
-    width: 28px;
-    height: 28px;
-    border-radius: 8px;
+  .home-page .home-hero .hw-flow {
+    top: 42%;
+    width: 56%;
   }
-  .home-page .home-hero .hero-showcase-note svg {
-    width: 14px;
-    height: 14px;
+  .home-page .home-hero .hw-flow li {
+    grid-template-columns: calc(30 * var(--u)) 1fr;
   }
-  .home-page .home-hero .hero-showcase-note strong {
-    font-size: 13px;
+  .home-page .home-hero .hw-flow time {
+    display: none;
   }
-  .home-page .home-hero .hero-showcase-note small {
-    font-size: 11px;
+  .home-page .home-hero .hw-speed {
+    top: 54%;
+    left: 0;
+    width: 42%;
+    padding: calc(14 * var(--u));
   }
-  .home-page .home-hero .hero-showcase-note em {
+  .home-page .home-hero .hw-speed .hw-head small {
+    display: none;
+  }
+  .home-page .home-hero .hw-speed ul {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: calc(12 * var(--u));
+  }
+  .home-page .home-hero .hw-ai {
     display: none;
   }
 }
