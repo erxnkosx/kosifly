@@ -1,7 +1,5 @@
 import {
   aiVisual,
-  CASE_H,
-  CASE_W,
   ayGoldVisual,
   reportVisual,
   seoVisual,
@@ -11,11 +9,15 @@ import { DataMobileSlide } from "./MobileSlide";
 import { Fig, type FigNode } from "../Fig";
 import {
   Anchor,
+  anchorAt,
   Callout,
+  etalageY,
+  lineStart,
   ResultLine,
   Shell,
   Slot,
   TitleRow,
+  VisualBox,
   type EtalageKind,
   type SlotAction,
 } from "./Shell";
@@ -42,7 +44,8 @@ const LINKS: Record<string, [primary: string, secondary: string]> = {
 
 /**
  * Beeld per etalage: de Canva-toestellen uit components/cases/CaseVisuals.tsx in plaats van de Figma-lagen,
- * altijd in hetzelfde vak tussen de uitlegkaders (x 500–1420). De lijnen wijzen naar de punten van het beeld.
+ * altijd in hetzelfde vak tussen de uitlegkaders (ETALAGE.visual in Shell.tsx). De lijnen wijzen naar de punten
+ * van het beeld.
  */
 const VISUALS: Record<string, CaseVisual> = {
   "project-2": seoVisual,
@@ -50,16 +53,18 @@ const VISUALS: Record<string, CaseVisual> = {
   "project-4": aiVisual,
   "project-5": reportVisual,
 };
-export const VISUAL_BOX = { x: 500, y: 320, w: CASE_W, h: CASE_H };
-
 /** Midden van het bolletje t.o.v. de ankercoördinaat (zie Anchor in Shell.tsx). */
 const ANCHOR_CENTER = 6;
 
-/** Trekt een verbindingslijn (Figma: horizontaal stukje vanaf de uitleg, dan schuin) naar een nieuw anker. */
+/**
+ * Trekt een verbindingslijn (Figma: horizontaal stukje vanaf de uitleg, dan schuin) opnieuw: vanaf de rand van
+ * het verplaatste uitlegkader (zelfde kant, hoogte omgezet met etalageY) naar een nieuw anker.
+ */
 function retarget(line: FigNode, [ax, ay]: number[]): FigNode {
   const m = line.v?.match(/d="M([\d.]+) ([\d.]+)H([\d.]+)L[\d.]+ [\d.]+"/);
   if (!m || !line.v) return line;
-  const [sx, sy, kx] = [line.x + Number(m[1]), line.y + Number(m[2]), line.x + Number(m[3])];
+  const [sx, kx] = lineStart(line.x + Number(m[1]) < 960);
+  const sy = etalageY(line.y + Number(m[2]));
   const [ex, ey] = [ax + ANCHOR_CENTER, ay + ANCHOR_CENTER];
   const x = Math.min(sx, kx, ex);
   const y = Math.min(sy, ey);
@@ -83,11 +88,9 @@ function retext(call: FigNode, [title, body]: [string, string]): FigNode {
 }
 
 function withVisual(data: EtalageData, { points, calls = {} }: CaseVisual): EtalageData {
-  const beeld = { ...data.beeld, ...VISUAL_BOX };
-  const anch = points.map(([x, y]) => [beeld.x + x - ANCHOR_CENTER, beeld.y + y - ANCHOR_CENTER]);
+  const anch = points.map(anchorAt);
   return {
     ...data,
-    beeld,
     anch,
     call: data.call.map((call, i) => (calls[i] ? retext(call, calls[i]) : call)),
     // De lijnen staan in dezelfde volgorde als de ankers.
@@ -150,6 +153,7 @@ export function DataSlide({ data: source, id }: { data: EtalageData; id: string 
   return (
     <Shell
       id={id}
+      kind={kind}
       mobile={
         <DataMobileSlide
           data={data}
@@ -160,20 +164,15 @@ export function DataSlide({ data: source, id }: { data: EtalageData; id: string 
         />
       }
     >
-      <TitleRow kind={kind}>
+      <TitleRow>
         <Fig node={withAccent(data.kop)} as="h2" flow />
       </TitleRow>
       <Fig node={data.intro} />
       {result && <ResultLine>{result}</ResultLine>}
       {Visual ? (
-        <div
-          className="absolute"
-          style={{ left: beeld.x, top: beeld.y, width: beeld.w, height: beeld.h }}
-          role="img"
-          aria-label={text(data.intro)}
-        >
+        <VisualBox label={text(data.intro)}>
           <Visual />
-        </div>
+        </VisualBox>
       ) : (
         <Fig node={beeld} />
       )}

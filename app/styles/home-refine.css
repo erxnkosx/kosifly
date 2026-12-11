@@ -442,17 +442,34 @@
   color: #fff;
 }
 
+/* Pijlen en tabs: op gsm en tablet staan ze elk op hun eigen plaats in de carrousel. */
+.etalage-nav {
+  display: contents;
+}
+
 /* Desktop: alles in canvasmaten (1920 breed, schaalt mee). */
 @media (min-width: 1100px) {
-  .home-page .etalage-carousel .etalage-tabs {
-    top: auto;
-    /* Vrij van de lichte sectie die onderaan 28px over de etalage schuift. */
-    bottom: 72px;
+  /* Pijlen naast de tabs, in één rij onder de knoppen; vrij van de lichte sectie die 28px over de etalage schuift. */
+  .home-page .etalage-carousel .etalage-nav {
+    position: absolute;
+    z-index: 3;
+    top: 896px;
     left: 50%;
-    right: auto;
-    max-width: none;
-    padding: 6px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
     translate: -50% 0;
+  }
+  .home-page .etalage-carousel .etalage-nav > .etalage-arrow {
+    position: static;
+    flex: none;
+  }
+  .home-page .etalage-carousel .etalage-tabs {
+    position: static;
+    max-width: none;
+    margin: 0;
+    padding: 6px;
+    translate: none;
     overflow: visible;
   }
   .home-page .etalage-carousel .etalage-tabs button {
@@ -475,9 +492,9 @@
   }
 }
 @media (min-width: 1100px) {
-  /* Knoppen iets hoger, zodat de tabs eronder ruimte hebben. */
+  /* Knoppen direct onder de toestellen, de rij met tabs eronder. */
   .home-page .etalage-slide > .etalage-slot {
-    top: 936px;
+    top: 762px;
   }
 }
 

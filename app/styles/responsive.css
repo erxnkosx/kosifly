@@ -1626,7 +1626,8 @@
 }
 
 /* ═════════════════════════ Homepage · Etalage (cases) ═════════════════════════
- * Desktop: de Figma-compositie (1920 × 1120), geschaald naar de schermbreedte.
+ * Desktop: een canvas van 1920 × 1016, geschaald naar de schermbreedte maar nooit groter dan 1920 (zoals de
+ * andere secties, --page-max-width). De inhoud blijft binnen x 300–1620, dezelfde kolom als de rest van de pagina.
  * Gsm en tablet houden de eigen versie (.etalage-mobile): verkleind is het canvas daar onleesbaar.
  */
 @media (min-width: 1100px) {
@@ -1637,26 +1638,23 @@
   }
   .home-page .home-visual.legacy-home > .legacy-canvas {
     width: 1920px !important;
-    zoom: calc(100cqw / 1920px) !important;
+    margin-inline: auto;
+    zoom: min(1, calc(100cqw / 1920px)) !important;
   }
   .home-page .etalage-carousel {
     width: 1920px !important;
-    height: 1120px !important;
+    height: 1016px !important;
     padding-bottom: 0 !important;
   }
   .home-page .etalage-slide {
     width: 1920px !important;
-    height: 1120px !important;
+    height: 1016px !important;
   }
   .home-page .etalage-slide > :not(.etalage-mobile) {
     display: revert-layer;
   }
   .home-page .etalage-slide > .etalage-mobile {
     display: none !important;
-  }
-  .home-page .etalage-carousel .etalage-arrow {
-    top: 532px !important;
-    bottom: auto !important;
   }
   .home-page .etalage-carousel .etalage-dots {
     bottom: 40px !important;
@@ -1788,13 +1786,6 @@ main.home-page > section .section-heading {
 @media (min-width: 1100px) {
   .home-page .etalage-slide > :not(.etalage-mobile) {
     margin-top: 56px;
-  }
-  .home-page .etalage-carousel,
-  .home-page .etalage-slide {
-    height: 1216px !important;
-  }
-  .home-page .etalage-carousel .etalage-arrow {
-    top: 596px !important;
   }
 }
 
