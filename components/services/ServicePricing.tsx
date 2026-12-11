@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { SwipeDots } from "./SwipeDots";
 import { OFFERS } from "@/components/pricing/custom/CustomWork.data";
 import { EXTRAS } from "@/components/pricing/extras/Extras.data";
 import {
@@ -297,11 +298,14 @@ function PricingBody({ m }: { m: Model }) {
     <>
       {m.cards && <WebsitePriceCards />}
       {m.tiers && (
-        <ul className="price-tiers">
-          {m.tiers.map((t) => (
-            <TierRow key={t.name} tier={t} />
-          ))}
-        </ul>
+        <>
+          <ul className="price-tiers">
+            {m.tiers.map((t) => (
+              <TierRow key={t.name} tier={t} />
+            ))}
+          </ul>
+          <SwipeDots selector=".price-tiers" label="Pakket" />
+        </>
       )}
       {m.oneOff && (
         <ul className="price-tiers price-tiers-oneoff">
@@ -341,6 +345,7 @@ function PricingBody({ m }: { m: Model }) {
               <TierRow key={t.name} tier={t} />
             ))}
           </ul>
+          <SwipeDots selector=".price-tiers" label="Pakket" />
           {g.more && (
             <Link href={g.more.href} className="price-group-more">
               {g.more.label} <span aria-hidden="true">→</span>

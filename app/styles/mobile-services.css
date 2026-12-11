@@ -2792,3 +2792,122 @@
     width: 100%;
   }
 }
+
+/* Processtappen op de gsm: ingeklapt tot hun titel, tik op een stap om de uitleg te openen.
+   De klasse is-collapsible zet CollapsibleSteps alleen op schermen tot 760px. */
+.process-steps.is-collapsible [hidden] {
+  display: none !important;
+}
+.process-steps.is-collapsible > li {
+  padding-bottom: 14px;
+}
+.process-steps.is-collapsible > li.is-open {
+  padding-bottom: 24px;
+}
+.process-steps.is-collapsible > li:last-child {
+  padding-bottom: 0;
+}
+.process-steps.is-collapsible .step-card h3 {
+  align-self: stretch;
+  width: 100%;
+  margin-top: 2px;
+}
+.process-steps.is-collapsible .step-toggle {
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.process-steps.is-collapsible .step-toggle:focus-visible {
+  outline: 2px solid #6a0523;
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+.process-steps.is-collapsible .step-toggle-icon {
+  position: relative;
+  flex: 0 0 28px;
+  height: 28px;
+  border: 1px solid #6a052333;
+  border-radius: 50%;
+  background: #fff;
+}
+.process-steps.is-collapsible .step-toggle-icon::before,
+.process-steps.is-collapsible .step-toggle-icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 11px;
+  height: 2px;
+  margin: -1px 0 0 -5.5px;
+  border-radius: 1px;
+  background: #6a0523;
+  transition: transform 0.2s ease;
+}
+.process-steps.is-collapsible .step-toggle-icon::after {
+  transform: rotate(90deg);
+}
+.process-steps.is-collapsible .step-toggle[aria-expanded="true"] .step-toggle-icon::after {
+  transform: rotate(0deg);
+}
+
+/* Dienstpagina's op de gsm: pakketten naast elkaar om te swipen, de vergelijkingstabel weg
+   ("Alle details" leidt naar de prijzenpagina) en de FAQ eerst met vier vragen. */
+.service-page .faq-more {
+  display: none;
+}
+@media (max-width: 760px) {
+  .service-page .service-pricing .price-tiers:not(.price-tiers-oneoff) {
+    display: flex !important;
+    gap: 12px;
+    margin: 0 -20px !important;
+    padding: 16px 20px 10px !important;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 20px;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .service-page .service-pricing .price-tiers:not(.price-tiers-oneoff)::-webkit-scrollbar {
+    display: none;
+  }
+  .service-page .service-pricing .price-tiers:not(.price-tiers-oneoff) > li {
+    flex: 0 0 calc(100% - 44px);
+    margin: 0 !important;
+    scroll-snap-align: start;
+  }
+  .service-page .service-pricing .price-compare {
+    display: none !important;
+  }
+  .service-page .faq-items.is-limited > .faq-item:nth-child(n + 5) {
+    display: none;
+  }
+  .service-page .faq-more {
+    display: flex;
+    width: 100%;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    margin-top: 16px;
+    border: 1px solid #6a052333;
+    border-radius: 6px;
+    background: #fff;
+    font: 700 15px/1 var(--font-manrope);
+    color: #6a0523;
+    cursor: pointer;
+  }
+  .service-page .faq-more:focus-visible {
+    outline: 2px solid #6a0523;
+    outline-offset: 3px;
+  }
+}

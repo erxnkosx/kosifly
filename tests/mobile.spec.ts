@@ -204,6 +204,17 @@ test("filters, all software tabs, accordions and touch sliders work", async ({ p
       await page.getByRole("tabpanel").evaluate((el) => el.scrollWidth <= el.clientWidth + 2),
     ).toBe(true);
   }
+  const step = page.locator(".step-toggle").nth(1);
+  if (await step.isVisible()) {
+    await step.tap();
+    await expect(step).toHaveAttribute("aria-expanded", "true");
+    await expect(page.locator(".process-steps li.is-open .your-step")).toBeVisible();
+  }
+  const moreQuestions = page.locator(".faq-more");
+  if (await moreQuestions.isVisible()) {
+    await moreQuestions.tap();
+    await expect(moreQuestions).toHaveCount(0);
+  }
   for (const question of await page.locator(".faq-item button").all()) {
     if ((await question.getAttribute("aria-expanded")) === "true") await question.tap();
     await question.tap();
