@@ -124,12 +124,15 @@ export function Navbar({ active, tone = "dark" }: { active: string; tone?: "dark
     >
       <div className="nav-inner">
         <Link className="site-logo" href="/" aria-label="W3BVISION — home">
-          {/* Woordmerk zonder tagline (brandbook: navigatiebalk); op de donkere balk de donkere versie. */}
+          {/*
+            Woordmerk zonder tagline (brandbook: navigatiebalk). Op de donkere balk W3B en pijltje bordeaux met
+            VISION wit; op een lichte balk de primaire versie, want wit valt daar weg.
+          */}
           <img
             src={
               tone === "light"
                 ? "/brand/w3bvision-woordmerk-primair.svg"
-                : "/brand/w3bvision-woordmerk-donker.svg"
+                : "/brand/w3bvision-woordmerk-bordeaux-wit.svg"
             }
             alt="W3BVISION"
             width={214}
