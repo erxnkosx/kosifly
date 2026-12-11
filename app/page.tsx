@@ -31,6 +31,11 @@ export default function Home() {
         <WatWeDoen />
         <div id="projecten" className="home-visual legacy-home hero-surface">
           <HeroBackdrop />
+          {/* Sectiekop vanaf tablet; op de gsm heeft elke etalage haar eigen label erboven. */}
+          <div className="etalage-head">
+            <span className="section-eyebrow">DE ETALAGE</span>
+            <h2>Werk dat voor zich spreekt.</h2>
+          </div>
           <div className="legacy-canvas">
             <EtalageCarousel
               tabs={["Website", "Lokale SEO", "Software", "AI-offertes", "Maandrapport"]}

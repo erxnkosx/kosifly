@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { Artwork } from "@/components/ui/Artwork";
+import { CASE_H, CASE_W } from "@/components/cases/CaseVisuals";
 import { Fig, type FigNode } from "../Fig";
 import type { EtalageData } from "./DataSlide";
 import { EtalageLabel, type EtalageKind, type SlotAction } from "./Shell";
@@ -29,15 +30,15 @@ export function MobileSlide({
   intro: string;
   visual: ReactNode;
   points: { title: string; text: string }[];
-  /** Hoofdknop, dezelfde als in de onderste balk op desktop. */
+  /** Hoofdknop; de tweede knop gaat altijd naar alle cases. */
   primary: SlotAction;
 }) {
   return (
     <div className="etalage-mobile">
       <span className="section-eyebrow">DE ETALAGE</span>
       <EtalageLabel kind={kind} />
-      {/* Geen <h2>: de desktopversie van de slide is de kop in de DOM; deze kopie is enkel op de gsm zichtbaar. */}
-      <div className="etalage-mobile-title" role="heading" aria-level={2}>
+      {/* Kop van de etalage; de sectiekop (h2) staat boven de carrousel. */}
+      <div className="etalage-mobile-title" role="heading" aria-level={3}>
         {title}
       </div>
       <p>{intro}</p>
@@ -84,7 +85,7 @@ export function DataMobileSlide({
   kind: EtalageKind;
   result?: string;
   data: EtalageData;
-  /** Eigen beeld in plaats van de Figma-lagen van data.beeld (zelfde maat). */
+  /** Eigen beeld (CaseVisuals, 920 × 560) in plaats van de Figma-lagen van data.beeld. */
   visual?: ReactNode;
   primary: SlotAction;
 }) {
@@ -97,9 +98,10 @@ export function DataMobileSlide({
       ))}
       intro={textLayers(data.intro).join(" ")}
       visual={
+        // Het eigen beeld heeft altijd de maat van CaseVisuals; de Figma-maat is soms smaller en knipte het af.
         <Artwork
-          width={data.beeld.w}
-          height={data.beeld.h}
+          width={visual ? CASE_W : data.beeld.w}
+          height={visual ? CASE_H : data.beeld.h}
           label={textLayers(data.intro).join(" ")}
         >
           {visual ?? <Fig node={{ ...data.beeld, x: 0, y: 0 }} />}
