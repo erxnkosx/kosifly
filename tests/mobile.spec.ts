@@ -152,7 +152,7 @@ test("contact sends the backend field names, handles server failure and allows r
   await page.goto("/contact");
   await page.locator(".contact-flow .choice label", { hasText: /^Website/ }).tap();
   await page.getByRole("button", { name: /Volgende/ }).tap();
-  await page.locator(".contact-flow .choice label", { hasText: "€ 2.500 – 5.000" }).tap();
+  await page.locator(".contact-flow .choice label", { hasText: "€ 2.000 – 5.000" }).tap();
   await page.getByRole("button", { name: /Volgende/ }).tap();
   await page.locator('[name="naam"]').fill("Mobiele test");
   await page.locator('[name="email"]').fill("test@example.com");
@@ -163,7 +163,7 @@ test("contact sends the backend field names, handles server failure and allows r
     const body = route.request().postDataJSON();
     expect(body.name).toBe("Mobiele test");
     expect(body.topics).toEqual(["Website"]);
-    expect(body.budget).toBe("2500-5000");
+    expect(body.budget).toBe("2000-5000");
     attempts++;
     await route.fulfill(
       attempts === 1

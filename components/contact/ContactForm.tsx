@@ -32,11 +32,12 @@ const TOPICS = [
   { id: "Onderhoud", title: "Onderhoud & hosting", text: "Voor je website of software" },
   { id: "Weet ik nog niet", title: "Weet ik nog niet", text: "We denken graag met je mee" },
 ];
+/** Budgetbanden volgens de prijzen in lib/pricing.ts: Starter, Professioneel en Groei, maatwerk en grote projecten. */
 const BUDGETS = [
-  { id: "<2500", name: "< € 2.500" },
-  { id: "2500-5000", name: "€ 2.500 – 5.000" },
-  { id: "5000-10000", name: "€ 5.000 – 10.000" },
-  { id: ">10000", name: "> € 10.000" },
+  { id: "<2000", name: "< € 2.000" },
+  { id: "2000-5000", name: "€ 2.000 – 5.000" },
+  { id: "5000-15000", name: "€ 5.000 – 15.000" },
+  { id: ">15000", name: "> € 15.000" },
   { id: "onbekend", name: "Weet ik nog niet" },
 ];
 const PLANNING = [
