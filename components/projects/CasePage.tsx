@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { caseHref, projects, type Project, type ProjectFeature } from "@/lib/projects";
 import { Badge } from "@/components/ui/Badge";
@@ -204,7 +205,10 @@ export function CasePage({
               Wat het <span>opleverde.</span>
             </h2>
           </div>
-          <dl className="case-metrics">
+          <dl
+            className="case-metrics"
+            style={{ "--metric-count": project.metrics.length } as CSSProperties}
+          >
             {project.metrics.map((metric) => (
               <div key={metric.label} className={metric.note ? "is-pending" : undefined}>
                 <dt>{metric.value}</dt>
@@ -215,13 +219,12 @@ export function CasePage({
               </div>
             ))}
           </dl>
-          <div className="case-result-note">
-            <span className="portfolio-quote-mark" aria-hidden="true">
-              “
-            </span>
-            <p>{project.conclusion}</p>
-            <span>W3BVISION · {project.name}</span>
-          </div>
+          {project.conclusion && (
+            <div className="case-result-note">
+              <span className="case-result-label">In het kort</span>
+              <p>{project.conclusion}</p>
+            </div>
+          )}
         </section>
       ) : null}
       <section className="portfolio-light page-section case-next" aria-label="Volgende case">

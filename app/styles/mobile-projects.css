@@ -255,7 +255,7 @@
   .case-question,
   .case-build,
   .case-next {
-    background: linear-gradient(90deg, #c4c4c4 0%, #fff 30%, #fff 70%, #c4c4c4 100%);
+    background: #f9f9f8;
   }
   .projects-overview,
   .case-question,
@@ -790,8 +790,15 @@
     line-height: 0.8;
     color: #ffffff40;
   }
+  .case-results .case-result-label {
+    display: block;
+    font: 600 12px/1.2 var(--font-inter);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #ffffff99;
+  }
   .case-results .case-result-note p {
-    margin: 8px 0 18px;
+    margin: 10px 0 0;
     font: 600 19px/1.5 var(--font-manrope);
     letter-spacing: -0.01em;
   }

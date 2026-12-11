@@ -157,7 +157,7 @@
   .about-principles,
   .about-work,
   .legal-content {
-    background: linear-gradient(90deg, #c4c4c4 0%, #fff 30%, #fff 70%, #c4c4c4 100%);
+    background: #f9f9f8;
   }
 
   /* Scheiding tussen principes en werk (twee lichte secties). */

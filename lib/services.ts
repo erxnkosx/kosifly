@@ -7,7 +7,7 @@ export const services = [
     bar: "Webdesign",
     description: "Websites die bezoekers omzetten in klanten",
     title: "Webdesign & development voor KMO’s | W3BVISION",
-    meta: "Snelle websites op maat van je KMO, met een strategie die van bezoekers aanvragen maakt. Live in vijf weken, met een vaste prijs.",
+    meta: "Snelle websites op maat van je KMO, met een strategie die van bezoekers aanvragen maakt. Live in 3 tot 8 weken, met een vaste prijs.",
     lines: ["Een website die", "bezoekers omzet in"],
     accent: "klanten",
     body: "We ontwerpen en bouwen snelle websites op maat van je KMO, met een strategie die van bezoekers aanvragen maakt.",

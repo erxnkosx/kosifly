@@ -139,9 +139,9 @@
     --sheet-overlap: 28px;
   }
 
-  /* Grijze gradient horizontaal, zodat opeenvolgende lichte secties naadloos aansluiten. */
+  /* Effen gebroken wit (Papier uit het brandbook), zodat opeenvolgende lichte secties naadloos aansluiten. */
   .light-section {
-    background: linear-gradient(90deg, #c4c4c4 0%, #fff 30%, #fff 70%, #c4c4c4 100%);
+    background: #f9f9f8;
   }
 
   /* Scheiding tussen twee lichte secties: uitvagende lijn met het vleugeltje in het midden. */

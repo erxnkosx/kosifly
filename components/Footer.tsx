@@ -23,36 +23,47 @@ export const DEFAULT_FOOTER_CTA: FooterCta = {
   secondary: { label: "Plan een kennismaking", href: "/contact" },
 };
 
-/** Shared footer from Figma node 232:455. `cta`: slot-cta per pagina, standaard die van de homepage. */
-export function Footer({ cta = DEFAULT_FOOTER_CTA }: { cta?: FooterCta }) {
+/**
+ * Shared footer from Figma node 232:455. `cta`: slot-cta per pagina, standaard die van de homepage. `null` laat de
+ * slot-cta weg, op pagina's waar de bezoeker al aan het aanvragen is (contact, website-audit).
+ */
+export function Footer({ cta = DEFAULT_FOOTER_CTA }: { cta?: FooterCta | null }) {
   return (
-    <footer className={"site-footer hero-surface" + (cta.secondary ? " footer-two-actions" : "")}>
+    <footer
+      className={
+        "site-footer hero-surface" +
+        (cta?.secondary ? " footer-two-actions" : "") +
+        (cta ? "" : " footer-compact")
+      }
+    >
       <HeroBackdrop />
       <div className="footer-inner">
-        <div className="footer-invitation">
-          <span className="tiny-label">KLAAR OM TE GROEIEN?</span>
-          <h2>
-            {cta.lead} <span>{cta.emphasis}</span>
-          </h2>
-          <p>{cta.text}</p>
-          <div className="button-row">
-            <Link className="button primary" href={cta.primary.href}>
-              {cta.primary.label} <BtnArrow />
-            </Link>
-            {cta.secondary && (
-              <>
-                {" "}
-                <Link className="button outline" href={cta.secondary.href}>
-                  {cta.secondary.label}
-                </Link>
-              </>
-            )}
+        {cta && (
+          <div className="footer-invitation">
+            <span className="tiny-label">KLAAR OM TE GROEIEN?</span>
+            <h2>
+              {cta.lead} <span>{cta.emphasis}</span>
+            </h2>
+            <p>{cta.text}</p>
+            <div className="button-row">
+              <Link className="button primary" href={cta.primary.href}>
+                {cta.primary.label} <BtnArrow />
+              </Link>
+              {cta.secondary && (
+                <>
+                  {" "}
+                  <Link className="button outline" href={cta.secondary.href}>
+                    {cta.secondary.label}
+                  </Link>
+                </>
+              )}
+            </div>
+            <strong>
+              Gemiddeld antwoord binnen 24 uur ·{" "}
+              <Link href="/website-audit">gratis website-audit</Link> · geen verplichtingen
+            </strong>
           </div>
-          <strong>
-            Gemiddeld antwoord binnen 24 uur ·{" "}
-            <Link href="/website-audit">gratis website-audit</Link> · geen verplichtingen
-          </strong>
-        </div>
+        )}
         <div className="footer-call">
           <div>
             <h3>Liever meteen iemand aan de lijn?</h3>
