@@ -203,7 +203,7 @@ export function ExtractCard() {
 const offerLines = [
   ["Lucht-water warmtepomp 8 kW", "€ 9.450"],
   ["Plaatsing en inbedrijfstelling", "€ 1.850"],
-  ["Plaatsbezoek", "gratis"],
+  ["Plaatsbezoek", "inbegrepen"],
 ];
 
 /** De offerte als document (A4), opgemaakt met de prijzen van de installateur. */

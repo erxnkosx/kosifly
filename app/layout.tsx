@@ -1,8 +1,11 @@
 import type { Metadata, Viewport } from "next";
-// Zelf gehost, enkel de gewichten uit het brandbook.
+// Zelf gehost, enkel de gewichten uit het brandbook (plus Inter 800 en Geist Mono voor de homepage).
 import "@fontsource/inter/400.css";
 import "@fontsource/inter/500.css";
 import "@fontsource/inter/600.css";
+import "@fontsource/inter/800.css";
+import "@fontsource/geist-mono/400.css";
+import "@fontsource/geist-mono/500.css";
 import "@fontsource/montserrat/500.css";
 import "@fontsource/montserrat/600.css";
 import "@fontsource/montserrat/700.css";
@@ -40,6 +43,7 @@ import "./styles/module-picker.css";
 import "./styles/home-refine.css";
 import "./styles/prijzen.css";
 import "./styles/home-hero.css";
+import "./styles/home-ig.css";
 import { AccentReveal } from "@/components/motion/AccentReveal";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { ORGANIZATION_ID, SITE } from "@/lib/site";

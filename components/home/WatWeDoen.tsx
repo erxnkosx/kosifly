@@ -210,48 +210,43 @@ function Visual4() {
 const items = [
   {
     no: "01",
-    label: "WEBDESIGN & DEVELOPMENT",
+    label: "WEB · WEBSITES & SEO",
     title: "Websites die bezoekers omzetten in klanten.",
-    body: "Op maat ontworpen, snel en gebouwd rond één duidelijke actie.",
+    body: "Op maat ontworpen, snel en gebouwd rond één duidelijke actie, met lokale SEO zodat klanten in je regio je vinden.",
     link: "Bekijk webdesign",
     slug: "webdesign",
-    perks: ["Ontwerp op maat", "Mobiel eerst", "Klaar voor Google"],
+    perks: ["Ontwerp op maat", "Mobiel eerst", "Lokale SEO"],
+    card: 0,
   },
   {
     no: "02",
-    label: "LOKALE SEO",
-    title: "Gevonden in je eigen regio.",
-    body: "Een sterk Google-profiel, reviews in de kijker en een site die Google begrijpt.",
-    link: "Bekijk lokale SEO",
-    slug: "lokale-seo",
-    perks: ["Google-profiel", "Meer reviews", "Lokale zoekwoorden"],
-  },
-  {
-    no: "03",
     label: "WEB APPS & MAATWERK",
     title: "Software die past bij je bedrijf.",
     body: "Klantenportalen, boekingstools en dashboards op maat.",
     link: "Bekijk web apps",
     slug: "web-apps",
     perks: ["Veilige login", "Koppelingen", "Groeit mee"],
+    card: 2,
   },
   {
-    no: "04",
+    no: "03",
     label: "AI & AUTOMATISATIES",
     title: "Werk dat zichzelf afhandelt.",
     body: "Aanvragen, offertes en opvolging, automatisch geregeld.",
     link: "Bekijk automatisaties",
     slug: "ai-automatisaties",
     perks: ["Offertes", "Opvolging", "Chatbots"],
+    card: 3,
   },
   {
-    no: "05",
+    no: "04",
     label: "ONDERHOUD & HOSTING",
     title: "Altijd snel, veilig en online.",
     body: "Updates, back-ups en een maandrapport, zonder zorgen.",
     link: "Bekijk onderhoud",
     slug: "onderhoud-hosting",
     perks: ["Updates", "Back-ups", "Maandrapport"],
+    card: 4,
   },
 ];
 const visuals = [Visual0, Visual1, Visual2, Visual3, Visual4];
@@ -261,20 +256,21 @@ export function WatWeDoen() {
       <Reveal className="section-heading">
         <span className="section-eyebrow">WAT WE DOEN</span>
         <h2>
-          Alles wat je bedrijf <span>online</span> nodig heeft.
+          Alles wat je bedrijf <span>online</span> nodig heeft<span className="accent">.</span>
         </h2>
         <p className="swipe-hint" aria-hidden="true">
           Swipe om meer te ontdekken <span>→</span>
         </p>
       </Reveal>
       <RevealGroup className="home-services-grid">
-        {items.map((item, i) => {
-          const Visual = visuals[i];
+        {items.map((item) => {
+          // SEO hoort bij Web: de aparte SEO-kaart (beeld 1) is weg, de kaartnummers in de klassen blijven.
+          const Visual = visuals[item.card];
           return (
             <RevealItem
               as="article"
               key={item.no}
-              className={"home-service-card home-service-card-" + i}
+              className={"home-service-card home-service-card-" + item.card}
             >
               <div className="home-service-copy">
                 <span>
