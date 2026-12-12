@@ -24,7 +24,6 @@ import "./styles/mobile-projects.css";
 import "./styles/mobile-pages.css";
 import "./styles/mobile-system.css";
 import "./styles/responsive.css";
-import "./styles/service-heroes.css";
 import "./styles/buttons.css";
 import "./styles/home-accent.css";
 import "./styles/bordeaux.css";
