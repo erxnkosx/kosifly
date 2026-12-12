@@ -1,31 +1,20 @@
-import { Fragment } from "react";
 import Link from "next/link";
 import { FaqIntro } from "@/components/FaqIntro";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import design from "@/data/services-design.json";
 import { services, serviceCtaHref, serviceHref, type ServiceSlug } from "@/lib/services";
-import { fmt, ONDERHOUD, PACKAGES, SEO } from "@/lib/pricing";
 import { serviceSchema } from "@/lib/serviceSchema";
-import { Artwork } from "@/components/ui/Artwork";
 import { ModulePicker, SavingsCalculator, ServiceFaq } from "./Interactions";
 import { ProcessSection } from "./ProcessSection";
 import { webdesignPhases } from "./webdesignPhases";
-import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
-import { scaleIn } from "@/components/motion/presets";
 import { HeroBackdrop } from "@/components/ui/HeroBackdrop";
-import { MobileHero } from "./MobileHero";
-import { FigmaHeroMobile, hasFigmaHeroMobile } from "./FigmaHeroMobile";
+import { Badge } from "@/components/ui/Badge";
 import { MobileDifference } from "./MobileDifference";
 import { MobileShowcase } from "./MobileShowcase";
 import { SwipeDots } from "./SwipeDots";
 import { ServiceCtaBar } from "./ServiceCtaBar";
 import { ServicePricing } from "./ServicePricing";
-import Hero0 from "./art/Hero0";
-import Hero1 from "./art/Hero1";
-import Hero2 from "./art/Hero2";
-import Hero3 from "./art/Hero3";
-import Hero4 from "./art/Hero4";
 import WebFeatures from "./art/WebFeatures";
 import AiFeatures from "./art/AiFeatures";
 import SeoResults from "./art/SeoResults";
@@ -53,7 +42,6 @@ const relatedIcons = [
   [RelatedIcon3_0, RelatedIcon3_1, RelatedIcon3_2],
   [RelatedIcon4_0, RelatedIcon4_1, RelatedIcon4_2],
 ];
-const heroes = [Hero0, Hero1, Hero2, Hero3, Hero4];
 const processSuffixes = [
   "live gaat.",
   "wanneer gebeurt.",
@@ -72,31 +60,6 @@ function ProcessHeading({ text, suffix }: { text: string; suffix: string }) {
     </>
   );
 }
-/** Laagste prijs van een reeks pakketten ("geen" telt niet mee), uit dezelfde data als /prijzen. */
-const lowest = (plans: readonly { price: number }[]) =>
-  `€ ${fmt(Math.min(...plans.map((p) => p.price).filter((price) => price > 0)))}`;
-
-/** Trust-rij onder de hero: per dienst enkel feiten die al op de pagina of op /prijzen staan. */
-const TRUST: Record<ServiceSlug, string[]> = {
-  webdesign: [
-    `Vaste prijs, vanaf ${lowest(PACKAGES)}`,
-    `Live in ${PACKAGES[0].weeks} tot ${PACKAGES[PACKAGES.length - 1].weeksMax} weken`,
-    "Je site is volledig van jou",
-  ],
-  "lokale-seo": [`Vanaf ${lowest(SEO)} per maand`, "Opstart in 2 weken", "Elke maand een rapport"],
-  "web-apps": ["Eerst een klikbaar prototype", "De broncode is van jou", "Vaste prijs per fase"],
-  "ai-automatisaties": [
-    "Eerst parallel getest",
-    "Vaste prijs per automatisatie",
-    "Live in 6 weken",
-  ],
-  "onderhoud-hosting": [
-    `Vanaf ${lowest(ONDERHOUD)} per maand`,
-    "Overstappen in 5 werkdagen",
-    "Maandelijks opzegbaar",
-  ],
-};
-
 function clean(t: string) {
   return t.replace(/\s+([.,])/g, "$1").replace(/\s{2,}/g, " ");
 }
@@ -115,8 +78,7 @@ function Emphasis({ text, word }: { text: string; word: string }) {
 export function ServicePage({ slug }: { slug: ServiceSlug }) {
   const index = services.findIndex((s) => s.slug === slug),
     service = services[index],
-    d = design[slug],
-    Hero = heroes[index];
+    d = design[slug];
   const featureWord = ["verkopen", "eerste keuze", "bedrijf werkt", "automatiseren", "denken"][
     index
   ];
@@ -140,68 +102,28 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
     <div className={"service-page service-" + slug}>
       <Navbar active="Services" />
       <main id="main-content">
-        <section className="service-hero">
+        {/* Zelfde hero als /over-ons en /projecten (overview-hero): badge, kop, intro en één rij pillen. */}
+        <section className="portfolio-hero overview-hero service-overview-hero">
           <HeroBackdrop />
-          <div className="hero-grid">
-            <RevealGroup className="hero-copy" onMount delay={0.1}>
-              <RevealItem className="service-breadcrumb">
-                <img src="/figma/ce9df.svg" width="24" height="24" alt="" />
-                <Link href="/#diensten">Diensten</Link> <span>/</span> <span>{service.label}</span>
-              </RevealItem>
-              <RevealItem as="h1">
-                {/* Spatie na elke regel: de regels zijn blokken, de textContent moet leesbaar blijven. */}
-                {service.lines.map((l) => (
-                  <Fragment key={l}>
-                    <span className="hero-line">{l}</span>{" "}
-                  </Fragment>
+          <div className="portfolio-hero-copy page-content">
+            <Badge section="Diensten" page={service.label} />
+            <h1>
+              {clean(service.lines.join(" "))} <span>{service.accent}</span>.
+            </h1>
+            <p>{service.body}</p>
+            <nav className="project-filters" aria-label="Volgende stap of een andere dienst">
+              <Link href={serviceCtaHref(service)} className="is-primary">
+                {service.cta}
+              </Link>
+              <a href={service.secondary.href}>{service.secondary.label}</a>
+              {services
+                .filter((s) => s.slug !== slug)
+                .map((s) => (
+                  <Link key={s.slug} href={`/diensten/${s.slug}`}>
+                    {s.short}
+                  </Link>
                 ))}
-                <span className="hero-line">
-                  <em>{service.accent}</em>.
-                </span>
-              </RevealItem>
-              <RevealItem as="p">{service.body}</RevealItem>
-              <RevealItem className="button-row">
-                <Link href={serviceCtaHref(service)} className="button primary">
-                  {service.cta} <BtnArrow />
-                </Link>{" "}
-                <a className="projects-link" href={service.secondary.href}>
-                  <span className="projects-link-label">{service.secondary.label}</span>{" "}
-                  <span className="projects-link-arrow" aria-hidden="true">
-                    →
-                  </span>
-                </a>
-              </RevealItem>
-              <RevealItem as="ul" className="hero-trust">
-                {TRUST[slug].map((t) => (
-                  <li key={t}>
-                    <img src="/figma/ffd4b.svg" width="18" height="18" alt="" />
-                    {t}
-                  </li>
-                ))}
-              </RevealItem>
-            </RevealGroup>
-            <Reveal className="hero-art" variants={scaleIn} onMount delay={0.25}>
-              <Artwork
-                width={d.heroSize.width}
-                height={d.heroSize.height}
-                outsets={
-                  index === 1
-                    ? { left: 159, right: 40, top: 40, bottom: 92 }
-                    : { left: 60, right: 40, top: 40, bottom: 40 }
-                }
-                label={service.description}
-              >
-                <Hero />
-              </Artwork>
-              {index === 4 && <small className="example-label">Voorbeeld van monitoring</small>}
-            </Reveal>
-            <Reveal className="smh-wrap" variants={scaleIn} onMount delay={0.25}>
-              {hasFigmaHeroMobile(slug) ? (
-                <FigmaHeroMobile slug={slug} />
-              ) : (
-                <MobileHero slug={slug} />
-              )}
-            </Reveal>
+            </nav>
           </div>
         </section>
         <section className="service-section difference-section light-section">
