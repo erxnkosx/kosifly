@@ -1,5 +1,7 @@
 /* ═══════════════ Homepage-hero: WEB. SOFTWARE. AI., grote titel, glazen druppels en een automatisatie ═══════════════
    Component: components/home/HeroGlass.tsx (WebGL-scène in components/home/heroScene.ts).
+   Vanaf 901px staat de tekst links en heeft het glas de rechterhelft; daaronder staat alles gecentreerd
+   met het glas in een eigen vak (.hg-spot) tussen de knoppen en de stappen.
    Laadt als laatste. De sectie heeft geen service-hero-klasse, dus de algemene sectiepadding wordt hier
    overschreven. Zonder WebGL of bij minder beweging blijft de CSS-achtergrond van .hg-stage staan. */
 
@@ -131,12 +133,12 @@ main.home-page > section.hg.hg {
 }
 .hg-word.run i::before {
   width: 100%;
-  transition: width 1.35s cubic-bezier(0.45, 0, 0.2, 1);
+  transition: width 2.6s cubic-bezier(0.45, 0, 0.2, 1);
 }
 .hg-word.run i::after {
   left: 100%;
   opacity: 1;
-  transition: left 1.35s cubic-bezier(0.45, 0, 0.2, 1);
+  transition: left 2.6s cubic-bezier(0.45, 0, 0.2, 1);
 }
 .hg-word.done i::before {
   width: 100%;
@@ -165,6 +167,11 @@ main.home-page > section.hg.hg {
 .hg-actions {
   justify-content: center;
   margin-top: 30px;
+}
+
+/* Vak voor het glas op tablet en gsm; op desktop staat het glas naast de tekst. */
+.hg-spot {
+  display: none;
 }
 
 /* ───────── Automatisatie: vier stappen, één per woord, en de klant ───────── */
@@ -469,10 +476,44 @@ main.home-page > section.hg.hg {
   }
 }
 
-/* Tablet en gsm: één kaartje met de huidige stap en vier streepjes eronder. */
+/* Desktop: tekst links, het glas rechts ernaast. */
+@media (min-width: 901px) {
+  .hg-stage {
+    align-items: stretch;
+    text-align: left;
+  }
+  .hg-copy {
+    align-items: flex-start;
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+  .hg h1 {
+    align-items: flex-start;
+  }
+  .hg-copy > p {
+    max-width: 31em;
+  }
+  .hg-actions {
+    justify-content: flex-start;
+  }
+  .hg-flowwrap {
+    align-self: center;
+  }
+}
+/* Tablet en gsm: het glas in een eigen vak en vier streepjes met de naam van elke stap. */
 @media (max-width: 900px) {
+  .hg-spot {
+    display: block;
+    position: relative;
+    z-index: 1;
+    width: min(560px, 100%);
+    height: clamp(180px, 50vw, 260px);
+    margin-top: 14px;
+  }
   .hg-flowwrap {
     width: min(460px, 100%);
+    margin-top: 18px;
   }
   .hg-flow {
     flex-direction: column;
@@ -485,20 +526,16 @@ main.home-page > section.hg.hg {
     display: none;
     flex: none;
   }
-  .hg-node.cur {
-    display: block;
-  }
   .hg-steps {
     display: flex;
     align-items: center;
     gap: 6px;
-    margin-top: 10px;
+    margin: 2px 0 22px;
   }
   .hg-steps span {
     position: relative;
     flex: 1;
     height: 3px;
-    overflow: hidden;
     border-radius: 3px;
     background: #ffffff1a;
   }
@@ -506,13 +543,33 @@ main.home-page > section.hg.hg {
     content: "";
     position: absolute;
     inset: 0;
+    border-radius: inherit;
     background: #f0405c;
     transform: scaleX(0);
     transform-origin: left;
-    transition: transform 1.3s cubic-bezier(0.45, 0, 0.2, 1);
+    transition: transform 2.6s cubic-bezier(0.45, 0, 0.2, 1);
   }
   .hg-steps span.on::before {
     transform: none;
+  }
+  .hg-steps span::after {
+    content: attr(data-label);
+    position: absolute;
+    top: 10px;
+    left: 0;
+    font:
+      600 10px/1 ui-monospace,
+      SFMono-Regular,
+      Menlo,
+      Consolas,
+      monospace;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #ffffff59;
+    transition: color 0.4s;
+  }
+  .hg-steps span.on::after {
+    color: #fff;
   }
 }
 @media (max-width: 760px) {
@@ -541,9 +598,6 @@ main.home-page > section.hg.hg {
   }
   .hg-actions {
     width: 100%;
-  }
-  .hg-flowwrap {
-    margin-top: 30px;
   }
   .hg-live {
     display: none;

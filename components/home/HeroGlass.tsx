@@ -2,12 +2,13 @@
 
 import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import { BtnArrow } from "@/components/ui/BtnArrow";
-import type { HeroAnchors } from "./heroScene";
+import type { HeroPlace, HeroScene } from "./heroScene";
 
 /**
- * Homepage-hero: klein label WEB. SOFTWARE. AI. boven de titel, twee glazen druppels (WebGL, na het
- * laden van de pagina) en een automatisatie die één aanvraag van website tot afspraak volgt. Elke stap
- * van de flow hoort bij een woord van het label; de lijn onder dat woord loopt mee.
+ * Homepage-hero: klein label WEB. SOFTWARE. AI. boven de titel, glazen druppels (WebGL, na het laden
+ * van de pagina) en een automatisatie die één aanvraag van website tot afspraak volgt. Elke stap van
+ * de flow hoort bij een woord van het label: de lijn onder dat woord loopt mee en de druppels vloeien
+ * samen tot dat woord in glas. Bij de laatste stap vormen ze het W3BVISION-teken.
  */
 
 /** Wisselt per ronde, zodat je ziet dat de flow voor elke KMO werkt. */
@@ -83,32 +84,45 @@ const STEPS: {
   },
 ];
 
-/** Eén ronde: elke stap loopt, daarna een puls naar de volgende; de afspraak blijft even staan. */
-const PHASES: { step: number; pulse?: number; ms: number }[] = [
-  { step: 0, ms: 1450 },
+/**
+ * Eén ronde. Per stap vormen de druppels het woord (SHOW_MS), druipt het weer uiteen (melt) en gaat er
+ * een puls naar de volgende stap; bij de klant staat het merkteken wat langer.
+ */
+const SHOW_MS = 2750;
+const MELT_MS = 620;
+const PHASES: { step: number; melt?: boolean; pulse?: number; ms: number }[] = [
+  { step: 0, ms: SHOW_MS },
+  { step: 0, melt: true, ms: MELT_MS },
   { step: 0, pulse: 0, ms: 380 },
-  { step: 1, ms: 1450 },
+  { step: 1, ms: SHOW_MS },
+  { step: 1, melt: true, ms: MELT_MS },
   { step: 1, pulse: 1, ms: 380 },
-  { step: 2, ms: 1450 },
+  { step: 2, ms: SHOW_MS },
+  { step: 2, melt: true, ms: MELT_MS },
   { step: 2, pulse: 2, ms: 380 },
-  { step: 3, ms: 2600 },
-  { step: -1, ms: 700 },
+  { step: 3, ms: 3200 },
+  { step: 3, melt: true, ms: MELT_MS },
+  { step: -1, ms: 650 },
 ];
 const WORDS = ["Web.", "Software.", "AI."];
+const SHORT = ["Web", "Software", "AI", "Klant"];
 
 export function HeroGlass({ children }: { children?: ReactNode }) {
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const titleRef = useRef<HTMLSpanElement>(null);
+  const kickRef = useRef<HTMLSpanElement>(null);
   const accentRef = useRef<HTMLElement>(null);
+  const leadRef = useRef<HTMLParagraphElement>(null);
+  const spotRef = useRef<HTMLDivElement>(null);
   const flowRef = useRef<HTMLDivElement>(null);
+  const sceneRef = useRef<HeroScene | null>(null);
   const [phase, setPhase] = useState(-1);
   const [round, setRound] = useState(0);
   const [still, setStill] = useState(false);
   const [inView, setInView] = useState(true);
   const [glReady, setGlReady] = useState(false);
 
-  // Minder beweging gevraagd: geen WebGL en geen lus, de flow staat afgewerkt.
+  // Minder beweging gevraagd: geen lus, de flow staat afgewerkt en het glas is één stilstaand beeld.
   useEffect(() => {
     const query = window.matchMedia("(prefers-reduced-motion: reduce)");
     const update = () => setStill(query.matches);
@@ -139,10 +153,10 @@ export function HeroGlass({ children }: { children?: ReactNode }) {
   }, [phase, still, inView]);
 
   useEffect(() => {
-    if (still || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const reduce = still || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let cancelled = false;
-    let stop: (() => void) | undefined;
-    const anchors: HeroAnchors = (width, height, phone) => {
+    // Waar het glas komt: rechts naast de tekst, of op tablet en gsm in het vak onder de knoppen.
+    const place = (): HeroPlace => {
       const stage = stageRef.current!.getBoundingClientRect();
       const rel = (el: Element) => {
         const r = el.getBoundingClientRect();
@@ -151,32 +165,44 @@ export function HeroGlass({ children }: { children?: ReactNode }) {
           right: r.right - stage.left,
           top: r.top - stage.top,
           bottom: r.bottom - stage.top,
+          width: r.width,
+          height: r.height,
         };
       };
-      const title = rel(titleRef.current!);
-      const accent = rel(accentRef.current!);
+      if (stage.width <= 900) {
+        const spot = rel(spotRef.current!);
+        return {
+          x: spot.left + spot.width / 2,
+          y: spot.top + spot.height / 2,
+          width: Math.min(spot.width * 1.02, (spot.height * 4.3) / 2.1),
+          compact: true,
+        };
+      }
       const flow = rel(flowRef.current!);
-      return phone
-        ? [
-            [width - 52, flow.top + 16, 0.06],
-            [30, flow.bottom - 4, 0.04],
-          ]
-        : (() => {
-            // Op een staand scherm (tablet) worden de druppels kleiner, zodat ze naast de tekst blijven.
-            const k = Math.min(1, (width * 0.6) / height);
-            const big = 0.13 * k * height;
-            return [
-              [Math.min(width - big - 28, accent.right + 190 * k), title.top + 20, 0.13 * k],
-              [Math.max(80 * k, flow.left - 6), flow.top + 4, 0.07 * k],
-            ];
-          })();
+      const left = Math.max(rel(accentRef.current!).right, rel(leadRef.current!).right) + 40;
+      const right = flow.right + 10;
+      const top = rel(kickRef.current!).top - 10;
+      const bottom = flow.top - 24;
+      return {
+        x: (left + right) / 2,
+        y: (top + bottom) / 2,
+        width: Math.max(120, Math.min(right - left, ((bottom - top) * 4.3) / 3.4)),
+        compact: false,
+      };
     };
     const start = async () => {
       if (cancelled) return;
       try {
         const { startHeroScene } = await import("./heroScene");
         if (cancelled || !stageRef.current || !canvasRef.current) return;
-        stop = startHeroScene(stageRef.current, canvasRef.current, anchors, () => setGlReady(true));
+        const scene = await startHeroScene(stageRef.current, canvasRef.current, {
+          place,
+          font: getComputedStyle(accentRef.current!).fontFamily,
+          still: reduce,
+          onReady: () => setGlReady(true),
+        });
+        if (cancelled) scene.stop();
+        else sceneRef.current = scene;
       } catch {
         // Geen WebGL: de CSS-achtergrond blijft staan.
       }
@@ -191,7 +217,8 @@ export function HeroGlass({ children }: { children?: ReactNode }) {
     return () => {
       cancelled = true;
       window.removeEventListener("load", kick);
-      stop?.();
+      sceneRef.current?.stop();
+      sceneRef.current = null;
       setGlReady(false);
     };
   }, [still]);
@@ -200,6 +227,12 @@ export function HeroGlass({ children }: { children?: ReactNode }) {
   const pulse = still || phase === -1 ? -1 : (PHASES[phase].pulse ?? -1);
   const lead = LEADS[round % LEADS.length];
   const current = Math.max(0, Math.min(step, 3));
+  // Het glazen woord staat tijdens de stap zelf; bij melt, puls en tussen twee rondes zijn het druppels.
+  const word =
+    still || phase === -1 || PHASES[phase].melt || PHASES[phase].pulse !== undefined ? -1 : step;
+  useEffect(() => {
+    sceneRef.current?.setWord(word);
+  }, [word, glReady]);
 
   return (
     <section className="hg" aria-labelledby="hg-title">
@@ -211,22 +244,26 @@ export function HeroGlass({ children }: { children?: ReactNode }) {
         />
         <div className="hg-copy">
           <h1 id="hg-title">
-            <span className="hg-kick">
+            <span className="hg-kick" ref={kickRef}>
               {WORDS.map((word, i) => (
                 <Fragment key={word}>
                   {i > 0 && " "}
-                  <span className={"hg-word" + (i === step ? " run" : i < step ? " done" : "")}>
+                  <span
+                    className={
+                      "hg-word" + (i === step && pulse !== i ? " run" : i <= step ? " done" : "")
+                    }
+                  >
                     {word}
                     <i aria-hidden="true" />
                   </span>
                 </Fragment>
               ))}
             </span>{" "}
-            <span className="hg-title" ref={titleRef}>
+            <span className="hg-title">
               From idea to <em ref={accentRef}>unfair advantage.</em>
             </span>
           </h1>
-          <p>
+          <p ref={leadRef}>
             Websites die gevonden worden, software op maat en AI die je klanten antwoordt. Eén team,
             van je eerste idee tot je volgende klant.
           </p>
@@ -239,6 +276,7 @@ export function HeroGlass({ children }: { children?: ReactNode }) {
             </a>
           </div>
         </div>
+        <div className="hg-spot" ref={spotRef} aria-hidden="true" />
         <div className="hg-flowwrap" aria-hidden="true">
           <div className="hg-flow" ref={flowRef}>
             {STEPS.map((s, i) => {
@@ -275,7 +313,11 @@ export function HeroGlass({ children }: { children?: ReactNode }) {
             })}
             <div className="hg-steps">
               {STEPS.map((s, i) => (
-                <span key={s.label} className={step >= 0 && i <= step ? "on" : undefined} />
+                <span
+                  key={s.label}
+                  data-label={SHORT[i]}
+                  className={step >= 0 && i <= step ? "on" : undefined}
+                />
               ))}
             </div>
           </div>
