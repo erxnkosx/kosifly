@@ -36,7 +36,7 @@
   outline: 2px solid var(--sbtn-ring);
   outline-offset: 4px;
 }
-:is(.home-hero, .etalage-slide, .mobile-cta-bar) .sbtn:focus-visible {
+:is(.hg, .etalage-slide, .mobile-cta-bar) .sbtn:focus-visible {
   outline-color: var(--sbtn-ring-dark);
 }
 
