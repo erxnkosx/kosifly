@@ -1,436 +1,562 @@
-/* ═══════════════ Homepage-hero: tekst links, zwevende kaartjes met ons werk rechts ═══════════════
-   Laadt als laatste, zodat deze regels de oudere hero-stijlen (mobile-first, responsive) overschrijven.
-   De achtergrond (HeroBackdrop en de mobiele gloed) blijft zoals hij was. */
+/* ═══════════════ Homepage-hero: WEB. SOFTWARE. AI., grote titel, glazen druppels en een automatisatie ═══════════════
+   Component: components/home/HeroGlass.tsx (WebGL-scène in components/home/heroScene.ts).
+   Laadt als laatste. De sectie heeft geen service-hero-klasse, dus de algemene sectiepadding wordt hier
+   overschreven. Zonder WebGL of bij minder beweging blijft de CSS-achtergrond van .hg-stage staan. */
 
-/* Label boven de titel: klein kapitaal met een streepje, geen pil. */
-.home-page .home-hero h1 .hero-kicker {
-  gap: 12px;
-  margin-bottom: 22px;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: none;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-  box-shadow: none;
-  font: 600 12px/1.3 var(--font-inter);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #ffffffa6;
-  -webkit-text-fill-color: #ffffffa6;
+main.home-page > section.hg.hg {
+  padding: 0 0 56px !important;
 }
-.home-page .home-hero h1 .hero-kicker::before {
-  width: 24px;
-  height: 1px;
-  background: #c5c8cc;
-  -webkit-mask: none;
-  mask: none;
-}
-
-/* Vertrouwen: een gewone regel met vinkjes, geen kader. */
-.home-page .home-hero .hero-trust {
-  display: flex !important;
-  flex-wrap: wrap;
-  gap: 10px 24px !important;
-  padding: 0 !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: none !important;
-  box-shadow: none !important;
-  font: 500 14px/1.4 var(--font-inter) !important;
-  color: #ffffffb3;
-}
-.home-page .home-hero .hero-trust li {
-  flex-direction: row !important;
-  align-items: center !important;
-  gap: 8px !important;
-  padding: 0 !important;
-  border: 0 !important;
-  text-align: left !important;
-  color: inherit !important;
-}
-.home-page .home-hero .hero-trust li svg {
-  flex: none;
-  width: 16px;
-  height: 16px;
-}
-.home-page .home-hero .hero-trust small {
-  font-size: 12px;
-  opacity: 0.75;
-}
-
-/* Beeld rechts: zwevende kaartjes (website, automatisatie, PageSpeed, AI-visualiser).
-   Alles schaalt mee met de breedte van het beeld: --u is één pixel van een ontwerp van 600 breed. */
-.home-page .home-hero .hero-widgets {
-  --u: calc(100cqw / 600);
-  --card: #1c1519;
-  --line: #ffffff17;
-  --soft: #ffffffa8;
-  --ok: #3ccf7f;
+.hg {
+  --hg-ease: cubic-bezier(0.16, 1, 0.3, 1);
   position: relative;
-  container-type: inline-size;
-  width: 100%;
-  aspect-ratio: 600 / 490;
-  order: 2;
-}
-.home-page .home-hero .hero-widgets::before {
-  content: "";
-  position: absolute;
-  inset: 8% 6% 4% 4%;
-  background: radial-gradient(closest-side, #9b10278c, transparent);
-  filter: blur(48px);
-  pointer-events: none;
-}
-.home-page .home-hero .hw {
-  position: absolute;
-  margin: 0;
-  border: 1px solid var(--line);
-  border-radius: calc(16 * var(--u));
-  background: linear-gradient(180deg, #241b20, var(--card));
-  box-shadow:
-    0 calc(28 * var(--u)) calc(56 * var(--u)) calc(-14 * var(--u)) #000000c7,
-    0 calc(2 * var(--u)) calc(6 * var(--u)) #00000059;
-  color: #fff;
-  font: 400 calc(12 * var(--u)) / 1.35 var(--font-inter);
-  text-align: left;
-}
-.home-page .home-hero .hw strong {
-  display: block;
-  font: 650 calc(13.5 * var(--u)) / 1.25 var(--font-manrope);
-  letter-spacing: -0.01em;
-}
-.home-page .home-hero .hw small {
-  display: block;
-  color: var(--soft);
-  font-size: calc(11.5 * var(--u));
-}
-.home-page .home-hero .hw .hw-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: calc(10 * var(--u));
-}
-.home-page .home-hero .hw .hw-head > span {
-  font: 650 calc(13.5 * var(--u)) / 1.2 var(--font-manrope);
-}
-
-/* Website in een browservenster. */
-.home-page .home-hero .hw-browser {
-  top: 14%;
-  left: 0;
-  width: 74%;
   overflow: hidden;
-  border-radius: calc(14 * var(--u));
-  background: #f6f4f1;
-}
-.home-page .home-hero .hw-chrome {
-  display: flex;
-  align-items: center;
-  gap: calc(6 * var(--u));
-  height: calc(30 * var(--u));
-  padding: 0 calc(12 * var(--u));
-  background: #201a1d;
-  border-bottom: 1px solid var(--line);
-}
-.home-page .home-hero .hw-chrome i {
-  width: calc(8 * var(--u));
-  height: calc(8 * var(--u));
-  border-radius: 50%;
-  background: #ffffff2e;
-}
-.home-page .home-hero .hw-url {
-  display: flex;
-  align-items: center;
-  gap: calc(6 * var(--u));
-  margin: 0 auto;
-  padding: calc(4 * var(--u)) calc(14 * var(--u));
-  border-radius: calc(7 * var(--u));
-  background: #ffffff0f;
-  color: #ffffffb8;
-  font-size: calc(11 * var(--u));
-  transform: translateX(calc(-16 * var(--u)));
-}
-.home-page .home-hero .hw-url svg {
-  width: calc(11 * var(--u));
-  height: calc(11 * var(--u));
-}
-.home-page .home-hero .hw-browser img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-/* Automatisatie: drie stappen die na elkaar binnenkomen. */
-.home-page .home-hero .hw-flow {
-  top: 0;
-  right: 0;
-  width: 43%;
-  padding: calc(16 * var(--u)) calc(16 * var(--u)) calc(8 * var(--u));
-}
-.home-page .home-hero .hw-flow .hw-head em {
-  display: inline-flex;
-  align-items: center;
-  gap: calc(6 * var(--u));
-  padding: calc(3 * var(--u)) calc(9 * var(--u));
-  border-radius: 99px;
-  background: #3ccf7f1f;
-  color: #8ee6b4;
-  font: 600 calc(11 * var(--u)) / 1.3 var(--font-inter);
-  font-style: normal;
-}
-.home-page .home-hero .hw-flow .hw-head em::before {
-  content: "";
-  width: calc(6 * var(--u));
-  height: calc(6 * var(--u));
-  border-radius: 50%;
-  background: var(--ok);
-}
-.home-page .home-hero .hw-flow ol {
-  margin: calc(12 * var(--u)) 0 0;
-  padding: 0;
-  list-style: none;
-}
-.home-page .home-hero .hw-flow li {
-  position: relative;
-  display: grid;
-  grid-template-columns: calc(30 * var(--u)) 1fr auto;
-  align-items: center;
-  gap: calc(11 * var(--u));
-  padding: calc(9 * var(--u)) 0;
-}
-.home-page .home-hero .hw-flow li + li {
-  border-top: 1px solid #ffffff0d;
-}
-.home-page .home-hero .hw-flow li > i {
-  display: grid;
-  place-items: center;
-  width: calc(30 * var(--u));
-  height: calc(30 * var(--u));
-  border-radius: calc(8 * var(--u));
-  background: #9b1027;
+  isolation: isolate;
+  background: #0b080a;
   color: #fff;
 }
-.home-page .home-hero .hw-flow li > i svg {
-  width: calc(15 * var(--u));
-  height: calc(15 * var(--u));
-}
-.home-page .home-hero .hw-flow time {
-  align-self: start;
-  margin-top: calc(2 * var(--u));
-  color: #ffffff80;
-  font-size: calc(10.5 * var(--u));
-  font-variant-numeric: tabular-nums;
-}
 
-/* Echte PageSpeed-scores van taxibornem.be. */
-.home-page .home-hero .hw-speed {
-  top: 70%;
-  left: 6%;
-  width: 58%;
-  padding: calc(16 * var(--u)) calc(18 * var(--u)) calc(14 * var(--u));
-}
-.home-page .home-hero .hw-speed .hw-head {
-  justify-content: flex-start;
-}
-.home-page .home-hero .hw-speed .hw-head small {
-  margin-left: auto;
-}
-.home-page .home-hero .hw-speed ul {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: calc(8 * var(--u));
-  margin: calc(14 * var(--u)) 0 0;
-  padding: 0;
-  list-style: none;
-}
-.home-page .home-hero .hw-speed li {
+.hg-stage {
+  position: relative;
+  box-sizing: border-box;
+  min-height: max(720px, 100svh);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: calc(7 * var(--u));
+  justify-content: center;
+  padding: clamp(118px, 14vh, 150px) clamp(24px, 5.5vw, 96px) clamp(44px, 7vh, 72px);
   text-align: center;
+  background:
+    linear-gradient(#0b080a00 82%, #0b080a),
+    radial-gradient(60% 60% at 50% 40%, #6e0d22 0%, #320710 40%, #0b080a00 100%),
+    radial-gradient(55% 40% at 50% 108%, #5a0a1c88, #0b080a00 70%), #0b080a;
 }
-.home-page .home-hero .hw-ring {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: calc(48 * var(--u));
-  height: calc(48 * var(--u));
-}
-.home-page .home-hero .hw-ring svg {
+/* Puntraster, zoals in de WebGL-achtergrond. */
+.hg-stage::before {
+  content: "";
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  transform: rotate(-90deg);
+  background: radial-gradient(circle, #fff 0.8px, transparent 1.2px) 0 0 / 28px 28px;
+  opacity: 0.12;
+  -webkit-mask: radial-gradient(62% 62% at 50% 45%, #000, transparent);
+  mask: radial-gradient(62% 62% at 50% 45%, #000, transparent);
+  pointer-events: none;
 }
-.home-page .home-hero .hw-ring circle {
-  fill: none;
-  stroke: #ffffff17;
-  stroke-width: 3.5;
+/* Fijne korrel over alles. */
+.hg-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.08;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-.home-page .home-hero .hw-ring circle + circle {
-  stroke: var(--ok);
-  stroke-linecap: round;
-}
-.home-page .home-hero .hw-ring b {
-  font: 700 calc(14 * var(--u)) / 1 var(--font-manrope);
-  color: #8ee6b4;
-  font-variant-numeric: tabular-nums;
-}
-.home-page .home-hero .hw-speed li > small {
-  font-size: calc(10.5 * var(--u));
-  white-space: nowrap;
-}
-
-/* AI-visualiser van Vteck: voor en na op een eigen foto. */
-.home-page .home-hero .hw-ai {
-  top: 47%;
-  right: 0;
-  width: 32%;
-  padding: calc(8 * var(--u));
-}
-.home-page .home-hero .hw-ai-photo {
-  overflow: hidden;
-  border-radius: calc(10 * var(--u));
-}
-.home-page .home-hero .hw-ai-photo img {
+.hg-gl {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.9s ease;
 }
-.home-page .home-hero .hw-ai figcaption {
-  display: flex;
-  align-items: center;
-  gap: calc(10 * var(--u));
-  padding: calc(10 * var(--u)) calc(4 * var(--u)) calc(4 * var(--u));
-}
-.home-page .home-hero .hw-ai figcaption > i {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: calc(28 * var(--u));
-  height: calc(28 * var(--u));
-  border-radius: calc(8 * var(--u));
-  background: #9b1027;
-  font: 700 calc(11 * var(--u)) / 1 var(--font-manrope);
-  font-style: normal;
-}
-.home-page .home-hero .hw-ai figcaption small {
-  font-size: calc(10.5 * var(--u));
+.hg-gl.is-ready {
+  opacity: 1;
 }
 
-/* Binnenkomen: elk kaartje schuift scherp in beeld, daarna lopen de stappen en de ringen vol. */
-@media (prefers-reduced-motion: no-preference) {
-  .home-page .home-hero .hw {
-    animation: hw-in 1s var(--d, 0s) cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-  .home-page .home-hero .hw-flow li {
-    animation: hw-step 0.7s calc(var(--d, 0s) + 0.55s + var(--i) * 0.45s) cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-  .home-page .home-hero .hw-ring circle + circle {
-    animation: hw-ring 1.4s calc(var(--d, 0s) + 0.3s) cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-  .home-page .home-hero .hw-flow .hw-head em::before {
-    animation: hw-live 2.4s 2.5s ease-in-out infinite;
+/* ───────── Tekst ───────── */
+.hg-copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.hg h1 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  color: #fff;
+}
+.hg-kick {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2vw, 28px);
+  font: 800 clamp(13px, 1.05vw, 16px) / 1 var(--font-manrope);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+/* Elk woord heeft een lijn die meeloopt met zijn stap in de automatisatie. */
+.hg-word {
+  position: relative;
+  padding-bottom: 10px;
+}
+.hg-word:last-child {
+  color: #f0405c;
+}
+.hg-word i {
+  position: absolute;
+  left: 0;
+  right: 0.12em;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: #ffffff1a;
+}
+.hg-word i::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #9b1027, #f0405c);
+  box-shadow: 0 0 10px #f0405caa;
+}
+.hg-word i::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 0 0 3px #f0405c55,
+    0 0 14px 3px #f0405c;
+  opacity: 0;
+}
+.hg-word.run i::before {
+  width: 100%;
+  transition: width 1.35s cubic-bezier(0.45, 0, 0.2, 1);
+}
+.hg-word.run i::after {
+  left: 100%;
+  opacity: 1;
+  transition: left 1.35s cubic-bezier(0.45, 0, 0.2, 1);
+}
+.hg-word.done i::before {
+  width: 100%;
+  background: #f0405c80;
+  box-shadow: none;
+}
+.hg-title {
+  display: block;
+  margin-top: 26px;
+  font: 800 clamp(44px, 5.7vw, 94px) / 0.98 var(--font-manrope);
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.hg-title em {
+  display: block;
+  font-style: normal;
+  color: #f0405c;
+  -webkit-text-fill-color: currentColor;
+}
+.hg-copy > p {
+  max-width: 34em;
+  margin: 24px 0 0;
+  font: 400 clamp(15px, 1.15vw, 18px) / 1.6 var(--font-inter);
+  color: #ffffffb3;
+}
+.hg-actions {
+  justify-content: center;
+  margin-top: 30px;
+}
+
+/* ───────── Automatisatie: vier stappen, één per woord, en de klant ───────── */
+.hg-flowwrap {
+  position: relative;
+  z-index: 2;
+  width: min(1180px, 100%);
+  margin-top: clamp(40px, 7vh, 76px);
+}
+.hg-flow {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+.hg-node {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 12px 14px 13px;
+  border: 1px solid #ffffff17;
+  border-radius: 12px;
+  background: #1d0c12b8;
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+  box-shadow:
+    0 24px 50px -24px #000c,
+    inset 0 1px 0 #ffffff12;
+  text-align: left;
+  transition:
+    border-color 0.45s,
+    box-shadow 0.45s,
+    opacity 0.45s,
+    transform 0.45s var(--hg-ease);
+}
+.hg-node.idle {
+  opacity: 0.5;
+}
+.hg-node.run {
+  border-color: #f0405c8c;
+  box-shadow:
+    0 0 0 1px #f0405c40,
+    0 0 34px -6px #f0405c99,
+    0 24px 50px -24px #000c;
+  transform: translateY(-3px);
+}
+.hg-node.done {
+  border-color: #ffffff24;
+}
+.hg-node-k {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font:
+    600 10px/1 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Consolas,
+    monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffffff80;
+}
+.hg-ico {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid #ffffff14;
+  border-radius: 7px;
+  background: #ffffff0d;
+  color: #fff;
+}
+.hg-ico svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.hg-node:is(.run, .done) .hg-ico {
+  border-color: #f0405c66;
+  background: #9b102766;
+}
+/* Status: draaiend tijdens de stap, daarna een vinkje. */
+.hg-st {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  margin-left: auto;
+}
+.hg-st::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border: 2px solid #ffffff1f;
+  border-top-color: #f0405c;
+  border-radius: 50%;
+  opacity: 0;
+  animation: hg-spin 0.8s linear infinite;
+  transition: opacity 0.2s;
+}
+.hg-st svg {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  padding: 3px;
+  border-radius: 50%;
+  background: #c4183a;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  transform: scale(0.4);
+  transition:
+    opacity 0.25s,
+    transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.hg-node.run .hg-st::before {
+  opacity: 1;
+}
+.hg-node.done .hg-st svg {
+  opacity: 1;
+  transform: none;
+}
+.hg-node-t {
+  margin-top: 11px;
+  overflow: hidden;
+  font: 650 13.5px/1.25 var(--font-inter);
+  color: #fff;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.hg-node-s {
+  margin-top: 4px;
+  overflow: hidden;
+  font: 400 12px/1.3 var(--font-inter);
+  color: #ffffff8c;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.hg-node-m {
+  margin-top: 9px;
+  font:
+    500 10.5px/1 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Consolas,
+    monospace;
+  color: #f0405c;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.hg-node.done .hg-node-m {
+  opacity: 1;
+}
+/* Verbinding tussen twee stappen, met een lichtpuls naar de volgende. */
+.hg-link {
+  position: relative;
+  flex: none;
+  width: 30px;
+  height: 2px;
+  background: #ffffff1c;
+}
+.hg-link::before,
+.hg-link::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin-top: -3.5px;
+  box-sizing: border-box;
+  border: 1.5px solid #ffffff40;
+  border-radius: 50%;
+  background: #0b080a;
+}
+.hg-link::before {
+  left: -4px;
+}
+.hg-link::after {
+  right: -4px;
+}
+.hg-link i {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.hg-link i::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  bottom: -1px;
+  left: -60%;
+  width: 60%;
+  background: linear-gradient(90deg, #f0405c00, #ff7d93, #f0405c00);
+  opacity: 0;
+}
+.hg-link.go i::before {
+  animation: hg-pulse 0.55s ease-in both;
+}
+.hg-link.done {
+  background: #f0405c80;
+}
+.hg-link.done::before,
+.hg-link.done::after {
+  border-color: #f0405c;
+}
+.hg-steps {
+  display: none;
+}
+.hg-live {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+  font:
+    600 10px/1 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Consolas,
+    monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffffff70;
+}
+.hg-live b {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2fd27a;
+  animation: hg-ping 1.8s infinite;
+}
+
+@keyframes hg-spin {
+  to {
+    transform: rotate(1turn);
   }
 }
-@keyframes hw-in {
+@keyframes hg-pulse {
+  from {
+    left: -60%;
+    opacity: 1;
+  }
+  to {
+    left: 100%;
+    opacity: 1;
+  }
+}
+@keyframes hg-ping {
+  0% {
+    box-shadow: 0 0 0 0 #2fd27a88;
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 7px #2fd27a00;
+  }
+}
+@keyframes hg-rise {
   from {
     opacity: 0;
-    transform: translateY(calc(24 * var(--u))) scale(0.97);
+    transform: translateY(24px);
     filter: blur(8px);
   }
 }
-@keyframes hw-step {
-  from {
-    opacity: 0;
-    transform: translateX(calc(-10 * var(--u)));
+
+/* Binnenkomen: label, titel, tekst, knoppen en daarna de automatisatie. */
+@media (prefers-reduced-motion: no-preference) {
+  .hg-kick,
+  .hg-title,
+  .hg-copy > p,
+  .hg-actions,
+  .hg-flowwrap {
+    animation: hg-rise 1.1s var(--hg-ease) both;
+  }
+  .hg-kick {
+    animation-delay: 0.1s;
+  }
+  .hg-title {
+    animation-delay: 0.22s;
+  }
+  .hg-copy > p {
+    animation-delay: 0.42s;
+  }
+  .hg-actions {
+    animation-delay: 0.54s;
+  }
+  .hg-flowwrap {
+    animation-delay: 0.8s;
   }
 }
-@keyframes hw-ring {
-  from {
-    stroke-dashoffset: 119.38;
-  }
-}
-@keyframes hw-live {
-  50% {
-    box-shadow: 0 0 0 calc(4 * var(--u)) #3ccf7f00;
-    opacity: 0.55;
+@media (prefers-reduced-motion: reduce) {
+  .hg-live b,
+  .hg-st::before {
+    animation: none;
   }
 }
 
-/* Desktop: beeld in de rechterkolom, verticaal gecentreerd naast de tekst. De hero is samen met de
-   logostrook één scherm hoog (navigatie, ruimte en strook zijn samen zo'n 360px). */
-@media (min-width: 1100px) {
-  .home-page .home-hero .hero-grid {
-    min-height: clamp(0px, calc(100svh - 360px), 760px) !important;
-    align-content: center;
+/* Tablet en gsm: één kaartje met de huidige stap en vier streepjes eronder. */
+@media (max-width: 900px) {
+  .hg-flowwrap {
+    width: min(460px, 100%);
   }
-  .home-page .home-hero .hero-widgets {
-    grid-column: 2;
-    grid-row: 1 / -1;
-    align-self: center;
+  .hg-flow {
+    flex-direction: column;
+    align-items: stretch;
   }
-  .home-page .home-hero .hero-copy > .hero-trust {
-    margin-top: 28px !important;
+  .hg-link {
+    display: none;
+  }
+  .hg-node {
+    display: none;
+    flex: none;
+  }
+  .hg-node.cur {
+    display: block;
+  }
+  .hg-steps {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .hg-steps span {
+    position: relative;
+    flex: 1;
+    height: 3px;
+    overflow: hidden;
+    border-radius: 3px;
+    background: #ffffff1a;
+  }
+  .hg-steps span::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #f0405c;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 1.3s cubic-bezier(0.45, 0, 0.2, 1);
+  }
+  .hg-steps span.on::before {
+    transform: none;
   }
 }
-
-/* Tablet: beeld onder de tekst, niet breder dan nodig. */
-@media (max-width: 1099px) {
-  .home-page .home-hero .hero-grid {
-    min-height: 0 !important;
-  }
-}
-@media (min-width: 761px) and (max-width: 1099px) {
-  .home-page .home-hero .hero-widgets {
-    width: min(100%, 640px);
-    margin: 56px auto 0;
-  }
-}
-
-/* Gsm: beeld onder de knoppen en de vinkjes, melding kleiner. */
 @media (max-width: 760px) {
-  .home-page .home-hero .hero-trust {
-    gap: 8px 18px !important;
-    margin-top: 22px !important;
-    font-size: 13px !important;
+  main.home-page > section.hg.hg {
+    padding-bottom: 40px !important;
   }
-  /* Gsm: website bovenaan, automatisatie en scores eronder; de AI-visualiser valt weg. */
-  .home-page .home-hero .hero-widgets {
-    --u: calc(100cqw / 400);
-    aspect-ratio: 400 / 500;
-    margin-top: 44px;
+  .hg-stage {
+    min-height: 0;
+    justify-content: flex-start;
+    padding: 104px 20px 24px;
   }
-  .home-page .home-hero .hw-browser {
-    top: 0;
-    width: 90%;
+  .hg-stage::before {
+    background-size: 22px 22px;
   }
-  .home-page .home-hero .hw-flow {
-    top: 42%;
-    width: 56%;
+  .hg-kick {
+    gap: 16px;
+    font-size: 12px;
   }
-  .home-page .home-hero .hw-flow li {
-    grid-template-columns: calc(30 * var(--u)) 1fr;
+  .hg-title {
+    margin-top: 20px;
+    font-size: 40px;
   }
-  .home-page .home-hero .hw-flow time {
+  .hg-copy > p {
+    margin-top: 18px;
+    font-size: 15px;
+  }
+  .hg-actions {
+    width: 100%;
+  }
+  .hg-flowwrap {
+    margin-top: 30px;
+  }
+  .hg-live {
     display: none;
   }
-  .home-page .home-hero .hw-speed {
-    top: 54%;
-    left: 0;
-    width: 42%;
-    padding: calc(14 * var(--u));
+}
+@media (max-width: 360px) {
+  .hg-stage {
+    padding-inline: 14px;
   }
-  .home-page .home-hero .hw-speed .hw-head small {
-    display: none;
+  .hg-title {
+    font-size: 34px;
   }
-  .home-page .home-hero .hw-speed ul {
-    grid-template-columns: repeat(2, 1fr);
-    row-gap: calc(12 * var(--u));
-  }
-  .home-page .home-hero .hw-ai {
-    display: none;
+  .hg-actions .sbtn-lg {
+    padding-inline: 16px;
   }
 }

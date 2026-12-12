@@ -13,7 +13,7 @@ export function MobileCtaBar() {
   const [scrollingDown, setScrollingDown] = useState(false);
 
   useEffect(() => {
-    const hero = document.querySelector(".home-hero");
+    const hero = document.querySelector(".hg");
     const footer = document.querySelector(".site-footer");
     if (!hero || !footer) return;
     const state = { heroVisible: true, footerVisible: false };
