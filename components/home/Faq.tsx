@@ -17,14 +17,7 @@ const outsideRegion = CONTACT_FAQ.find((f) => f.q.startsWith("Werken jullie ook 
 const items = [
   { q: "Hoelang duurt het voordat mijn website live gaat?", a: design.webdesign.faq[2].a },
   // Zelfde bedragen als de prijssectie hierboven (lib/pricing.ts).
-  {
-    q: "Wat kost een website bij W3BVISION?",
-    // De homepage noemt nergens "gratis" (W3BVISION-Instagramstijl).
-    a: design.webdesign.faq[0].a.replace(
-      "een gratis kennismakingsgesprek",
-      "een kennismakingsgesprek",
-    ),
-  },
+  { q: "Wat kost een website bij W3BVISION?", a: design.webdesign.faq[0].a },
   {
     q: "Wat kost onderhoud per maand?",
     a: `Een onderhoudspakket kost ${planList} per maand, excl. btw. Daarin zitten hosting, updates en back-ups. Alle details staan op de prijzenpagina.`,
@@ -45,7 +38,7 @@ const items = [
 export function Faq() {
   return (
     <section className="service-section light-section faq-section home-faq">
-      <FaqIntro withContact={false} dot />
+      <FaqIntro withContact={false} />
       <div className="home-faq-list">
         <ServiceFaq items={items} />
         <FaqContact />
