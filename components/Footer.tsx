@@ -12,10 +12,6 @@ export type FooterCta = {
   text: string;
   primary: FooterAction;
   secondary?: FooterAction;
-  /** Zet de afsluitende punt los achter de benadrukte woorden (homepage). */
-  dot?: boolean;
-  /** Eigen regel onder de knoppen; standaard antwoordtijd, audit en geen verplichtingen. */
-  note?: string;
 };
 
 /** Standaard slot-cta: de versie van de homepage (audit of kennismaking). */
@@ -31,22 +27,13 @@ export const DEFAULT_FOOTER_CTA: FooterCta = {
  * Shared footer from Figma node 232:455. `cta`: slot-cta per pagina, standaard die van de homepage. `null` laat de
  * slot-cta weg, op pagina's waar de bezoeker al aan het aanvragen is (contact, website-audit).
  */
-export function Footer({
-  cta = DEFAULT_FOOTER_CTA,
-  tone = "dark",
-}: {
-  cta?: FooterCta | null;
-  /** "light": lichte footer met het zwarte logo (homepage). */
-  tone?: "dark" | "light";
-}) {
-  const logo = tone === "light" ? "zwart" : "wit";
+export function Footer({ cta = DEFAULT_FOOTER_CTA }: { cta?: FooterCta | null }) {
   return (
     <footer
       className={
         "site-footer hero-surface" +
         (cta?.secondary ? " footer-two-actions" : "") +
-        (cta ? "" : " footer-compact") +
-        (tone === "light" ? " site-footer-light" : "")
+        (cta ? "" : " footer-compact")
       }
     >
       <HeroBackdrop />
@@ -56,7 +43,6 @@ export function Footer({
             <span className="tiny-label">KLAAR OM TE GROEIEN?</span>
             <h2>
               {cta.lead} <span>{cta.emphasis}</span>
-              {cta.dot && <span className="accent">.</span>}
             </h2>
             <p>{cta.text}</p>
             <div className="button-row">
@@ -72,14 +58,10 @@ export function Footer({
                 </>
               )}
             </div>
-            {cta.note ? (
-              <strong>{cta.note}</strong>
-            ) : (
-              <strong>
-                Gemiddeld antwoord binnen 24 uur ·{" "}
-                <Link href="/website-audit">gratis website-audit</Link> · geen verplichtingen
-              </strong>
-            )}
+            <strong>
+              Gemiddeld antwoord binnen 24 uur ·{" "}
+              <Link href="/website-audit">gratis website-audit</Link> · geen verplichtingen
+            </strong>
           </div>
         )}
         <div className="footer-call">
@@ -100,7 +82,7 @@ export function Footer({
           <div className="footer-brand">
             <span className="footer-brand-mark">
               <img
-                src={`/brand/w3bvision-woordmerk-${logo}.svg`}
+                src="/brand/w3bvision-woordmerk-wit.svg"
                 alt="W3BVISION"
                 width={214}
                 height={30}
@@ -108,7 +90,7 @@ export function Footer({
             </span>
             <img
               className="footer-brand-art"
-              src={`/brand/w3bvision-logo-${logo}.svg`}
+              src="/brand/w3bvision-logo-wit.svg"
               width="566"
               height="115"
               loading="lazy"

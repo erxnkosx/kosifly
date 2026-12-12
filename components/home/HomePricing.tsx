@@ -55,8 +55,7 @@ export function HomePricing() {
       <Reveal className="section-heading">
         <span className="section-eyebrow">PRIJZEN</span>
         <h2>
-          Een vaste prijs, <span>vooraf</span>
-          <span className="accent">.</span>
+          Een vaste prijs, <span>vooraf</span>.
         </h2>
         <p>Je weet vooraf wat je betaalt. Alle prijzen zijn eenmalig en excl. btw.</p>
       </Reveal>

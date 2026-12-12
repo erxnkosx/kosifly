@@ -76,7 +76,7 @@ export function Reviews() {
       <Reveal className="section-heading">
         <span className="section-eyebrow">REVIEWS</span>
         <h2 className="reviews-heading">
-          Wat <span>klanten</span> zeggen<span className="accent">.</span>
+          Wat <span>klanten</span> zeggen.
         </h2>
         <p>Een helder proces, korte lijnen en aandacht voor jouw zaak.</p>
       </Reveal>

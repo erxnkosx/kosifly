@@ -17,16 +17,7 @@ const icons = [NavIcon0, NavIcon1, NavIcon2, NavIcon3, NavIcon4];
  * Glasnavigatie over de volle breedte. Verdwijnt bij naar beneden scrollen en komt terug bij naar boven
  * scrollen. Onder 1100px klapt het menu open onder de balk, met scroll lock, focus trap en een donkere laag.
  */
-export function Navbar({
-  active,
-  tone = "dark",
-  ctaLabel = "Gratis audit",
-}: {
-  active: string;
-  tone?: "dark" | "light";
-  /** Tekst van de auditknop; de homepage noemt geen "gratis". */
-  ctaLabel?: string;
-}) {
+export function Navbar({ active, tone = "dark" }: { active: string; tone?: "dark" | "light" }) {
   const [open, setOpen] = useState(false),
     [mobile, setMobile] = useState(false);
   const ref = useRef<HTMLElement>(null),
@@ -135,12 +126,12 @@ export function Navbar({
         <Link className="site-logo" href="/" aria-label="W3BVISION — home">
           {/*
             Woordmerk zonder tagline (brandbook: navigatiebalk). Op de donkere balk volledig wit; op een lichte
-            balk het zwarte woordmerk, want wit valt daar weg.
+            balk de primaire versie, want wit valt daar weg.
           */}
           <img
             src={
               tone === "light"
-                ? "/brand/w3bvision-woordmerk-zwart.svg"
+                ? "/brand/w3bvision-woordmerk-primair.svg"
                 : "/brand/w3bvision-woordmerk-wit.svg"
             }
             alt="W3BVISION"
@@ -257,14 +248,11 @@ export function Navbar({
           </Link>
           {/* Enkel zichtbaar in het opengeklapte mobiele menu. */}
           <Link href="/website-audit" className="button primary nav-menu-cta">
-            {ctaLabel === "Gratis audit"
-              ? "Vraag je gratis audit aan"
-              : "Vraag je website-audit aan"}{" "}
-            <BtnArrow />
+            Vraag je gratis audit aan <BtnArrow />
           </Link>
         </nav>
         <Link className="button nav-cta" href="/website-audit">
-          {ctaLabel} <BtnArrow />
+          Gratis audit <BtnArrow />
         </Link>
       </div>
       {mobile && (

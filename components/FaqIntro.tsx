@@ -22,14 +22,7 @@ export function FaqContact() {
 }
 
 /** Intro van een FAQ-sectie. `withContact={false}`: het contactkader staat elders (homepage: onder de vragen). */
-export function FaqIntro({
-  withContact = true,
-  dot = false,
-}: {
-  withContact?: boolean;
-  /** Afsluitende punt los in de accentkleur (homepage). */
-  dot?: boolean;
-}) {
+export function FaqIntro({ withContact = true }: { withContact?: boolean }) {
   return (
     <div className="faq-intro">
       <span className="line-label">VEELGESTELDE VRAGEN</span>
@@ -37,9 +30,8 @@ export function FaqIntro({
         Alles wat je wil weten{" "}
         <u>
           voor <br />
-          we starten{dot ? "" : "."}
+          we starten.
         </u>
-        {dot && <span className="accent">.</span>}
       </h2>
       {withContact && <FaqContact />}
     </div>
