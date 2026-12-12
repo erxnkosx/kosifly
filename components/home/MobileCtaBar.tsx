@@ -51,7 +51,7 @@ export function MobileCtaBar() {
   return (
     <div className={"mobile-cta-bar" + (visible ? " is-visible" : "")} aria-hidden={!visible}>
       <div>
-        <strong>Gratis website-audit</strong>
+        <strong>Website-audit</strong>
         <span>Antwoord binnen 24 uur</span>
       </div>
       <Link href="/website-audit" className="sbtn sbtn-primary" tabIndex={visible ? 0 : -1}>

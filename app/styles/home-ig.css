@@ -1,0 +1,682 @@
+/* ═══════════════ Homepage in de W3BVISION-Instagramstijl ═══════════════
+   Licht papier, één wijnrode accentkleur, een zachte gloed in de hoeken, een dun lint en korrel, koppen in
+   Inter 800 met een wijnrode punt en labels in Geist Mono. Bron: Figma "W3BVISION – Instagram templates".
+   Alles staat in de tokens hieronder; de regels gelden enkel op de homepage (main.home-page), de
+   navigatie en de footer volgen via :root:has(.home-page). Laadt als laatste stylesheet. */
+
+:root {
+  /* Kleur */
+  --ig-bg: #f0f0ec;
+  --ig-bg-alt: #f8f3f2;
+  --ig-surface: #ffffff;
+  --ig-ink: #15171b;
+  /* #6b6f72 haalt op #f0f0ec net geen AA (4,44:1); deze tint wel (4,78:1). */
+  --ig-muted: #666a6d;
+  --ig-accent: #600d22;
+  --ig-accent-hover: #4a0a1a;
+  --ig-on-accent: #ffffff;
+  --ig-mark: rgb(96 13 34 / 0.16);
+  --ig-tint: rgb(96 13 34 / 0.06);
+  --ig-glow: rgb(96 13 34 / 0.12);
+  --ig-line: rgb(21 23 27 / 0.08);
+  --ig-line-strong: rgb(21 23 27 / 0.16);
+  --ig-ribbon: rgb(96 13 34 / 0.15);
+  --ig-frame: rgb(21 23 27 / 0.08);
+
+  /* Vorm */
+  --ig-radius-card: 18px;
+  --ig-radius-btn: 999px;
+  --ig-radius-mark: 0.18em;
+  --ig-shadow: 0 1px 2px rgb(21 23 27 / 0.04), 0 16px 36px -18px rgb(21 23 27 / 0.16);
+  --ig-shadow-hover: 0 1px 2px rgb(21 23 27 / 0.05), 0 22px 44px -18px rgb(21 23 27 / 0.22);
+
+  /* Type */
+  --ig-font-head: "Inter", system-ui, sans-serif;
+  --ig-font-body: "Inter", system-ui, sans-serif;
+  --ig-font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --ig-head-weight: 800;
+  --ig-head-track: -0.05em;
+  --ig-head-leading: 1.04;
+  --ig-mono-track: 0.14em;
+
+  /* Sfeer */
+  --ig-glows:
+    radial-gradient(42% 38% at 0% 0%, var(--ig-glow), transparent 70%),
+    radial-gradient(34% 30% at 100% 38%, rgb(96 13 34 / 0.08), transparent 70%),
+    radial-gradient(40% 36% at 0% 100%, rgb(96 13 34 / 0.09), transparent 70%),
+    radial-gradient(48% 42% at 100% 100%, var(--ig-glow), transparent 70%);
+  --ig-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --ig-grain-opacity: 0.045;
+}
+
+/* ───────── Basis ───────── */
+:root:has(main.home-page) {
+  background: var(--ig-bg);
+  color-scheme: light;
+  /* Oude merkvariabelen op de homepage naar het wijnrood. */
+  --color-brand: var(--ig-accent);
+  --color-brand-deep: var(--ig-accent-hover);
+  --color-brand-bright: var(--ig-accent);
+  --color-ink: var(--ig-ink);
+  --color-grey: var(--ig-muted);
+  --bordeaux: var(--ig-accent);
+  --bordeaux-diep: var(--ig-accent-hover);
+  --inkt: var(--ig-ink);
+  --leigrijs: var(--ig-muted);
+  --brand-fill: var(--ig-accent);
+  --home-accent: var(--ig-accent);
+  --brand-gradient-stops: var(--ig-accent) 0%, var(--ig-accent) 100%;
+}
+:root:has(main.home-page) body {
+  background: var(--ig-bg);
+  color: var(--ig-ink);
+  font-family: var(--ig-font-body);
+}
+/* Korrel over de hele pagina. */
+:root:has(main.home-page) body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+  opacity: var(--ig-grain-opacity);
+  background-image: var(--ig-grain);
+}
+main.home-page {
+  background: var(--ig-bg);
+  color: var(--ig-ink);
+}
+
+/* Koppen: Inter 800, strak, met een wijnrode punt (<span class="accent">.</span>). */
+main.home-page :is(h1, h2),
+:root:has(main.home-page) .site-footer h2 {
+  font-family: var(--ig-font-head) !important;
+  font-weight: var(--ig-head-weight) !important;
+  letter-spacing: var(--ig-head-track) !important;
+  line-height: var(--ig-head-leading) !important;
+  color: var(--ig-ink) !important;
+  -webkit-text-fill-color: currentColor !important;
+  background: none !important;
+}
+main.home-page h3,
+:root:has(main.home-page) .site-footer h3 {
+  font-family: var(--ig-font-head) !important;
+  letter-spacing: -0.02em !important;
+  color: var(--ig-ink);
+}
+html:not(#w3bvision-btn) main.home-page .accent,
+html:not(#w3bvision-btn) .site-footer-light .accent {
+  display: inline !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: var(--ig-accent) !important;
+  -webkit-text-fill-color: var(--ig-accent) !important;
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  text-decoration: none !important;
+  animation: none !important;
+}
+/* Gemarkeerd sleutelwoord: een zacht wijnrood vlak, geen verloop of onderlijn. */
+html:not(#w3bvision-btn)
+  main.home-page
+  :is(h1, h2)
+  :is(em, u, .process-emphasis, span:not(.accent, .hg-kick, .hg-word, .hg-title)),
+html:not(#w3bvision-btn) main.home-page .etalage-accent,
+html:not(#w3bvision-btn) .site-footer-light h2 span:not(.accent) {
+  display: inline !important;
+  padding: 0 0.05em !important;
+  margin: 0 !important;
+  border-radius: var(--ig-radius-mark);
+  font-style: normal !important;
+  color: var(--ig-ink) !important;
+  -webkit-text-fill-color: var(--ig-ink) !important;
+  background: var(--ig-mark) !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  text-decoration: none !important;
+  animation: none !important;
+  transition: none !important;
+}
+main.home-page
+  :is(h1, h2)
+  :is(em, u, .process-emphasis, span:not(.accent, .hg-kick, .hg-word, .hg-title))::before,
+main.home-page
+  :is(h1, h2)
+  :is(em, u, .process-emphasis, span:not(.accent, .hg-kick, .hg-word, .hg-title))::after,
+main.home-page .etalage-accent::before,
+main.home-page .etalage-accent::after,
+:root:has(main.home-page) .site-footer h2 span::after,
+:root:has(main.home-page) .site-footer h2 span::before {
+  display: none !important;
+}
+main.home-page p,
+main.home-page li {
+  font-family: var(--ig-font-body);
+}
+
+/* Labels en eyebrows: Geist Mono in een pilletje, zoals op de posts. */
+main.home-page
+  :is(.section-eyebrow, .line-label, .tiny-label, .process-label, .etalage-head > span),
+:root:has(main.home-page) .site-footer .tiny-label {
+  align-items: center;
+  gap: 0 !important;
+  width: fit-content !important;
+  padding: 7px 14px !important;
+  border: 1px solid var(--ig-line-strong) !important;
+  border-radius: var(--ig-radius-btn) !important;
+  background: rgb(255 255 255 / 0.55) !important;
+  color: var(--ig-accent) !important;
+  font: 500 11px/1 var(--ig-font-mono) !important;
+  letter-spacing: var(--ig-mono-track) !important;
+  text-transform: uppercase;
+  box-shadow: none !important;
+}
+main.home-page
+  :is(.section-eyebrow, .line-label, .tiny-label, .process-label, .etalage-head > span)::before,
+main.home-page
+  :is(.section-eyebrow, .line-label, .tiny-label, .process-label, .etalage-head > span)::after,
+:root:has(main.home-page) .site-footer .tiny-label::before,
+:root:has(main.home-page) .site-footer .tiny-label::after {
+  display: none !important;
+}
+
+/* ───────── Knoppen ───────── */
+html:not(#w3bvision-btn):has(main.home-page) :is(.sbtn, .button):not(.nav-cta, .mobile-toggle) {
+  border-radius: var(--ig-radius-btn) !important;
+  font-family: var(--ig-font-body) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.005em !important;
+  box-shadow: none !important;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease !important;
+}
+html:not(#w3bvision-btn):has(main.home-page) :is(.sbtn-primary, .button.primary),
+html:not(#w3bvision-btn):has(main.home-page) .site-header .nav-cta {
+  border: 1px solid var(--ig-accent) !important;
+  background: var(--ig-accent) !important;
+  color: var(--ig-on-accent) !important;
+}
+html:not(#w3bvision-btn):has(main.home-page) :is(.sbtn-primary, .button.primary)::before,
+html:not(#w3bvision-btn):has(main.home-page) :is(.sbtn-primary, .button.primary)::after {
+  display: none !important;
+}
+html:not(#w3bvision-btn):has(main.home-page) :is(.sbtn-primary, .button.primary):hover,
+html:not(#w3bvision-btn):has(main.home-page) .site-header .nav-cta:hover {
+  border-color: var(--ig-accent-hover) !important;
+  background: var(--ig-accent-hover) !important;
+  transform: translateY(-1px);
+}
+html:not(#w3bvision-btn):has(main.home-page)
+  :is(.sbtn-outline, .sbtn-outline-dark, .button.outline, .button.white) {
+  border: 1px solid var(--ig-ink) !important;
+  background: transparent !important;
+  color: var(--ig-ink) !important;
+}
+html:not(#w3bvision-btn):has(main.home-page)
+  :is(.sbtn-outline, .sbtn-outline-dark, .button.outline, .button.white):hover {
+  background: var(--ig-ink) !important;
+  color: var(--ig-bg) !important;
+}
+html:not(#w3bvision-btn):has(main.home-page) :is(.sbtn, .button):focus-visible {
+  outline: 2px solid var(--ig-accent) !important;
+  outline-offset: 3px;
+}
+
+/* ───────── Navigatie ───────── */
+html:not(#w3bvision-btn):has(main.home-page) .site-header .nav-cta {
+  border-radius: var(--ig-radius-btn) !important;
+  font-family: var(--ig-font-body) !important;
+}
+:root:has(main.home-page) .site-header-light::before {
+  background: rgb(240 240 236 / 0.55);
+  box-shadow: inset 0 -1px 0 var(--ig-line);
+}
+:root:has(main.home-page) .site-header-light.is-scrolled::before,
+:root:has(main.home-page) .site-header-light.is-menu-open::before {
+  background: rgb(240 240 236 / 0.86);
+}
+:root:has(main.home-page) .site-header-light :is(.nav-links a, .nav-links button, .mobile-toggle) {
+  color: var(--ig-ink) !important;
+}
+html:not(#w3bvision-btn):has(main.home-page) .site-header .mobile-toggle {
+  border-color: var(--ig-line-strong) !important;
+  background: rgb(255 255 255 / 0.5) !important;
+  color: var(--ig-ink) !important;
+}
+html:not(#w3bvision-btn):has(main.home-page) .site-header .nav-cta {
+  font-weight: 600 !important;
+}
+
+/* ───────── Hero ───────── */
+main.home-page > section.hg {
+  background: var(--ig-bg);
+  color: var(--ig-ink);
+}
+main.home-page .hg-stage {
+  /* Onderaan vloeit de gloed weg in het papier, zodat de klantenstrook naadloos aansluit. */
+  background: linear-gradient(transparent 78%, var(--ig-bg)), var(--ig-glows), var(--ig-bg);
+}
+/* Dun kader zoals rond de posts (vervangt het puntraster). */
+main.home-page .hg-stage::before {
+  inset: calc(var(--nav-height, 80px) + 10px) clamp(10px, 1.6vw, 24px) 10px;
+  border: 1px solid var(--ig-frame);
+  border-radius: 28px;
+  background: none;
+  opacity: 1;
+  -webkit-mask: none;
+  mask: none;
+}
+main.home-page .hg-stage::after {
+  display: none;
+}
+main.home-page .hg-ribbon {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+main.home-page .hg-ribbon path {
+  fill: none;
+  stroke: var(--ig-ribbon);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+main.home-page .hg h1 {
+  color: var(--ig-ink);
+}
+main.home-page .hg-title {
+  font-family: var(--ig-font-head) !important;
+  font-weight: var(--ig-head-weight);
+  letter-spacing: var(--ig-head-track);
+  line-height: var(--ig-head-leading);
+}
+/* Twee regels zoals voorheen: Inter is smaller dan Montserrat en zou alles op één regel zetten. */
+@media (min-width: 901px) {
+  main.home-page .hg-title {
+    max-width: 9.4em;
+  }
+}
+main.home-page .hg-kick {
+  font: 500 12px/1 var(--ig-font-mono);
+  letter-spacing: var(--ig-mono-track);
+  color: var(--ig-ink);
+}
+main.home-page .hg-word:last-child {
+  color: var(--ig-accent);
+}
+main.home-page .hg-word i {
+  background: var(--ig-line);
+}
+main.home-page .hg-word i::before {
+  background: var(--ig-accent);
+  box-shadow: none;
+}
+main.home-page .hg-word i::after {
+  background: var(--ig-accent);
+  box-shadow: 0 0 0 3px var(--ig-mark);
+}
+main.home-page .hg-word.done i::before {
+  background: rgb(96 13 34 / 0.45);
+}
+main.home-page .hg-copy > p {
+  color: var(--ig-muted);
+}
+/* De automatisatie als witte kaarten. */
+main.home-page .hg-node {
+  border: 1px solid var(--ig-line);
+  border-radius: var(--ig-radius-card);
+  background: var(--ig-surface);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: var(--ig-shadow);
+}
+main.home-page .hg-node.idle {
+  opacity: 0.6;
+}
+main.home-page .hg-node.run {
+  border-color: rgb(96 13 34 / 0.45);
+  box-shadow:
+    0 0 0 3px var(--ig-tint),
+    var(--ig-shadow-hover);
+}
+main.home-page .hg-node-k,
+main.home-page .hg-node-m,
+main.home-page .hg-live,
+main.home-page .hg-steps span::after {
+  font-family: var(--ig-font-mono);
+}
+main.home-page .hg-node-k {
+  color: var(--ig-muted);
+}
+main.home-page .hg-ico {
+  border-color: var(--ig-line);
+  background: var(--ig-bg);
+  color: var(--ig-ink);
+}
+main.home-page .hg-node:is(.run, .done) .hg-ico {
+  border-color: rgb(96 13 34 / 0.3);
+  background: var(--ig-mark);
+  color: var(--ig-accent);
+}
+main.home-page .hg-node-t {
+  color: var(--ig-ink);
+}
+main.home-page .hg-node-s {
+  color: var(--ig-muted);
+}
+main.home-page .hg-node-m {
+  color: var(--ig-accent);
+}
+main.home-page .hg-st::before {
+  border-color: var(--ig-line-strong);
+  border-top-color: var(--ig-accent);
+}
+main.home-page .hg-st svg {
+  background: var(--ig-accent);
+}
+main.home-page .hg-link {
+  background: var(--ig-line-strong);
+}
+main.home-page .hg-link::before,
+main.home-page .hg-link::after {
+  border-color: var(--ig-line-strong);
+  background: var(--ig-bg);
+}
+main.home-page .hg-link.done {
+  background: rgb(96 13 34 / 0.5);
+}
+main.home-page .hg-link.done::before,
+main.home-page .hg-link.done::after {
+  border-color: var(--ig-accent);
+}
+main.home-page .hg-link i::before {
+  background: linear-gradient(90deg, transparent, var(--ig-accent), transparent);
+}
+main.home-page .hg-live {
+  color: var(--ig-muted);
+}
+main.home-page .hg-steps span {
+  background: var(--ig-line-strong);
+}
+main.home-page .hg-steps span::before {
+  background: var(--ig-accent);
+}
+main.home-page .hg-steps span::after {
+  color: var(--ig-muted);
+}
+main.home-page .hg-steps span.on::after {
+  color: var(--ig-ink);
+}
+/* Klantenstrook: de witte logo's donker, zonder het beeld te hertekenen. */
+main.home-page .home-clients {
+  border-color: var(--ig-line) !important;
+  color: var(--ig-muted);
+}
+main.home-page .home-clients-label {
+  font-family: var(--ig-font-mono) !important;
+  color: var(--ig-muted) !important;
+}
+main.home-page .home-clients img {
+  filter: brightness(0);
+  opacity: 0.55;
+}
+main.home-page .home-clients a:hover img {
+  opacity: 0.9;
+}
+
+/* ───────── Secties: afwisselend papier en roze-wit, met gloed ───────── */
+main.home-page > :is(.home-services, .home-pricing, .home-reviews) {
+  background: var(--ig-bg) !important;
+}
+main.home-page > :is(.home-visual, .home-process, .home-faq) {
+  background: var(--ig-glows), var(--ig-bg-alt) !important;
+}
+main.home-page > * {
+  color: var(--ig-ink);
+}
+main.home-page .section-heading p,
+main.home-page .process-intro p,
+main.home-page .faq-intro p {
+  color: var(--ig-muted) !important;
+}
+
+/* Kaarten: wit, fijne rand, zachte schaduw. */
+main.home-page
+  :is(
+    .home-service-card,
+    .home-price-card,
+    .home-pricing-more,
+    .step-card,
+    .process-end,
+    .review-carousel-card,
+    .faq-contact
+  ) {
+  border: 1px solid var(--ig-line) !important;
+  border-radius: var(--ig-radius-card) !important;
+  background: var(--ig-surface) !important;
+  box-shadow: var(--ig-shadow) !important;
+}
+main.home-page .home-price-card.is-featured {
+  border-color: rgb(96 13 34 / 0.35) !important;
+  box-shadow:
+    0 0 0 4px var(--ig-tint),
+    var(--ig-shadow-hover) !important;
+}
+main.home-page .home-service-copy > span {
+  font-family: var(--ig-font-mono) !important;
+  letter-spacing: 0.12em !important;
+  color: var(--ig-accent) !important;
+}
+main.home-page .home-service-visual {
+  background-image: radial-gradient(rgb(21 23 27 / 0.12) 1px, transparent 1.4px) !important;
+}
+main.home-page :is(.home-service-copy p, .home-price-card p, .step-card p) {
+  color: var(--ig-muted);
+}
+
+/* ───────── Diensten: vier kaarten (SEO zit nu onder Web) ───────── */
+@media (min-width: 1001px) {
+  main.home-page .home-services-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+  main.home-page .home-services-grid > .home-service-card-3 {
+    grid-column: span 2 !important;
+  }
+}
+
+/* ───────── Etalage: licht in plaats van de donkere vitrine ───────── */
+main.home-page .home-visual .hero-backdrop {
+  display: none !important;
+}
+main.home-page .home-visual,
+main.home-page .home-visual .legacy-canvas {
+  color: var(--ig-ink) !important;
+}
+main.home-page .etalage-tabs {
+  border: 1px solid var(--ig-line) !important;
+  background: rgb(255 255 255 / 0.7) !important;
+  box-shadow: var(--ig-shadow) !important;
+}
+main.home-page .etalage-tabs button {
+  color: var(--ig-muted) !important;
+}
+main.home-page .etalage-tabs button:hover {
+  color: var(--ig-ink) !important;
+}
+main.home-page .etalage-tabs button[aria-selected="true"] {
+  background: var(--ig-accent) !important;
+  color: var(--ig-on-accent) !important;
+  box-shadow: none !important;
+}
+main.home-page .etalage-kind.is-case {
+  background: var(--ig-accent) !important;
+  font-family: var(--ig-font-mono) !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+}
+main.home-page .etalage-kind.is-example {
+  border-color: var(--ig-line-strong) !important;
+  color: var(--ig-ink) !important;
+  font-family: var(--ig-font-mono) !important;
+  font-weight: 500 !important;
+}
+main.home-page
+  .home-visual
+  :is(.etalage-mobile, .legacy-canvas)
+  :is(p, li, h3, strong:not(.doc-card *)) {
+  color: var(--ig-ink);
+}
+main.home-page .home-visual :is(.etalage-mobile > p, .legacy-canvas p) {
+  color: var(--ig-muted) !important;
+}
+main.home-page .home-visual .etalage-mobile > p.etalage-mobile-result {
+  color: var(--ig-ink) !important;
+}
+main.home-page :is(.etalage-mobile-result, .etalage-result) > span {
+  color: var(--ig-on-accent) !important;
+}
+main.home-page .etalage-mobile > ol > li {
+  border: 1px solid var(--ig-line) !important;
+  border-radius: var(--ig-radius-card) !important;
+  background: var(--ig-surface) !important;
+  box-shadow: var(--ig-shadow);
+}
+main.home-page .etalage-mobile > ol > li > span {
+  background: var(--ig-accent) !important;
+  color: var(--ig-on-accent) !important;
+  font-family: var(--ig-font-mono);
+}
+main.home-page .home-price-amount {
+  font-family: var(--ig-font-head) !important;
+  letter-spacing: -0.04em !important;
+  color: var(--ig-ink);
+}
+
+/* ───────── Footer ───────── */
+:root:has(main.home-page) .site-footer-light {
+  background: var(--ig-glows), var(--ig-bg) !important;
+  color: var(--ig-ink) !important;
+}
+:root:has(main.home-page) .site-footer-light .hero-backdrop {
+  display: none !important;
+}
+:root:has(main.home-page) .site-footer-light :is(p, a, span, strong, li) {
+  color: inherit;
+}
+:root:has(main.home-page) .site-footer-light :is(.footer-columns, .footer-bottom) :is(a, p, span) {
+  color: var(--ig-muted) !important;
+}
+:root:has(main.home-page) .site-footer-light :is(.footer-columns, .footer-bottom) a:hover {
+  color: var(--ig-accent) !important;
+}
+:root:has(main.home-page) .site-footer-light .footer-columns h3 {
+  font: 500 11px/1 var(--ig-font-mono) !important;
+  letter-spacing: var(--ig-mono-track) !important;
+  text-transform: uppercase;
+  color: var(--ig-ink) !important;
+}
+:root:has(main.home-page)
+  .site-footer-light
+  :is(.footer-social img, .footer-social-mark, .footer-divider) {
+  filter: brightness(0);
+  opacity: 0.6;
+}
+:root:has(main.home-page) .site-footer-light .footer-invitation > p,
+:root:has(main.home-page) .site-footer-light .footer-call p {
+  color: var(--ig-muted) !important;
+}
+:root:has(main.home-page) .site-footer-light .footer-call {
+  border: 1px solid var(--ig-line) !important;
+  border-radius: var(--ig-radius-card) !important;
+  background: var(--ig-surface) !important;
+  box-shadow: var(--ig-shadow) !important;
+}
+
+/* ───────── Gsm-balk ───────── */
+main.home-page ~ .mobile-cta-bar,
+:root:has(main.home-page) .mobile-cta-bar {
+  border: 1px solid var(--ig-line) !important;
+  background: rgb(255 255 255 / 0.92) !important;
+  color: var(--ig-ink) !important;
+  box-shadow: var(--ig-shadow-hover) !important;
+}
+:root:has(main.home-page) .mobile-cta-bar span {
+  color: var(--ig-muted) !important;
+}
+
+/* ───────── Restanten van het oude granaatrood ───────── */
+main.home-page [class*="bg-[#9b1027]"] {
+  background-color: var(--ig-accent) !important;
+}
+main.home-page [class*="bg-[#9b1027"]:not([class*="bg-[#9b1027]"]) {
+  background-color: var(--ig-tint) !important;
+}
+main.home-page [class*="text-[#9b1027"] {
+  color: var(--ig-accent) !important;
+}
+main.home-page [class*="border-[#9b1027"] {
+  border-color: rgb(96 13 34 / 0.3) !important;
+}
+main.home-page :is([stroke="#9b1027" i], [stroke="#9B1027" i]) {
+  stroke: var(--ig-accent);
+}
+main.home-page [fill="#9b1027" i] {
+  fill: var(--ig-accent);
+}
+main.home-page
+  :is(
+    .home-pricing-textlink,
+    .home-pricing-textlink .btn-arrow,
+    .step-duration,
+    .your-step span,
+    .testimonial-avatar,
+    .scr-tag,
+    mark,
+    .doc-head b,
+    .doc-wordmark,
+    .doc-stamp,
+    .doc-stamp-small,
+    .home-faq details[open] summary,
+    .home-faq button[aria-expanded="true"]
+  ) {
+  color: var(--ig-accent) !important;
+}
+main.home-page :is(.doc-stamp, .doc-stamp-small) {
+  border-color: var(--ig-accent) !important;
+}
+main.home-page :is(.home-price-delivery, .your-step) {
+  background: var(--ig-tint) !important;
+}
+main.home-page .home-price-delivery {
+  color: var(--ig-ink) !important;
+}
+main.home-page .process-steps .step-toggle-icon {
+  border-color: rgb(96 13 34 / 0.2) !important;
+}
+main.home-page :is(.doc-card, .case-chip) {
+  box-shadow: var(--ig-shadow-hover) !important;
+}
+main.home-page .step-number {
+  background: var(--ig-accent) !important;
+  font-family: var(--ig-font-mono);
+}
+main.home-page .home-price-chip {
+  background: var(--ig-accent) !important;
+  font-family: var(--ig-font-mono) !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase;
+}
+:root:has(main.home-page) .skip-link {
+  color: var(--ig-accent);
+}
+main.home-page .testimonial-author span:not(.testimonial-avatar) {
+  color: var(--ig-muted) !important;
+}

@@ -4,8 +4,9 @@ import * as THREE from "three";
  * WebGL-scène van de homepage-hero: glazen druppels die samenvloeien tot WEB, SOFTWARE, AI en het
  * W3BVISION-teken, en daarna weer uiteendruipen. Het glas is een afstandsveld dat per pixel wordt
  * doorgerekend; de woorden komen uit een afstandstextuur die bij het starten uit het titellettertype
- * wordt gemaakt. De achtergrond is een canvastextuur, zodat het glas hem echt breekt. Wordt pas na het
- * laden van de pagina dynamisch geïmporteerd (components/home/HeroGlass.tsx).
+ * wordt gemaakt. Het canvas zelf is doorzichtig: gloed, lint en korrel komen uit de CSS van de hero. Een
+ * lichte kopie van die achtergrond zit in een canvastextuur, zodat het glas iets heeft om te breken. Wordt
+ * pas na het laden van de pagina dynamisch geïmporteerd (components/home/HeroGlass.tsx).
  */
 
 /** Plaats van het glas: midden in px binnen de hero en de breedte van het vlak waarin het beweegt. */
@@ -105,13 +106,12 @@ float wordF(vec3 p) {
 float field(vec3 p) { return smin(dropsF(p), wordF(p), 0.14) * 0.85; }
 vec3 grad(vec3 p) { const vec2 k = vec2(1.0, -1.0); const float e = 0.0025;
   return normalize(k.xyy * field(p + k.xyy * e) + k.yyx * field(p + k.yyx * e) + k.yxy * field(p + k.yxy * e) + k.xxx * field(p + k.xxx * e)); }
-// Studio rond het glas: donker met een rode vloer en een paar lichtbakken.
+// Lichte studio rond het glas: gebroken wit, een wijnrode vloer en een paar lichtbakken.
 vec3 env(vec3 d) {
-  vec3 c = vec3(0.16, 0.035, 0.06) + vec3(0.35, 0.06, 0.1) * smoothstep(0.1, -0.9, d.y) + vec3(0.1, 0.06, 0.07) * smoothstep(-0.2, 0.9, d.y);
-  c += vec3(1.0) * smoothstep(0.80, 0.97, dot(d, normalize(vec3(-0.55, 0.65, 0.55)))) * 2.2;
-  c += vec3(1.0, 0.9, 0.93) * smoothstep(0.93, 0.995, dot(d, normalize(vec3(0.75, 0.15, 0.6)))) * 1.6;
-  c += vec3(1.0, 0.3, 0.42) * smoothstep(0.55, 1.0, dot(d, normalize(vec3(-0.6, 0.35, 0.72)))) * 0.7;
-  c += vec3(0.9, 0.95, 1.0) * smoothstep(0.985, 1.0, dot(d, normalize(vec3(0.2, 0.9, 0.4)))) * 1.5;
+  vec3 c = vec3(0.78, 0.74, 0.74) + vec3(-0.5, -0.66, -0.62) * smoothstep(0.05, -0.9, d.y) + vec3(0.14, 0.15, 0.15) * smoothstep(-0.2, 0.9, d.y);
+  c += vec3(1.0) * smoothstep(0.80, 0.97, dot(d, normalize(vec3(-0.55, 0.65, 0.55)))) * 1.6;
+  c += vec3(1.0, 0.96, 0.96) * smoothstep(0.93, 0.995, dot(d, normalize(vec3(0.75, 0.15, 0.6)))) * 1.2;
+  c += vec3(0.9, 0.95, 1.0) * smoothstep(0.985, 1.0, dot(d, normalize(vec3(0.2, 0.9, 0.4)))) * 1.2;
   return c;
 }
 vec3 bgAt(vec3 pw, vec3 dw, float k) {
@@ -142,11 +142,13 @@ void main() {
   vec3 ne = grad(q), ro2 = refract(ri, -ne, 1.45);
   if (dot(ro2, ro2) < 0.01) ro2 = reflect(ri, -ne);
   vec3 refr = bgAt(uPos + uRot * (q * uScale), normalize(uRot * ro2), 0.7 + 0.35 * thick);
-  refr *= mix(vec3(1.0), vec3(1.0, 0.55, 0.64), clamp(thick * 1.2, 0.0, 1.0));
-  refr += vec3(1.0, 0.22, 0.36) * 0.08 * thick;
+  // Wijnrood glas: hoe dikker, hoe dieper de kleur.
+  refr *= mix(vec3(1.0, 0.9, 0.92), vec3(0.5, 0.07, 0.15), clamp(thick * 1.15, 0.0, 1.0));
   vec3 L1 = normalize(vec3(-4.0, 3.0, 6.0)), L2 = normalize(vec3(5.0, -2.0, 4.0)), rr = reflect(rdw, nw);
   vec3 spec = vec3(1.0, 0.5, 0.6) * pow(max(dot(rr, L1), 0.0), 120.0) * 2.4 + vec3(1.0) * pow(max(dot(rr, L2), 0.0), 160.0) * 2.6;
-  vec3 col = refr * (1.0 - F) * 0.9 + refl * (F * 1.6 + 0.03) + spec * 1.2 + vec3(1.0, 0.82, 0.88) * pow(1.0 - cosi, 2.6) * 0.55;
+  vec3 col = refr * (1.0 - F) + refl * (F * 1.3 + 0.03) + spec;
+  // Donkere rand, zodat het glas op het lichte papier een contour heeft.
+  col = mix(col, vec3(0.24, 0.03, 0.08), pow(1.0 - cosi, 3.0) * 0.55);
   // Lichtstreep die over het woord glijdt zodra het staat.
   float band = exp(-pow((p.x - p.y * 0.4 - uSweep) / 0.2, 2.0));
   col += vec3(1.0, 0.93, 0.95) * band * uSweepK * (0.25 + 0.75 * pow(max(n.z, 0.0), 2.0));
@@ -160,7 +162,7 @@ const SPRITE_VERT =
 const GLOW_FRAG =
   "varying vec2 vUv; uniform float uOp; uniform vec3 uC; void main() { vec2 u = vUv * 2.0 - 1.0; float a = exp(-dot(u, u) * 3.2) - 0.04; if (a <= 0.0) discard; gl_FragColor = vec4(uC, a * uOp); }";
 const BOKEH_FRAG =
-  "varying vec2 vUv; uniform float uOp, uBlur; void main() { vec2 u = vUv * 2.0 - 1.0; float r = length(u); float a = 1.0 - smoothstep(1.0 - uBlur, 1.0, r); if (a <= 0.0) discard; vec3 c = mix(vec3(0.5, 0.06, 0.14), vec3(1.0, 0.45, 0.56), smoothstep(0.2, 1.0, r) * 0.8); vec2 h = u - vec2(-0.32, 0.38); c += vec3(1.0, 0.75, 0.8) * exp(-dot(h, h) / (0.03 + uBlur * 0.1)) * (uBlur > 0.9 ? 0.0 : 0.8); gl_FragColor = vec4(c, a * uOp); }";
+  "varying vec2 vUv; uniform float uOp, uBlur; void main() { vec2 u = vUv * 2.0 - 1.0; float r = length(u); float a = 1.0 - smoothstep(1.0 - uBlur, 1.0, r); if (a <= 0.0) discard; vec3 c = mix(vec3(0.38, 0.05, 0.13), vec3(0.78, 0.5, 0.56), smoothstep(0.2, 1.0, r) * 0.8); vec2 h = u - vec2(-0.32, 0.38); c += vec3(1.0, 0.85, 0.88) * exp(-dot(h, h) / (0.03 + uBlur * 0.1)) * (uBlur > 0.9 ? 0.0 : 0.6); gl_FragColor = vec4(c, a * uOp); }";
 
 /** Eendimensionale afstandstransformatie (Felzenszwalb en Huttenlocher). */
 function edt1d(f: Float64Array, n: number, d: Float64Array, v: Int32Array, z: Float64Array) {
@@ -274,6 +276,7 @@ export async function startHeroScene(
   const renderer = new THREE.WebGLRenderer({
     canvas,
     antialias: true,
+    alpha: true,
     powerPreference: "high-performance",
   });
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -292,6 +295,8 @@ export async function startHeroScene(
     unit,
     new THREE.MeshBasicMaterial({ map: bgTexture, toneMapped: false }),
   );
+  // Enkel als textuur voor de breking; zichtbaar is de CSS-achtergrond van de hero.
+  plane.visible = false;
   scene.add(plane);
 
   const U = {
@@ -350,8 +355,8 @@ export async function startHeroScene(
     );
     return { mesh, uniforms };
   };
-  const dark = glow("#060304", THREE.NormalBlending, 1);
-  const floor = glow("#ff3558", THREE.AdditiveBlending, 2);
+  const dark = glow("#f8f3f2", THREE.NormalBlending, 1);
+  const floor = glow("#600d22", THREE.NormalBlending, 2);
   const bokeh = BOKEH.map(([x, y, r, z, opacity, phase]) => {
     const near = z > 3;
     const uniforms = { uOp: { value: 0 }, uBlur: { value: near ? 0.95 : 0.5 } };
@@ -464,51 +469,34 @@ export async function startHeroScene(
     moveDrops(-1, 1350, 0.6);
   }
 
+  /** Lichte achtergrond voor de breking: dezelfde kleuren als de CSS van de hero (home-ig.css). */
   function drawBackground() {
     g.setTransform(ratio, 0, 0, ratio, 0, 0);
     g.globalAlpha = 1;
     g.globalCompositeOperation = "source-over";
-    g.fillStyle = "#0b080a";
+    g.fillStyle = "#f0f0ec";
     g.fillRect(0, 0, W, H);
-    const cy = H * (compact ? 0.32 : 0.4);
-    let gr = g.createRadialGradient(W * 0.5, cy, 0, W * 0.5, cy, Math.max(W, H) * 0.6);
-    gr.addColorStop(0, "#6e0d22");
-    gr.addColorStop(0.4, "#320710");
-    gr.addColorStop(1, "#0b080a00");
-    g.fillStyle = gr;
-    g.fillRect(0, 0, W, H);
-    gr = g.createRadialGradient(W * 0.5, H * 1.08, 0, W * 0.5, H * 1.08, W * 0.55);
-    gr.addColorStop(0, "#5a0a1c88");
-    gr.addColorStop(1, "#0b080a00");
-    g.fillStyle = gr;
-    g.fillRect(0, 0, W, H);
-    // Onderaan naar de effen sectiekleur, zodat de klantenstrook naadloos aansluit.
-    const fade = g.createLinearGradient(0, H * 0.82, 0, H);
-    fade.addColorStop(0, "#0b080a00");
-    fade.addColorStop(1, "#0b080a");
-    g.fillStyle = fade;
-    g.fillRect(0, H * 0.82, W, H * 0.18);
-    const step = compact ? 22 : 28;
-    const reach = Math.max(W, H) * 0.62;
-    g.fillStyle = "#ffffff";
-    for (let y = step / 2; y < H; y += step)
-      for (let x = step / 2; x < W; x += step) {
-        const a = 0.12 * Math.max(0, 1 - Math.hypot(x - W * 0.5, (y - H * 0.45) * 1.3) / reach);
-        if (a > 0.005) {
-          g.globalAlpha = a;
-          g.fillRect(x - 0.75, y - 0.75, 1.5, 1.5);
-        }
-      }
-    g.globalCompositeOperation = "lighter";
+    const corners: [number, number, number][] = [
+      [0, 0, 0.55],
+      [W, H * 0.45, 0.4],
+      [0, H, 0.45],
+      [W, H, 0.6],
+    ];
+    for (const [cx, cy, k] of corners) {
+      const r = Math.max(W, H) * k;
+      const gr = g.createRadialGradient(cx, cy, 0, cx, cy, r);
+      gr.addColorStop(0, "rgb(96 13 34 / 0.13)");
+      gr.addColorStop(1, "rgb(96 13 34 / 0)");
+      g.fillStyle = gr;
+      g.fillRect(0, 0, W, H);
+    }
     g.globalAlpha = glowAmount;
     const [x, y, r] = glowPx;
     const q = g.createRadialGradient(x, y, 0, x, y, r);
-    q.addColorStop(0, "#ff4d6cb0");
-    q.addColorStop(0.42, "#c4183a50");
-    q.addColorStop(1, "#c4183a00");
+    q.addColorStop(0, "rgb(96 13 34 / 0.16)");
+    q.addColorStop(1, "rgb(96 13 34 / 0)");
     g.fillStyle = q;
     g.fillRect(x - r, y - r, r * 2, r * 2);
-    g.globalCompositeOperation = "source-over";
     g.globalAlpha = 1;
     bgTexture.needsUpdate = true;
   }
@@ -618,10 +606,10 @@ export async function startHeroScene(
     const wordWidth = (widths[U.uWord.value] || 2) * s;
     dark.mesh.position.set(pos.x, pos.y, DEPTH - 0.1);
     dark.mesh.scale.set(wordWidth * 2.3 + 2.2 * s, 2.7 * s, 1);
-    dark.uniforms.uOp.value = presence * 0.5;
+    dark.uniforms.uOp.value = presence * 0.55;
     floor.mesh.position.set(pos.x, pos.y - (U.uWord.value === 3 ? 1.05 : 0.8) * s, DEPTH - 0.1);
     floor.mesh.scale.set(wordWidth * 1.7 + 1.2 * s, 0.95 * s, 1);
-    floor.uniforms.uOp.value = presence * 0.26;
+    floor.uniforms.uOp.value = presence * 0.1;
 
     const here = (camera.position.z - DEPTH) / camera.position.z;
     for (const b of bokeh) {
@@ -636,7 +624,7 @@ export async function startHeroScene(
         b.z,
       );
       b.mesh.scale.setScalar(((b.r * 2 * s) / here) * there * (b.near && compact ? 0.6 : 1));
-      b.uniforms.uOp.value = b.opacity * grow;
+      b.uniforms.uOp.value = b.opacity * grow * 0.6;
     }
     renderer.render(scene, camera);
   }

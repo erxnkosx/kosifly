@@ -17,7 +17,8 @@ export function Slide1() {
         kind="Klantcase"
         title={
           <>
-            Zo ziet een site eruit die <span className="etalage-accent">verkoopt</span>.
+            Zo ziet een site eruit die <span className="etalage-accent">verkoopt</span>
+            <span className="accent">.</span>
           </>
         }
         intro="Taxi Bornem, gebouwd door W3BVISION. Dit zit erin."

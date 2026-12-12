@@ -2,6 +2,7 @@
 
 import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import { BtnArrow } from "@/components/ui/BtnArrow";
+import { Ribbon } from "./Ribbon";
 import type { HeroPlace, HeroScene } from "./heroScene";
 
 /**
@@ -237,6 +238,7 @@ export function HeroGlass({ children }: { children?: ReactNode }) {
   return (
     <section className="hg" aria-labelledby="hg-title">
       <div className="hg-stage" ref={stageRef}>
+        <Ribbon className="hg-ribbon" />
         <canvas
           className={"hg-gl" + (glReady ? " is-ready" : "")}
           ref={canvasRef}
@@ -260,19 +262,17 @@ export function HeroGlass({ children }: { children?: ReactNode }) {
               ))}
             </span>{" "}
             <span className="hg-title">
-              From idea to <em ref={accentRef}>unfair advantage.</em>
+              From idea to <em ref={accentRef}>unfair advantage</em>
+              <span className="accent">.</span>
             </span>
           </h1>
           <p ref={leadRef}>
-            Websites die gevonden worden, software op maat en AI die je klanten antwoordt. Eén team,
-            van je eerste idee tot je volgende klant.
+            Websites die gevonden worden, software op maat en AI die je klanten antwoordt, door één
+            team.
           </p>
           <div className="sbtn-row hg-actions">
             <a href="/website-audit" className="sbtn sbtn-primary sbtn-lg">
-              Vraag je gratis website-audit <BtnArrow />
-            </a>
-            <a href="#projecten" className="sbtn sbtn-outline-dark sbtn-lg">
-              Bekijk ons werk
+              Vraag je website-audit aan <BtnArrow />
             </a>
           </div>
         </div>

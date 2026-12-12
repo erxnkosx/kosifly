@@ -14,7 +14,8 @@ export function Werkwijze() {
       label="ZO WERKEN WE"
       heading={
         <>
-          Live in <span className="process-emphasis">vijf weken.</span>
+          Live in <span className="process-emphasis">vijf weken</span>
+          <span className="accent">.</span>
         </>
       }
       description="Zo loopt een Professioneel-site: vier fases over vijf weken. Starter is sneller klaar, Groei duurt zes tot acht weken. Je ziet per week wat er gebeurt en wat we van jou nodig hebben."
