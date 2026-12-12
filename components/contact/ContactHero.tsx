@@ -62,16 +62,17 @@ export function ContactHero() {
                 <span className="flex size-[46px] shrink-0 items-center justify-center rounded-[12px] bg-accent-gradient text-white shadow-[0_0_16px_rgba(164,33,53,0.45)]">
                   <Icon />
                 </span>
-                <span className="flex flex-1 flex-col gap-[3px]">
+                <span className="flex min-w-0 flex-1 flex-col gap-[3px]">
                   <span className="font-inter text-[17px] font-semibold leading-[normal] text-white">
                     {title}
                   </span>
                   <span className="font-inter text-[15px] leading-[normal] text-white/65">
-                    {/* Delen blijven heel bij het afbreken (mobiel: nummer en uren apart). */}
-                    {sub.split("  ·  ").map((part, i) => (
+                    {/* Delen blijven heel bij het afbreken (mobiel: nummer en uren apart); één deel mag gewoon
+                        afbreken, anders loopt "Kies zelf een moment dat jou past" op 320 px uit de kaart. */}
+                    {sub.split("  ·  ").map((part, i, parts) => (
                       <Fragment key={part}>
                         {i > 0 && "  ·  "}
-                        <span className="whitespace-nowrap">{part}</span>
+                        <span className={parts.length > 1 ? "whitespace-nowrap" : undefined}>{part}</span>
                       </Fragment>
                     ))}
                   </span>

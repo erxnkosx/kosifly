@@ -1907,3 +1907,79 @@ body {
     letter-spacing: -0.01em !important;
   }
 }
+
+/* Smalle gsm's (tot 420 px): pakketkaarten op de dienstpagina's zetten de prijs onder de tekst, want naast
+   elkaar bleef er maar 85 px over voor de beschrijving en schoof "per app · per maand" eroverheen. */
+@media (max-width: 420px) {
+  .service-pricing .price-tiers:not(.price-tiers-oneoff) .price-tier {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+  .service-pricing .price-tiers:not(.price-tiers-oneoff) .price-tier-amount {
+    justify-items: start;
+    text-align: left;
+  }
+}
+
+/* Kaarten "Andere diensten" (gsm): op smalle schermen breder en met een iets kleinere titel, zodat een lang
+   woord als "maatwerksoftware" heel blijft. Afbreken blijft als laatste redmiddel. */
+@media (max-width: 380px) {
+  .service-page .related-card {
+    flex-basis: calc(100% - 20px) !important;
+    padding: 22px 20px !important;
+  }
+  .service-page .related-card h3 {
+    font-size: min(21px, 5.5vw) !important;
+  }
+}
+.related-card h3 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Inklapbare stappen (gsm): op smalle schermen een iets kleinere staptitel, zodat "Doorontwikkeling" naast
+   het plusje past in plaats van het over de rand van de kaart te duwen. */
+.process-steps.is-collapsible .step-card h3 {
+  min-width: 0;
+}
+.process-steps.is-collapsible .step-toggle {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 380px) {
+  .process-steps.is-collapsible .step-toggle {
+    gap: 8px;
+    font-size: min(19px, 5.1vw);
+  }
+}
+
+/* Label boven de automatisatie in de gsm-hero van AI & automatisaties: op smalle schermen netjes op twee
+   regels binnen de pil (het canvas eronder heeft genoeg ruimte bovenaan). */
+@media (max-width: 380px) {
+  .fh-ai-automatisaties .fh-chip {
+    right: 18px;
+    padding: 8px 14px;
+    line-height: 1.45;
+    letter-spacing: 0.14em;
+    text-align: center;
+    border-radius: 16px;
+  }
+}
+/* Allersmalste gsm's (320 px): nog een tikje kleiner, anders breekt de laatste letter af. */
+@media (max-width: 340px) {
+  .service-page .related-card h3 {
+    font-size: 16.5px !important;
+  }
+  .process-steps.is-collapsible .step-toggle {
+    font-size: 15.5px;
+  }
+}
+
+/* Kaartje "Elektriciens in de buurt" in de gsm-hero van lokale SEO: op smalle schermen paste "Kaartweergave"
+   niet meer naast de titel en werd het afgesneden; daar laten we het weg. */
+@media (max-width: 360px) {
+  .fh-results .fh-results-head small {
+    display: none;
+  }
+}
