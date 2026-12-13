@@ -199,8 +199,8 @@ export default function WebsiteAudit() {
           </RevealGroup>
         </section>
 
-        <section id="audit-aanvragen" className="audit-request hero-surface">
-          <HeroBackdrop />
+        {/* Licht vlak met een lavendelgloed, zoals in Figma 67:7759. */}
+        <section id="audit-aanvragen" className="audit-request aanvraag-licht">
           <div className="audit-request-grid">
             <Reveal className="audit-request-copy">
               <span className="section-eyebrow">GRATIS AUDIT</span>

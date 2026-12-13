@@ -193,7 +193,6 @@ html:not(#w3bvision-bg)
     .home-hero h1 em,
     .service-hero:not(.home-hero) h1 em,
     .audit-hero h1 em,
-    .audit-request-copy h2 span,
     .contact-section .contact-copy > h1 .text-accent-gradient,
     .overview-hero h1 span,
     .case-hero h1 span,
@@ -735,6 +734,91 @@ html:not(#w3bvision-bg) {
 
     & img {
       filter: brightness(0) invert(8%);
+    }
+  }
+}
+
+/* ───────────── Website-audit volgens Figma (67:7556 / gsm 67:7970) ─────────────
+ * Hero: vinkjes mist met een inkt-teken; in het rapport zijn Kan beter en In orde lichtblauw, Aandachtspunt wit.
+ * Wat we bekijken en Zo werkt het: icoontegels en nummers mist met inkt.
+ * Laat ons even meekijken: licht vlak met een lavendelgloed, inkt-tekst en mist-vinkjes. */
+html:not(#w3bvision-bg) .audit-page {
+  & .audit-trust svg {
+    background: #c9cfe2;
+    color: #15171b;
+  }
+  & .audit-report {
+    border-color: #ffffff38;
+    box-shadow:
+      inset 0 1px 0 #15171b14,
+      0 30px 70px #141a332e;
+  }
+  & .audit-report-url {
+    background: #ffffff12;
+  }
+  & .audit-report li {
+    border-bottom-color: #ffffff38;
+  }
+  & .audit-report li i {
+    background: #ffffff4d;
+  }
+  & .audit-report li:is(.is-ok, .is-warn) em {
+    color: #93a5e8;
+  }
+  & .audit-report li.is-bad em {
+    color: #ffffffe6;
+  }
+  & .audit-report-foot {
+    background: #93a5e833;
+  }
+  & .audit-report-foot::before {
+    color: #ffffffe6;
+  }
+  & .audit-check-icon {
+    background: #c9cfe2 !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    color: #15171b;
+  }
+  & .audit-timeline .process-dot {
+    background: #c9cfe2 !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    color: #15171b !important;
+  }
+
+  & .audit-request.aanvraag-licht {
+    background:
+      radial-gradient(62% 80% at 0% 0%, rgb(170 182 220 / 0.95), rgb(170 182 220 / 0) 72%),
+      radial-gradient(58% 85% at 100% 100%, rgb(163 175 216 / 0.92), rgb(163 175 216 / 0) 72%),
+      #e8eaee;
+    color: #15171b;
+
+    & .audit-request-copy .section-eyebrow {
+      border-color: #15171b1c;
+      background: #ffffff99;
+      color: #15171be6;
+    }
+    & .audit-request-copy .section-eyebrow::before {
+      background: #2a3f96;
+    }
+    & .audit-request-copy h2 {
+      color: #15171b;
+    }
+    & .audit-request-copy h2 span {
+      background: none;
+      color: #2a3f96 !important;
+      -webkit-text-fill-color: #2a3f96 !important;
+    }
+    & .audit-request-copy > p {
+      color: #15171ba6;
+    }
+    & .audit-request-copy li {
+      color: #15171bd9;
+    }
+    & .audit-request-copy li::before {
+      background: #c9cfe2;
+      color: #15171bd9;
     }
   }
 }
