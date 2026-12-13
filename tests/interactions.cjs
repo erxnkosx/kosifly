@@ -109,18 +109,18 @@ async function check(name, fn) {
   });
   await check("Calculator defaults, live changes, annual totals and contact handoff", async () => {
     await mount(SavingsCalculator);
-    assert.equal(document.querySelector(".hours").textContent, "5 uur");
+    assert.equal(document.querySelector(".rb-hours strong").textContent, "5 uur");
     const sliders = document.querySelectorAll("input");
     await change(sliders[0], 24);
-    assert.equal(document.querySelector(".hours").textContent, "10 uur");
-    let url = new URL(document.querySelector(".calculator-result a").href);
+    assert.equal(document.querySelector(".rb-hours strong").textContent, "10 uur");
+    let url = new URL(document.querySelector(".rb-result a").href);
     assert.equal(url.searchParams.get("aanvragen"), "24");
-    assert.match(document.querySelector(".yearly").textContent, /460 uur/);
+    assert.match(document.querySelector(".rb-yearly").textContent, /460 uur/);
     for (const [i, value] of [50, 60, 100].entries()) await change(sliders[i], value);
-    assert.equal(document.querySelector(".hours").textContent, "50 uur");
-    assert.match(document.querySelector(".yearly").textContent, /230\.000/);
+    assert.equal(document.querySelector(".rb-hours strong").textContent, "50 uur");
+    assert.match(document.querySelector(".rb-yearly").textContent, /230\.000/);
     assert.equal(
-      new URL(document.querySelector(".calculator-result a").href).searchParams.get("uurtarief"),
+      new URL(document.querySelector(".rb-result a").href).searchParams.get("uurtarief"),
       "100",
     );
   });

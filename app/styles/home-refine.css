@@ -861,8 +861,6 @@
     .price-step-amount,
     .smd-list-title,
     .receipt-thanks,
-    .calculator-title,
-    .calculator-title *,
     .faq-contact *,
     [class*="text-underline"]
   ) {

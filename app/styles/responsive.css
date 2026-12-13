@@ -840,18 +840,6 @@
     aspect-ratio: auto !important;
     min-height: 64px;
   }
-  /* Rekenmodule (AI): schuiven en uitkomst naast elkaar. */
-  .service-ai-automatisaties .calculator {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-    align-items: stretch;
-    gap: 12px;
-    max-width: 1060px;
-    margin-inline: auto;
-  }
-  .service-ai-automatisaties .calculator-result {
-    margin: 0 !important;
-  }
   /* Onderhoud: kop met knop, bonnetje breder. */
   .service-onderhoud-hosting .receipt-section .section-heading .button {
     width: auto !important;

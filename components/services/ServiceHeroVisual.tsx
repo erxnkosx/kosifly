@@ -348,14 +348,160 @@ function LokaleSeoVisual() {
   );
 }
 
+/* ───────────── AI & automatisaties: een offerteaanvraag loopt vanzelf door vier stappen (Figma 173:883, gsm 173:1766) ─────────────
+ * Kaartjes in Figma-pixels; de inhoud schaalt via --u (gsm = desktop × 0,86). */
+const AI_STEPS = [
+  { icon: "mail", title: "Nieuwe offerteaanvraag", text: "Carport · via je website", time: "09:12" },
+  { icon: "user", title: "Klant in je CRM gezet", text: "Naam, adres en vraag ingevuld", time: "0:02" },
+  { icon: "file", title: "Offerte opgemaakt", text: "Op basis van jouw prijslijst", time: "0:08" },
+  { icon: "send", title: "Verstuurd + opvolging gepland", text: "Herinnering na 3 dagen", time: "0:12" },
+];
+type AiLayout = {
+  key: "desk" | "gsm";
+  suffix: string;
+  w: number;
+  h: number;
+  glow: Box;
+  card: [number, number]; // breedte, hoogte van een stapkaartje
+  steps: [number, number][];
+  lines: Box[];
+  points: [number, number][];
+  stat: [number, number];
+  live?: [number, number];
+};
+const AI_LAYOUTS: AiLayout[] = [
+  {
+    key: "desk",
+    suffix: "",
+    w: 700,
+    h: 480,
+    glow: [110, -20, 520, 520],
+    card: [352, 60],
+    steps: [
+      [30, 44],
+      [114, 144],
+      [198, 244],
+      [282, 344],
+    ],
+    lines: [
+      [59.3, 104, 54.7, 70.7],
+      [143.3, 204, 54.7, 70.7],
+      [227.3, 304, 54.7, 70.7],
+    ],
+    points: [
+      [110, 171],
+      [194, 271],
+      [278, 371],
+    ],
+    stat: [470, 20],
+    live: [30, 410],
+  },
+  {
+    key: "gsm",
+    suffix: "-gsm",
+    w: 350,
+    h: 440,
+    glow: [5, 80, 340, 340],
+    card: [300, 60],
+    steps: [
+      [0, 128],
+      [16, 208],
+      [32, 288],
+      [48, 368],
+    ],
+    lines: [
+      [25.1, 188, 17.4, 20],
+      [41.1, 268, 17.4, 20],
+      [57.1, 348, 17.4, 20],
+    ],
+    points: [],
+    stat: [169.84, 0],
+  },
+];
+
+function AiStage({ l }: { l: AiLayout }) {
+  const x = (v: number) => `${(v / l.w) * 100}%`;
+  const y = (v: number) => `${(v / l.h) * 100}%`;
+  const box = ([bx, by, bw, bh]: Box) => ({ left: x(bx), top: y(by), width: x(bw), height: y(bh) });
+  return (
+    <div className={`shv-ai-stage shv-ai-${l.key}`} style={{ aspectRatio: `${l.w} / ${l.h}` }}>
+      <img src={`/figma/aanvraag/gloed${l.suffix}.svg`} alt="" style={box(l.glow)} />
+      {l.lines.map((b, i) => (
+        <img key={i} src={`/figma/aanvraag/lijn${l.suffix}.svg`} alt="" style={box(b)} />
+      ))}
+      {l.points.map(([px, py]) => (
+        <img key={px} src="/figma/aanvraag/punt.svg" alt="" style={box([px, py, 6, 6])} />
+      ))}
+      {AI_STEPS.map((s, i) => {
+        const last = i === AI_STEPS.length - 1;
+        return (
+          <span
+            key={s.icon}
+            className={"shv-ai-step" + (last ? " is-on" : "")}
+            style={box([l.steps[i][0], l.steps[i][1], l.card[0], l.card[1]])}
+          >
+            <i>
+              <img src={`/figma/aanvraag/${s.icon}.svg`} alt="" width={17} height={17} />
+            </i>
+            <span>
+              <strong>{s.title}</strong>
+              <small>{s.text}</small>
+            </span>
+            <em>
+              {i > 0 && (
+                <img
+                  src={`/figma/aanvraag/${last ? "vink-blauw" : "vink"}.svg`}
+                  alt=""
+                  width={12}
+                  height={12}
+                />
+              )}
+              {s.time}
+            </em>
+          </span>
+        );
+      })}
+      <span className="shv-ai-stat" style={{ left: x(l.stat[0]), top: y(l.stat[1]) }}>
+        <small>Per aanvraag</small>
+        <span>
+          <s>25 min</s> <b>→</b> <strong>12 sec</strong>
+        </span>
+        <small>Zonder dat jij iets overtypt.</small>
+      </span>
+      {l.live && (
+        <span className="shv-ai-live" style={{ left: x(l.live[0]), top: y(l.live[1]) }}>
+          <img src="/figma/aanvraag/live.svg" alt="" width={24} height={24} />
+          Draait 24/7, ook als jij slaapt
+        </span>
+      )}
+    </div>
+  );
+}
+
+function AiVisual() {
+  return (
+    <div className="shv shv-ai" aria-hidden="true">
+      {AI_LAYOUTS.map((l) => (
+        <AiStage key={l.key} l={l} />
+      ))}
+    </div>
+  );
+}
+
 export function ServiceHeroVisual({ slug }: { slug: ServiceSlug }) {
   if (slug === "webdesign") return <WebdesignVisual />;
   if (slug === "web-apps") return <WebAppsVisual />;
   if (slug === "lokale-seo") return <LokaleSeoVisual />;
+  if (slug === "ai-automatisaties") return <AiVisual />;
   return null;
 }
 
 /** Of een dienst al een eigen herobeeld heeft (dan krijgt de hero twee kolommen). */
 export function hasServiceHeroVisual(slug: ServiceSlug) {
-  return slug === "webdesign" || slug === "web-apps" || slug === "lokale-seo";
+  return (
+    slug === "webdesign" ||
+    slug === "web-apps" ||
+    slug === "lokale-seo" ||
+    slug === "ai-automatisaties"
+  );
 }
