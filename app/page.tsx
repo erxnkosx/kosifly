@@ -14,7 +14,6 @@ import { WatWeDoen } from "@/components/home/WatWeDoen";
 import { Werkwijze } from "@/components/home/Werkwijze";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
-import { HeroBackdrop } from "@/components/ui/HeroBackdrop";
 
 // Title max. 60 tekens. REGIO is (nog) niet ingevuld: daarom zonder "in …". Description: SITE.description (layout).
 export const metadata = {
@@ -29,8 +28,7 @@ export default function Home() {
       <main id="main-content" className="home-page">
         <Hero />
         <WatWeDoen />
-        <div id="projecten" className="home-visual legacy-home hero-surface">
-          <HeroBackdrop />
+        <div id="projecten" className="home-visual legacy-home etalage-licht">
           {/* Sectiekop vanaf tablet; op de gsm heeft elke etalage haar eigen label erboven. */}
           <div className="etalage-head">
             <span className="section-eyebrow">DE ETALAGE</span>
