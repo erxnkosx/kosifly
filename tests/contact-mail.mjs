@@ -23,7 +23,7 @@ process.removeAllListeners("warning");
 
 const { onRequestPost } = await import("../functions/api/contact.ts");
 
-const SITE = "https://kosifly.pages.dev";
+const SITE = "https://w3bvision.pages.dev";
 let calls = [];
 let resendStatus = 200;
 globalThis.fetch = async (url, init) => {
