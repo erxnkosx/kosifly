@@ -125,8 +125,8 @@ export default function AboutPage() {
             ))}
           </dl>
         </section>
-        <section className="about-expertise page-section hero-surface">
-          <HeroBackdrop />
+        {/* Licht vlak met een lavendelgloed, zoals in Figma 67:6469. */}
+        <section className="about-expertise page-section expertise-licht">
           <div className="portfolio-heading">
             <span className="section-eyebrow">ONZE EXPERTISE</span>
             <h2>
