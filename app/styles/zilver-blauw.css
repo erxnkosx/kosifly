@@ -2496,8 +2496,9 @@ html:not(#w3bvision-bg) .site-header {
   }
   & .nav-inner {
     position: relative;
-    width: calc(100% - 32px) !important;
-    max-width: 1240px !important;
+    /* Even breed als de inhoud: dezelfde kolom (--wrap) en zijmarge (--gutter) als de secties. */
+    width: min(var(--wrap, 1320px), 100% - 2 * var(--gutter, 20px)) !important;
+    max-width: none !important;
     height: 64px !important;
     min-height: 0 !important;
     margin: 12px auto 0 !important;
@@ -2540,7 +2541,7 @@ html:not(#w3bvision-bg) .site-header {
   }
   @media (max-width: 1099px) {
     & .nav-inner {
-      width: calc(100% - 20px) !important;
+      width: calc(100% - 2 * var(--gutter, 20px)) !important;
       height: 58px !important;
       margin-top: 10px !important;
       padding: 0 7px 0 18px !important;
@@ -2711,21 +2712,6 @@ html:not(#w3bvision-bg) .prijs-kaarten {
   }
 }
 
-/* ───────────── Scheidingslijnen zonder logo ─────────────
- * Tussen de lichte secties van de homepage en de dienstpagina's stond telkens dezelfde lijn met het
- * W3BVISION-icoontje. Het icoontje is weg; een doorlopende, zachte lijn scheidt de secties nog. */
-html:not(#w3bvision-bg) {
-  & :is(.home-process, .home-reviews, .home-faq),
-  & .service-page :is(.features-section, .process-section, .related-section, .faq-section) {
-    &::after {
-      display: none !important;
-    }
-    &::before {
-      background: linear-gradient(90deg, transparent, #2a3f962e 18%, #2a3f962e 82%, transparent) !important;
-    }
-  }
-}
-
 /* ───────────── Prijzen korter op de gsm ─────────────
  * Pakketkaarten (PlanRow in components/pricing/page/PlanCards.tsx) staan op de gsm naast elkaar en
  * swipe je door, met bolletjes eronder; de volgende kaart piept rechts in beeld. De vergelijkingstabel
@@ -2841,6 +2827,72 @@ html:not(#w3bvision-bg) .audit-report-checklist {
   & .audit-report-foot::before {
     content: "";
   }
+}
+
+/* ───────────── Eén breedte en witte secties ─────────────
+ * Alle inhoudsblokken (rasters, prijzen, FAQ, vergelijkingen, volgende case) vullen dezelfde kolom als de
+ * navigatie (--wrap, 1320px, met --gutter als zijmarge); enkel lopende tekst en koppen houden hun leesbreedte.
+ * De lichte secties (grijs #f3f4f6 en de lavendelgloed) zijn wit. */
+@media (min-width: 761px) {
+  html:not(#w3bvision-bg) main
+    :is(
+      .prijs-grid,
+      .prijs-row,
+      .home-pricing-more,
+      .faq-intro,
+      .home-faq-list,
+      .faq-items,
+      .prijs-compare-wrap,
+      .prijs-custom,
+      .prijs-extras,
+      .prijs-process,
+      .prijs-cta,
+      .prijs-faq,
+      .about-principle-grid,
+      .vj-path,
+      .smd,
+      .price-addons,
+      .difference-visual,
+      .price-compare,
+      .case-metrics,
+      .case-result-note,
+      .next-case,
+      .audit-check-grid,
+      .xvp,
+      .hg-copy,
+      .hg-flowwrap
+    ) {
+    width: 100% !important;
+    max-width: none !important;
+    margin-inline: 0 !important;
+  }
+  /* Homepage-hero: dezelfde zijmarge als de rest. */
+  html:not(#w3bvision-bg) main .hg-stage {
+    padding-inline: var(--edge) !important;
+  }
+}
+html:not(#w3bvision-bg) main
+  :is(
+    .light-section,
+    .portfolio-light,
+    .prijs-section,
+    .home-services,
+    .home-pricing,
+    .home-reviews,
+    .contact-next-steps,
+    .difference-section,
+    .audit-checks,
+    .audit-steps,
+    .etalage-licht,
+    .prijs-licht,
+    .locatie-licht,
+    .expertise-licht,
+    .results-licht,
+    .aanvraag-licht,
+    .hg,
+    .light-section.light-section.light-section
+  ) {
+  background: #fff !important;
 }
 
 /* ───────────── Webdesign: de reis van een bezoeker (Figma 133:2 / gsm 134:2) ───────────── */
