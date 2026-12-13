@@ -11,3 +11,7 @@ tsconfig.tsbuildinfo
 next-env.d.ts
 .claude
 taxibornem.be-audit
+
+# E-mails: met de hand getuned voor mailprogramma's; aanvraag-ontvangen.ts is gegenereerd
+emails/templates/
+lib/email/aanvraag-ontvangen.ts
