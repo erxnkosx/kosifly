@@ -5,6 +5,8 @@ const assert = require("node:assert/strict");
 const { JSDOM } = require("jsdom");
 const root = path.resolve(__dirname, "..");
 const design = require("../data/services-design.json");
+// Gemeentepagina's (lib/regio.ts): de slugs uit de broncode, zonder TypeScript te laden.
+const regio = [...fs.readFileSync(path.join(__dirname, "../lib/regio.ts"), "utf8").matchAll(/^    slug: "([^"]+)",$/gm)].map((m) => m[1]);
 const normalize = (text) => text.replace(/\s+/g, " ").trim();
 const routes = [
   "/",
@@ -24,6 +26,8 @@ const routes = [
   "/algemene-voorwaarden",
   "/website-audit",
   ...Object.keys(design).map((slug) => "/diensten/" + slug),
+  "/regio",
+  ...regio.map((slug) => "/regio/" + slug),
 ];
 const pages = [];
 const knownMissingRoutes = new Set();

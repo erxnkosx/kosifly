@@ -434,7 +434,7 @@ export const projects: readonly Project[] = [
     tags: ["Webdesign", "Meertalig", "App-landingspagina"],
     categories: ["webdesign"],
     note: "Sporttechnologie · België",
-    link: { href: "https://www.futsalytix.be", label: "Bezoek de site", external: true },
+    link: { href: "/contact?dienst=Webdesign", label: "Plan een kennismaking" },
     highlight: { label: "Talen", value: "NL · FR · EN" },
     question: "Een nieuwe app die je in één oogopslag snapt.",
     questionAccent: "in één oogopslag",
