@@ -1071,6 +1071,473 @@ html:not(#w3bvision-bg) .service-overview-hero.has-visual {
   }
 }
 
+/* ───────────── Lokale SEO: herobeeld (Figma 159:5 / gsm 160:3) ─────────────
+ * --u is één Figma-pixel van desktop; de gsm-opstelling is in Figma desktop × 0,8. */
+.shv-regio-stage {
+  --u: calc(100cqw / 700);
+  position: relative;
+  container-type: inline-size;
+
+  & > img {
+    position: absolute;
+    max-width: none;
+    pointer-events: none;
+  }
+}
+.shv-regio-gsm {
+  --u: calc(100cqw / 350 * 0.8);
+  display: none;
+}
+:is(.shv-regio-search, .shv-regio-place, .shv-regio-result) {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  white-space: nowrap;
+  border: 1px solid #ffffff29;
+  background: #171c338c;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 24px -8px #00000047;
+  font-family: var(--font-inter);
+}
+.shv-regio-search {
+  gap: calc(var(--u) * 12);
+  padding: calc(var(--u) * 12) calc(var(--u) * 26) calc(var(--u) * 12) calc(var(--u) * 18);
+  border-color: #ffffff38;
+  border-radius: 999px;
+  background: #ffffff14;
+  font-weight: 500;
+  font-size: calc(var(--u) * 16);
+  color: #fffffff2;
+
+  & img {
+    width: calc(var(--u) * 18);
+    height: auto;
+  }
+  & i {
+    width: 1.5px;
+    height: calc(var(--u) * 18);
+    background: #93a5e8;
+  }
+}
+.shv-regio-place {
+  gap: calc(var(--u) * 9);
+  padding: calc(var(--u) * 6) calc(var(--u) * 16) calc(var(--u) * 6) calc(var(--u) * 6);
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: calc(var(--u) * 14);
+  color: #ffffffe6;
+
+  & i {
+    display: grid;
+    place-items: center;
+    width: calc(var(--u) * 30);
+    height: calc(var(--u) * 30);
+    border-radius: 999px;
+    background: #ffffff1a;
+  }
+  & img {
+    width: calc(var(--u) * 16);
+    height: auto;
+  }
+  &.is-on {
+    border-color: transparent;
+    background: #fff;
+    backdrop-filter: none;
+    box-shadow: 0 10px 28px -6px #3350c873;
+    color: #2a3f96;
+
+    & i {
+      background: #2a3f96;
+    }
+  }
+}
+.shv-regio-result {
+  gap: calc(var(--u) * 14);
+  padding: calc(var(--u) * 14) calc(var(--u) * 22) calc(var(--u) * 14) calc(var(--u) * 14);
+  border-radius: calc(var(--u) * 18);
+
+  & > b {
+    display: grid;
+    place-items: center;
+    width: calc(var(--u) * 42);
+    height: calc(var(--u) * 42);
+    border-radius: 999px;
+    background: #fff;
+    font: 800 calc(var(--u) * 20) / 1 var(--font-manrope);
+    color: #2a3f96;
+  }
+  & > span {
+    display: grid;
+    gap: calc(var(--u) * 4);
+  }
+  & strong {
+    font-weight: 600;
+    font-size: calc(var(--u) * 14);
+    line-height: normal;
+    color: #fffffff2;
+  }
+  & small {
+    font-weight: 500;
+    font-size: calc(var(--u) * 12.5);
+    line-height: normal;
+    color: #ffffffb3;
+  }
+  & em {
+    margin-right: calc(var(--u) * 6);
+    font-style: normal;
+    font-weight: 700;
+    font-size: calc(var(--u) * 12);
+    color: #f5c451;
+  }
+}
+@media (max-width: 760px) {
+  .shv-regio-desk {
+    display: none;
+  }
+  .shv-regio-gsm {
+    display: block;
+  }
+}
+
+/* ───────────── Lokale SEO: 3 diensten × 4 gemeenten = 12 (Figma 161:2 / gsm 161:195) ─────────────
+ * Eén witte kaart: links de som op een blauwe tint, rechts de twaalf pagina's per dienst in een kolom. */
+.service-page .smd:has(> .rg12) {
+  max-width: 1180px !important;
+  width: 100%;
+}
+html:not(#w3bvision-bg) .rg12 {
+  overflow: hidden;
+  border: 1px solid #e6e8ee;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: 0 1px 2px #15171b0a, 0 30px 60px -30px #15171b1a;
+  font-family: var(--font-inter);
+  text-align: left;
+
+  & ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  & .rg12-som {
+    display: grid;
+    justify-items: start;
+    padding: 24px 20px;
+    border-bottom: 1px solid #e6e8ee;
+    background: linear-gradient(180deg, #eef2fc, #f6f7fa);
+  }
+  & .rg12-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: #e8ecf8;
+    font: 700 12px/12px var(--font-kop);
+    letter-spacing: 1.68px;
+    text-transform: uppercase;
+    color: #2a3f96;
+  }
+  & .rg12-label::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #2a3f96;
+  }
+  & .rg12-sum {
+    margin: 12px 0 0;
+    font-weight: 600;
+    font-size: 14px !important;
+    line-height: 20px;
+    color: #2a3f96;
+  }
+  & .rg12-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7.2px;
+    margin-top: 22px;
+  }
+  & .rg12-op + .rg12-chips {
+    margin-top: 12px;
+  }
+  & .rg12-chips li {
+    display: flex;
+    align-items: center;
+    gap: 7.2px;
+    padding: 8.1px 12.6px 8.1px 10.8px;
+    border: 1px solid #e1e4ec;
+    border-radius: 9px;
+    background: #fff;
+    box-shadow: 0 2px 6px #15171b0f;
+    font-weight: 600;
+    font-size: 12.6px;
+    line-height: normal;
+    color: #15171b;
+  }
+  & .rg12-chips li > i {
+    width: 6.3px;
+    height: 6.3px;
+    border-radius: 2px;
+    background: #2a3f96;
+  }
+  & .rg12-chips li > img {
+    width: 13px;
+    height: 13px;
+  }
+  & .rg12-op {
+    margin-top: 12px;
+    font: 800 21.6px/24px var(--font-kop);
+    color: #7d87a3;
+  }
+  & .rg12-total {
+    display: flex;
+    align-items: center;
+    gap: 14.4px;
+    margin: 8px 0 0;
+
+    & strong {
+      background: linear-gradient(90deg, #3a52b8, #1c2c70);
+      -webkit-background-clip: text;
+      background-clip: text;
+      font: 800 100px/90px var(--font-kop);
+      letter-spacing: -3.6px;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+    & span {
+      width: 190px;
+      font: 700 16.2px/21.6px var(--font-kop);
+      color: #15171b;
+    }
+  }
+  & .rg12-pages {
+    padding: 20px 20px 24px;
+  }
+  & .rg12-grid {
+    display: grid;
+    grid-template-rows: repeat(4, auto);
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  & .rg12-grid li {
+    position: relative;
+    display: grid;
+    align-content: start;
+    min-height: 70px;
+    padding: 9px 8px 0 9px;
+    border: 1px solid #e6e8ee;
+    border-radius: 11px;
+    background: #fff;
+    filter: drop-shadow(0 6px 8px #15171b12);
+
+    & strong {
+      overflow: hidden;
+      font: 700 11px/13px var(--font-kop);
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: #15171b;
+    }
+    & span {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 3px;
+      overflow: hidden;
+      font-weight: 600;
+      font-size: 10.5px;
+      line-height: 13px;
+      white-space: nowrap;
+      color: #2a3f96;
+    }
+    & span img {
+      width: 11px;
+      height: 11px;
+    }
+    & b {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      display: grid;
+      place-items: center;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: linear-gradient(90deg, #3a52b8, #1c2c70);
+    }
+    & b img {
+      width: 9px;
+      height: 9px;
+    }
+    & i {
+      position: absolute;
+      left: 9px;
+      bottom: 13.5px;
+      width: 58%;
+      height: 5px;
+      border-radius: 3px;
+      background: #eef0f4;
+    }
+    & i + i {
+      display: none;
+    }
+    &.is-on {
+      border: 1.5px solid #2a3f96;
+      filter: drop-shadow(0 12px 14px #3350c847);
+    }
+  }
+  & .rg12-note {
+    display: flex;
+    gap: 12px;
+    margin: 22px 0 0;
+    font-size: 14px !important;
+    line-height: 21px;
+    color: #5b5f68;
+
+    & i {
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #e8ecf8;
+    }
+  }
+
+  /* Desktop: twee kolommen naast elkaar, grotere paginakaartjes met het vinkje rechtsboven. */
+  @media (min-width: 1000px) {
+    display: grid;
+    grid-template-columns: 429px minmax(0, 1fr);
+    min-height: 568px;
+
+    & .rg12-som {
+      align-content: start;
+      padding: 62px 43px 40px;
+      border-right: 1px solid #e6e8ee;
+      border-bottom: 0;
+    }
+    & .rg12-sum {
+      margin-top: 12px;
+    }
+    & .rg12-chips {
+      gap: 8px;
+      margin-top: 22px;
+    }
+    & .rg12-chips li {
+      gap: 8px;
+      padding: 9px 14px 9px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+    & .rg12-chips li > i {
+      width: 7px;
+      height: 7px;
+    }
+    & .rg12-chips li > img {
+      width: 14px;
+      height: 14px;
+    }
+    & .rg12-op {
+      margin-top: 14px;
+      font-size: 24px;
+      line-height: 26px;
+    }
+    & .rg12-op + .rg12-chips {
+      margin-top: 12px;
+    }
+    & .rg12-total {
+      gap: 16px;
+      margin-top: 8px;
+
+      & strong {
+        font-size: 112px;
+        line-height: 100px;
+        letter-spacing: -4px;
+      }
+      & span {
+        font-size: 18px;
+        line-height: 24px;
+      }
+    }
+    & .rg12-pages {
+      padding: 42px 44px 40px 43px;
+    }
+    & .rg12-grid {
+      column-gap: 16px;
+      row-gap: 14px;
+    }
+    & .rg12-grid li {
+      min-height: 92px;
+      padding: 13px 14px 0 14px;
+      border-radius: 14px;
+
+      & strong {
+        font-size: 14px;
+        line-height: normal;
+      }
+      & span {
+        gap: 4px;
+        margin-top: 4px;
+        font-size: 13px;
+        line-height: normal;
+      }
+      & span img {
+        width: 13px;
+        height: 13px;
+      }
+      & b {
+        top: 14px;
+        right: 16px;
+        bottom: auto;
+        width: 20px;
+        height: 20px;
+      }
+      & b img {
+        width: 12px;
+        height: 12px;
+      }
+      & i {
+        left: 14px;
+        bottom: 22px;
+        width: 47%;
+        height: 6px;
+      }
+      & i + i {
+        display: block;
+        bottom: 10px;
+        width: 66%;
+      }
+    }
+    & .rg12-note {
+      margin-top: 28px;
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(#w3bvision-bg) .rg12 .rg12-grid li {
+    transition:
+      opacity 0.4s calc(var(--i) * 50ms),
+      translate 0.5s calc(var(--i) * 50ms) cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  html:not(#w3bvision-bg) .rg12:not(.is-in) .rg12-grid li {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
+/* Lokale SEO · Wat je krijgt (Figma 158:143): de favicons in de zoekresultaten mist met een inkt-icoon. */
+html:not(#w3bvision-bg) .seo-results [data-name="Favicon"] {
+  background: #c9cfe2 !important;
+  box-shadow: none !important;
+
+  & img {
+    filter: brightness(0) invert(8%);
+  }
+}
+
 /* ───────────── Webdesign: de reis van een bezoeker (Figma 133:2 / gsm 134:2) ───────────── */
 .vj {
   position: relative;
@@ -1550,6 +2017,11 @@ html:not(#w3bvision-bg) .service-page {
     }
     & .sms-result {
       color: #15171b;
+    }
+    & .sms-result > span {
+      background: #c9cfe2 !important;
+      box-shadow: none !important;
+      color: #15171b !important;
     }
     & .sms-points {
       border-color: #15171b1a !important;

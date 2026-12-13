@@ -204,13 +204,158 @@ function WebAppsVisual() {
   );
 }
 
+/* ───────────── Lokale SEO: een zoekopdracht vindt jouw speld in de regio (Figma 159:5, gsm 160:3) ─────────────
+ * Maten in Figma-pixels; de gsm-opstelling gebruikt de waarden van desktop × 0,8 via --u in de CSS. */
+type Box = [number, number, number, number];
+type RegioLayout = {
+  key: "desk" | "gsm";
+  suffix: string;
+  w: number;
+  h: number;
+  glow: Box;
+  rings: Box[];
+  lines: [string, number, number, number, number][];
+  search: [number, number];
+  places: [string, number, number][];
+  shadow: Box;
+  pin: Box;
+  result: [number, number];
+};
+const REGIO: RegioLayout[] = [
+  {
+    key: "desk",
+    suffix: "",
+    w: 700,
+    h: 480,
+    glow: [142.75, 14.75, 494.5, 494.5],
+    rings: [
+      [320, 192, 140, 140],
+      [250, 122, 280, 280],
+      [175, 47, 430, 430],
+    ],
+    lines: [
+      ["boom", 404, 248, 186, 54],
+      ["bornem", 404, 161, 156, 87],
+      ["willebroek", 176, 248, 200, 74],
+      ["puurs", 173, 172, 203, 76],
+      ["zoek", 390, 45, 0, 173],
+    ],
+    search: [299.75, 0],
+    places: [
+      ["Puurs", 70, 150],
+      ["Willebroek", 40, 300],
+      ["Bornem", 560, 140],
+      ["Boom", 590, 280],
+    ],
+    shadow: [362, 286, 56, 24],
+    pin: [331, 204, 118, 136],
+    result: [420, 392],
+  },
+  {
+    key: "gsm",
+    suffix: "-gsm",
+    w: 350,
+    h: 360,
+    glow: [14, 17, 322, 322],
+    rings: [
+      [125, 128, 100, 100],
+      [80, 83, 190, 190],
+      [35, 38, 280, 280],
+    ],
+    lines: [
+      ["boom", 186.2, 166.8, 79.8, 73],
+      ["bornem", 186.2, 94.8, 59.8, 72],
+      ["willebroek", 108.8, 166.8, 55, 89],
+      ["puurs", 82.8, 105.8, 81, 61],
+      ["zoek", 175, 36.2, 0, 106.6],
+    ],
+    search: [102.55, 0],
+    places: [
+      ["Puurs", 0, 88],
+      ["Willebroek", 0, 238],
+      ["Bornem", 246, 78],
+      ["Boom", 266, 222],
+    ],
+    shadow: [151.4, 196, 47.2, 21.6],
+    pin: [121.8, 128.4, 106.4, 120.8],
+    result: [62.7, 300],
+  },
+];
+
+function RegioStage({ l }: { l: RegioLayout }) {
+  const x = (v: number) => `${(v / l.w) * 100}%`;
+  const y = (v: number) => `${(v / l.h) * 100}%`;
+  const box = ([bx, by, bw, bh]: Box) => ({ left: x(bx), top: y(by), width: x(bw), height: y(bh) });
+  const pad = 0.7; // de lijnen in Figma steken 0,7 px buiten hun kader (dikte van de stippellijn)
+  return (
+    <div className={`shv-regio-stage shv-regio-${l.key}`} style={{ aspectRatio: `${l.w} / ${l.h}` }}>
+      <img src={`/figma/regio/gloed${l.suffix}.svg`} alt="" style={box(l.glow)} />
+      {l.rings.map((r, i) => (
+        <img
+          key={i}
+          src={`/figma/regio/straal-${i + 1}${l.suffix}.${i === 2 ? "png" : "svg"}`}
+          alt=""
+          style={box(r)}
+        />
+      ))}
+      {l.lines.map(([name, lx, ly, lw, lh]) => (
+        <img
+          key={name}
+          src={`/figma/regio/lijn-${name}${l.suffix}.svg`}
+          alt=""
+          style={box([lx - pad, ly - pad, lw + 2 * pad, lh + 2 * pad])}
+        />
+      ))}
+      <span className="shv-regio-search" style={{ left: x(l.search[0]), top: y(l.search[1]) }}>
+        <img src="/figma/regio/zoek.svg" alt="" width={18} height={18} />
+        taxi bornem
+        <i />
+      </span>
+      {l.places.map(([name, px, py]) => (
+        <span
+          key={name}
+          className={"shv-regio-place" + (name === "Bornem" ? " is-on" : "")}
+          style={{ left: x(px), top: y(py) }}
+        >
+          <i>
+            <img src="/figma/regio/pin.svg" alt="" width={16} height={16} />
+          </i>
+          {name}
+        </span>
+      ))}
+      <img src={`/figma/regio/schaduw${l.suffix}.svg`} alt="" style={box(l.shadow)} />
+      <img src={`/figma/regio/speld${l.suffix}.svg`} alt="" style={box(l.pin)} />
+      <span className="shv-regio-result" style={{ left: x(l.result[0]), top: y(l.result[1]) }}>
+        <b>1</b>
+        <span>
+          <strong>Gevonden op “taxi bornem”</strong>
+          <small>
+            <em>★★★★★</em> 4,9
+          </small>
+        </span>
+      </span>
+    </div>
+  );
+}
+
+function LokaleSeoVisual() {
+  return (
+    <div className="shv shv-regio" aria-hidden="true">
+      {REGIO.map((l) => (
+        <RegioStage key={l.key} l={l} />
+      ))}
+    </div>
+  );
+}
+
 export function ServiceHeroVisual({ slug }: { slug: ServiceSlug }) {
   if (slug === "webdesign") return <WebdesignVisual />;
   if (slug === "web-apps") return <WebAppsVisual />;
+  if (slug === "lokale-seo") return <LokaleSeoVisual />;
   return null;
 }
 
 /** Of een dienst al een eigen herobeeld heeft (dan krijgt de hero twee kolommen). */
 export function hasServiceHeroVisual(slug: ServiceSlug) {
-  return slug === "webdesign" || slug === "web-apps";
+  return slug === "webdesign" || slug === "web-apps" || slug === "lokale-seo";
 }
