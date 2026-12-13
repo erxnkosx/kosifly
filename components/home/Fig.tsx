@@ -44,7 +44,7 @@ const FAMILY: Record<string, string> = {
 };
 const IMAGES: Record<string, string> = {
   Foto: "url(/images/taxi-foto.jpg)",
-  "Google-resultaat": "url(/images/taxi-bornem-google-v2.webp)",
+  "Google-resultaat": "url(/images/taxi-bornem-google-v3-1600w.webp)",
 };
 const ALIGN: Record<string, CSSProperties["textAlign"]> = {
   L: "left",
