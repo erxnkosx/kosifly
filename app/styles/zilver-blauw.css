@@ -996,6 +996,81 @@ html:not(#w3bvision-bg) .service-overview-hero.has-visual {
   }
 }
 
+/* Web apps & maatwerk (Figma 139:5 / gsm 140:3): losse tools die samenkomen in de W3-tegel.
+ * Twee schikkingen zoals in Figma; maten in cqw van het canvas (700 breed op desktop, 350 op de gsm). */
+.shv-apps-stage {
+  position: relative;
+  container-type: inline-size;
+
+  & > img {
+    position: absolute;
+    height: auto;
+    max-width: none;
+    pointer-events: none;
+  }
+}
+.shv-apps-tool {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 1.4286cqw;
+  padding: 1.1429cqw 2.5714cqw 1.1429cqw 1.1429cqw;
+  border: 1px solid #ffffff29;
+  border-radius: 999px;
+  background: #171c338c;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 24px -8px #00000047;
+  translate: -50% -50%;
+  font: 600 2cqw/1.2 var(--font-inter);
+  color: #ffffffe6;
+  white-space: nowrap;
+
+  & i {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 4.8571cqw;
+    height: 4.8571cqw;
+    border-radius: 50%;
+    background: #ffffff1a;
+  }
+  & img {
+    width: 2.5714cqw;
+    height: 2.5714cqw;
+  }
+}
+.shv-apps-gsm {
+  display: none;
+
+  & .shv-apps-tool {
+    gap: 2.4286cqw;
+    padding: 1.9429cqw 4.3714cqw 1.9429cqw 1.9429cqw;
+    font-size: 3.4cqw;
+  }
+  & .shv-apps-tool i {
+    width: 8.2571cqw;
+    height: 8.2571cqw;
+  }
+  & .shv-apps-tool img {
+    width: 4.3714cqw;
+    height: 4.3714cqw;
+  }
+}
+@media (max-width: 760px) {
+  .shv-apps-desk {
+    display: none;
+  }
+  .shv-apps-gsm {
+    display: block;
+  }
+}
+@media (min-width: 1100px) {
+  html:not(#w3bvision-bg) .service-overview-hero.has-visual .shv-apps {
+    margin-right: -20px;
+  }
+}
+
 /* ───────────── Webdesign: de reis van een bezoeker (Figma 133:2 / gsm 134:2) ───────────── */
 .vj {
   position: relative;
@@ -1407,7 +1482,7 @@ html:not(#w3bvision-bg) .service-page {
   }
 
   /* Swipe-stippen op de gsm: de actieve in inkt */
-  & .swipe-dots button[aria-pressed="true"]::after {
+  & :is(.swipe-dots, .svc-dots) button[aria-pressed="true"]::after {
     background: #15171b !important;
   }
 
@@ -1512,6 +1587,389 @@ html:not(#w3bvision-bg) .service-page {
       box-shadow: inset 0 0 0 2px #15171bb3 !important;
       background: transparent !important;
       color: #15171b !important;
+    }
+  }
+}
+
+/* ───────────── Web apps: Excel tegenover platform, strak (Figma 153:2 / gsm 138:1273) ─────────────
+ * Desktop: één kaart, links Vandaag op grijs, rechts Met W3BVISION op een blauwe tint met een accentlijn;
+ * de nadelen en voordelen staan in gedeelde rijen. Gsm: twee kaarten met een pijl ertussen. */
+html:not(#w3bvision-bg) .xvp {
+  gap: 0;
+
+  & .xvp-side {
+    border: 1px solid #e6e8ee;
+    border-radius: 22px;
+    overflow: hidden;
+  }
+  & .xvp-before {
+    background: #f5f6f8;
+  }
+  & .xvp-after {
+    position: relative;
+    background: linear-gradient(180deg, #eef2fc, #fff 50%, #fff);
+  }
+  & .xvp-after::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 3px;
+    background: linear-gradient(90deg, #93a5e8, #2a3f96);
+  }
+  & .xvp-label {
+    justify-self: start;
+    width: fit-content;
+    margin: 0;
+    padding: 7px 12px;
+    background: #e9eaee;
+    font: 700 12px/12px var(--font-kop);
+    letter-spacing: 1.68px;
+    color: #5b5f68;
+  }
+  & .xvp-label::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #9a9ea8;
+  }
+  & .xvp-label.is-brand {
+    background: #e8ecf8;
+    color: #2a3f96;
+  }
+  & .xvp-label.is-brand::before {
+    background: #2a3f96;
+  }
+  & .xl-grid .is-err {
+    color: #2a3f96;
+  }
+  & .app-nav {
+    background: linear-gradient(180deg, #2b2d33, #15171b);
+    filter: drop-shadow(0 5.7px 6.65px #15171b38);
+  }
+  & .xvp-arrow {
+    position: relative;
+    z-index: 2;
+    width: 52px;
+    height: 52px;
+    margin: -26px auto;
+    background: none;
+    box-shadow: none;
+
+    & img {
+      width: 84px;
+      height: 84px;
+      max-width: none;
+      margin: -6px -16px -26px;
+      filter: none;
+    }
+  }
+  & .xvp-points {
+    gap: 0;
+    margin: 0;
+  }
+  & .xvp-points li {
+    gap: 16px;
+    padding: 24px 0;
+    border-top: 1px solid #e9ebf0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    font-size: 14px;
+    line-height: 21px;
+    color: #5b5f68;
+  }
+  & .xvp-points strong {
+    margin: 2px 0 4px;
+    font: 700 15px/20.25px var(--font-kop);
+  }
+  & .xvp-points b {
+    position: relative;
+    width: 28px;
+    height: 28px;
+    background: none !important;
+    font-size: 0;
+  }
+  & .xvp-points b::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("/figma/xvp/kruis.svg") center / 100% no-repeat;
+  }
+  & .xvp-points.is-good b::before {
+    inset: -3px -6px -9px;
+    background-image: url("/figma/xvp/vink.svg");
+  }
+
+  @media (max-width: 999px) {
+    & .xvp-side {
+      display: grid;
+      gap: 18px;
+      padding: 22px 18px 4px;
+    }
+    & .xvp-after {
+      padding-top: 30px;
+    }
+    & .xvp-arrow img {
+      rotate: 0deg;
+    }
+    & .app-nav {
+      background: linear-gradient(90deg, #dfe4f3, #f4f6fb);
+      filter: none;
+    }
+    & .app-nav i {
+      background: #fff;
+      box-shadow: 0 1px 2px #15171b14;
+    }
+    & .app-nav img {
+      filter: brightness(0) invert(8%);
+    }
+  }
+
+  @media (min-width: 1000px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto repeat(4, auto);
+    overflow: hidden;
+    border: 1px solid #e6e8ee;
+    border-radius: 28px;
+    background: #fff;
+    box-shadow: 0 1px 2px #15171b0a, 0 30px 60px -30px #15171b1a;
+
+    & .xvp-side {
+      display: grid;
+      grid-row: 1 / -1;
+      grid-template-rows: subgrid;
+      border: 0;
+      border-radius: 0;
+    }
+    & .xvp-before {
+      grid-column: 1;
+    }
+    & .xvp-after {
+      grid-column: 2;
+      border-left: 1px solid #e6e8ee;
+    }
+    & .xvp-label {
+      grid-row: 1;
+      margin: 30px 40px 0;
+    }
+    & :is(.xl, .app) {
+      grid-row: 2;
+      align-self: center;
+      margin: 28px 40px 44px;
+    }
+    & .xvp-points {
+      display: grid;
+      grid-row: 3 / -1;
+      grid-template-rows: subgrid;
+    }
+    & .xvp-points li {
+      padding: 24px 40px 24px 39px;
+    }
+    & .xvp-arrow {
+      grid-row: 2;
+      grid-column: 1 / -1;
+      align-self: center;
+      margin: 0;
+      rotate: 0deg;
+    }
+    & .xvp-arrow img {
+      rotate: 0deg;
+    }
+  }
+}
+@keyframes xvp-blink {
+  50% {
+    background: #2a3f96;
+    color: #fff;
+  }
+}
+
+/* ───────────── Web apps: modules (Figma 138:345) ─────────────
+ * De actieve tab antraciet met een mist-icoontegel, de kaart licht met een lavendelgloed en inkt-tekst. */
+html:not(#w3bvision-bg) .module-picker {
+  & [role="tab"][aria-selected="true"] {
+    border-color: #15171b !important;
+    background: linear-gradient(180deg, #2b2d33, #15171b) !important;
+    box-shadow: 0 6px 7px #15171b38 !important;
+    color: #fff !important;
+
+    & [data-name="Icoon-tegel"],
+    & > div:first-child {
+      background: #c9cfe2 !important;
+      box-shadow: 0 0 18px #2a3f9673 !important;
+    }
+    & > div:first-child img {
+      filter: brightness(0) invert(8%);
+    }
+  }
+  & .mp-panel {
+    background:
+      radial-gradient(90% 80% at 100% 0%, rgb(170 182 220 / 0.333), rgb(170 182 220 / 0) 60%),
+      radial-gradient(70% 70% at 0% 100%, rgb(163 175 216 / 0.533), rgb(163 175 216 / 0) 70%),
+      #e8eaee !important;
+    box-shadow: 0 30px 60px -20px #2a3f9659 !important;
+    color: #15171b !important;
+  }
+  & .mp-panel::before,
+  & .mp-panel::after {
+    content: none !important;
+  }
+  & .mp-eyebrow {
+    color: #15171bc7 !important;
+
+    & i {
+      color: #15171b59 !important;
+    }
+  }
+  & .mp-copy h3 {
+    color: #15171b !important;
+  }
+  & .mp-copy p {
+    color: #15171bb8 !important;
+  }
+  & .mp-copy li {
+    color: #15171b !important;
+  }
+  & .mp-copy li span {
+    border: 1px solid #15171b24 !important;
+    background: #ffffffb8 !important;
+    color: #15171b !important;
+  }
+  & .mp-copy .mp-takeaway {
+    border-left-color: #9aa6cf !important;
+    background: #ffffffa8 !important;
+    color: #15171bd9 !important;
+  }
+  & .mx-steps li.is-done + li::before,
+  & .mx-steps li.is-now::before {
+    background: #6f81c2;
+  }
+  & .mx-steps .is-done b,
+  & .mx-avatar.is-brand {
+    background: #c9cfe2;
+    color: #15171b;
+  }
+}
+
+/* ───────────── Dienstpagina's · beelden in de lichte etalage ─────────────
+ * Zelfde regels als de lichte etalage op de homepage: zachte schaduwen en zwevende kaartjes in wit glas. */
+html:not(#w3bvision-bg) .service-page .showcase-section.etalage-licht {
+  /* Beelden op licht (Figma 67:605, 67:760): zwevende kaartjes in wit glas met een mist-icoontegel,
+   * zachte schaduwen in plaats van de zware schaduwen voor donker, de knop "Goedkeuren" antraciet. */
+  & :is(.device, .browser) {
+    filter: drop-shadow(0 23px 31px rgb(20 26 51 / 0.15));
+  }
+  & .doc-card,
+  & .doc-paper {
+    box-shadow: 0 18px 38px rgb(20 26 51 / 0.17), 0 0 0 1px rgb(0 0 0 / 0.04);
+  }
+  & .doc-sheet {
+    box-shadow: 0 14px 30px rgb(20 26 51 / 0.12);
+  }
+  & :is(.doc-card.doc-extract, .doc-card.doc-mail, .case-chip) {
+    border: 1px solid #15171b1a;
+    background: #ffffffb8;
+    color: #15171b;
+    box-shadow: 0 0 28px #2a3f9673;
+  }
+  & .doc-extract .scr-tag {
+    color: #15171bc7;
+  }
+  & .doc-extract dl div,
+  & .doc-attachment {
+    background: #ffffffb8;
+  }
+  & :is(.doc-extract dt, .doc-mail small) {
+    color: #15171b99;
+  }
+  & .case-chip small {
+    color: #15171b9e;
+  }
+  & :is(.doc-mail > i, .case-chip > i) {
+    background: #c9cfe2;
+    box-shadow: none;
+    color: #15171b;
+  }
+  & .doc-approve-btn {
+    background: linear-gradient(180deg, #2b2d33, #15171b);
+    box-shadow: 0 5px 6px rgb(21 23 27 / 0.22);
+  }
+}
+
+/* ───────────── Dienstpagina's · prijsblokken (Figma 138:836 en 138:924) ─────────────
+ * De uitgelichte stap en het uitgelichte pakket in zilverglas met inkt-tekst; vinkjes mist met een inkt-teken,
+ * labeltjes grijs in plaats van roze. */
+html:not(#w3bvision-bg) .service-page .service-pricing {
+  & .price-step {
+    border-color: #9aa6cf21 !important;
+    box-shadow: 0 1px 2px #15171b0a, 0 12px 28px #2a3f960f !important;
+  }
+  & .price-step-meta li {
+    background: #eff0f4 !important;
+    color: #3a3e4a !important;
+  }
+  & .price-step-includes {
+    border-top-color: #9aa6cf14 !important;
+  }
+  & .price-step-includes li::before {
+    background: #c9cfe2 !important;
+    color: #15171b !important;
+  }
+  & .price-step.is-featured {
+    border-color: transparent !important;
+    background: linear-gradient(171deg, #cdd1df 8.5%, #aab6dc 56.6%, #cdd1df 91.5%) !important;
+    box-shadow: 0 20px 40px -16px #2a3f9699 !important;
+    color: #15171b !important;
+
+    & .price-step-kicker {
+      border: 1px solid #15171b1a !important;
+      background: #ffffffb8 !important;
+      color: #15171bd9 !important;
+    }
+    & :is(h3, .price-step-amount) {
+      color: #15171b !important;
+    }
+    & .price-step-meta li {
+      background: #ffffffb8 !important;
+      color: #15171bd9 !important;
+    }
+    & .price-step-includes {
+      border-top-color: #15171b1a !important;
+    }
+    & .price-step-includes li {
+      color: #15171be0 !important;
+    }
+    & .price-step-includes li::before {
+      background: #fff !important;
+      color: #2a3f96 !important;
+    }
+  }
+  & .price-tier.is-featured {
+    border-color: transparent !important;
+    background: linear-gradient(141deg, #e8eaee 16.7%, #aab6dc 50%, #e8eaee 83.3%) !important;
+    box-shadow: inset 0 1px 0 #15171b1f, 0 18px 40px -14px #2a3f9647 !important;
+    color: #15171b !important;
+
+    & :is(.price-tier-copy strong, .price-tier-amount b) {
+      color: #15171b !important;
+    }
+    & .price-tier-copy span {
+      color: #15171bbf !important;
+    }
+    & .price-tier-points li {
+      color: #15171bd9 !important;
+    }
+    & .price-tier-points li::before {
+      color: #15171b !important;
+    }
+    & .price-tier-amount small {
+      color: #15171b99 !important;
+    }
+    & .price-badge {
+      background: #fff !important;
+      box-shadow: 0 4px 6px #15171b2e !important;
+      color: #2a3f96 !important;
     }
   }
 }

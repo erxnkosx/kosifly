@@ -87,7 +87,7 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
   const showWord = ["verkoopt", "gevonden", "jouw software", "zichzelf", "maandrapport"][index];
   const heroVisual = hasServiceHeroVisual(slug);
   // De lichte etalage uit Figma, per dienst aangezet zodra die dienst volgens Figma is omgezet.
-  const lightShowcase = slug === "webdesign";
+  const lightShowcase = slug === "webdesign" || slug === "web-apps";
   const otherServices = services
     .filter((s) => s.slug !== slug)
     .map((s) => (
