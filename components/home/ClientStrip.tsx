@@ -3,7 +3,7 @@ import type { CSSProperties } from "react";
 import { caseHref, projects } from "@/lib/projects";
 
 /**
- * Klanten met een case op /projecten, met hun logo in wit (public/images/clients).
+ * Klanten met een case op /projecten, met hun logo in inkt (public/images/clients/*-inkt.webp, uit Figma).
  * Breedte en hoogte zijn de weergavematen; de hoogtes verschillen zodat de logo's optisch even groot ogen.
  */
 const LOGOS: Record<string, { width: number; height: number }> = {
@@ -27,7 +27,7 @@ export function ClientStrip() {
           <li key={p.slug}>
             <Link href={caseHref(p.slug)} aria-label={`Case ${p.name}`}>
               <img
-                src={`/images/clients/${p.slug}.webp`}
+                src={`/images/clients/${p.slug}-inkt.webp`}
                 alt={p.name}
                 width={LOGOS[p.slug].width}
                 height={LOGOS[p.slug].height}

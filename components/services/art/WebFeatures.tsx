@@ -127,10 +127,10 @@ export default function WebFeatures() {
             data-name="Top"
           >
             <div
-              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[14px] shadow-[0px_0px_22px_0px_rgba(164,33,53,0.45)] shrink-0 size-[56px]"
+              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[14px] shadow-[0px_0px_22px_0px_rgba(59,86,196,0.45)] shrink-0 size-[56px]"
               style={{
                 backgroundImage:
-                  "linear-gradient(135deg, rgb(164, 33, 53) 14.286%, rgb(155, 16, 39) 85.714%)",
+                  "linear-gradient(135deg, rgb(59, 86, 196) 14.286%, rgb(42, 63, 150) 85.714%)",
               }}
               data-name="Icoon-tegel"
             >
@@ -161,10 +161,10 @@ export default function WebFeatures() {
             data-name="Top"
           >
             <div
-              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[14px] shadow-[0px_0px_22px_0px_rgba(164,33,53,0.45)] shrink-0 size-[56px]"
+              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[14px] shadow-[0px_0px_22px_0px_rgba(59,86,196,0.45)] shrink-0 size-[56px]"
               style={{
                 backgroundImage:
-                  "linear-gradient(135deg, rgb(164, 33, 53) 14.286%, rgb(155, 16, 39) 85.714%)",
+                  "linear-gradient(135deg, rgb(59, 86, 196) 14.286%, rgb(42, 63, 150) 85.714%)",
               }}
               data-name="Icoon-tegel"
             >
@@ -178,7 +178,7 @@ export default function WebFeatures() {
             className="[word-break:break-word] content-stretch flex flex-col gap-[10px] items-start overflow-clip relative shrink-0 w-full"
             data-name="Inhoud"
           >
-            <h3 className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[#1a1416] text-[26px] tracking-[-0.2262px] w-full">
+            <h3 className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[#15171b] text-[26px] tracking-[-0.2262px] w-full">
               Mobiel eerst
             </h3>
             <p className="font-manrope font-normal leading-[28px] relative shrink-0 text-[#5e6166] text-[19px] w-full">
@@ -200,10 +200,10 @@ export default function WebFeatures() {
             data-name="Top"
           >
             <div
-              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[14px] shadow-[0px_0px_22px_0px_rgba(164,33,53,0.45)] shrink-0 size-[56px]"
+              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[14px] shadow-[0px_0px_22px_0px_rgba(59,86,196,0.45)] shrink-0 size-[56px]"
               style={{
                 backgroundImage:
-                  "linear-gradient(135deg, rgb(164, 33, 53) 14.286%, rgb(155, 16, 39) 85.714%)",
+                  "linear-gradient(135deg, rgb(59, 86, 196) 14.286%, rgb(42, 63, 150) 85.714%)",
               }}
               data-name="Icoon-tegel"
             >
@@ -217,7 +217,7 @@ export default function WebFeatures() {
             className="[word-break:break-word] content-stretch flex flex-col gap-[10px] items-start overflow-clip relative shrink-0 w-full"
             data-name="Inhoud"
           >
-            <h3 className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[#1a1416] text-[26px] tracking-[-0.2262px] w-full">
+            <h3 className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[#15171b] text-[26px] tracking-[-0.2262px] w-full">
               Design op maat
             </h3>
             <p className="font-manrope font-normal leading-[28px] relative shrink-0 text-[#5e6166] text-[19px] w-full">
@@ -235,10 +235,10 @@ export default function WebFeatures() {
             data-name="Top"
           >
             <div
-              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[14px] shadow-[0px_0px_22px_0px_rgba(164,33,53,0.45)] shrink-0 size-[56px]"
+              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[14px] shadow-[0px_0px_22px_0px_rgba(59,86,196,0.45)] shrink-0 size-[56px]"
               style={{
                 backgroundImage:
-                  "linear-gradient(135deg, rgb(164, 33, 53) 14.286%, rgb(155, 16, 39) 85.714%)",
+                  "linear-gradient(135deg, rgb(59, 86, 196) 14.286%, rgb(42, 63, 150) 85.714%)",
               }}
               data-name="Icoon-tegel"
             >
@@ -252,7 +252,7 @@ export default function WebFeatures() {
             className="[word-break:break-word] content-stretch flex flex-col gap-[10px] items-start overflow-clip relative shrink-0 w-full"
             data-name="Inhoud"
           >
-            <h3 className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[#1a1416] text-[26px] tracking-[-0.2262px] w-full">{`Snel & SEO-ready`}</h3>
+            <h3 className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[#15171b] text-[26px] tracking-[-0.2262px] w-full">{`Snel & SEO-ready`}</h3>
             <p className="font-manrope font-normal leading-[28px] relative shrink-0 text-[#5e6166] text-[19px] w-full">
               Gebouwd op een moderne basis met sterke technische SEO, zodat Google je site begrijpt
               en niemand moet wachten.
@@ -268,10 +268,10 @@ export default function WebFeatures() {
             data-name="Top"
           >
             <div
-              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[14px] shadow-[0px_0px_22px_0px_rgba(164,33,53,0.45)] shrink-0 size-[56px]"
+              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[14px] shadow-[0px_0px_22px_0px_rgba(59,86,196,0.45)] shrink-0 size-[56px]"
               style={{
                 backgroundImage:
-                  "linear-gradient(135deg, rgb(164, 33, 53) 14.286%, rgb(155, 16, 39) 85.714%)",
+                  "linear-gradient(135deg, rgb(59, 86, 196) 14.286%, rgb(42, 63, 150) 85.714%)",
               }}
               data-name="Icoon-tegel"
             >
@@ -285,7 +285,7 @@ export default function WebFeatures() {
             className="[word-break:break-word] content-stretch flex flex-col gap-[10px] items-start overflow-clip relative shrink-0 w-full"
             data-name="Inhoud"
           >
-            <h3 className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[#1a1416] text-[26px] tracking-[-0.2262px] w-full">
+            <h3 className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[#15171b] text-[26px] tracking-[-0.2262px] w-full">
               Formulieren die opvolgen
             </h3>
             <p className="font-manrope font-normal leading-[28px] relative shrink-0 text-[#5e6166] text-[19px] w-full">
@@ -303,10 +303,10 @@ export default function WebFeatures() {
             data-name="Top"
           >
             <div
-              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[14px] shadow-[0px_0px_22px_0px_rgba(164,33,53,0.45)] shrink-0 size-[56px]"
+              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[14px] shadow-[0px_0px_22px_0px_rgba(59,86,196,0.45)] shrink-0 size-[56px]"
               style={{
                 backgroundImage:
-                  "linear-gradient(135deg, rgb(164, 33, 53) 14.286%, rgb(155, 16, 39) 85.714%)",
+                  "linear-gradient(135deg, rgb(59, 86, 196) 14.286%, rgb(42, 63, 150) 85.714%)",
               }}
               data-name="Icoon-tegel"
             >

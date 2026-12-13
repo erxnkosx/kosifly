@@ -22,8 +22,8 @@
   .case-hero {
     padding-bottom: var(--sheet-overlap);
     background:
-      radial-gradient(120% 60% at 100% 0%, #9b102766 0%, transparent 60%),
-      radial-gradient(90% 50% at 0% 70%, #6c0a1b80 0%, transparent 70%), #1a1416;
+      radial-gradient(120% 60% at 100% 0%, #2a3f9666 0%, transparent 60%),
+      radial-gradient(90% 50% at 0% 70%, #1f2e6e80 0%, transparent 70%), #15171b;
   }
   .overview-hero .hero-backdrop,
   .case-hero .hero-backdrop {
@@ -39,8 +39,8 @@
       linear-gradient(#ffffff08 1px, transparent 1px),
       linear-gradient(90deg, #ffffff08 1px, transparent 1px);
     background-size: 32px 32px;
-    -webkit-mask-image: radial-gradient(80% 45% at 50% 22%, #1a1416 0%, transparent 100%);
-    mask-image: radial-gradient(80% 45% at 50% 22%, #1a1416 0%, transparent 100%);
+    -webkit-mask-image: radial-gradient(80% 45% at 50% 22%, #15171b 0%, transparent 100%);
+    mask-image: radial-gradient(80% 45% at 50% 22%, #15171b 0%, transparent 100%);
   }
   .overview-hero .portfolio-hero-copy,
   .case-hero .portfolio-hero-copy {
@@ -130,15 +130,15 @@
     -webkit-mask-image: linear-gradient(
       90deg,
       transparent,
-      #1a1416 16px,
-      #1a1416 calc(100% - 28px),
+      #15171b 16px,
+      #15171b calc(100% - 28px),
       transparent
     );
     mask-image: linear-gradient(
       90deg,
       transparent,
-      #1a1416 16px,
-      #1a1416 calc(100% - 28px),
+      #15171b 16px,
+      #15171b calc(100% - 28px),
       transparent
     );
   }
@@ -162,8 +162,8 @@
   .overview-hero .project-filters :is(button[aria-pressed="true"], a.is-primary) {
     border-color: #fff;
     background: #fff;
-    color: #9b1027;
-    box-shadow: 0 8px 22px #1a141659;
+    color: #2a3f96;
+    box-shadow: 0 8px 22px #15171b59;
   }
 
   /* Knoppen op de case-hero: volle breedte, primair rood met glans, secundair als glas. */
@@ -181,10 +181,10 @@
     border: 0;
     font-size: 15px;
     color: #fff;
-    background: linear-gradient(180deg, #9b1027 0%, #9b1027 100%);
+    background: linear-gradient(180deg, #2a3f96 0%, #2a3f96 100%);
     box-shadow:
       inset 0 1px 0 #ffffff40,
-      0 10px 30px #9b102759,
+      0 10px 30px #2a3f9659,
       0 0 0 1px #ffffff14;
   }
   .case-hero .portfolio-text-link {
@@ -246,7 +246,7 @@
     position: absolute;
     inset: 15% 10% 25%;
     z-index: -1;
-    background: radial-gradient(closest-side, #a4213566, transparent);
+    background: radial-gradient(closest-side, #3b56c466, transparent);
     filter: blur(28px);
   }
 
@@ -255,7 +255,7 @@
   .case-question,
   .case-build,
   .case-next {
-    background: #f9f9f8;
+    background: #f3f4f6;
   }
   .projects-overview,
   .case-question,
@@ -272,7 +272,7 @@
   .case-next {
     margin-top: calc(var(--sheet-overlap) * -1);
     border-radius: var(--sheet-radius) var(--sheet-radius) 0 0;
-    box-shadow: 0 -12px 32px #1a14162e;
+    box-shadow: 0 -12px 32px #15171b2e;
   }
   .case-question,
   .case-build {
@@ -313,12 +313,12 @@
     background: linear-gradient(
       90deg,
       transparent,
-      #9b102759 30%,
-      #9b102759 calc(50% - 34px),
+      #2a3f9659 30%,
+      #2a3f9659 calc(50% - 34px),
       transparent calc(50% - 34px),
       transparent calc(50% + 34px),
-      #9b102759 calc(50% + 34px),
-      #9b102759 70%,
+      #2a3f9659 calc(50% + 34px),
+      #2a3f9659 70%,
       transparent
     );
   }
@@ -326,7 +326,7 @@
     top: -11px;
     width: 42px;
     height: 22px;
-    background: #9b1027;
+    background: #2a3f96;
     -webkit-mask: url("/brand/w3bvision-icoon-zwart.svg") center / contain no-repeat;
     mask: url("/brand/w3bvision-icoon-zwart.svg") center / contain no-repeat;
     opacity: 0.9;
@@ -339,7 +339,7 @@
     gap: 8px;
     width: fit-content;
     padding: 7px 14px 7px 12px;
-    border: 1px solid #9b102726;
+    border: 1px solid #2a3f9626;
     border-radius: 999px;
     background: #ffffffa6;
     font: 600 12px/1.2 var(--font-inter);
@@ -352,7 +352,7 @@
     flex-shrink: 0;
     width: 18px;
     height: 10px;
-    background: #9b1027;
+    background: #2a3f96;
     -webkit-mask: url("/brand/w3bvision-icoon-zwart.svg") center / contain no-repeat;
     mask: url("/brand/w3bvision-icoon-zwart.svg") center / contain no-repeat;
   }
@@ -390,7 +390,7 @@
   .case-build .portfolio-heading h2 span {
     color: inherit;
     text-decoration: underline;
-    text-decoration-color: #9b1027;
+    text-decoration-color: #2a3f96;
     text-decoration-thickness: 4px;
     text-underline-offset: 7px;
     text-decoration-skip-ink: none;
@@ -408,11 +408,11 @@
     gap: 20px;
   }
   :is(.projects-overview, .about-work) .project-card {
-    border: 1px solid #9b102721;
+    border: 1px solid #2a3f9621;
     border-radius: 24px;
     box-shadow:
-      0 1px 2px #1a14160a,
-      0 14px 32px #9b10270f;
+      0 1px 2px #15171b0a,
+      0 14px 32px #2a3f960f;
   }
   :is(.projects-overview, .about-work) .project-card-body {
     gap: 12px;
@@ -421,7 +421,7 @@
   :is(.projects-overview, .about-work) .project-card-body .project-location {
     font: 600 13px/1.3 var(--font-inter);
     letter-spacing: 0.02em;
-    color: #9b1027;
+    color: #2a3f96;
   }
   :is(.projects-overview, .about-work) .project-card h2 {
     font-size: 24px;
@@ -438,8 +438,8 @@
   }
   :is(.projects-overview, .about-work) .project-tags li {
     padding: 6px 11px;
-    border: 1px solid #9b102714;
-    background: #f5e9ec;
+    border: 1px solid #2a3f9614;
+    background: #e4e7f0;
     font: 600 12px/1.2 var(--font-inter);
     letter-spacing: 0.02em;
     text-transform: none;
@@ -449,7 +449,7 @@
     align-items: stretch;
     gap: 14px;
     padding-top: 16px;
-    border-top-color: #9b102714;
+    border-top-color: #2a3f9614;
     font: 500 13px/1.4 var(--font-inter);
   }
   :is(.projects-overview, .about-work) .project-card-bottom > a {
@@ -459,10 +459,10 @@
     min-height: 52px;
     padding: 0 7px 0 20px;
     border-radius: 999px;
-    background: linear-gradient(180deg, #9b1027 0%, #9b1027 100%);
+    background: linear-gradient(180deg, #2a3f96 0%, #2a3f96 100%);
     box-shadow:
       inset 0 1px 0 #ffffff40,
-      0 10px 24px #9b102740;
+      0 10px 24px #2a3f9640;
     color: #fff;
     font: 650 15px/1 var(--font-inter);
   }
@@ -473,17 +473,17 @@
     height: 38px;
     border-radius: 50%;
     background: #fff;
-    color: #9b1027;
+    color: #2a3f96;
   }
 
   /* Lege staat bij een filter zonder case. */
   .projects-overview .project-empty {
     margin: 0;
     padding: 32px 22px;
-    border: 1px solid #9b102721;
+    border: 1px solid #2a3f9621;
     border-radius: 24px;
     background: #fff;
-    box-shadow: 0 14px 32px #9b10270f;
+    box-shadow: 0 14px 32px #2a3f960f;
   }
   .projects-overview .project-empty h2 {
     font: 800 24px/1.2 var(--font-manrope);
@@ -498,7 +498,7 @@
     width: 100%;
     min-height: 52px;
     font-size: 15px;
-    background: linear-gradient(180deg, #9b1027 0%, #9b1027 100%);
+    background: linear-gradient(180deg, #2a3f96 0%, #2a3f96 100%);
   }
 
   /* De lege staat heeft al een eigen oproep: geen tweede kaart eronder. */
@@ -517,9 +517,9 @@
     border-color: #ffffff1a;
     border-radius: 24px;
     background:
-      radial-gradient(90% 60% at 100% 0%, #9b102773 0%, transparent 70%),
-      linear-gradient(160deg, #260707, #1a1416);
-    box-shadow: 0 18px 40px #1a14163d;
+      radial-gradient(90% 60% at 100% 0%, #2a3f9673 0%, transparent 70%),
+      linear-gradient(160deg, #0b1022, #15171b);
+    box-shadow: 0 18px 40px #15171b3d;
   }
   .projects-overview .project-invitation h2 {
     margin: 16px 0 10px;
@@ -564,12 +564,12 @@
   }
   .case-question > div:last-child {
     padding: 22px 20px;
-    border: 1px solid #9b102721;
+    border: 1px solid #2a3f9621;
     border-radius: 24px;
     background: #fff;
     box-shadow:
-      0 1px 2px #1a14160a,
-      0 14px 32px #9b10270f;
+      0 1px 2px #15171b0a,
+      0 14px 32px #2a3f960f;
   }
   .case-question > div:last-child .portfolio-eyebrow {
     padding: 0;
@@ -585,7 +585,7 @@
     width: 100%;
     margin-top: 20px;
     padding-top: 18px;
-    border-top: 1px solid #9b102714;
+    border-top: 1px solid #2a3f9614;
     border-radius: 0;
   }
 
@@ -597,10 +597,10 @@
     gap: 4px;
     margin-bottom: 8px;
     padding: 4px;
-    border: 1px solid #9b102721;
+    border: 1px solid #2a3f9621;
     border-radius: 22px;
     background: #fff;
-    box-shadow: 0 10px 26px #9b10270f;
+    box-shadow: 0 10px 26px #2a3f960f;
   }
   /* Gerichte cases hebben vier stappen: vier knoppen op één rij. */
   .case-steps-nav:has(> :nth-child(4):last-child) {
@@ -630,15 +630,15 @@
   .case-steps-nav button > span {
     font: 800 12px/1 var(--font-manrope);
     letter-spacing: 0.04em;
-    color: #9b1027;
+    color: #2a3f96;
     transition: color 0.3s;
   }
   .case-steps-nav button[aria-pressed="true"] {
-    background: linear-gradient(180deg, #9b1027, #9b1027);
+    background: linear-gradient(180deg, #2a3f96, #2a3f96);
     color: #fff;
     box-shadow:
       inset 0 1px 0 #ffffff40,
-      0 8px 20px #9b102740;
+      0 8px 20px #2a3f9640;
   }
   .case-steps-nav button[aria-pressed="true"] > span {
     color: #ffffffb3;
@@ -668,12 +668,12 @@
     margin: 0;
     scroll-snap-align: start;
     overflow: hidden;
-    border: 1px solid #9b102721;
+    border: 1px solid #2a3f9621;
     border-radius: 24px;
     background: #fff;
     box-shadow:
-      0 1px 2px #1a14160a,
-      0 14px 32px #9b10270f;
+      0 1px 2px #15171b0a,
+      0 14px 32px #2a3f960f;
     transition: opacity 0.3s;
   }
   .case-build .case-step[inert] {
@@ -704,7 +704,7 @@
   .case-build .case-checks {
     gap: 10px;
     padding-top: 16px;
-    border-top: 1px solid #9b102714;
+    border-top: 1px solid #2a3f9614;
   }
   .case-build .case-checks li {
     gap: 10px;
@@ -718,8 +718,8 @@
   /* ───────── Case: resultaat als cijfertegels ───────── */
   .case-results {
     background:
-      radial-gradient(100% 50% at 100% 0%, #9b102759 0%, transparent 60%),
-      radial-gradient(80% 50% at 0% 100%, #6c0a1b66 0%, transparent 70%), #1a1416;
+      radial-gradient(100% 50% at 100% 0%, #2a3f9659 0%, transparent 60%),
+      radial-gradient(80% 50% at 0% 100%, #1f2e6e66 0%, transparent 70%), #15171b;
   }
   .case-results .case-metrics {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -733,13 +733,13 @@
     padding: 18px 16px;
     border: 0;
     border-radius: 18px;
-    background: #f5e9ec;
-    box-shadow: 0 10px 26px #1a141640;
+    background: #e4e7f0;
+    box-shadow: 0 10px 26px #15171b40;
   }
   .case-results .case-metrics dt {
     font: 800 clamp(26px, 8.4vw, 34px)/1.1 var(--font-manrope);
     letter-spacing: -0.03em;
-    color: #9b1027;
+    color: #2a3f96;
     white-space: nowrap;
   }
   .case-results .case-metrics dd {

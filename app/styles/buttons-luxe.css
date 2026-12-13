@@ -1,19 +1,25 @@
 /*
- * Knoppen volgens het W3BVISION brandbook, voor de hele site (laadt als allerlaatste stylesheet).
- * Eén vorm voor elke knop: radius 6px, Montserrat Bold 15px, effen vlak, geen schaduw. Vier kleuren:
- *   bordeaux (hoofdactie)              effen bordeaux, witte tekst; hover diep bordeaux
- *   wit      (hoofdactie op donker)    wit vlak, bordeaux tekst
- *   lijn wit (tweede actie op donker)  transparant met een witte rand
- *   lijn     (tweede actie op licht)   wit vlak met een bordeaux rand
+ * Knoppen in de zilver × blauw-huisstijl (Figma), voor de hele site (laadt na de andere knopregels).
+ * Eén vorm voor elke knop: radius 6px, Montserrat Bold 15px. Vier soorten:
+ *   antraciet (hoofdactie op licht)    verloop #2b2d33 → #15171b, witte tekst
+ *   zilver    (hoofdactie op donker)   verloop wit → #dfe2e8, inkt-tekst
+ *   lijn wit  (tweede actie op donker) transparant met een witte rand
+ *   lijn      (tweede actie op licht)  wit vlak met een blauwe rand (#2a3f96) en blauwe tekst
+ * Donker = binnen een sectie met de gedeelde hero-achtergrond (.hero-backdrop), de navigatie of de footer.
  * Overschrijft de vorm uit mobile-system.css, buttons.css en bordeaux.css; maten (hoogtes) blijven.
  */
 
 :root {
   --btn-r: 6px;
   --btn-r-sm: 6px;
-  --btn-ink: #1a1416;
+  --btn-ink: #15171b;
   --btn-shadow-red: none;
   --btn-shadow-red-hover: none;
+  --btn-antraciet: linear-gradient(180deg, #2b2d33 0%, #15171b 100%);
+  --btn-antraciet-hover: linear-gradient(180deg, #3a3d45 0%, #202329 100%);
+  --btn-zilver: linear-gradient(180deg, #fff 0%, #dfe2e8 100%);
+  --btn-zilver-hover: linear-gradient(180deg, #fff 0%, #eceef2 100%);
+  --btn-schaduw: 0 6px 14px -2px rgb(21 23 27 / 0.22);
   --btn-arrow-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");
   --btn-arrow-up-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7M9 7h8v8'/%3E%3C/svg%3E");
   --btn-arrow-left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 12H5M11 6l-6 6 6 6'/%3E%3C/svg%3E");
@@ -131,7 +137,7 @@ html:not(#w3bvision-btn) {
     content: none !important;
   }
 
-  /* ───────────── Rood: de hoofdactie ───────────── */
+  /* ───────────── Antraciet: de hoofdactie op een lichte achtergrond ───────────── */
   :is(
     .button.primary,
     .sbtn-primary,
@@ -145,17 +151,19 @@ html:not(#w3bvision-btn) {
     .pill-brand
   ) {
     border: 0 !important;
-    background: var(--bordeaux) !important;
+    background: var(--btn-antraciet) !important;
     color: #fff !important;
-    box-shadow: none !important;
+    box-shadow: var(--btn-schaduw) !important;
   }
 
-  /* ───────────── Wit: hoofdactie op een donkere achtergrond ───────────── */
-  :is(.button.white, .sbtn-light, .etalage-action-primary, .pill-white) {
+  /* ───────────── Zilver: hoofdactie op een donkere achtergrond ───────────── */
+  :is(.button.white, .sbtn-light, .etalage-action-primary, .pill-white),
+  :is(:has(> .hero-backdrop), .site-header, .site-footer)
+    :is(.button.primary, .sbtn-primary, .nav-cta, .audit-cta, .pill-brand):not(.is-light *) {
     border: 0 !important;
-    background: #fff !important;
-    color: var(--bordeaux) !important;
-    box-shadow: none !important;
+    background: var(--btn-zilver) !important;
+    color: var(--btn-ink) !important;
+    box-shadow: var(--btn-schaduw) !important;
   }
 
   /* ───────────── Lijn wit: tweede actie op een donkere achtergrond ───────────── */
@@ -170,7 +178,7 @@ html:not(#w3bvision-btn) {
     border: 0 !important;
     background: transparent !important;
     color: #fff !important;
-    box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.7) !important;
+    box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.82) !important;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
@@ -212,11 +220,13 @@ html:not(#w3bvision-btn) {
       .project-card-bottom > a,
       .pill-brand
     ):hover {
-      background: var(--bordeaux-diep) !important;
+      background: var(--btn-antraciet-hover) !important;
     }
-    :is(.button.white, .sbtn-light, .etalage-action-primary, .pill-white):hover {
-      background: var(--blush) !important;
-      color: var(--bordeaux-diep) !important;
+    :is(.button.white, .sbtn-light, .etalage-action-primary, .pill-white):hover,
+    :is(:has(> .hero-backdrop), .site-header, .site-footer)
+      :is(.button.primary, .sbtn-primary, .nav-cta, .audit-cta, .pill-brand):not(.is-light *):hover {
+      background: var(--btn-zilver-hover) !important;
+      color: var(--btn-ink) !important;
     }
     :is(
       .projects-link,

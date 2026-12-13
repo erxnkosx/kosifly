@@ -122,10 +122,10 @@ export default function AiFeatures() {
             data-name="Top"
           >
             <div
-              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[14px] shadow-[0px_0px_22px_0px_rgba(164,33,53,0.45)] shrink-0 size-[56px]"
+              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[14px] shadow-[0px_0px_22px_0px_rgba(59,86,196,0.45)] shrink-0 size-[56px]"
               style={{
                 backgroundImage:
-                  "linear-gradient(135deg, rgb(164, 33, 53) 14.286%, rgb(155, 16, 39) 85.714%)",
+                  "linear-gradient(135deg, rgb(59, 86, 196) 14.286%, rgb(42, 63, 150) 85.714%)",
               }}
               data-name="Icoon-tegel"
             >
@@ -139,7 +139,7 @@ export default function AiFeatures() {
             className="[word-break:break-word] content-stretch flex flex-col gap-[10px] items-start overflow-clip relative shrink-0 w-full"
             data-name="Inhoud"
           >
-            <h3 className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[#1a1416] text-[26px] tracking-[-0.2262px] w-full">
+            <h3 className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[#15171b] text-[26px] tracking-[-0.2262px] w-full">
               Leadopvolging
             </h3>
             <p className="font-manrope font-normal leading-[28px] relative shrink-0 text-[#5e6166] text-[19px] w-full">
@@ -156,10 +156,10 @@ export default function AiFeatures() {
             data-name="Top"
           >
             <div
-              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[14px] shadow-[0px_0px_22px_0px_rgba(164,33,53,0.45)] shrink-0 size-[56px]"
+              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[14px] shadow-[0px_0px_22px_0px_rgba(59,86,196,0.45)] shrink-0 size-[56px]"
               style={{
                 backgroundImage:
-                  "linear-gradient(135deg, rgb(164, 33, 53) 14.286%, rgb(155, 16, 39) 85.714%)",
+                  "linear-gradient(135deg, rgb(59, 86, 196) 14.286%, rgb(42, 63, 150) 85.714%)",
               }}
               data-name="Icoon-tegel"
             >
@@ -173,7 +173,7 @@ export default function AiFeatures() {
             className="[word-break:break-word] content-stretch flex flex-col gap-[10px] items-start overflow-clip relative shrink-0 w-full"
             data-name="Inhoud"
           >
-            <h3 className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[#1a1416] text-[26px] tracking-[-0.2262px] w-full">{`Offertes & facturen`}</h3>
+            <h3 className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[#15171b] text-[26px] tracking-[-0.2262px] w-full">{`Offertes & facturen`}</h3>
             <p className="font-manrope font-normal leading-[28px] relative shrink-0 text-[#5e6166] text-[19px] w-full">
               Offertes en facturen die zichzelf opmaken op basis van een formulier of je planning.
               Jij keurt enkel nog goed.
@@ -188,10 +188,10 @@ export default function AiFeatures() {
             data-name="Top"
           >
             <div
-              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[14px] shadow-[0px_0px_22px_0px_rgba(164,33,53,0.45)] shrink-0 size-[56px]"
+              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[14px] shadow-[0px_0px_22px_0px_rgba(59,86,196,0.45)] shrink-0 size-[56px]"
               style={{
                 backgroundImage:
-                  "linear-gradient(135deg, rgb(164, 33, 53) 14.286%, rgb(155, 16, 39) 85.714%)",
+                  "linear-gradient(135deg, rgb(59, 86, 196) 14.286%, rgb(42, 63, 150) 85.714%)",
               }}
               data-name="Icoon-tegel"
             >
@@ -205,7 +205,7 @@ export default function AiFeatures() {
             className="[word-break:break-word] content-stretch flex flex-col gap-[10px] items-start overflow-clip relative shrink-0 w-full"
             data-name="Inhoud"
           >
-            <h3 className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[#1a1416] text-[26px] tracking-[-0.2262px] w-full">
+            <h3 className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[#15171b] text-[26px] tracking-[-0.2262px] w-full">
               AI-assistent
             </h3>
             <p className="font-manrope font-normal leading-[28px] relative shrink-0 text-[#5e6166] text-[19px] w-full">
@@ -222,10 +222,10 @@ export default function AiFeatures() {
             data-name="Top"
           >
             <div
-              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[14px] shadow-[0px_0px_22px_0px_rgba(164,33,53,0.45)] shrink-0 size-[56px]"
+              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[14px] shadow-[0px_0px_22px_0px_rgba(59,86,196,0.45)] shrink-0 size-[56px]"
               style={{
                 backgroundImage:
-                  "linear-gradient(135deg, rgb(164, 33, 53) 14.286%, rgb(155, 16, 39) 85.714%)",
+                  "linear-gradient(135deg, rgb(59, 86, 196) 14.286%, rgb(42, 63, 150) 85.714%)",
               }}
               data-name="Icoon-tegel"
             >
@@ -239,7 +239,7 @@ export default function AiFeatures() {
             className="[word-break:break-word] content-stretch flex flex-col gap-[10px] items-start overflow-clip relative shrink-0 w-full"
             data-name="Inhoud"
           >
-            <h3 className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[#1a1416] text-[26px] tracking-[-0.2262px] w-full">
+            <h3 className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[#15171b] text-[26px] tracking-[-0.2262px] w-full">
               E-mailflows
             </h3>
             <p className="font-manrope font-normal leading-[28px] relative shrink-0 text-[#5e6166] text-[19px] w-full">
@@ -256,10 +256,10 @@ export default function AiFeatures() {
             data-name="Top"
           >
             <div
-              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[14px] shadow-[0px_0px_22px_0px_rgba(164,33,53,0.45)] shrink-0 size-[56px]"
+              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[14px] shadow-[0px_0px_22px_0px_rgba(59,86,196,0.45)] shrink-0 size-[56px]"
               style={{
                 backgroundImage:
-                  "linear-gradient(135deg, rgb(164, 33, 53) 14.286%, rgb(155, 16, 39) 85.714%)",
+                  "linear-gradient(135deg, rgb(59, 86, 196) 14.286%, rgb(42, 63, 150) 85.714%)",
               }}
               data-name="Icoon-tegel"
             >
@@ -273,7 +273,7 @@ export default function AiFeatures() {
             className="[word-break:break-word] content-stretch flex flex-col gap-[10px] items-start overflow-clip relative shrink-0 w-full"
             data-name="Inhoud"
           >
-            <h3 className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[#1a1416] text-[26px] tracking-[-0.2262px] w-full">
+            <h3 className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[#15171b] text-[26px] tracking-[-0.2262px] w-full">
               Tools die samenwerken
             </h3>
             <p className="font-manrope font-normal leading-[28px] relative shrink-0 text-[#5e6166] text-[19px] w-full">
@@ -290,10 +290,10 @@ export default function AiFeatures() {
             data-name="Top"
           >
             <div
-              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[14px] shadow-[0px_0px_22px_0px_rgba(164,33,53,0.45)] shrink-0 size-[56px]"
+              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[14px] shadow-[0px_0px_22px_0px_rgba(59,86,196,0.45)] shrink-0 size-[56px]"
               style={{
                 backgroundImage:
-                  "linear-gradient(135deg, rgb(164, 33, 53) 14.286%, rgb(155, 16, 39) 85.714%)",
+                  "linear-gradient(135deg, rgb(59, 86, 196) 14.286%, rgb(42, 63, 150) 85.714%)",
               }}
               data-name="Icoon-tegel"
             >
@@ -307,7 +307,7 @@ export default function AiFeatures() {
             className="[word-break:break-word] content-stretch flex flex-col gap-[10px] items-start overflow-clip relative shrink-0 w-full"
             data-name="Inhoud"
           >
-            <h3 className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[#1a1416] text-[26px] tracking-[-0.2262px] w-full">
+            <h3 className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[#15171b] text-[26px] tracking-[-0.2262px] w-full">
               Live rapportage
             </h3>
             <p className="font-manrope font-normal leading-[28px] relative shrink-0 text-[#5e6166] text-[19px] w-full">

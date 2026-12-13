@@ -1,20 +1,21 @@
 @import "tailwindcss";
 
-/* Design tokens uit het W3BVISION brandbook (versie 1.0): twee merkkleuren, neutrale tinten, twee lettertypes. */
+/* Design tokens van de zilver × blauw-huisstijl (Figma): één accentblauw, een zachte gloed, zilvergrijze vlakken en inkt. */
 @theme {
-  --color-brand: #9b1027; /* Granaat (was bordeaux #6a0523): knoppen en accenten */
-  --color-brand-deep: #6c0a1b; /* Diep bordeaux: hover en ingedrukt */
-  --color-brand-bright: #a42135; /* Lichtere bordeauxtint voor decoratie op bordeaux */
-  --color-brand-soft: #c5c8cc; /* Zilver: accent op donker */
-  --color-ink: #1a1416; /* Inkt: tekst en donkere vlakken */
+  --color-brand: #2a3f96; /* Accent: accentwoorden, lijnknoppen, kleine accenten */
+  --color-brand-deep: #1f2e6e; /* Diep blauw: hover en ingedrukt */
+  --color-brand-bright: #3b56c4; /* Helderder blauw voor decoratie op blauw */
+  --color-brand-soft: #93a5e8; /* Accent op donker */
+  --color-glow: #6f81c2; /* Gloed: lijnen, stippen en zachte randen */
+  --color-ink: #15171b; /* Inkt: tekst en donkere vlakken */
   --color-grey: #5e6166; /* Leigrijs: secundaire tekst */
   --color-logo-grey: #93979c; /* Logogrijs: enkel logo en decoratie, niet voor tekst */
-  --color-silver: #c5c8cc; /* Zilver: W3B op donker, lijnen */
-  --color-mist: #ecedee; /* Mist: lichte vlakken */
-  --color-paper: #f9f9f8; /* Papier: achtergrond */
-  --color-pink: #f5e9ec; /* Blush: zachte accentvlakken */
-  --color-night: #1a1416; /* Donkere hero-achtergrond */
-  --color-black: #1a1416; /* Zwart bestaat niet in het palet: donker is altijd inkt */
+  --color-silver: #c9cfe2; /* Mist: lijnen en zachte vlakken met een blauwe zweem */
+  --color-mist: #e8eaee; /* Achtergrond: rustige banden en lijnen */
+  --color-paper: #f3f4f6; /* Vlakken: lichte secties */
+  --color-pink: #e4e7f0; /* Zacht blauw vlak (de naam blijft voor oudere klassen) */
+  --color-night: #12141b; /* Donkere hero-achtergrond */
+  --color-black: #15171b; /* Zwart bestaat niet in het palet: donker is altijd inkt */
 
   --font-kop: "Montserrat", system-ui, sans-serif; /* koppen, labels, knoppen */
   --font-tekst: "Inter", system-ui, sans-serif; /* lopende tekst, interface */
@@ -27,7 +28,7 @@
 }
 
 html {
-  background: #1a1416;
+  background: #12141b;
   /* Enkel de gewichten uit het brandbook zijn geladen (Inter 400-600, Montserrat 500-800): geen nagemaakt vet. */
   font-synthesis-weight: none;
 }
@@ -45,32 +46,37 @@ h4 {
 }
 
 :root {
-  --bordeaux: #9b1027;
-  --bordeaux-diep: #6c0a1b;
+  /* De oude namen (bordeaux, blush) blijven als alias, zodat bestaande regels de nieuwe kleuren krijgen. */
+  --bordeaux: #2a3f96;
+  --bordeaux-diep: #1f2e6e;
+  --accent: #2a3f96;
+  --accent-donker: #93a5e8;
+  --gloed: #6f81c2;
   --grijs: #93979c;
-  --zilver: #c5c8cc;
-  --inkt: #1a1416;
+  --zilver: #c9cfe2;
+  --inkt: #15171b;
+  --nacht: #12141b;
   --leigrijs: #5e6166;
-  --mist: #ecedee;
-  --papier: #f9f9f8;
-  --blush: #f5e9ec;
+  --mist: #e8eaee;
+  --papier: #f3f4f6;
+  --blush: #e4e7f0;
 
-  --brand-gradient-stops: #9b1027 0%, #9b1027 100%;
-  --dark-card-gradient-stops: #1a1416 14.286%, #9b1027 50%, #1a1416 85.714%;
+  --brand-gradient-stops: #2a3f96 0%, #2a3f96 100%;
+  --dark-card-gradient-stops: #12141b 14.286%, #22388f 50%, #12141b 85.714%;
 
-  /* Bordeaux vlak voor knoppen en rode elementen: effen, zoals in het brandbook. De namen van de vroegere
+  /* Blauw vlak voor gekozen keuzes, icoontegels en nummers: effen. De namen van de vroegere
    * gloed en lichtrand blijven bestaan, zodat oudere regels ernaar kunnen verwijzen, maar ze doen niets meer. */
-  --brand-fill: linear-gradient(#9b1027, #9b1027);
+  --brand-fill: linear-gradient(#2a3f96, #2a3f96);
   --brand-glow: none;
   --brand-glow-hover: none;
-  --brand-rim: linear-gradient(#9b1027, #9b1027);
+  --brand-rim: linear-gradient(#2a3f96, #2a3f96);
   --brand-rim-shadow: none;
 
-  /* Accentwoorden in koppen op lichte secties: effen bordeaux. */
-  --accent-text-fill: linear-gradient(#9b1027, #9b1027);
+  /* Accentwoorden in koppen op lichte secties: effen blauw. */
+  --accent-text-fill: linear-gradient(#2a3f96, #2a3f96);
 
-  /* Markeerstreep achter een accentwoord in koppen op donkere achtergrond (hero's, etalage, CTA). */
-  --marker-fill: linear-gradient(#9b1027, #9b1027);
+  /* Geen markeerstreep meer onder accentwoorden op donker: het woord wordt zelf lichtblauw (zilver-blauw.css). */
+  --marker-fill: none;
 }
 
 @utility bg-accent-gradient {
@@ -80,10 +86,10 @@ h4 {
   background-image: var(--brand-fill);
 }
 @utility bg-cta-gradient {
-  background-image: linear-gradient(#9b1027, #9b1027);
+  background-image: linear-gradient(180deg, #2b2d33 0%, #15171b 100%);
 }
 @utility text-accent-gradient {
-  color: #c5c8cc;
+  color: #93a5e8;
 }
 
 /* Spamveld in formulieren (components/ui/Honeypot.tsx): buiten beeld, maar niet type="hidden" zodat bots het invullen. */
