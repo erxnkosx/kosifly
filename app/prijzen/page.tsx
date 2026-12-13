@@ -13,15 +13,15 @@ import {
 import { PriceWizard } from "@/components/pricing/wizard/PriceWizard";
 
 export const metadata: Metadata = {
-  title: "Prijzen | Websites, SEO, onderhoud en maatwerk | W3BVISION",
+  title: "Prijzen: websites, SEO, onderhoud en maatwerk | W3BVISION",
   description:
-    "Vaste prijzen voor websites, lokale SEO, onderhoud en software op maat voor KMO's. Bereken in één minuut je eigen prijsindicatie.",
+    "Vaste prijzen voor websites, lokale SEO, onderhoud en software op maat voor KMO’s. Bereken in één minuut je eigen prijsindicatie.",
   alternates: { canonical: "/prijzen" },
 };
 
 /**
  * Prijzenpagina: gewone secties in de stijl van de homepage (geen geschaald canvas). Alle bedragen komen uit
- * lib/pricing.ts, dezelfde bron als de prijsberekenaar, de homepage en de dienstpagina's.
+ * lib/pricing.ts, dezelfde bron als de prijsberekenaar, de homepage en de dienstpagina’s.
  */
 export default function PricingPage() {
   return (

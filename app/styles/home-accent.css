@@ -27,7 +27,7 @@ html:has(main.home-page) {
 }
 .home-page .home-service-perks li {
   border-color: #dedede;
-  color: #4a4a4a;
+  color: #3d4048;
 }
 .home-page .home-service-uptime {
   filter: none;

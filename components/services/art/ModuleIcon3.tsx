@@ -7,6 +7,8 @@ function IconLink({ className }: { className?: string }) {
       <div className="absolute inset-[13.23%_13.64%]" data-name="Group">
         <div className="absolute inset-[-5.67%_-5.73%]">
           <img
+            width="20"
+            height="20"
             loading="lazy"
             decoding="async"
             alt=""

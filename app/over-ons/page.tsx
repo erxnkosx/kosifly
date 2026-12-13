@@ -24,7 +24,7 @@ import { BtnArrow } from "@/components/ui/BtnArrow";
 export const metadata: Metadata = {
   title: "Over ons: digitaal bureau in Puurs | W3BVISION",
   description:
-    "Een digitaal bureau voor KMO's in Puurs-Sint-Amands. Websites, lokale SEO, maatwerksoftware en automatisaties met een vaste prijs en één aanspreekpunt.",
+    "Digitaal bureau voor KMO’s in Puurs-Sint-Amands: websites, lokale SEO, maatwerksoftware en automatisaties, met een vaste prijs en één aanspreekpunt.",
   alternates: { canonical: "/over-ons" },
 };
 const expertiseIcons = [IconLayout, IconMapPin, IconDashboard, IconSparkles, IconServer];
@@ -74,14 +74,19 @@ export default function AboutPage() {
               bedrijf <span>vooruit</span> helpt.
             </h1>
             <p>
-              W3BVISION is een digitaal bureau voor KMO&apos;s. Van website tot automatisatie:
+              W3BVISION is een digitaal bureau voor KMO’s. Van website tot automatisatie:
               <br className="desktop-break" /> we bouwen oplossingen die meetbaar bijdragen aan je
               resultaat.
             </p>
-            <nav className="project-filters" aria-label="Kennismaken of een dienst bekijken">
-              <Link href="/contact" className="is-primary">
-                Plan een kennismaking
+            <div className="button-row hero-actions">
+              <Link href="/contact" className="button white">
+                Plan een kennismaking <BtnArrow />
               </Link>
+              <Link href="/projecten" className="portfolio-text-link">
+                Bekijk onze cases <BtnArrow />
+              </Link>
+            </div>
+            <nav className="service-hero-others" aria-label="Onze diensten">
               {services.map((s) => (
                 <Link key={s.slug} href={`/diensten/${s.slug}`}>
                   {s.short}
@@ -100,7 +105,7 @@ export default function AboutPage() {
             </div>
             <div>
               <p>
-                W3BVISION helpt KMO&apos;s groeien met websites, lokale SEO, maatwerksoftware en
+                W3BVISION helpt KMO’s groeien met websites, lokale SEO, maatwerksoftware en
                 automatisaties. Elk project vertrekt vanuit één vraag: wat moet dit opleveren voor
                 je bedrijf?
               </p>

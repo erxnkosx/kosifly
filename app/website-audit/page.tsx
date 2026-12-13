@@ -10,7 +10,7 @@ import { HeroBackdrop } from "@/components/ui/HeroBackdrop";
 export const metadata: Metadata = {
   title: "Gratis website-audit | W3BVISION",
   description:
-    "Laat je website gratis nakijken: snelheid, gebruik op de gsm, vindbaarheid in Google en hoe makkelijk bezoekers contact opnemen. Antwoord binnen 24 uur, zonder verplichtingen.",
+    "Laat je website gratis nakijken op snelheid, gebruik op de gsm, vindbaarheid in Google en contact. Antwoord binnen 24 uur, zonder verplichtingen.",
   alternates: { canonical: "/website-audit" },
 };
 

@@ -113,7 +113,7 @@ const EXAMPLES: Record<ServiceSlug, Example[]> = {
         },
         { title: "Slepen om te plannen", text: "Een klus verplaatsen kost één beweging." },
         { title: "App voor de vakman", text: "Adres, uren en materiaal op de gsm." },
-        { title: "Foto's van de werf", text: "Meteen gedeeld met het kantoor." },
+        { title: "Foto’s van de werf", text: "Meteen gedeeld met het kantoor." },
       ],
       action: service("web-apps").cta,
       href: serviceCtaHref(service("web-apps")),
@@ -208,6 +208,7 @@ function Showcase({ example, slug }: { example: Example; slug: ServiceSlug }) {
         </Link>{" "}
         <Link href={example.secondaryHref} className="etalage-action-secondary">
           {example.secondary}
+          <BtnArrow />
         </Link>
       </div>
     </div>

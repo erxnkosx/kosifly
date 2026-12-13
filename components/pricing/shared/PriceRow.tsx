@@ -18,7 +18,7 @@ export function PriceRow({ label, price, tag, labelClassName }: PriceRowProps) {
       >
         {label}
         {tag && (
-          <span className="rounded-[10px] bg-[rgba(8,255,0,0.15)] px-[8px] py-[3px] text-[11px] font-semibold leading-[13px] text-[#9f9]">
+          <span className="rounded-[12px] bg-[rgba(8,255,0,0.15)] px-[8px] py-[3px] text-[11px] font-semibold leading-[13px] text-[#9f9]">
             {tag}
           </span>
         )}

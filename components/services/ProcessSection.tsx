@@ -10,7 +10,7 @@ export type ProcessStep = {
 };
 
 /**
- * Processectie van de dienstpagina's en de homepage: intro (op desktop links, blijft staan), de stappen als
+ * Processectie van de dienstpagina’s en de homepage: intro (op desktop links, blijft staan), de stappen als
  * kaarten met wat jij doet (op de gsm ingeklapt tot hun titel), en een afsluitende notitie met badge.
  * `action`: optionele knop onder de intro. Zonder `badge` toont de notitie geen badge.
  */

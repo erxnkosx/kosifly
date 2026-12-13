@@ -37,7 +37,7 @@ export function ServiceFaq({
               >
                 {x.q}
                 <img
-                  src={open === i ? "/figma/0ad4c.svg" : "/figma/9ff98.svg"}
+                  src={open === i ? "/figma/0ad4c.svg?v=2" : "/figma/9ff98.svg?v=2"}
                   alt=""
                   width="24"
                   height="24"

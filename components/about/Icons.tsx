@@ -12,7 +12,13 @@ export function IconRefresh({ className }: { className?: string }) {
     <div className={className || "overflow-clip relative size-[24px]"}>
       <div className="absolute inset-[14.58%]">
         <div className="absolute inset-[-5.88%]">
-          <img alt="" className="block max-w-none size-full" src={imgGroup} />
+          <img
+            width="19"
+            height="19"
+            alt=""
+            className="block max-w-none size-full"
+            src={imgGroup}
+          />
         </div>
       </div>
     </div>
@@ -23,7 +29,13 @@ export function IconZap({ className }: { className?: string }) {
     <div className={className || "overflow-clip relative size-[24px]"}>
       <div className="absolute inset-[8.33%_20.83%_8.33%_16.67%]">
         <div className="absolute inset-[-5%_-6.67%]">
-          <img alt="" className="block max-w-none size-full" src={imgGroup1} />
+          <img
+            width="17"
+            height="22"
+            alt=""
+            className="block max-w-none size-full"
+            src={imgGroup1}
+          />
         </div>
       </div>
     </div>
@@ -34,7 +46,13 @@ export function IconShieldCheck({ className }: { className?: string }) {
     <div className={className || "overflow-clip relative size-[24px]"}>
       <div className="absolute inset-[10.42%_18.75%]">
         <div className="absolute inset-[-5.26%_-6.67%]">
-          <img alt="" className="block max-w-none size-full" src={imgGroup2} />
+          <img
+            width="17"
+            height="21"
+            alt=""
+            className="block max-w-none size-full"
+            src={imgGroup2}
+          />
         </div>
       </div>
     </div>
@@ -45,7 +63,13 @@ export function IconSitemap({ className }: { className?: string }) {
     <div className={className || "overflow-clip relative size-[24px]"}>
       <div className="absolute inset-[10.42%]">
         <div className="absolute inset-[-5.26%]">
-          <img alt="" className="block max-w-none size-full" src={imgGroup3} />
+          <img
+            width="21"
+            height="21"
+            alt=""
+            className="block max-w-none size-full"
+            src={imgGroup3}
+          />
         </div>
       </div>
     </div>
@@ -56,7 +80,13 @@ export function IconServer({ className }: { className?: string }) {
     <div className={className || "overflow-clip relative size-[24px]"}>
       <div className="absolute inset-[12.5%_10.42%]">
         <div className="absolute inset-[-5.56%_-5.26%]">
-          <img alt="" className="block max-w-none size-full" src={imgGroup4} />
+          <img
+            width="21"
+            height="20"
+            alt=""
+            className="block max-w-none size-full"
+            src={imgGroup4}
+          />
         </div>
       </div>
     </div>
@@ -67,7 +97,13 @@ export function IconSparkles({ className }: { className?: string }) {
     <div className={className || "overflow-clip relative size-[24px]"}>
       <div className="absolute inset-[14.58%_12.5%_16.67%_16.67%]">
         <div className="absolute inset-[-6.06%_-5.88%]">
-          <img alt="" className="block max-w-none size-full" src={imgGroup5} />
+          <img
+            width="19"
+            height="18"
+            alt=""
+            className="block max-w-none size-full"
+            src={imgGroup5}
+          />
         </div>
       </div>
     </div>
@@ -78,7 +114,13 @@ export function IconDashboard({ className }: { className?: string }) {
     <div className={className || "overflow-clip relative size-[24px]"}>
       <div className="absolute inset-[12.5%]">
         <div className="absolute inset-[-5.56%]">
-          <img alt="" className="block max-w-none size-full" src={imgGroup6} />
+          <img
+            width="20"
+            height="20"
+            alt=""
+            className="block max-w-none size-full"
+            src={imgGroup6}
+          />
         </div>
       </div>
     </div>
@@ -89,7 +131,13 @@ export function IconMapPin({ className }: { className?: string }) {
     <div className={className || "overflow-clip relative size-[24px]"}>
       <div className="absolute inset-[12.5%_20.83%_10.42%_20.83%]">
         <div className="absolute inset-[-5.41%_-7.14%]">
-          <img alt="" className="block max-w-none size-full" src={imgGroup7} />
+          <img
+            width="16"
+            height="20"
+            alt=""
+            className="block max-w-none size-full"
+            src={imgGroup7}
+          />
         </div>
       </div>
     </div>
@@ -100,7 +148,13 @@ export function IconLayout({ className }: { className?: string }) {
     <div className={className || "overflow-clip relative size-[24px]"}>
       <div className="absolute inset-[12.5%]">
         <div className="absolute inset-[-5.56%]">
-          <img alt="" className="block max-w-none size-full" src={imgGroup8} />
+          <img
+            width="20"
+            height="20"
+            alt=""
+            className="block max-w-none size-full"
+            src={imgGroup8}
+          />
         </div>
       </div>
     </div>

@@ -4,9 +4,10 @@ const imgGroup2 = `${assetPathPrefix}/4871b.svg`;
 export default function NavIcon2() {
   return (
     <div
-      className="content-stretch flex items-center justify-center overflow-clip relative rounded-[10px] shrink-0 size-[40px]"
+      className="content-stretch flex items-center justify-center overflow-clip relative rounded-[12px] shrink-0 size-[40px]"
       style={{
-        backgroundImage: "linear-gradient(135deg, rgb(31, 46, 110) 14.286%, rgb(42, 63, 150) 85.714%)",
+        backgroundImage:
+          "linear-gradient(135deg, rgb(31, 46, 110) 14.286%, rgb(42, 63, 150) 85.714%)",
       }}
       data-name="Icoon"
     >
@@ -14,6 +15,8 @@ export default function NavIcon2() {
         <div className="absolute inset-[12.5%]" data-name="Group">
           <div className="absolute inset-[-5.56%]">
             <img
+              width="16"
+              height="16"
               loading="lazy"
               decoding="async"
               alt=""

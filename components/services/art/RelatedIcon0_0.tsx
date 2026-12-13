@@ -7,6 +7,8 @@ function IconMapPin({ className }: { className?: string }) {
       <div className="absolute inset-[12.5%_20.83%_10.42%_20.83%]" data-name="Group">
         <div className="absolute inset-[-5.41%_-7.14%]">
           <img
+            width="16"
+            height="21"
             loading="lazy"
             decoding="async"
             alt=""

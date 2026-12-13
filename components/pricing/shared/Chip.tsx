@@ -4,19 +4,19 @@ const BASE = "font-orbitron font-medium uppercase whitespace-nowrap";
 
 const VARIANTS = {
   /** Levertijd op een lichte kaart. */
-  pink: "rounded-[20px] bg-pink px-[12px] py-[6px] text-[10px] leading-[13px] tracking-[1.8px] text-brand",
+  pink: "rounded-[24px] bg-pink px-[12px] py-[6px] text-[10px] leading-[13px] tracking-[1.8px] text-brand",
   /** Levertijd op een donkere kaart. */
   glass:
-    "rounded-[20px] bg-white/12 px-[12px] py-[6px] text-[10px] leading-[13px] tracking-[1.8px] text-white",
+    "rounded-[24px] bg-white/12 px-[12px] py-[6px] text-[10px] leading-[13px] tracking-[1.8px] text-white",
   /** Duur van een stap (kleiner). */
   small:
-    "rounded-[20px] bg-pink px-[10px] py-[5px] text-[10px] leading-[13px] tracking-[1.8px] text-brand",
+    "rounded-[24px] bg-pink px-[10px] py-[5px] text-[10px] leading-[13px] tracking-[1.8px] text-brand",
   /** "Meest gekozen" op de donkere websitekaart. */
   popularGlow:
-    "rounded-[20px] bg-brand-gradient px-[12px] py-[7px] text-[10px] leading-[13px] tracking-[2.2px] text-white",
+    "rounded-[24px] bg-brand-gradient px-[12px] py-[7px] text-[10px] leading-[13px] tracking-[2.2px] text-white",
   /** "Meest gekozen" op de uitgelichte maandkaart. */
   popularWhite:
-    "rounded-[20px] bg-white px-[12px] py-[7px] text-[10px] leading-[13px] tracking-[2.2px] text-brand",
+    "rounded-[24px] bg-white px-[12px] py-[7px] text-[10px] leading-[13px] tracking-[2.2px] text-brand",
   /** "Meest gekozen" boven een kolom van de vergelijkingstabel. */
   popularCompact:
     "rounded-[12px] bg-brand-gradient px-[10px] py-[4px] text-[9px] leading-[11px] tracking-[1.62px] text-white",

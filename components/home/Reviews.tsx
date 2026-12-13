@@ -56,7 +56,7 @@ function Stars() {
 const reviews: ReviewItem[] = [
   {
     title: "Meer ritten, minder telefoontjes.",
-    text: "Klanten boeken nu zelf online, ook 's nachts. De site is snel, werkt perfect op de gsm en we worden veel beter gevonden in de regio.",
+    text: "Klanten boeken nu zelf online, ook ’s nachts. De site is snel, werkt perfect op de gsm en we worden veel beter gevonden in de regio.",
     name: "Taxi Bornem",
     company: "Personenvervoer · Bornem",
     initial: "TB",

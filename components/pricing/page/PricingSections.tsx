@@ -17,11 +17,7 @@ import { OFFERS } from "../custom/CustomWork.data";
 import { EXTRAS, INCLUDED } from "../extras/Extras.data";
 import { faqItems } from "../faq/PricingFaq.data";
 import { PAYMENT_TERMS, STEPS } from "../how-it-works/HowItWorks.data";
-import {
-  MAINTENANCE_PLANS,
-  SEO_PLANS,
-  SOFTWARE_PLANS,
-} from "../monthly/MonthlyPlans.data";
+import { MAINTENANCE_PLANS, SEO_PLANS, SOFTWARE_PLANS } from "../monthly/MonthlyPlans.data";
 import { WEBSITE_PACKAGES } from "../websites/Websites.data";
 import { PriceWizardLink } from "../wizard/PriceWizard";
 import { MonthlyTabs } from "./MonthlyTabs";
@@ -109,7 +105,7 @@ export function PrijsHero() {
             Bereken je prijs <BtnArrow />
           </PriceWizardLink>
           <Link href="/contact" className="sbtn sbtn-outline-dark sbtn-lg">
-            Plan een kennismaking
+            Plan een kennismaking <BtnArrow />
           </Link>
         </div>
         <ul className="prijs-overview" aria-label="Prijzen in één oogopslag">
@@ -194,8 +190,12 @@ export function WebsitePlans() {
                     <span className="sr-only">Kenmerk</span>
                   </th>
                   {WEBSITE_PACKAGES.map((pkg) => (
-                    <th key={pkg.id} scope="col" className={pkg.featured ? "is-featured" : undefined}>
-                      {/* Zacht afbreekstreepje: op de smalste gsm's breekt "Professioneel" netjes af. */}
+                    <th
+                      key={pkg.id}
+                      scope="col"
+                      className={pkg.featured ? "is-featured" : undefined}
+                    >
+                      {/* Zacht afbreekstreepje: op de smalste gsm’s breekt "Professioneel" netjes af. */}
                       {pkg.title.replace("Professioneel", "Profes\u00adsioneel")}
                       <small>{euro(pkg.price)}</small>
                     </th>
@@ -382,7 +382,7 @@ export function CustomSection() {
   );
 }
 
-/* ───────────────────────── Extra's ───────────────────────── */
+/* ───────────────────────── Extra’s ───────────────────────── */
 
 export function ExtrasSection() {
   return (
@@ -396,7 +396,7 @@ export function ExtrasSection() {
         eyebrow="EXTRA'S"
         title={
           <>
-            Extra&apos;s, wanneer je ze <span>nodig</span> hebt.
+            Extra’s, wanneer je ze <span>nodig</span> hebt.
           </>
         }
       >
@@ -473,7 +473,7 @@ export function ProcessSection() {
             Bereken je prijs <BtnArrow />
           </PriceWizardLink>
           <Link href="/contact" className="sbtn sbtn-outline-dark sbtn-lg">
-            Plan een kennismaking
+            Plan een kennismaking <BtnArrow />
           </Link>
         </div>
       </div>

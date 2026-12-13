@@ -97,12 +97,14 @@ for (const dir of ["app", "components", "data"])
     const source = fs.readFileSync(file, "utf8");
     assert(!source.includes("https://www.figma.com/api/mcp/asset/"), file + " temporary Figma URL");
     for (const match of source.matchAll(/["'`(](\/(?:figma|images|brand)\/[^"'`)\s{}]+)/g)) {
-      if (path.extname(match[1])) assets.add(match[1]);
+      // Een versie achter de naam (?v=2) is enkel voor de browsercache: het bestand zelf heeft die niet.
+      const asset = match[1].replace(/\?.*$/, "");
+      if (path.extname(asset)) assets.add(asset);
     }
     const prefix = source.match(/const assetPathPrefix = ["']([^"']+)["']/)?.[1];
     if (prefix)
       for (const match of source.matchAll(/\$\{assetPathPrefix\}\/([^`]+)/g))
-        assets.add(prefix + "/" + match[1]);
+        assets.add(prefix + "/" + match[1].replace(/\?.*$/, ""));
   }
 for (const asset of assets) {
   const file = path.join(root, "public", asset);

@@ -193,7 +193,7 @@
     overflow: visible !important;
     translate: -50% 0;
     border: 1px solid #ffffff1a !important;
-    border-radius: 20px !important;
+    border-radius: 24px !important;
     background: rgb(18 18 20 / 0.96) !important;
     -webkit-backdrop-filter: blur(15px);
     backdrop-filter: blur(15px);
@@ -251,7 +251,7 @@
     width: 18px;
     height: 18px;
     margin-left: auto;
-    background: url("/figma/6aad4.svg") center / contain no-repeat;
+    background: url("/figma/6aad4.svg?v=2") center / contain no-repeat;
     font-size: 0;
     opacity: 0;
     transition: opacity 0.2s;
@@ -267,7 +267,7 @@
     width: 290px;
     padding: 28px 26px !important;
     border: 0 !important;
-    border-radius: 14px;
+    border-radius: 16px;
     background: linear-gradient(139deg, #15171b 14.286%, #2a3f96 50%, #15171b 85.714%) !important;
   }
   .site-header .services-dropdown aside .tiny-label {
@@ -1533,7 +1533,7 @@
   }
   .home-services-grid > .home-service-card {
     padding: 20px 8px 8px !important;
-    border-radius: 22px !important;
+    border-radius: 24px !important;
   }
   .home-services-grid > .home-service-card .home-service-copy {
     padding: 0 12px !important;

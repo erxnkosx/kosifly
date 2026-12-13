@@ -1,7 +1,7 @@
 import { deliveryLabel, PACKAGES, type PackageId } from "@/lib/pricing";
 
 /**
- * Inhoud van de websitekaarten (prijzenpagina, homepage en dienstpagina webdesign). Prijs, pagina's en levertijd
+ * Inhoud van de websitekaarten (prijzenpagina, homepage en dienstpagina webdesign). Prijs, pagina’s en levertijd
  * komen uit `lib/pricing.ts`, dezelfde bron als de calculator.
  */
 
@@ -18,7 +18,7 @@ const CONTENT: Record<PackageId, PackageContent> = {
     title: "Starter",
     description: "Voor zelfstandigen en starters die er meteen professioneel willen staan.",
     features: [
-      "Tot 5 pagina's",
+      "Tot 5 pagina’s",
       "Design op maat, mobiel eerst",
       "Contactformulier",
       "SEO-basis en snelle hosting klaar",
@@ -28,10 +28,10 @@ const CONTENT: Record<PackageId, PackageContent> = {
   },
   bedrijfssite: {
     title: "Professioneel",
-    description: "Voor KMO's die een site willen die elke week aanvragen oplevert.",
+    description: "Voor KMO’s die een site willen die elke week aanvragen oplevert.",
     featured: true,
     features: [
-      "Tot 10 pagina's",
+      "Tot 10 pagina’s",
       "Strategie, structuur en design op maat",
       "We schrijven mee aan je teksten",
       "Formulieren met automatische bevestiging",
@@ -41,14 +41,14 @@ const CONTENT: Record<PackageId, PackageContent> = {
   },
   groei: {
     title: "Groei",
-    description: "Voor bedrijven met meerdere diensten, regio's of talen.",
+    description: "Voor bedrijven met meerdere diensten, regio’s of talen.",
     features: [
-      "Tot 20 pagina's",
+      "Tot 20 pagina’s",
       "Alles van Professioneel",
       "Alle teksten door ons geschreven",
       "Drietalig: NL, FR en EN",
       "Boekings- of offertemodule",
-      "Lokale landingspagina's per regio",
+      "Lokale landingspagina’s per regio",
     ],
   },
 };

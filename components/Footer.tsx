@@ -25,7 +25,7 @@ export const DEFAULT_FOOTER_CTA: FooterCta = {
 
 /**
  * Shared footer from Figma node 232:455. `cta`: slot-cta per pagina, standaard die van de homepage. `null` laat de
- * slot-cta weg, op pagina's waar de bezoeker al aan het aanvragen is (contact, website-audit).
+ * slot-cta weg, op pagina’s waar de bezoeker al aan het aanvragen is (contact, website-audit).
  */
 export function Footer({ cta = DEFAULT_FOOTER_CTA }: { cta?: FooterCta | null }) {
   return (
@@ -53,7 +53,7 @@ export function Footer({ cta = DEFAULT_FOOTER_CTA }: { cta?: FooterCta | null })
                 <>
                   {" "}
                   <Link className="button outline" href={cta.secondary.href}>
-                    {cta.secondary.label}
+                    {cta.secondary.label} <BtnArrow />
                   </Link>
                 </>
               )}
@@ -102,7 +102,7 @@ export function Footer({ cta = DEFAULT_FOOTER_CTA }: { cta?: FooterCta | null })
             </p>
           </div>
           <div>
-            <h3>Navigatie</h3>
+            <p className="footer-col-title">Navigatie</p>
             <Link href="/">Home</Link>
             <Link href="/projecten">Cases</Link>
             <Link href="/prijzen">Prijzen</Link>
@@ -111,7 +111,7 @@ export function Footer({ cta = DEFAULT_FOOTER_CTA }: { cta?: FooterCta | null })
             <Link href="/contact">Contact</Link>
           </div>
           <div>
-            <h3>Diensten</h3>
+            <p className="footer-col-title">Diensten</p>
             {services.map((s) => (
               <Link key={s.slug} href={"/diensten/" + s.slug}>
                 {s.short}
@@ -119,7 +119,7 @@ export function Footer({ cta = DEFAULT_FOOTER_CTA }: { cta?: FooterCta | null })
             ))}
           </div>
           <div className="footer-contact">
-            <h3>Contact</h3>
+            <p className="footer-col-title">Contact</p>
             <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
             <a href={SITE.phoneHref}>{SITE.phone}</a>
             <p>
@@ -128,12 +128,12 @@ export function Footer({ cta = DEFAULT_FOOTER_CTA }: { cta?: FooterCta | null })
             <p>Ma–zo, 9–18u</p>
           </div>
           <div className="footer-legal-col">
-            <h3>Juridisch</h3>
+            <p className="footer-col-title">Juridisch</p>
             <Link href="/algemene-voorwaarden">Algemene voorwaarden</Link>
-            <Link href="/privacy">Privacybeleid</Link>
+            <Link href="/privacy">Privacyverklaring</Link>
           </div>
           <div className="footer-follow">
-            <h3>Volg ons</h3>
+            <p className="footer-col-title">Volg ons</p>
             <div className="footer-social">
               <span aria-label="Instagram">
                 <img src="/figma/footer/f3cd6.svg" alt="" width="48" height="48" loading="lazy" />

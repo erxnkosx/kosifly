@@ -305,7 +305,7 @@ html {
   gap: 32px;
   padding: clamp(24px, 1.82vw, 35px);
   border: 1px solid #2a3f9629;
-  border-radius: 28px;
+  border-radius: 24px;
   background: linear-gradient(#fff, #fbfafa);
   box-shadow:
     0 0 40px #2a3f9624,

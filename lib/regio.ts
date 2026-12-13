@@ -1,7 +1,7 @@
 /**
- * Gemeentepagina's (/regio/<slug>): één pagina per gemeente in ons werkgebied, elk met eigen inhoud (ligging,
+ * Gemeentepagina’s (/regio/<slug>): één pagina per gemeente in ons werkgebied, elk met eigen inhoud (ligging,
  * deelgemeenten, wat lokaal telt, voorbeelden van zoekopdrachten en cases in de buurt). Geen kopieën met enkel een
- * andere plaatsnaam: zulke pagina's straft Google af. Afstanden zijn hemelsbreed vanaf Puurs-Sint-Amands.
+ * andere plaatsnaam: zulke pagina’s straft Google af. Afstanden zijn hemelsbreed vanaf Puurs-Sint-Amands.
  */
 export type Gemeente = {
   slug: string;
@@ -94,7 +94,7 @@ export const GEMEENTEN: readonly Gemeente[] = [
     buren: ["puurs-sint-amands", "boom", "mechelen", "bornem"],
     vraag: {
       q: "Ik werk in heel de regio. Kan ik dan ook in de omliggende gemeenten gevonden worden?",
-      a: "Ja. Met lokale SEO Regio werken we voor tot zes gemeenten en zes diensten tegelijk: je site krijgt lokale pagina's per regio, en je Google-profiel toont het juiste werkgebied.",
+      a: "Ja. Met lokale SEO Regio werken we voor tot zes gemeenten en zes diensten tegelijk: je site krijgt lokale pagina’s per regio, en je Google-profiel toont het juiste werkgebied.",
     },
   },
   {
@@ -108,7 +108,7 @@ export const GEMEENTEN: readonly Gemeente[] = [
     intro:
       "Boom ligt aan de Rupel en is bekend van de steenbakkerijen van weleer en van recreatiedomein De Schorre. Het is het centrum van de Rupelstreek, met winkels, horeca en heel wat dienstverleners.",
     aanpak:
-      "Wie in Boom een zaak heeft, krijgt naast inwoners ook bezoekers van buiten de gemeente. Die kennen je niet en beslissen op basis van wat ze in Google zien: foto's, openingsuren, reviews en een website die op de gsm meteen werkt. Een volledig en actief Google-profiel is hier vaak de snelste winst.",
+      "Wie in Boom een zaak heeft, krijgt naast inwoners ook bezoekers van buiten de gemeente. Die kennen je niet en beslissen op basis van wat ze in Google zien: foto’s, openingsuren, reviews en een website die op de gsm meteen werkt. Een volledig en actief Google-profiel is hier vaak de snelste winst.",
     zoekopdrachten: ["restaurant boom", "kapper boom", "fietsenmaker rupelstreek"],
     cases: ["taxi-bornem", "bloem-en-belofte", "vteck"],
     buren: ["niel", "rumst", "willebroek", "hemiksem"],
@@ -128,7 +128,7 @@ export const GEMEENTEN: readonly Gemeente[] = [
     intro:
       "Rumst ligt waar de Nete en de Dijle samenvloeien tot de Rupel. De gemeente bestaat uit drie dorpen: Rumst, Reet en Terhagen.",
     aanpak:
-      "Een gemeente van drie dorpen betekent drie namen waarop klanten zoeken. Wie in Reet woont, typt eerder 'schilder reet' dan 'schilder rumst'. Een goede lokale aanpak zorgt dat je op alle drie verschijnt, zonder drie bijna gelijke pagina's te maken die Google als opvulling ziet.",
+      "Een gemeente van drie dorpen betekent drie namen waarop klanten zoeken. Wie in Reet woont, typt eerder 'schilder reet' dan 'schilder rumst'. Een goede lokale aanpak zorgt dat je op alle drie verschijnt, zonder drie bijna gelijke pagina’s te maken die Google als opvulling ziet.",
     zoekopdrachten: ["schilder reet", "tuinaannemer rumst", "kinesist terhagen"],
     cases: ["taxi-bornem", "vteck", "bloem-en-belofte"],
     buren: ["boom", "mechelen", "niel", "lier"],
@@ -243,7 +243,7 @@ export const GEMEENTEN: readonly Gemeente[] = [
     buren: ["bornem", "dendermonde", "antwerpen", "puurs-sint-amands"],
     vraag: {
       q: "Ik lever of werk in heel het Waasland. Hoe pak je dat aan?",
-      a: "Met lokale SEO Regio, voor tot zes gemeenten en zes diensten. Je site krijgt lokale pagina's per regio, en je Google-profiel een werkgebied met de gemeenten waar je echt komt. Zo verschijn je ook in Temse, Beveren of Stekene.",
+      a: "Met lokale SEO Regio, voor tot zes gemeenten en zes diensten. Je site krijgt lokale pagina’s per regio, en je Google-profiel een werkgebied met de gemeenten waar je echt komt. Zo verschijn je ook in Temse, Beveren of Stekene.",
     },
   },
   {
@@ -265,7 +265,7 @@ export const GEMEENTEN: readonly Gemeente[] = [
     intro:
       "Dendermonde ligt waar de Dender in de Schelde uitmondt en is wereldberoemd om de Ros Beiaardommegang. De stad telt zeven deelgemeenten, aan beide kanten van de Schelde.",
     aanpak:
-      "Met zoveel deelgemeenten zoeken klanten vaak op hun eigen dorp: Baasrode, Grembergen of Sint-Gillis. Een site die alleen 'Dendermonde' noemt, mist die zoekopdrachten. We bouwen je pagina's zo dat ze duidelijk zeggen waar je werkt, en we houden je profiel actief zodat je in Maps zichtbaar blijft.",
+      "Met zoveel deelgemeenten zoeken klanten vaak op hun eigen dorp: Baasrode, Grembergen of Sint-Gillis. Een site die alleen 'Dendermonde' noemt, mist die zoekopdrachten. We bouwen je pagina’s zo dat ze duidelijk zeggen waar je werkt, en we houden je profiel actief zodat je in Maps zichtbaar blijft.",
     zoekopdrachten: ["schrijnwerker dendermonde", "kapper grembergen", "loodgieter baasrode"],
     cases: ["taxi-bornem", "vteck", "bloem-en-belofte"],
     buren: ["bornem", "sint-niklaas", "aalst", "puurs-sint-amands"],
@@ -348,7 +348,7 @@ export const GEMEENTEN: readonly Gemeente[] = [
     intro:
       "Gent is een van de grootste studentensteden van Vlaanderen en heeft een van de drukste binnensteden van het land. Rond de stad liggen dertien deelgemeenten, van Drongen tot Oostakker.",
     aanpak:
-      "In Gent kiezen klanten tussen tientallen zaken binnen fietsafstand, en ze vergelijken op hun gsm. Een snelle site met duidelijke prijzen, echte foto's en een makkelijke manier om te boeken of te bestellen maakt dan het verschil. Wie zijn zaak niet in de binnenstad heeft, richt zich best op zijn eigen wijk of deelgemeente.",
+      "In Gent kiezen klanten tussen tientallen zaken binnen fietsafstand, en ze vergelijken op hun gsm. Een snelle site met duidelijke prijzen, echte foto’s en een makkelijke manier om te boeken of te bestellen maakt dan het verschil. Wie zijn zaak niet in de binnenstad heeft, richt zich best op zijn eigen wijk of deelgemeente.",
     zoekopdrachten: ["kapper gentbrugge", "koffiebar gent", "fietsherstelling sint-amandsberg"],
     cases: ["ay-gold", "primelabs", "vteck"],
     buren: ["aalst", "dendermonde", "sint-niklaas"],
@@ -393,7 +393,7 @@ export const GEMEENTEN: readonly Gemeente[] = [
     buren: ["aalst", "mechelen", "willebroek"],
     vraag: {
       q: "Kunnen jullie mijn website ook in het Frans en Engels maken?",
-      a: "Ja. Een extra taal kost € 350 per taal. Elke taal krijgt eigen pagina's, zodat Google ze apart kan tonen aan wie in die taal zoekt.",
+      a: "Ja. Een extra taal kost € 350 per taal. Elke taal krijgt eigen pagina’s, zodat Google ze apart kan tonen aan wie in die taal zoekt.",
     },
   },
 ];

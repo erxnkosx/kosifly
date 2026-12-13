@@ -35,7 +35,7 @@ import { OFFERS } from "../custom/CustomWork.data";
 /**
  * Prijsberekenaar als venster in stappen (opent via "Bereken je prijs" op /prijzen of via #prijsberekenaar).
  * Stap 1 kiest de dienst; daarna volgen de vragen die bij die dienst horen:
- * - website: pakket, extra's en opvolging, met een berekende prijs (zelfde logica als lib/pricing.ts);
+ * - website: pakket, extra’s en opvolging, met een berekende prijs (zelfde logica als lib/pricing.ts);
  * - software op maat en AI & automatisatie: vragen die de offerte voorbereiden, met de vanaf-prijs.
  *   De antwoorden gaan als bericht mee naar het contactformulier; prijsopslagen per antwoord bestaan niet.
  */
@@ -554,7 +554,7 @@ export function PriceWizard() {
                         <Stepper
                           value={quote.pages ?? 0}
                           max={QUANTITY_LIMITS.pages}
-                          noun={["pagina", "pagina's"]}
+                          noun={["pagina", "pagina’s"]}
                           onStep={(d) => setQuote((q) => stepQuantity(q, "copywriting", d))}
                         />
                       )}
@@ -862,7 +862,8 @@ export function PriceWizard() {
                 close();
               }}
             >
-              {track === "website" ? "Vraag deze offerte aan" : "Plan een kennismaking"} <BtnArrow />
+              {track === "website" ? "Vraag deze offerte aan" : "Plan een kennismaking"}{" "}
+              <BtnArrow />
             </Link>
           ) : (
             <button

@@ -4,7 +4,7 @@
   gap: 20px;
   margin-top: 28px;
   padding: 22px;
-  border-radius: 28px;
+  border-radius: 24px;
   background:
     radial-gradient(90% 80% at 100% 0%, #2a3f9655 0%, transparent 60%),
     radial-gradient(70% 70% at 0% 100%, #1f2e6e88 0%, transparent 70%), #120709;
@@ -82,7 +82,7 @@
 /* ───────── Venster ───────── */
 .mx-window {
   overflow: hidden;
-  border-radius: 18px;
+  border-radius: 16px;
   background: #fff;
   color: #15171b;
   box-shadow:
@@ -116,7 +116,7 @@
   border-radius: 999px;
   background: #fff;
   box-shadow: inset 0 0 0 1px #eee6e7;
-  color: #8a8a8a;
+  color: #6b6f78;
   font-size: 11px;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -158,7 +158,7 @@
 }
 .mx-head small {
   display: block;
-  color: #8a8a8a;
+  color: #6b6f78;
   font-size: 11px;
 }
 .mx-head strong {
@@ -187,7 +187,7 @@
 }
 .mx-pill.is-plain {
   background: #f1f1f1;
-  color: #666;
+  color: #5e6166;
 }
 .mx-live {
   flex: none;
@@ -210,7 +210,7 @@
   display: grid;
   justify-items: center;
   gap: 6px;
-  color: #9a9a9a;
+  color: #6b6f78;
   font-size: 11px;
   font-weight: 600;
 }
@@ -237,7 +237,7 @@
   height: 28px;
   border-radius: 50%;
   background: #f1f1f1;
-  color: #9a9a9a;
+  color: #6b6f78;
 }
 .mx-steps .is-done,
 .mx-steps .is-now {
@@ -282,7 +282,7 @@
   flex: none;
   width: 30px;
   height: 36px;
-  border-radius: 5px;
+  border-radius: 6px;
   background: #e4e7f0;
   color: #2a3f96;
   font: 800 8.5px/1 var(--font-inter);
@@ -305,7 +305,7 @@
   padding: 12px;
   border: 1.5px dashed #c7cad6;
   border-radius: 12px;
-  color: #8a8a8a;
+  color: #6b6f78;
   font-size: 11px;
   text-align: center;
 }
@@ -322,7 +322,7 @@
 }
 .mx-msg p {
   margin: 0;
-  color: #666;
+  color: #5e6166;
   font-size: 11.5px;
   line-height: 1.45;
 }
@@ -346,7 +346,7 @@
 .mx-kpis small,
 .mx-card small {
   display: block;
-  color: #8a8a8a;
+  color: #6b6f78;
   font-size: 11px;
 }
 .mx-kpis strong {
@@ -398,7 +398,7 @@
   padding: 0;
   list-style: none;
   font-size: 11px;
-  color: #555;
+  color: #3d4048;
 }
 .mx-legend i {
   display: inline-block;
@@ -431,7 +431,7 @@
 }
 .mx-cal > b {
   padding-bottom: 4px;
-  color: #8a8a8a;
+  color: #6b6f78;
   font-size: 11px;
   text-align: center;
 }
@@ -445,7 +445,7 @@
   overflow: hidden;
   padding: 6px 7px;
   border-left: 3px solid #2a3f96;
-  border-radius: 7px;
+  border-radius: 6px;
   background: #e4e7f0;
   color: #5e6166;
   font-size: 10px;
@@ -531,12 +531,12 @@
   position: absolute;
   width: 26%;
   padding: 8px 10px;
-  border-radius: 10px;
+  border-radius: 12px;
   background: #fff;
   box-shadow:
     0 0 0 1px #e7e8ee,
     0 6px 14px rgb(0 0 0 / 0.05);
-  color: #8a8a8a;
+  color: #6b6f78;
   font-size: 10.5px;
   text-align: center;
   translate: -50% -50%;
@@ -569,7 +569,7 @@
   align-items: center;
   gap: 12px;
   padding: 12px 14px;
-  border-radius: 14px;
+  border-radius: 16px;
   background: #ecf7f0;
   color: #4b6b57;
   font-size: 11.5px;
@@ -580,7 +580,7 @@
   flex: none;
   width: 36px;
   height: 36px;
-  border-radius: 10px;
+  border-radius: 12px;
   background: #2f9e5b;
   color: #fff;
 }
@@ -601,7 +601,7 @@
 }
 .mx-perm > b {
   padding-bottom: 6px;
-  color: #8a8a8a;
+  color: #6b6f78;
   font-size: 10.5px;
   font-weight: 600;
   text-align: center;
@@ -614,7 +614,7 @@
   align-items: center;
   gap: 10px;
   padding: 8px 0;
-  color: #8a8a8a;
+  color: #6b6f78;
   font-size: 11px;
 }
 .mx-user strong {
@@ -628,7 +628,7 @@
   place-items: center;
   width: 24px;
   height: 24px;
-  border-radius: 7px;
+  border-radius: 6px;
   background: #f3f3f3;
   color: #bbb;
   font-weight: 700;
@@ -647,7 +647,7 @@
   border-radius: 999px;
   background: #f3f4f6;
   box-shadow: inset 0 0 0 1px #e6e8ef;
-  color: #555;
+  color: #3d4048;
   font-size: 11px;
   font-weight: 500;
 }
@@ -694,7 +694,7 @@
 }
 .mx-phases small {
   grid-column: 1;
-  color: #8a8a8a;
+  color: #6b6f78;
   font-size: 10.5px;
 }
 .mx-phases strong {
@@ -723,7 +723,7 @@
   background: #fff;
   box-shadow: inset 0 0 0 1px #dcdee8;
   font-size: 10.5px;
-  color: #555;
+  color: #3d4048;
 }
 .mx-stack {
   display: flex;
@@ -733,7 +733,7 @@
 }
 .mx-stack span {
   width: 18px;
-  border-radius: 4px 4px 0 0;
+  border-radius: 6px 6px 0 0;
   background: var(--brand-fill);
 }
 .mx-stack span:nth-child(2) {
@@ -745,7 +745,7 @@
 .mx-stack p {
   margin: 0 0 0 10px;
   align-self: center;
-  color: #666;
+  color: #5e6166;
   font-size: 11.5px;
   line-height: 1.45;
 }
@@ -769,7 +769,7 @@
 @media (max-width: 480px) {
   .mp-panel {
     padding: 16px;
-    border-radius: 22px;
+    border-radius: 24px;
   }
   .mp-copy h3 {
     font-size: 26px;

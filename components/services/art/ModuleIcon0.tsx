@@ -10,6 +10,8 @@ function IconUserCircle({ className }: { className?: string }) {
       <div className="absolute inset-[10.42%]" data-name="Group">
         <div className="absolute inset-[-5.26%]">
           <img
+            width="21"
+            height="21"
             loading="lazy"
             decoding="async"
             alt=""

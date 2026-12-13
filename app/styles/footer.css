@@ -138,7 +138,7 @@
   font: 400 calc(20 * var(--footer-scale))/2.25 var(--font-michroma);
   letter-spacing: calc(1 * var(--footer-scale));
 }
-.site-footer .footer-columns h3 {
+.site-footer .footer-columns .footer-col-title {
   font: inherit;
   line-height: 1.5;
   margin: 0 0 calc(14 * var(--footer-scale));
@@ -303,7 +303,7 @@
     font-size: 12px;
     letter-spacing: 0.4px;
   }
-  .site-footer .footer-columns h3 {
+  .site-footer .footer-columns .footer-col-title {
     font-size: 15px;
     margin-bottom: 12px;
   }

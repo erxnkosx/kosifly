@@ -20,7 +20,7 @@
   font: 700 12px/1 var(--font-manrope);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #5b5b5b;
+  color: #5e6166;
 }
 .xvp-label.is-brand {
   background: var(--brand-fill);
@@ -32,7 +32,7 @@
   position: relative;
   overflow: hidden;
   border: 1px solid #d9d9d9;
-  border-radius: 14px;
+  border-radius: 16px;
   background: #fff;
   box-shadow: 0 18px 40px rgb(0 0 0 / 0.08);
   rotate: -1deg;
@@ -65,13 +65,13 @@
   padding: 6px 10px;
   border-bottom: 1px solid #e3e3e3;
   font-family: ui-monospace, Menlo, Consolas, monospace;
-  color: #444;
+  color: #3d4048;
   white-space: nowrap;
   overflow: hidden;
 }
 .xl-formula b {
   font-style: italic;
-  color: #888;
+  color: #6b6f78;
 }
 .xl-grid {
   display: grid;
@@ -87,13 +87,13 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: #222;
+  color: #15171b;
 }
 .xl-grid .xl-corner,
 .xl-grid .xl-col,
 .xl-grid .xl-row {
   background: #f3f3f3;
-  color: #888;
+  color: #6b6f78;
   text-align: center;
   font-size: 10px;
 }
@@ -112,7 +112,7 @@
   background: #ffe1c7;
 }
 .xl-grid .is-mute {
-  color: #999;
+  color: #6b6f78;
   font-style: italic;
 }
 .xl-tabs {
@@ -126,7 +126,7 @@
   padding: 5px 9px;
   border-radius: 6px 6px 0 0;
   font-size: 10px;
-  color: #666;
+  color: #5e6166;
   white-space: nowrap;
 }
 .xl-tabs .is-on {
@@ -140,7 +140,7 @@
   bottom: 44px;
   padding: 6px 12px;
   border: 2px solid #3b56c4;
-  border-radius: 8px;
+  border-radius: 12px;
   rotate: -8deg;
   font: 800 12px/1 var(--font-manrope);
   letter-spacing: 0.04em;
@@ -199,7 +199,7 @@
   border-radius: 999px;
   background: #f4f1f1;
   font-size: 11px;
-  color: #999;
+  color: #6b6f78;
   white-space: nowrap;
 }
 .app-stats {
@@ -210,10 +210,10 @@
 }
 .app-stats span {
   padding: 8px 10px;
-  border-radius: 10px;
+  border-radius: 12px;
   background: #f7f7fa;
   font-size: 10.5px;
-  color: #777;
+  color: #6b6f78;
 }
 .app-stats b {
   display: block;
@@ -233,7 +233,7 @@
   padding: 9px 0;
   border-bottom: 1px solid #f0ebec;
   font-size: 11px;
-  color: #777;
+  color: #6b6f78;
 }
 .app-name {
   min-width: 0;
@@ -322,12 +322,12 @@
   display: flex;
   gap: 12px;
   padding: 12px 14px;
-  border-radius: 14px;
+  border-radius: 16px;
   background: #fff;
   box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
   font-size: 14px;
   line-height: 1.5;
-  color: #5b5b5b;
+  color: #5e6166;
 }
 .xvp-points strong {
   display: block;
@@ -345,7 +345,7 @@
 }
 .xvp-points.is-bad b {
   background: #f1f1f1;
-  color: #9a9a9a;
+  color: #6b6f78;
 }
 .xvp-points.is-good li {
   box-shadow:

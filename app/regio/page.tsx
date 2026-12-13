@@ -3,13 +3,14 @@ import Link from "next/link";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Badge } from "@/components/ui/Badge";
+import { BtnArrow } from "@/components/ui/BtnArrow";
 import { HeroBackdrop } from "@/components/ui/HeroBackdrop";
 import { GEMEENTEN, GROEPEN } from "@/lib/regio";
 
 export const metadata: Metadata = {
   title: "Werkgebied: websites en lokale SEO in jouw regio | W3BVISION",
   description:
-    "Vanuit Puurs-Sint-Amands bouwen we websites en doen we lokale SEO voor KMO's in Klein-Brabant, de Rupelstreek, Mechelen, Antwerpen, Gent, Brussel en verder.",
+    "Vanuit Puurs-Sint-Amands bouwen we websites en doen we lokale SEO voor KMO’s in Klein-Brabant, de Rupelstreek, Mechelen, Antwerpen en verder.",
   alternates: { canonical: "/regio" },
 };
 
@@ -28,15 +29,17 @@ export default function RegioPage() {
               <span>jij</span> zit.
             </h1>
             <p>
-              Vanuit Puurs-Sint-Amands werken we voor KMO&apos;s in heel Vlaanderen en Brussel.
+              Vanuit Puurs-Sint-Amands werken we voor KMO’s in heel Vlaanderen en Brussel.
               <br className="desktop-break" /> Kies je gemeente en zie wat lokaal telt.
             </p>
-            <nav className="project-filters" aria-label="Volgende stap">
-              <Link href="/website-audit" className="is-primary">
-                Vraag je gratis website-audit
+            <div className="button-row hero-actions">
+              <Link href="/website-audit" className="button white">
+                Vraag je gratis website-audit <BtnArrow />
               </Link>
-              <Link href="/contact">Plan een kennismaking</Link>
-            </nav>
+              <Link href="/contact" className="portfolio-text-link">
+                Plan een kennismaking <BtnArrow />
+              </Link>
+            </div>
           </div>
         </section>
         {GROEPEN.map((groep) => (

@@ -103,7 +103,7 @@ export const projects: readonly Project[] = [
         title: "Een rit boeken in drie tikken.",
         description:
           "Ophaaladres, bestemming en uur: in drie stappen is een rit aangevraagd, zonder te bellen. De klant krijgt meteen een bevestiging.",
-        points: ["Werkt op elk toestel", "Bevestiging voor de klant", "Ook 's nachts"],
+        points: ["Werkt op elk toestel", "Bevestiging voor de klant", "Ook ’s nachts"],
       },
       {
         label: "02 · OPVOLGING",
@@ -141,22 +141,22 @@ export const projects: readonly Project[] = [
     kind: "compact",
     place: "Bornem",
     region: "Bornem en omgeving",
-    sector: "Veranda's & carports",
-    title: "Aluminium veranda's, online net zo strak als in het echt.",
+    sector: "Veranda’s & carports",
+    title: "Aluminium veranda’s, online net zo strak als in het echt.",
     headline: { lead: "Buitenleven,", accent: "strak", rest: " in beeld." },
     summary:
-      "Een nieuwe website voor Vteck uit Bornem: veranda's, terrasoverkappingen en carports op maat, met een 3D-visualiser en een duidelijke weg naar een gratis offerte.",
+      "Een nieuwe website voor Vteck uit Bornem: veranda’s, terrasoverkappingen en carports op maat, met een 3D-visualiser en een duidelijke weg naar een gratis offerte.",
     intro:
-      "Een nieuwe website voor Vteck, dat in Bornem aluminium veranda's, terrasoverkappingen en carports ontwerpt, produceert en plaatst. Met een visualiser waarmee je je veranda op een foto van je eigen woning ziet.",
+      "Een nieuwe website voor Vteck, dat in Bornem aluminium veranda’s, terrasoverkappingen en carports ontwerpt, produceert en plaatst. Met een visualiser waarmee je je veranda op een foto van je eigen woning ziet.",
     tags: ["Webdesign", "3D-visualiser", "Offerteaanvraag"],
     categories: ["webdesign", "ai-automatisaties"],
-    note: "Veranda's & carports · Bornem",
+    note: "Veranda’s & carports · Bornem",
     link: { href: "/contact?dienst=Webdesign", label: "Plan een kennismaking" },
     highlight: { label: "Status", value: "Live" },
     question: "Een vakman in aluminium die zijn maatwerk ook online wilde tonen.",
     questionAccent: "maatwerk",
     situation:
-      "Vteck ontwerpt, produceert en plaatst veranda's, terrasoverkappingen en carports volledig op maat, vanuit een eigen atelier in Bornem. Klanten willen vooral zien hoe het eruit zal zien bij hen thuis, en snel een prijs.",
+      "Vteck ontwerpt, produceert en plaatst veranda’s, terrasoverkappingen en carports volledig op maat, vanuit een eigen atelier in Bornem. Klanten willen vooral zien hoe het eruit zal zien bij hen thuis, en snel een prijs.",
     approach:
       "We ontwierpen een strakke, donkere website met grote beelden van echte realisaties. Elke dienst krijgt een eigen pagina, en met de visualiser zie je in vier stappen hoe een veranda bij je eigen woning past. De knop voor een gratis offerte staat altijd in beeld.",
     steps: [
@@ -167,7 +167,7 @@ export const projects: readonly Project[] = [
           "De homepage opent met een echte veranda, de belofte van maatwerk uit eigen productie en twee duidelijke knoppen: een gratis offerte of de visualiser.",
         points: [
           "Gratis offerte en visualiser in de hero",
-          "Eigen pagina voor veranda's, overkappingen en carports",
+          "Eigen pagina voor veranda’s, overkappingen en carports",
           "Recente projecten uit de regio",
         ],
       },
@@ -198,7 +198,7 @@ export const projects: readonly Project[] = [
       question: "Een veranda kiezen is makkelijker als je ze al bij je thuis ziet staan.",
       questionAccent: "bij je thuis",
       situation:
-        "Vteck maakt veranda's, terrasoverkappingen en carports op maat. Klanten twijfelen vaak over model, kleur en afmetingen, en een offerte vraagt veel heen en weer: foto's, maten en wensen.",
+        "Vteck maakt veranda’s, terrasoverkappingen en carports op maat. Klanten twijfelen vaak over model, kleur en afmetingen, en een offerte vraagt veel heen en weer: foto’s, maten en wensen.",
       approach:
         "We ontwierpen een visualiser in vier stappen: foto, stijl, plaatsen en resultaat. De gevel wordt automatisch herkend en de schaduw komt vanzelf goed. Wie tevreden is, vraagt met één klik een offerte aan, en de configuratie en het beeld gaan automatisch mee.",
       stepsHeading: { lead: "Van foto tot ", accent: "offerte", rest: ", in vier stappen." },
@@ -243,7 +243,7 @@ export const projects: readonly Project[] = [
             "Wie tevreden is, vraagt meteen een offerte aan. De configuratie en de afbeelding worden automatisch meegestuurd, zodat Vteck een volledige aanvraag krijgt.",
           points: [
             "Configuratie en beeld automatisch mee",
-            "Geen foto's of maten meer doorsturen",
+            "Geen foto’s of maten meer doorsturen",
             "Antwoord binnen 48 uur",
           ],
         },
@@ -265,7 +265,7 @@ export const projects: readonly Project[] = [
     tags: ["Webdesign", "Ontwikkeling", "Aanvraagformulier"],
     categories: ["webdesign"],
     note: "Inspecties & bouw · Heel België",
-    link: { href: "https://primelabs-aap.pages.dev", label: "Bezoek de site", external: true },
+    link: { href: "/contact?dienst=Webdesign", label: "Plan een kennismaking" },
     highlight: { label: "Platform", value: "Desktop en mobiel" },
     question: "Een inspectiebedrijf dat zijn vakmanschap ook online wilde tonen.",
     questionAccent: "vakmanschap",

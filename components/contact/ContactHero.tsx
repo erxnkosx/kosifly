@@ -57,7 +57,7 @@ export function ContactHero() {
               <Link
                 key={title}
                 href={href}
-                className="flex w-[620px] items-center gap-[16px] rounded-[18px] border border-white/12 bg-white/5 py-[16px] pl-[16px] pr-[22px] backdrop-blur-[16px]"
+                className="flex w-[620px] items-center gap-[16px] rounded-[16px] border border-white/12 bg-white/5 py-[16px] pl-[16px] pr-[22px] backdrop-blur-[16px]"
               >
                 <span className="flex size-[46px] shrink-0 items-center justify-center rounded-[12px] bg-accent-gradient text-white shadow-[0_0_16px_rgba(59,86,196,0.45)]">
                   <Icon />

@@ -12,6 +12,8 @@ function IconBarChart({ className }: { className?: string }) {
       <div className="absolute inset-[12.5%]" data-name="Group">
         <div className="absolute inset-[-5.56%]">
           <img
+            width="20"
+            height="20"
             loading="lazy"
             decoding="async"
             alt=""
@@ -29,6 +31,8 @@ function IconWorkflow({ className }: { className?: string }) {
       <div className="absolute inset-[12.5%]" data-name="Group">
         <div className="absolute inset-[-5.56%]">
           <img
+            width="20"
+            height="20"
             loading="lazy"
             decoding="async"
             alt=""
@@ -46,6 +50,8 @@ function IconSend({ className }: { className?: string }) {
       <div className="absolute inset-[10.42%_10.42%_10.42%_12.5%]" data-name="Group">
         <div className="absolute inset-[-5.26%_-5.41%]">
           <img
+            width="21"
+            height="21"
             loading="lazy"
             decoding="async"
             alt=""
@@ -63,6 +69,8 @@ function IconSparkles({ className }: { className?: string }) {
       <div className="absolute inset-[14.58%_12.5%_16.67%_16.67%]" data-name="Group">
         <div className="absolute inset-[-6.06%_-5.88%]">
           <img
+            width="19"
+            height="19"
             loading="lazy"
             decoding="async"
             alt=""
@@ -80,6 +88,8 @@ function IconFileText({ className }: { className?: string }) {
       <div className="absolute inset-[10.42%_18.75%]" data-name="Group">
         <div className="absolute inset-[-5.26%_-6.67%]">
           <img
+            width="17"
+            height="21"
             loading="lazy"
             decoding="async"
             alt=""
@@ -100,6 +110,8 @@ function IconUserCheck({ className }: { className?: string }) {
       <div className="absolute inset-[16.67%_8.33%_14.58%_8.33%]" data-name="Group">
         <div className="absolute inset-[-6.06%_-5%]">
           <img
+            width="22"
+            height="19"
             loading="lazy"
             decoding="async"
             alt=""
@@ -122,7 +134,7 @@ export default function AiFeatures() {
             data-name="Top"
           >
             <div
-              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[14px] shadow-[0px_0px_22px_0px_rgba(59,86,196,0.45)] shrink-0 size-[56px]"
+              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[16px] shadow-[0px_0px_22px_0px_rgba(59,86,196,0.45)] shrink-0 size-[56px]"
               style={{
                 backgroundImage:
                   "linear-gradient(135deg, rgb(59, 86, 196) 14.286%, rgb(42, 63, 150) 85.714%)",
@@ -131,7 +143,7 @@ export default function AiFeatures() {
             >
               <IconUserCheck className="overflow-clip relative shrink-0 size-[24px]" />
             </div>
-            <p className="[word-break:break-word] font-manrope font-normal leading-[21px] relative shrink-0 text-[#aaa] text-[14px] tracking-[0.4312px] whitespace-nowrap">
+            <p className="[word-break:break-word] font-manrope font-normal leading-[21px] relative shrink-0 text-[#6b6f78] text-[14px] tracking-[0.4312px] whitespace-nowrap">
               0 1
             </p>
           </div>
@@ -156,7 +168,7 @@ export default function AiFeatures() {
             data-name="Top"
           >
             <div
-              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[14px] shadow-[0px_0px_22px_0px_rgba(59,86,196,0.45)] shrink-0 size-[56px]"
+              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[16px] shadow-[0px_0px_22px_0px_rgba(59,86,196,0.45)] shrink-0 size-[56px]"
               style={{
                 backgroundImage:
                   "linear-gradient(135deg, rgb(59, 86, 196) 14.286%, rgb(42, 63, 150) 85.714%)",
@@ -165,7 +177,7 @@ export default function AiFeatures() {
             >
               <IconFileText className="overflow-clip relative shrink-0 size-[24px]" />
             </div>
-            <p className="[word-break:break-word] font-manrope font-normal leading-[21px] relative shrink-0 text-[#aaa] text-[14px] tracking-[0.4312px] whitespace-nowrap">
+            <p className="[word-break:break-word] font-manrope font-normal leading-[21px] relative shrink-0 text-[#6b6f78] text-[14px] tracking-[0.4312px] whitespace-nowrap">
               0 2
             </p>
           </div>
@@ -188,7 +200,7 @@ export default function AiFeatures() {
             data-name="Top"
           >
             <div
-              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[14px] shadow-[0px_0px_22px_0px_rgba(59,86,196,0.45)] shrink-0 size-[56px]"
+              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[16px] shadow-[0px_0px_22px_0px_rgba(59,86,196,0.45)] shrink-0 size-[56px]"
               style={{
                 backgroundImage:
                   "linear-gradient(135deg, rgb(59, 86, 196) 14.286%, rgb(42, 63, 150) 85.714%)",
@@ -197,7 +209,7 @@ export default function AiFeatures() {
             >
               <IconSparkles className="overflow-clip relative shrink-0 size-[24px]" />
             </div>
-            <p className="[word-break:break-word] font-manrope font-normal leading-[21px] relative shrink-0 text-[#aaa] text-[14px] tracking-[0.4312px] whitespace-nowrap">
+            <p className="[word-break:break-word] font-manrope font-normal leading-[21px] relative shrink-0 text-[#6b6f78] text-[14px] tracking-[0.4312px] whitespace-nowrap">
               0 3
             </p>
           </div>
@@ -222,7 +234,7 @@ export default function AiFeatures() {
             data-name="Top"
           >
             <div
-              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[14px] shadow-[0px_0px_22px_0px_rgba(59,86,196,0.45)] shrink-0 size-[56px]"
+              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[16px] shadow-[0px_0px_22px_0px_rgba(59,86,196,0.45)] shrink-0 size-[56px]"
               style={{
                 backgroundImage:
                   "linear-gradient(135deg, rgb(59, 86, 196) 14.286%, rgb(42, 63, 150) 85.714%)",
@@ -231,7 +243,7 @@ export default function AiFeatures() {
             >
               <IconSend className="overflow-clip relative shrink-0 size-[24px]" />
             </div>
-            <p className="[word-break:break-word] font-manrope font-normal leading-[21px] relative shrink-0 text-[#aaa] text-[14px] tracking-[0.4312px] whitespace-nowrap">
+            <p className="[word-break:break-word] font-manrope font-normal leading-[21px] relative shrink-0 text-[#6b6f78] text-[14px] tracking-[0.4312px] whitespace-nowrap">
               0 4
             </p>
           </div>
@@ -256,7 +268,7 @@ export default function AiFeatures() {
             data-name="Top"
           >
             <div
-              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[14px] shadow-[0px_0px_22px_0px_rgba(59,86,196,0.45)] shrink-0 size-[56px]"
+              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[16px] shadow-[0px_0px_22px_0px_rgba(59,86,196,0.45)] shrink-0 size-[56px]"
               style={{
                 backgroundImage:
                   "linear-gradient(135deg, rgb(59, 86, 196) 14.286%, rgb(42, 63, 150) 85.714%)",
@@ -265,7 +277,7 @@ export default function AiFeatures() {
             >
               <IconWorkflow className="overflow-clip relative shrink-0 size-[24px]" />
             </div>
-            <p className="[word-break:break-word] font-manrope font-normal leading-[21px] relative shrink-0 text-[#aaa] text-[14px] tracking-[0.4312px] whitespace-nowrap">
+            <p className="[word-break:break-word] font-manrope font-normal leading-[21px] relative shrink-0 text-[#6b6f78] text-[14px] tracking-[0.4312px] whitespace-nowrap">
               0 5
             </p>
           </div>
@@ -290,7 +302,7 @@ export default function AiFeatures() {
             data-name="Top"
           >
             <div
-              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[14px] shadow-[0px_0px_22px_0px_rgba(59,86,196,0.45)] shrink-0 size-[56px]"
+              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[16px] shadow-[0px_0px_22px_0px_rgba(59,86,196,0.45)] shrink-0 size-[56px]"
               style={{
                 backgroundImage:
                   "linear-gradient(135deg, rgb(59, 86, 196) 14.286%, rgb(42, 63, 150) 85.714%)",
@@ -299,7 +311,7 @@ export default function AiFeatures() {
             >
               <IconBarChart className="overflow-clip relative shrink-0 size-[24px]" />
             </div>
-            <p className="[word-break:break-word] font-manrope font-normal leading-[21px] relative shrink-0 text-[#aaa] text-[14px] tracking-[0.4312px] whitespace-nowrap">
+            <p className="[word-break:break-word] font-manrope font-normal leading-[21px] relative shrink-0 text-[#6b6f78] text-[14px] tracking-[0.4312px] whitespace-nowrap">
               0 6
             </p>
           </div>

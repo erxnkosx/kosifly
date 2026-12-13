@@ -1,0 +1,309 @@
+/*
+ * Eén systeem voor de hele site. Laadt als allerlaatste stylesheet en trekt gelijk wat in de loop
+ * van de tijd uit elkaar gegroeid was: kopgroottes, labels en badges, knoppen in de hero's en een
+ * paar losse kaarten op de homepage.
+ *
+ * Koppen (desktop vanaf 1024px, gsm tussen haakjes):
+ *   h1                        64px (36px), -0.04em
+ *   h2 sectie                 48px (30px), -0.03em
+ *   h2 tussenkop              32px (24px), -0.02em: intro van een case, volgende case, uitnodiging
+ *   h2 klein                  24px (22px), -0.02em: projectkaart, juridische tekst, formulier
+ *   h3 kaart                  20px, gewicht 800
+ *   h3 groot                  24px, gewicht 800: prijskaarten en groepen
+ * Labels: Montserrat 800, 12px, 0.16em, hoofdletters. Als badge in één pilvorm, licht of in het accent.
+ * Knoppen: zie buttons-luxe.css (6px, antraciet/zilver/lijn). Pillen blijven enkel voor filters en keuzes.
+ *
+ * Alles staat binnen html:not(#w3bvision-eenheid): die selector telt als een id en wint zo van de
+ * oudere regels, ook die met een id-selector of veel klassen.
+ */
+
+html:not(#w3bvision-eenheid) {
+  /* ───────────── Koppen ───────────── */
+  :is(.portfolio-hero-copy, .audit-hero-copy, .contact-copy) > h1,
+  .service-overview-hero.has-visual .portfolio-hero-copy > h1 {
+    letter-spacing: -0.04em !important;
+  }
+
+  :is(
+      .section-heading,
+      .process-intro,
+      .faq-intro,
+      .portfolio-heading,
+      .about-who-copy,
+      .audit-request-copy,
+      .etalage-head,
+      .footer-invitation,
+      .contact-location
+    )
+    > h2,
+  :is(.about-who-copy, .contact-location) > div > h2 {
+    letter-spacing: -0.03em !important;
+  }
+  :is(.case-question > div, .next-case-copy, .project-invitation, .project-invitation > div) > h2,
+  :is(.project-card-body, .legal-article, .cf-head) h2 {
+    letter-spacing: -0.02em !important;
+  }
+
+  :is(
+      .about-principle-card,
+      .audit-check,
+      .step-card,
+      .vj-copy,
+      .prijs-process,
+      .process-body,
+      .regio-search-grid,
+      .case-step-copy,
+      .about-expertise-card,
+      .price-step,
+      .prijs-included,
+      .price-compare,
+      .home-service-copy,
+      .related-card,
+      .feature-copy,
+      .seo-results,
+      .etalage-mobile,
+      .sms-points
+    )
+    h3 {
+    font-size: 20px !important;
+    font-weight: 800 !important;
+    line-height: 1.25 !important;
+    letter-spacing: -0.01em !important;
+  }
+  :is(.prijs-card, .prijs-custom-card, .prijs-cta, .price-group-head, .cf-body) h3,
+  .prijs-subtitle {
+    font-size: 24px !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.02em !important;
+  }
+
+  @media (min-width: 1024px) {
+    :is(.portfolio-hero-copy, .audit-hero-copy, .contact-copy) > h1,
+    .service-overview-hero.has-visual .portfolio-hero-copy > h1 {
+      font-size: 64px !important;
+      line-height: 1.05 !important;
+    }
+    :is(
+        .section-heading,
+        .process-intro,
+        .faq-intro,
+        .portfolio-heading,
+        .about-who-copy,
+        .audit-request-copy,
+        .etalage-head,
+        .footer-invitation,
+        .contact-location
+      )
+      > h2,
+    :is(.about-who-copy, .contact-location) > div > h2 {
+      font-size: 48px !important;
+      line-height: 1.1 !important;
+    }
+    :is(.case-question > div, .next-case-copy, .project-invitation, .project-invitation > div)
+      > h2 {
+      font-size: 32px !important;
+      line-height: 1.2 !important;
+    }
+    :is(.project-card-body, .legal-article, .cf-head) h2 {
+      font-size: 24px !important;
+      line-height: 1.25 !important;
+    }
+    .mp-copy h3 {
+      font-size: 32px !important;
+      letter-spacing: -0.02em !important;
+    }
+  }
+  @media (max-width: 1023px) {
+    .footer-invitation > h2 {
+      font-size: 30px !important;
+      line-height: 1.15 !important;
+    }
+    :is(.case-question > div, .next-case-copy, .project-invitation, .project-invitation > div)
+      > h2 {
+      font-size: 24px !important;
+      line-height: 1.25 !important;
+    }
+    :is(.project-card-body, .legal-article, .cf-head) h2 {
+      font-size: 22px !important;
+      line-height: 1.25 !important;
+    }
+  }
+
+  /* Labels zonder pil (kickers en meta): zelfde letter, eigen kleur. */
+  :is(
+    .next-case-kicker,
+    .prijs-step-kicker,
+    .case-result-label,
+    .home-clients-label,
+    .mp-eyebrow,
+    .rb-label,
+    .mo-title,
+    .price-addons > span,
+    .xvp-label,
+    .rg12-label,
+    .vj-tag,
+    .footer-col-title,
+    .about-who dt,
+    .case-meta dt
+  ) {
+    font-family: var(--font-kop) !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    line-height: 1.3 !important;
+    letter-spacing: 0.16em !important;
+    text-transform: uppercase !important;
+  }
+  :is(
+    .case-result-label,
+    .home-clients-label,
+    .mp-eyebrow,
+    .xvp-label:not(.is-brand),
+    .prijs-step-kicker
+  ) {
+    color: #5e6166 !important;
+  }
+  :is(.footer-col-title, .case-meta dt) {
+    color: rgb(255 255 255 / 0.6) !important;
+  }
+  .footer-col-title {
+    margin: 0 0 14px !important;
+  }
+
+  /* ───────────── Knoppen ───────────── */
+  /* Menubalk: dezelfde 6px-knop als overal, ook binnen de ronde balk. */
+  .site-header .nav-cta {
+    border-radius: 6px !important;
+  }
+  /* Rekenblok (AI & automatisaties): de gewone antracietknop. */
+  .rb-button {
+    border-radius: 6px !important;
+    background: linear-gradient(180deg, #2b2d33 0%, #15171b 100%) !important;
+    font-family: var(--font-kop) !important;
+    font-weight: 700 !important;
+  }
+
+  /* Hero van een subpagina: hoofdknop en tweede knop zoals op de casepagina's, andere links eronder. */
+  .overview-hero .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start !important;
+    gap: 12px;
+    margin: 30px 0 0;
+  }
+  .overview-hero .hero-actions > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 52px;
+    text-decoration: none;
+  }
+  .overview-hero .service-hero-others {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 22px;
+    margin-top: 18px;
+  }
+  .overview-hero .service-hero-others a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font: 500 14px/1.3 var(--font-tekst);
+    color: rgb(255 255 255 / 0.65);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .overview-hero .service-hero-others a:hover {
+    color: #fff;
+  }
+  @media (max-width: 760px) {
+    .overview-hero .hero-actions {
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 28px;
+    }
+    .overview-hero .hero-actions > a {
+      justify-content: center;
+      min-height: 52px;
+    }
+    .overview-hero .service-hero-others {
+      column-gap: 18px;
+    }
+  }
+
+  /* Prijsbalk op de homepage: twee echte knoppen naast elkaar. */
+  .home-page .home-pricing-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  /* ───────────── Homepage ───────────── */
+  /* Dienstkaart 01: de tekst begint bovenaan, zoals in kaart 02. */
+  .home-page .home-services-grid > .home-service-card-0 .home-service-copy {
+    align-self: start !important;
+  }
+  /* "Staat jouw vraag er niet bij?": een gewone kaart, alles links uitgelijnd. */
+  .faq-contact {
+    border: 1px solid rgb(21 23 27 / 0.1) !important;
+    background: #fff;
+    box-shadow: none !important;
+    text-align: left !important;
+  }
+  .faq-contact,
+  .faq-contact > strong {
+    justify-content: flex-start !important;
+    align-items: flex-start;
+  }
+  .faq-contact > a {
+    justify-content: flex-start !important;
+  }
+}
+
+/* Badges staan in een eigen blok met drie id-selectoren: de lichte secties uit Figma (etalage, prijzen,
+ * resultaten) kleuren hun label met regels die zelf al twee id's tellen. */
+html:not(#w3bvision-eenheid):not(#w3bvision-badge):not(#w3bvision-label) {
+  /* ───────────── Labels en badges ───────────── */
+  /* De pil: lichte variant (sectielabels, stappen, "Voorbeeld") en accentvariant ("Klantcase", "Meest gekozen"). */
+  :is(
+    .section-eyebrow,
+    .line-label,
+    .portfolio-eyebrow,
+    .etalage-kind,
+    .price-group-kicker,
+    .price-step-kicker,
+    .prijs-card-chip
+  ) {
+    align-items: center;
+    padding: 7px 12px !important;
+    border: 1px solid rgb(42 63 150 / 0.15) !important;
+    border-radius: 999px !important;
+    background: rgb(255 255 255 / 0.65) !important;
+    box-shadow: none !important;
+    color: #2a3f96 !important;
+    -webkit-text-fill-color: currentColor;
+    font-family: var(--font-kop) !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0.16em !important;
+    text-transform: uppercase !important;
+    white-space: nowrap;
+  }
+  :is(.etalage-kind.is-case, .prijs-card-chip) {
+    border-color: #2a3f96 !important;
+    background: #2a3f96 !important;
+    color: #fff !important;
+  }
+  /* Een label op een donkere achtergrond: glas met witte tekst. */
+  :is(:has(> .hero-backdrop), .site-footer, .dark-section, .prijs-dark)
+    :is(
+      .section-eyebrow,
+      .line-label,
+      .portfolio-eyebrow,
+      .price-group-kicker,
+      .price-step-kicker
+    ) {
+    border-color: rgb(255 255 255 / 0.16) !important;
+    background: rgb(255 255 255 / 0.06) !important;
+    color: #fff !important;
+  }
+}

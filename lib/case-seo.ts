@@ -5,13 +5,16 @@
  */
 export const CASE_SEO: Record<string, { title: string; description?: string }> = {
   "taxi-bornem": {
-    title: "Taxi Bornem — Online ritaanvragen",
+    title: "Taxi Bornem: online ritaanvragen",
+  },
+  primelabs: {
+    title: "Primelabs: drone-inspecties, helder in beeld",
   },
   "ay-gold": {
-    title: "Ay Gold — Bestellingen en betalingen",
+    title: "Ay Gold: bestellingen en betalingen",
   },
   "bloem-en-belofte": {
-    title: "Bloem & Belofte — Decor, ook online",
+    title: "Bloem & Belofte: decor, ook online",
     description:
       "Een website voor decoratie-atelier Bloem & Belofte uit Puurs, met een Decor Studio waarin je zelf je decor samenstelt voor je feest.",
   },
@@ -21,17 +24,17 @@ export const CASE_SEO: Record<string, { title: string; description?: string }> =
       "Stel stuk voor stuk je decor samen en zie met AI hoe je feest eruit zal zien. Je ontwerp gaat automatisch mee met je offerteaanvraag.",
   },
   futsalytix: {
-    title: "Futsalytix — Een app voor zaalvoetbal",
+    title: "Futsalytix: een app voor zaalvoetbal",
     description:
       "De website van Futsalytix legt uit hoe de app je zaalvoetbalmatch filmt en er highlights, statistieken en een live scorebord van maakt.",
   },
   vteck: {
-    title: "Vteck — Aluminium veranda's, strak online",
+    title: "Vteck: aluminium veranda’s, strak online",
     description:
-      "Een nieuwe website voor Vteck uit Bornem: veranda's, terrasoverkappingen en carports, met een visualiser voor een veranda op je eigen woning.",
+      "Een nieuwe website voor Vteck uit Bornem: veranda’s, terrasoverkappingen en carports, met een visualiser voor een veranda op je eigen woning.",
   },
   "vteck/visualiser": {
-    title: "Vteck 3D-visualiser — Je veranda vooraf zien",
+    title: "Vteck 3D-visualiser: je veranda vooraf zien",
     description:
       "Zet in vier stappen een 3D-veranda op een foto van je eigen woning. Je ontwerp gaat vanzelf mee met je offerteaanvraag bij Vteck.",
   },

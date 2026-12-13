@@ -10,6 +10,8 @@ function IconShieldCheck({ className }: { className?: string }) {
       <div className="absolute inset-[10.42%_18.75%]" data-name="Group">
         <div className="absolute inset-[-5.26%_-6.67%]">
           <img
+            width="17"
+            height="21"
             loading="lazy"
             decoding="async"
             alt=""

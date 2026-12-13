@@ -7,6 +7,8 @@ function IconSparkles({ className }: { className?: string }) {
       <div className="absolute inset-[14.58%_12.5%_16.67%_16.67%]" data-name="Group">
         <div className="absolute inset-[-6.06%_-5.88%]">
           <img
+            width="19"
+            height="19"
             loading="lazy"
             decoding="async"
             alt=""

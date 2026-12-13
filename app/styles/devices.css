@@ -43,7 +43,7 @@
   gap: 12px;
   padding: 14px 18px 14px 14px;
   border: 1px solid rgb(255 255 255 / 0.14);
-  border-radius: 18px;
+  border-radius: 16px;
   background: rgb(0 0 0 / 0.5);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
@@ -113,7 +113,7 @@
 .scr-card {
   padding: 18px;
   border: 1px solid #ececec;
-  border-radius: 18px;
+  border-radius: 16px;
   background: #fff;
   box-shadow: 0 6px 20px rgb(0 0 0 / 0.06);
 }
@@ -127,7 +127,7 @@
 }
 .scr-bars i {
   width: 12px;
-  border-radius: 3px;
+  border-radius: 6px;
   background: #d2d6e7;
 }
 .scr-bars i:last-child {
@@ -152,7 +152,7 @@
 }
 .scr-crew-top small {
   font-size: 14px;
-  color: #777;
+  color: #6b6f78;
 }
 .scr-crew .scr-card {
   display: grid;
@@ -164,7 +164,7 @@
 }
 .scr-crew-job > span:not(.scr-tag) {
   font-size: 15px;
-  color: #555;
+  color: #3d4048;
 }
 .scr-crew-job .scr-crew-time {
   font-weight: 700;
@@ -236,7 +236,7 @@
   gap: 4px;
   font-size: 12px;
   font-weight: 600;
-  color: #999;
+  color: #6b6f78;
 }
 .scr-tabbar .is-active {
   color: #2a3f96;
@@ -249,7 +249,7 @@
 }
 .browser-inner {
   overflow: hidden;
-  border-radius: 22px;
+  border-radius: 24px;
   background: #fff;
   box-shadow: 0 0 0 1.5px rgb(0 0 0 / 0.4);
 }
@@ -261,7 +261,7 @@
   padding: 0 24px;
   border-bottom: 1px solid #dcdcde;
   background: linear-gradient(#f9f9fa, #eeeef0);
-  color: #8a8a8e;
+  color: #6b6f78;
 }
 .browser-lights {
   display: flex;
@@ -289,13 +289,13 @@
   max-width: 560px;
   height: 36px;
   margin: 0 auto;
-  border-radius: 10px;
+  border-radius: 12px;
   background: #e5e5e8;
   font: 500 16px/1 var(--font-inter);
-  color: #3a3a3c;
+  color: #3d4048;
 }
 .browser-url svg {
-  color: #8a8a8e;
+  color: #6b6f78;
 }
 .browser-page {
   overflow: hidden;
@@ -309,7 +309,7 @@
 .doc-card {
   position: relative;
   padding: 16px 18px;
-  border-radius: 18px;
+  border-radius: 16px;
   background: #fff;
   color: #15171b;
   font-family: var(--font-inter);
@@ -331,14 +331,14 @@
 }
 .doc-request mark {
   padding: 0 4px;
-  border-radius: 5px;
+  border-radius: 6px;
   background: #ebeef9;
   font-weight: 600;
   color: #2a3f96;
 }
 .doc-request small {
   font-size: 12.5px;
-  color: #777;
+  color: #6b6f78;
 }
 .doc-extract .scr-tag {
   color: #c5c8cc;
@@ -351,7 +351,7 @@
 }
 .doc-extract dl div {
   padding: 9px 11px;
-  border-radius: 10px;
+  border-radius: 12px;
   background: rgb(255 255 255 / 0.08);
 }
 .doc-extract dt {
@@ -409,7 +409,7 @@
   place-items: center;
   width: 24px;
   height: 24px;
-  border-radius: 7px;
+  border-radius: 6px;
   background: var(--brand-fill);
   font: 800 12px/1 var(--font-manrope);
   font-style: normal;
@@ -431,7 +431,7 @@
 }
 .doc-meta small {
   font-size: 12px;
-  color: #777;
+  color: #6b6f78;
 }
 .doc-table {
   display: grid;
@@ -446,7 +446,7 @@
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #888;
+  color: #6b6f78;
 }
 .doc-tr {
   display: flex;
@@ -464,7 +464,7 @@
   justify-content: space-between;
   margin-top: 14px;
   padding: 12px 14px;
-  border-radius: 10px;
+  border-radius: 12px;
   background: #f3f4f7;
   font-size: 12.5px;
 }
@@ -477,7 +477,7 @@
   margin-top: 16px;
   padding: 6px 10px;
   border: 1.5px solid #3b56c4;
-  border-radius: 8px;
+  border-radius: 12px;
   font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -492,7 +492,7 @@
 }
 .doc-lines i {
   height: 6px;
-  border-radius: 3px;
+  border-radius: 6px;
   background: #eee;
 }
 .doc-lines i:nth-child(2) {
@@ -526,7 +526,7 @@
   padding-right: 26px;
   font-size: 13.5px;
   font-weight: 600;
-  color: #555;
+  color: #3d4048;
 }
 
 /* Maandrapport: document met twee pagina's erachter */
@@ -573,12 +573,12 @@
 }
 .doc-stats div {
   padding: 9px;
-  border-radius: 9px;
+  border-radius: 12px;
   background: #f3f3f6;
 }
 .doc-stats dt {
   font-size: 10.5px;
-  color: #777;
+  color: #6b6f78;
 }
 .doc-stats dd {
   margin: 3px 0 0;
@@ -623,7 +623,7 @@
 }
 .doc-visitors small {
   font-size: 11px;
-  color: #777;
+  color: #6b6f78;
 }
 .doc-visitors strong {
   font-size: 13.5px;
@@ -661,7 +661,7 @@
   width: fit-content;
   margin-top: 6px;
   padding: 6px 10px;
-  border-radius: 8px;
+  border-radius: 12px;
   background: rgb(255 255 255 / 0.1);
   font-size: 12px;
 }

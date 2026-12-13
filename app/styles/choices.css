@@ -11,7 +11,7 @@
 .step-progress span {
   flex: 1;
   height: 5px;
-  border-radius: 5px;
+  border-radius: 6px;
   background: #ededed;
   transition: background-color 0.35s;
 }
@@ -136,7 +136,7 @@
 }
 .choice-text em {
   padding: 3px 8px;
-  border-radius: 20px;
+  border-radius: 24px;
   background: var(--brand-fill);
   box-shadow: var(--brand-rim-shadow);
   font: 600 11px/1.2 var(--font-inter);

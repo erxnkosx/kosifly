@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Badge } from "@/components/ui/Badge";
+import { BtnArrow } from "@/components/ui/BtnArrow";
 import { HeroBackdrop } from "@/components/ui/HeroBackdrop";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import { SwipeRow } from "@/components/about/SwipeRow";
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!g) return {};
   return {
     title: `Website laten maken in ${g.naam} | W3BVISION`,
-    description: `Website laten maken of beter gevonden worden in ${g.naam}? Snelle websites en lokale SEO voor KMO's, met een vaste prijs vooraf en één aanspreekpunt.`,
+    description: `Website laten maken of beter gevonden worden in ${g.naam}? Snelle websites en lokale SEO voor KMO’s, met een vaste prijs vooraf.`,
     alternates: { canonical: `/regio/${g.slug}` },
   };
 }
@@ -48,7 +49,7 @@ function faq(g: Gemeente) {
       a:
         g.km === 0
           ? "Ja, hier zijn we gevestigd. De kennismaking doen we telefonisch of online, en je hebt één vast aanspreekpunt van begin tot oplevering."
-          : `Ja. ${g.naam} ligt hemelsbreed zo'n ${g.km} km van Puurs-Sint-Amands, waar we gevestigd zijn. We kennismaken en werken samen via een online gesprek, met één vast aanspreekpunt van begin tot oplevering.`,
+          : `Ja. ${g.naam} ligt hemelsbreed zo’n ${g.km} km van Puurs-Sint-Amands, waar we gevestigd zijn. We kennismaken en werken samen via een online gesprek, met één vast aanspreekpunt van begin tot oplevering.`,
     },
     { q: "Wat kost een website bij W3BVISION?", a: design.webdesign.faq[0].a },
     { q: "Wat kost lokale SEO?", a: design["lokale-seo"].faq[0].a },
@@ -108,16 +109,20 @@ export default async function GemeentePage({ params }: Props) {
               in <span>{g.naam}</span>.
             </h1>
             <p>
-              Websites, lokale SEO en software voor KMO&apos;s in {g.naam}
+              Websites, lokale SEO en software voor KMO’s in {g.naam}
               {delenSuffix(g)}. Met een vaste prijs vooraf en één aanspreekpunt.
             </p>
-            <nav className="project-filters" aria-label="Volgende stap">
-              <Link href="/website-audit" className="is-primary">
-                Vraag je gratis website-audit
+            <div className="button-row hero-actions">
+              <Link href="/website-audit" className="button white">
+                Vraag je gratis website-audit <BtnArrow />
               </Link>
-              <Link href="/contact">Plan een kennismaking</Link>
-              <Link href="/prijzen#prijsberekenaar">Bereken je prijs</Link>
-            </nav>
+              <Link href="/contact" className="portfolio-text-link">
+                Plan een kennismaking <BtnArrow />
+              </Link>
+              <Link href="/prijzen#prijsberekenaar" className="portfolio-text-link">
+                Bereken je prijs <BtnArrow />
+              </Link>
+            </div>
           </div>
         </section>
 

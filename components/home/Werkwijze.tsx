@@ -6,7 +6,7 @@ import { BtnArrow } from "@/components/ui/BtnArrow";
 
 const process = design.webdesign.process;
 
-/** "Zo werken we": dezelfde processectie als op de dienstpagina's, met vier fases en een knop. */
+/** "Zo werken we": dezelfde processectie als op de dienstpagina’s, met vier fases en een knop. */
 export function Werkwijze() {
   return (
     <ProcessSection

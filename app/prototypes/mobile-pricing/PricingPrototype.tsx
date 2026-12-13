@@ -86,7 +86,12 @@ export function PricingPrototype() {
       <div className={s.phone}>
         <header className={s.header}>
           <a href="/" aria-label="W3BVISION home">
-            <img src="/brand/w3bvision-woordmerk-donker.svg" alt="W3BVISION" />
+            <img
+              width="5661"
+              height="795"
+              src="/brand/w3bvision-woordmerk-donker.svg"
+              alt="W3BVISION"
+            />
           </a>
           <a className={s.headerLink} href="/prijzen">
             Prijzen ↗

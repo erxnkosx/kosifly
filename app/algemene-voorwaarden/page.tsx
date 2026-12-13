@@ -14,7 +14,7 @@ const sections: LegalSection[] = [
     content: (
       <>
         <p>
-          W3BVISION bouwt digitale oplossingen voor KMO&apos;s. Je bereikt ons via{" "}
+          W3BVISION bouwt digitale oplossingen voor KMO’s. Je bereikt ons via{" "}
           <a href={`mailto:${SITE.email}`}>{SITE.email}</a> of{" "}
           <a href={SITE.phoneHref}>{SITE.phone}</a>.
         </p>

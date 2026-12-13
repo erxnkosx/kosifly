@@ -7,6 +7,8 @@ function IconLayout({ className }: { className?: string }) {
       <div className="absolute inset-[12.5%]" data-name="Group">
         <div className="absolute inset-[-5.56%]">
           <img
+            width="20"
+            height="20"
             loading="lazy"
             decoding="async"
             alt=""
