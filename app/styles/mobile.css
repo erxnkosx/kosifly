@@ -34,7 +34,7 @@
   .service-menu-items strong,
   .service-menu-items small {
     overflow-wrap: break-word;
-    hyphens: auto;
+    hyphens: manual;
   }
   .hero-line {
     white-space: normal;
@@ -56,7 +56,7 @@
   .module-picker [role="tab"] strong,
   .module-picker [role="tab"] small {
     overflow-wrap: break-word;
-    hyphens: auto;
+    hyphens: manual;
   }
   .pricing-canvas {
     width: 100%;
@@ -225,7 +225,7 @@
   .pricing-canvas #faq a {
     font-size: 16px;
     overflow-wrap: break-word;
-    hyphens: auto;
+    hyphens: manual;
   }
   .pricing-canvas #faq button {
     font-size: 16px;
@@ -499,7 +499,7 @@
     flex-wrap: wrap;
     min-width: 0;
     overflow-wrap: break-word;
-    hyphens: auto;
+    hyphens: manual;
   }
   .pricing-canvas .quote-price-row dd {
     flex-shrink: 0;
@@ -534,7 +534,7 @@
   .case-meta dd,
   .case-result-note p {
     overflow-wrap: break-word;
-    hyphens: auto;
+    hyphens: manual;
   }
 }
 @media all /* was (max-width: 760px) */ {

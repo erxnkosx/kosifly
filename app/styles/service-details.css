@@ -12,7 +12,7 @@
 }
 .contact-next-steps .step-card h3 {
   overflow-wrap: anywhere;
-  hyphens: auto;
+  hyphens: manual;
 }
 .contact-location {
   display: grid;
