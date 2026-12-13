@@ -1,3 +1,4 @@
+import { canvasSizes, srcSet } from "@/lib/responsive";
 import type { ComponentType } from "react";
 import { Artwork } from "@/components/ui/Artwork";
 
@@ -38,17 +39,22 @@ function Shot({
   ratio,
   lazy,
   shadow,
+  canvas,
 }: {
   src: string;
   box: Box;
   ratio: number;
   lazy: boolean;
   shadow: string;
+  /** Breedte van het canvas (Artwork), voor sizes. */
+  canvas: number;
 }) {
   const height = Math.round(box.width / ratio);
   return (
     <img
       src={src}
+      srcSet={srcSet(src)}
+      sizes={canvasSizes(box.width, canvas)}
       alt=""
       width={box.width}
       height={height}
@@ -72,6 +78,7 @@ export function mockupScenes(set: MockupSet) {
           {laptop ? (
             <>
               <Shot
+                canvas={1180}
                 src={set.desktop}
                 ratio={desktopRatio}
                 box={{ left: 0, top: 90, width: 940 }}
@@ -80,6 +87,7 @@ export function mockupScenes(set: MockupSet) {
               />
               {set.phone && (
                 <Shot
+                  canvas={1180}
                   src={set.phone}
                   ratio={RATIO.phone}
                   box={{ left: 862, top: 104, width: 293 }}
@@ -90,6 +98,7 @@ export function mockupScenes(set: MockupSet) {
             </>
           ) : (
             <Shot
+              canvas={1180}
               src={set.desktop}
               ratio={desktopRatio}
               box={{ left: 40, top: 10, width: 1100 }}
@@ -124,6 +133,7 @@ export function mockupScenes(set: MockupSet) {
           {laptop ? (
             <>
               <Shot
+                canvas={852}
                 src={set.desktop}
                 ratio={desktopRatio}
                 box={{ left: 58, top: 122, width: 600 }}
@@ -132,6 +142,7 @@ export function mockupScenes(set: MockupSet) {
               />
               {set.phone && (
                 <Shot
+                  canvas={852}
                   src={set.phone}
                   ratio={RATIO.phone}
                   box={{ left: 606, top: 128, width: 176 }}
@@ -142,6 +153,7 @@ export function mockupScenes(set: MockupSet) {
             </>
           ) : (
             <Shot
+              canvas={852}
               src={set.desktop}
               ratio={desktopRatio}
               box={{ left: 106, top: 92, width: 640 }}
@@ -174,6 +186,7 @@ export function mockupScenes(set: MockupSet) {
       <Artwork width={920} height={580}>
         <div className="relative h-[580px] w-[920px]">
           <Shot
+            canvas={920}
             src={set.desktop}
             ratio={desktopRatio}
             box={laptop ? { left: 30, top: 22, width: 860 } : { left: 50, top: 17, width: 820 }}
@@ -194,6 +207,7 @@ export function mockupScenes(set: MockupSet) {
         <div className="relative h-[580px] w-[920px] overflow-clip">
           {set.phone ? (
             <Shot
+              canvas={920}
               src={set.phone}
               ratio={RATIO.phone}
               box={{ left: 323, top: 10, width: 274 }}
@@ -202,6 +216,7 @@ export function mockupScenes(set: MockupSet) {
             />
           ) : (
             <Shot
+              canvas={920}
               src={set.desktop}
               ratio={desktopRatio}
               box={{

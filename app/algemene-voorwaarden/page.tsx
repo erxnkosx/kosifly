@@ -4,6 +4,7 @@ import { SITE } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Algemene voorwaarden | W3BVISION",
   description: "Conceptafspraken over offertes, projecten, oplevering en onderhoud bij W3BVISION.",
+  alternates: { canonical: "/algemene-voorwaarden" },
   robots: { index: false, follow: true },
 };
 const sections: LegalSection[] = [

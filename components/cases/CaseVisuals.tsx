@@ -1,3 +1,4 @@
+import { canvasSizes, srcSet } from "@/lib/responsive";
 import type { ReactNode } from "react";
 import { Artwork } from "@/components/ui/Artwork";
 import { BrowserWindow, MONITOR, Phone, bezelPoint, browserPoint } from "@/components/ui/Devices";
@@ -42,6 +43,8 @@ function Shot({
   return (
     <img
       src={src}
+      srcSet={srcSet(src)}
+      sizes={canvasSizes(width, CASE_W)}
       alt=""
       width={width}
       height={Math.round(width / ratio)}
