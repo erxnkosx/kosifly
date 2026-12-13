@@ -169,8 +169,8 @@ const APP_ROWS = [
 ];
 const GAINS = [
   ["Elke klant één keer", "Eén dossier per klant, met alles erin: offertes, documenten, facturen."],
-  ["Altijd de juiste versie", "Iedereen ziet live hetzelfde, op de computer en op de gsm."],
   ["Wie deed wat, wanneer", "Elke wijziging staat er met naam en tijd bij."],
+  ["Altijd de juiste versie", "Iedereen ziet live hetzelfde, op de computer en op de gsm."],
   [
     "Gekoppeld aan je boekhouding",
     "Facturen en betalingen lopen vanzelf door. Niets meer overtypen.",
@@ -238,7 +238,7 @@ function ExcelVsPlatform() {
       </div>
 
       <div className="xvp-arrow" aria-hidden="true">
-        <img src="/brand/w3bvision-icoon-negatief.svg" alt="" width={14} height={14} />
+        <img src="/figma/xvp/pijl.svg" alt="" width={84} height={84} />
       </div>
 
       <div className="xvp-side xvp-after">
