@@ -195,11 +195,9 @@ html:not(#w3bvision-bg)
     .audit-hero h1 em,
     .audit-request-copy h2 span,
     .contact-section .contact-copy > h1 .text-accent-gradient,
-    .contact-location h2 > span,
     .overview-hero h1 span,
     .case-hero h1 span,
     .case-results .portfolio-heading h2 span,
-    .project-invitation h2 > span,
     .about-expertise .portfolio-heading h2 span,
     .pricing-page .pricing-section-heading-dark h2 > span,
     .service-page .showcase-section .section-heading h2 > span,
@@ -595,6 +593,90 @@ html:not(#w3bvision-bg) .prijs-page {
     & .sbtn-outline-dark {
       color: #15171b !important;
       box-shadow: inset 0 0 0 2px #15171bb3 !important;
+    }
+  }
+}
+
+/* ───────────── Contact volgens Figma (67:5111 / gsm 67:5762) ─────────────
+ * Hero: icoontegels mist met een inkt-icoon, de formuliertegel en de voortgang antraciet, vinkjes in wit glas.
+ * Wat er gebeurt na je aanvraag: nummers mist met een witte rand, "JIJ" antraciet.
+ * Locatie: licht vlak met een lavendelgloed, inkt-tekst en de lichte kaart (RegionMap). */
+html:not(#w3bvision-bg) {
+  & .contact-section .contact-copy a > span:first-child {
+    background: #c9cfe2 !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    color: #15171b !important;
+  }
+  & .contact-section .contact-copy > ul svg circle {
+    fill: #fff !important;
+    fill-opacity: 0.34 !important;
+  }
+  & .contact-section .contact-copy > ul svg path {
+    stroke: #fff !important;
+  }
+  & .cf-icon {
+    background: linear-gradient(180deg, #2b2d33, #15171b);
+    box-shadow: 0 6px 7px #15171b38;
+  }
+  & .step-progress span.is-done {
+    background: linear-gradient(180deg, #2b2d33, #15171b);
+    box-shadow: 0 6px 14px #15171b38;
+  }
+
+  & .contact-next-steps .step-number {
+    border: 3px solid #fff !important;
+    background: #c9cfe2 !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    color: #15171b !important;
+  }
+  & .contact-next-steps .your-step > span {
+    background: #15171b !important;
+    background-image: linear-gradient(180deg, #2b2d33, #15171b) !important;
+    box-shadow: 0 6px 7px #15171b38 !important;
+    color: #fff !important;
+  }
+
+  & .contact-location.locatie-licht {
+    background:
+      radial-gradient(62% 80% at 0% 0%, rgb(170 182 220 / 0.95), rgb(170 182 220 / 0) 72%),
+      radial-gradient(58% 85% at 100% 100%, rgb(163 175 216 / 0.92), rgb(163 175 216 / 0) 72%),
+      #e8eaee !important;
+    color: #15171b;
+
+    & .tiny-label {
+      border-color: #15171b1c !important;
+      background: #ffffff99 !important;
+      color: #15171be6 !important;
+    }
+    & .tiny-label::before {
+      background: #2a3f96 !important;
+    }
+    & h2 {
+      color: #15171b !important;
+    }
+    & h2 > span {
+      background: none !important;
+      color: #2a3f96 !important;
+      -webkit-text-fill-color: #2a3f96 !important;
+    }
+    & dl {
+      border-color: #15171b1a !important;
+      background: linear-gradient(180deg, #ffffff12, #ffffff05) !important;
+    }
+    & dl > div {
+      border-top-color: #15171b1a !important;
+    }
+    & dt {
+      color: #15171b8c !important;
+    }
+    & :is(dd, dd a) {
+      color: #15171b !important;
+      text-decoration-color: #15171b4d !important;
+    }
+    & > .artwork {
+      border-color: #15171b1a !important;
     }
   }
 }
