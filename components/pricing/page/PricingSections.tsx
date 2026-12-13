@@ -110,7 +110,7 @@ export function PrijsHero() {
             Bereken je prijs <BtnArrow />
           </PriceWizardLink>
           <Link href="/contact" className="sbtn sbtn-outline-dark sbtn-lg">
-            Plan een gratis gesprek
+            Plan een kennismaking
           </Link>
         </div>
         <ul className="prijs-overview" aria-label="Prijzen in één oogopslag">
@@ -525,7 +525,7 @@ export function ProcessSection() {
             Bereken je prijs <BtnArrow />
           </PriceWizardLink>
           <Link href="/contact" className="sbtn sbtn-outline-dark sbtn-lg">
-            Plan een gesprek
+            Plan een kennismaking
           </Link>
         </div>
       </div>

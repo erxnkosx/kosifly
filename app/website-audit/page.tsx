@@ -105,7 +105,7 @@ export default function WebsiteAudit() {
               </RevealItem>
               <RevealItem className="audit-hero-actions">
                 <a href="#audit-aanvragen" className="audit-cta">
-                  Vraag je gratis audit aan <BtnArrow />
+                  Vraag je gratis website-audit <BtnArrow />
                 </a>
               </RevealItem>
               <RevealItem as="ul" className="audit-trust">

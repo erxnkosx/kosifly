@@ -70,7 +70,7 @@ export function AuditForm() {
   return (
     <form className="audit-form" onSubmit={submit}>
       <div className="audit-form-head">
-        <strong>Vraag je gratis audit aan</strong>
+        <strong>Vraag je gratis website-audit</strong>
         <span>Duurt minder dan een minuut</span>
       </div>
 

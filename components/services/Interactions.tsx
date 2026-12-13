@@ -205,7 +205,7 @@ export function SavingsCalculator() {
           className="rb-button"
           href={`/contact?dienst=Automatisatie&aanvragen=${requests}&minuten=${minutes}&uurtarief=${rate}`}
         >
-          Plan een gesprek <BtnArrow />
+          Plan een kennismaking <BtnArrow />
         </Link>
         <small className="rb-note">Berekend op 46 werkweken per jaar.</small>
       </div>

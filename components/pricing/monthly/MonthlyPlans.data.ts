@@ -193,7 +193,7 @@ export const SEO_PLANS: readonly Plan[] = [
     price: euro(SEO_SETUP_PRICE),
     unit: "eenmalig",
     note: "€ 0 als je site door W3BVISION gebouwd is",
-    cta: { label: "Plan je gratis SEO-check", href: "/contact" },
+    cta: { label: "Vraag je gratis website-audit", href: "/website-audit" },
     tone: "outline",
     features: [
       "Gratis SEO-check vooraf",

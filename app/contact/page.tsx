@@ -5,9 +5,9 @@ import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
 
 export const metadata: Metadata = {
-  title: "Contact | Plan een gratis gesprek | W3BVISION",
+  title: "Contact | Plan een kennismaking | W3BVISION",
   description:
-    "Vertel ons wat je wil bereiken en krijg binnen 24 uur antwoord. Plan een gratis gesprek of bereken eerst je prijs.",
+    "Vertel ons wat je wil bereiken en krijg binnen 24 uur antwoord. Plan een kennismaking of bereken eerst je prijs.",
   alternates: { canonical: "/contact" },
 };
 

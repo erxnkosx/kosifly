@@ -17,8 +17,8 @@ const options = [
   },
   {
     icon: CalendarIcon,
-    title: "Plan een gesprek van 30 minuten",
-    sub: "Kies zelf een moment dat jou past",
+    title: "Plan een kennismaking van 30 minuten",
+    sub: "Mail ons wanneer het jou past",
     href: `mailto:${SITE.email}?subject=Gesprek%20van%2030%20minuten`,
   },
 ];
@@ -68,7 +68,7 @@ export function ContactHero() {
                   </span>
                   <span className="font-inter text-[15px] leading-[normal] text-white/65">
                     {/* Delen blijven heel bij het afbreken (mobiel: nummer en uren apart); één deel mag gewoon
-                        afbreken, anders loopt "Kies zelf een moment dat jou past" op 320 px uit de kaart. */}
+                        afbreken, anders loopt "Mail ons wanneer het jou past" op 320 px uit de kaart. */}
                     {sub.split("  ·  ").map((part, i, parts) => (
                       <Fragment key={part}>
                         {i > 0 && "  ·  "}

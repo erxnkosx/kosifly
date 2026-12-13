@@ -136,7 +136,7 @@ function model(slug: ServiceSlug): Model {
           </>
         ),
         intro:
-          "Je kiest hoeveel gemeenten en diensten je wil laten groeien. Na een gratis SEO-check weet je precies wat het kost.",
+          "Je kiest hoeveel gemeenten en diensten je wil laten groeien. Na een gratis website-audit weet je precies wat het kost.",
         tiers: monthly.map((p) => ({
           name: p.name,
           meta: p.tagline,
