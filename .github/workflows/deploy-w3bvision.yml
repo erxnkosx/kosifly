@@ -33,8 +33,8 @@ jobs:
       - name: Publiceren op Cloudflare Pages
         if: env.CLOUDFLARE_API_TOKEN != ''
         run: |
-          # Maakt het project de eerste keer aan; bestaat het al, dan gaat het gewoon verder.
-          npx --yes wrangler@4 pages project create w3bvision --production-branch main || true
+          # Maakt het project enkel aan als het nog niet bestaat.
+          npx --yes wrangler@4 pages project list | grep -qw w3bvision || npx --yes wrangler@4 pages project create w3bvision --production-branch main
           # Publiceert out/ en bundelt functions/ (contactformulier) mee.
           npx --yes wrangler@4 pages deploy out --project-name w3bvision --branch main --commit-dirty=true
       - name: Geen token
