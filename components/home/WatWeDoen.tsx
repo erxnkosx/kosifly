@@ -11,7 +11,8 @@ import {
 
 import { Artwork } from "@/components/ui/Artwork";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
-const accent = "var(--home-accent)";
+/** Actieve balk, eerste menulijn en uptime-ring: antraciet zoals in Figma (67:272, 67:377). */
+const antraciet = "linear-gradient(180deg, #2b2d33, #15171b)";
 const Dot = () => (
   <span className="size-[7px] rounded-full bg-[#33e673] shadow-[0_0_8px_rgba(51,230,115,0.8)]" />
 );
@@ -79,7 +80,7 @@ function Visual1() {
                 {l}
               </span>
             ))}
-            <span className="rounded-[14px] bg-brand px-[12px] py-[6px] font-inter text-[11px] font-semibold leading-[normal] text-white">
+            <span className="rounded-[14px] bg-[linear-gradient(180deg,#2b2d33,#15171b)] px-[12px] py-[6px] font-inter text-[11px] font-semibold leading-[normal] text-white shadow-[0_6px_7px_rgb(21_23_27/0.22)]">
               Bellen
             </span>
           </div>
@@ -97,8 +98,8 @@ function Visual2() {
           {[21, 43, 65, 87].map((t, i) => (
             <span
               key={t}
-              className={`absolute left-[14px] h-[6px] w-[40px] rounded-[3px] ${i === 0 ? "bg-brand" : "bg-white/25"}`}
-              style={{ top: t }}
+              className={`absolute left-[14px] h-[6px] w-[40px] rounded-[3px] ${i === 0 ? "" : "bg-white/25"}`}
+              style={{ top: t, background: i === 0 ? antraciet : undefined }}
             />
           ))}
           {[
@@ -131,7 +132,13 @@ function Visual2() {
             <span
               key={l}
               className="absolute w-[22px] rounded-[4px]"
-              style={{ left: l, height: h, top: t, background: i === 5 ? accent : "#dbdbde" }}
+              style={{
+                left: l,
+                height: h,
+                top: t,
+                background: i === 5 ? antraciet : "#dbdbde",
+                boxShadow: i === 5 ? "0 6px 14px rgb(21 23 27 / 0.22)" : undefined,
+              }}
             />
           ))}
         </div>
@@ -184,7 +191,7 @@ function Visual4() {
           <circle cx="75" cy="75" r="60" stroke="rgba(21,23,27,0.08)" strokeWidth="12" />
           <path
             d="M75 15A60 60 0 1 1 69.8 15.2"
-            stroke={accent}
+            stroke="#15171b"
             strokeWidth="12"
             strokeLinecap="round"
           />

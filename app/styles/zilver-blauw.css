@@ -203,8 +203,6 @@ html:not(#w3bvision-bg)
     .about-expertise .portfolio-heading h2 span,
     .pricing-page .pricing-section-heading-dark h2 > span,
     .service-page .showcase-section .section-heading h2 > span,
-    .etalage-mobile .etalage-mobile-title .etalage-accent,
-    .home-page .etalage-slide .etalage-accent,
     .site-footer .footer-invitation h2 span,
     .legal-hero h1 span
   ) {
@@ -225,4 +223,202 @@ html:not(#w3bvision-bg) .prijs-page .prijs-heading h2 > span {
 html:not(#w3bvision-bg) .prijs-page .prijs-dark .prijs-heading h2 > span {
   color: #93a5e8 !important;
   -webkit-text-fill-color: #93a5e8 !important;
+}
+
+/* ───────────── Homepage · etalage op licht (Figma 67:393 / gsm 67:1700) ─────────────
+ * Lichte sheet (#e8eaee) met een lavendel gloed linksboven en rechtsonder, inkt-tekst, tabs in een wit
+ * pilletje met de actieve tab in antraciet, nummers in mist (#c9cfe2), knoppen antraciet en inkt-omlijnd. */
+html:not(#w3bvision-bg) .home-page #projecten.etalage-licht {
+  background:
+    radial-gradient(62% 80% at 0% 0%, rgb(170 182 220 / 0.95), rgb(170 182 220 / 0) 72%),
+    radial-gradient(58% 85% at 100% 100%, rgb(163 175 216 / 0.92), rgb(163 175 216 / 0) 72%),
+    #e8eaee;
+  color: #15171b;
+
+  & .etalage-head > .section-eyebrow,
+  & .etalage-mobile > .section-eyebrow {
+    border-color: #15171b1c;
+    background: #ffffff99;
+    color: #15171be6;
+  }
+  & .etalage-head > .section-eyebrow::before,
+  & .etalage-mobile > .section-eyebrow::before {
+    background: #2a3f96;
+  }
+  /* De toestellen krijgen op licht een zachte schaduw; de zware schaduw voor donker gaf een grijs vlak. */
+  & .etalage-mobile-visual img {
+    filter: drop-shadow(0 18px 24px rgb(20 26 51 / 0.16)) !important;
+  }
+  & .etalage-head > h2,
+  & .etalage-mobile .etalage-mobile-title,
+  & .etalage-mobile > ol h3,
+  & .etalage-mobile > p.etalage-mobile-result {
+    color: #15171b;
+  }
+  & .etalage-mobile .etalage-mobile-title .etalage-accent {
+    background: none !important;
+    color: #2a3f96 !important;
+    -webkit-text-fill-color: #2a3f96 !important;
+    text-decoration: none !important;
+    box-shadow: none !important;
+  }
+  & .etalage-mobile > p,
+  & .etalage-mobile > ol p {
+    color: #15171bc7;
+  }
+
+  /* Tabs */
+  & .etalage-tabs {
+    border-color: #15171b1a;
+    background: #ffffff99;
+  }
+  & .etalage-tabs button {
+    color: #15171bb3;
+  }
+  & .etalage-tabs button:hover {
+    color: #15171b;
+  }
+  & .etalage-tabs button[aria-selected="true"] {
+    background: linear-gradient(180deg, #2b2d33, #15171b);
+    color: #fff;
+    box-shadow: 0 6px 14px -2px rgb(21 23 27 / 0.22);
+  }
+  & .etalage-tabs button:focus-visible {
+    outline-color: #2a3f96;
+  }
+
+  /* Labels: klantcase in antraciet, voorbeeld inkt-omlijnd. */
+  & .etalage-kind.is-case {
+    background: linear-gradient(180deg, #2b2d33, #15171b);
+    box-shadow: 0 6px 14px -2px rgb(21 23 27 / 0.22);
+  }
+  & .etalage-kind.is-example {
+    border: 1px solid #15171b47;
+    color: #15171be6;
+  }
+
+  /* Nummers en vinkje */
+  & .etalage-mobile > ol > li > span,
+  & :is(.etalage-mobile-result, .etalage-result) > span {
+    background: #c9cfe2 !important;
+    box-shadow: none !important;
+    color: #15171b;
+  }
+
+  /* Knoppen: antraciet en inkt-omlijnd. */
+  & .etalage-sbtns .sbtn-light {
+    border-color: transparent !important;
+    background: linear-gradient(180deg, #2b2d33, #15171b) !important;
+    color: #fff !important;
+    box-shadow: 0 6px 14px -2px rgb(21 23 27 / 0.22) !important;
+  }
+  & .etalage-sbtns .sbtn-light:hover {
+    background: linear-gradient(180deg, #3a3d45, #202329) !important;
+  }
+  & .etalage-sbtns .sbtn-outline-dark {
+    border: 0 !important;
+    background: transparent !important;
+    color: #15171b !important;
+    box-shadow: inset 0 0 0 2px #15171bb3 !important;
+  }
+  & .etalage-sbtns .sbtn-outline-dark:hover {
+    background: #ffffff80 !important;
+    box-shadow: inset 0 0 0 2px #15171b !important;
+  }
+
+  /* Beelden op licht (Figma 67:605, 67:760): zwevende kaartjes in wit glas met een mist-icoontegel,
+   * zachte schaduwen in plaats van de zware schaduwen voor donker, de knop "Goedkeuren" antraciet. */
+  & :is(.device, .browser) {
+    filter: drop-shadow(0 23px 31px rgb(20 26 51 / 0.15));
+  }
+  & .doc-card,
+  & .doc-paper {
+    box-shadow: 0 18px 38px rgb(20 26 51 / 0.17), 0 0 0 1px rgb(0 0 0 / 0.04);
+  }
+  & .doc-sheet {
+    box-shadow: 0 14px 30px rgb(20 26 51 / 0.12);
+  }
+  & :is(.doc-card.doc-extract, .doc-card.doc-mail, .case-chip) {
+    border: 1px solid #15171b1a;
+    background: #ffffffb8;
+    color: #15171b;
+    box-shadow: 0 0 28px #2a3f9673;
+  }
+  & .doc-extract .scr-tag {
+    color: #15171bc7;
+  }
+  & .doc-extract dl div,
+  & .doc-attachment {
+    background: #ffffffb8;
+  }
+  & :is(.doc-extract dt, .doc-mail small) {
+    color: #15171b99;
+  }
+  & .case-chip small {
+    color: #15171b9e;
+  }
+  & :is(.doc-mail > i, .case-chip > i) {
+    background: #c9cfe2;
+    box-shadow: none;
+    color: #15171b;
+  }
+  & .doc-approve-btn {
+    background: linear-gradient(180deg, #2b2d33, #15171b);
+    box-shadow: 0 5px 6px rgb(21 23 27 / 0.22);
+  }
+
+  /* Pijlen (gsm) */
+  & .etalage-arrow {
+    border-color: #15171b1f;
+    background: #ffffffb3;
+    color: #15171b;
+  }
+}
+
+/* ───────────── Homepage · details uit Figma 67:2 ─────────────
+ * Wat we doen: beeldvlakken effen #f7f7f7 (geen stippen), de AI-tegel antraciet (67:322).
+ * Zo werken we: nummers in mist met inkt-cijfer (67:1056). Prijzen: label "Meest gekozen" antraciet (67:961). */
+html:not(#w3bvision-bg) .home-page {
+  & .home-service-card .home-service-visual {
+    background: #f7f7f7;
+    box-shadow: inset 0 0 0 1px #e5e5e5;
+  }
+  & .home-service-ai {
+    background: linear-gradient(180deg, #2b2d33, #15171b) !important;
+    box-shadow: 0 6px 8px rgb(21 23 27 / 0.22) !important;
+  }
+  & .home-process .step-number {
+    border: 0;
+    background: #c9cfe2 !important;
+    box-shadow: none !important;
+    color: #15171b;
+    font: 700 16px/1 var(--font-manrope);
+  }
+  & .home-price-card.is-featured {
+    border-color: #9aa6cf59;
+  }
+  & .home-price-chip {
+    background: linear-gradient(180deg, #2b2d33, #15171b);
+    box-shadow: 0 6px 7px rgb(21 23 27 / 0.22);
+  }
+}
+
+/* Gsm: het label "De etalage" staat boven de tabs, zoals in Figma (67:1706 op 72px, tabs op 127px). */
+@media (max-width: 760px) {
+  html:not(#w3bvision-bg) .home-page #projecten.etalage-licht {
+    & .etalage-tabs {
+      top: calc(var(--sheet-overlap, 28px) + 99px);
+    }
+    & .etalage-mobile {
+      padding-top: calc(var(--sheet-overlap, 28px) + 44px) !important;
+    }
+    /* Punten: licht vlak met fijne rand (Figma 67:1723). */
+    & .etalage-mobile > ol > li {
+      border-color: #15171b1c;
+      background: #15171b14;
+    }
+    & .etalage-mobile > .section-eyebrow {
+      margin-bottom: 69px !important;
+    }
+  }
 }
