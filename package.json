@@ -13,11 +13,14 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "check": "npm run typecheck && npm run format:check && npm test && npm run build && npm run test:structure",
-    "test": "node tests/interactions.cjs",
+    "test": "node tests/interactions.cjs && node tests/contact-mail.mjs",
     "test:browser": "playwright test",
     "test:browser:report": "playwright show-report",
     "test:structure": "node tests/structure.cjs",
-    "test:portfolio": "node tests/verify-portfolio.cjs"
+    "test:portfolio": "node tests/verify-portfolio.cjs",
+    "test:mail": "node tests/contact-mail.mjs",
+    "emails": "node scripts/build-emails.cjs",
+    "mail": "node scripts/send-email.mjs"
   },
   "dependencies": {
     "@fontsource/inter": "^5.3.0",

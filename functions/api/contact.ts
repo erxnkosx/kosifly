@@ -1,17 +1,35 @@
 /**
  * Cloudflare Pages Function: POST /api/contact, gebruikt door het contact- en het auditformulier.
- * Controleert herkomst, omvang en verplichte velden, weigert spam (honeypot) en stuurt een vaste set
- * velden door naar CONTACT_WEBHOOK_URL (mailbox- of CRM-koppeling, in te stellen in Cloudflare Pages).
+ * Controleert herkomst, omvang en verplichte velden, weigert spam (honeypot) en bezorgt de aanvraag:
+ * - via Resend (RESEND_API_KEY): een melding naar MAIL_TO en daarna de bevestigingsmail
+ *   (emails/templates/01-aanvraag-ontvangen.html) naar de klant;
+ * - en/of via CONTACT_WEBHOOK_URL (mailbox- of CRM-koppeling).
+ * Alle waarden staan als omgevingsvariabelen in Cloudflare Pages (zie .env.example).
  */
+import { confirmationMail, newReference, teamMail, type Lead } from "../../lib/email/lead-mail";
+
+interface Env {
+  CONTACT_WEBHOOK_URL?: string;
+  RESEND_API_KEY?: string;
+  /** Afzender, op een domein dat in Resend geverifieerd is. */
+  MAIL_FROM?: string;
+  /** Wie de melding van een nieuwe aanvraag krijgt. */
+  MAIL_TO?: string;
+  /** Adres waarvoor de afbeeldingen en links in de mails gelden, bv. https://w3bvision.be. */
+  SITE_URL?: string;
+  BTW_NUMMER?: string;
+}
 interface Context {
   request: Request;
-  env: {
-    CONTACT_WEBHOOK_URL?: string;
-  };
+  env: Env;
+  waitUntil(promise: Promise<unknown>): void;
 }
 
 const MAX_BODY_BYTES = 20_000;
 const WEBHOOK_TIMEOUT_MS = 8_000;
+const RESEND_URL = "https://api.resend.com/emails";
+const DEFAULT_FROM = "W3BVISION <info@w3bvision.com>";
+const DEFAULT_TO = "info@w3bvision.com";
 const FALLBACK = "Mail je aanvraag naar info@w3bvision.com of bel +32 483 69 04 26.";
 
 /** Tekstvelden die we doorsturen, met hun maximale lengte. Andere velden worden genegeerd. */
@@ -32,7 +50,55 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const json = (body: unknown, status: number) => Response.json(body, { status });
 
-export const onRequestPost = async ({ request, env }: Context) => {
+interface Mail {
+  to: string;
+  subject: string;
+  html: string;
+  text: string;
+  replyTo: string;
+}
+
+/** Eén mail via Resend; de sleutel voorkomt dat dezelfde mail twee keer vertrekt bij een herhaalde poging. */
+async function sendMail(env: Env, mail: Mail, key: string) {
+  const response = await fetch(RESEND_URL, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${env.RESEND_API_KEY}`,
+      "Content-Type": "application/json",
+      "Idempotency-Key": key,
+    },
+    body: JSON.stringify({
+      from: env.MAIL_FROM || DEFAULT_FROM,
+      to: [mail.to],
+      subject: mail.subject,
+      html: mail.html,
+      text: mail.text,
+      reply_to: mail.replyTo,
+    }),
+    signal: AbortSignal.timeout(WEBHOOK_TIMEOUT_MS),
+  });
+  if (!response.ok) {
+    console.error(
+      "contact: Resend antwoordde",
+      response.status,
+      await response.text().catch(() => ""),
+    );
+  }
+  return response.ok;
+}
+
+async function postWebhook(endpoint: string, lead: Lead) {
+  const response = await fetch(endpoint, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(lead),
+    signal: AbortSignal.timeout(WEBHOOK_TIMEOUT_MS),
+  });
+  if (!response.ok) console.error("contact: webhook antwoordde", response.status);
+  return response.ok;
+}
+
+export const onRequestPost = async ({ request, env, waitUntil }: Context) => {
   // Alleen aanvragen vanaf de eigen site (ook op preview-domeinen: zelfde host als de aanvraag).
   const origin = request.headers.get("Origin");
   if (!origin || new URL(origin).host !== new URL(request.url).host) {
@@ -81,28 +147,49 @@ export const onRequestPost = async ({ request, env }: Context) => {
   }
 
   const endpoint = env.CONTACT_WEBHOOK_URL;
-  if (!endpoint) {
-    console.error("contact: CONTACT_WEBHOOK_URL ontbreekt");
+  const resend = Boolean(env.RESEND_API_KEY);
+  if (!endpoint && !resend) {
+    console.error("contact: geen RESEND_API_KEY en geen CONTACT_WEBHOOK_URL");
     return json(
       { ok: false, error: `Het contactformulier is nog niet aangesloten. ${FALLBACK}` },
       503,
     );
   }
 
+  const reference = newReference();
+  lead.referentie = reference;
+  const owner = env.MAIL_TO || DEFAULT_TO;
   try {
-    const response = await fetch(endpoint, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(lead),
-      signal: AbortSignal.timeout(WEBHOOK_TIMEOUT_MS),
-    });
-    if (!response.ok) {
-      console.error("contact: webhook antwoordde", response.status);
+    const delivered = await Promise.all([
+      resend
+        ? sendMail(
+            env,
+            { to: owner, replyTo: lead.email, ...teamMail(lead, reference) },
+            `${reference}-team`,
+          )
+        : false,
+      endpoint ? postWebhook(endpoint, lead) : false,
+    ]);
+    if (!delivered.some(Boolean)) {
       return json({ ok: false, error: `Je aanvraag kon niet verstuurd worden. ${FALLBACK}` }, 502);
     }
-    return json({ ok: true }, 200);
   } catch (error) {
-    console.error("contact: webhook onbereikbaar", error);
+    console.error("contact: versturen mislukt", error);
     return json({ ok: false, error: `Er ging iets mis bij het versturen. ${FALLBACK}` }, 502);
   }
+
+  // De aanvraag is binnen; de bevestiging voor de klant mag na het antwoord vertrekken.
+  if (resend) {
+    const mail = confirmationMail(lead, {
+      reference,
+      siteUrl: (env.SITE_URL || new URL(request.url).origin).replace(/\/$/, ""),
+      btw: env.BTW_NUMMER,
+    });
+    waitUntil(
+      sendMail(env, { to: lead.email, replyTo: owner, ...mail }, `${reference}-klant`).catch(
+        (error) => console.error("contact: bevestiging mislukt", error),
+      ),
+    );
+  }
+  return json({ ok: true, referentie: reference }, 200);
 };
