@@ -161,7 +161,7 @@
     bottom: 6px;
     height: 2px;
     border-radius: 2px;
-    background: #a42135;
+    background: #3b56c4;
   }
   .site-header .services-menu > button.nav-active::after {
     right: 32px;
@@ -203,7 +203,7 @@
     background: rgb(18 18 20 / 0.96) !important;
     -webkit-backdrop-filter: blur(15px);
     backdrop-filter: blur(15px);
-    box-shadow: 0 24px 60px #1a141699 !important;
+    box-shadow: 0 24px 60px #15171b99 !important;
     color: #fff !important;
   }
   .site-header .services-dropdown::before {
@@ -274,7 +274,7 @@
     padding: 28px 26px !important;
     border: 0 !important;
     border-radius: 14px;
-    background: linear-gradient(139deg, #1a1416 14.286%, #9b1027 50%, #1a1416 85.714%) !important;
+    background: linear-gradient(139deg, #15171b 14.286%, #2a3f96 50%, #15171b 85.714%) !important;
   }
   .site-header .services-dropdown aside .tiny-label {
     display: block !important;
@@ -535,10 +535,10 @@
   .site-header-light .nav-links,
   .site-header-light .nav-links > a:not(.button),
   .site-header-light .services-menu > button {
-    color: #1a1416 !important;
+    color: #15171b !important;
   }
   .site-header-light .services-chevron {
-    border-color: #1a1416 !important;
+    border-color: #15171b !important;
   }
 }
 
@@ -801,7 +801,7 @@
     left: -50px !important;
     width: 44px !important;
     height: 2px !important;
-    background: linear-gradient(90deg, #9b102733, #9b1027) !important;
+    background: linear-gradient(90deg, #2a3f9633, #2a3f96) !important;
   }
   .service-pricing .price-step + .price-step::after {
     top: calc(50% - 22px) !important;
@@ -993,13 +993,13 @@
     margin: 0 0 18px;
     font: 800 24px/1.2 var(--font-manrope);
     letter-spacing: -0.02em;
-    color: #1a1416;
+    color: #15171b;
   }
   .pricing-page #maatwerk .custom-ladder-title::before {
     content: "";
     width: 22px;
     height: 12px;
-    background: #9b1027;
+    background: #2a3f96;
     -webkit-mask: url("/brand/w3bvision-icoon-zwart.svg") center / contain no-repeat;
     mask: url("/brand/w3bvision-icoon-zwart.svg") center / contain no-repeat;
   }
@@ -1038,7 +1038,7 @@
   }
   .pricing-page .pricing-canvas #zo-werkt-het > ul > li + li {
     border-top: 0 !important;
-    border-left: 1px solid #9b102714;
+    border-left: 1px solid #2a3f9614;
   }
 }
 
@@ -1357,7 +1357,7 @@
     right: -10px !important;
     width: auto !important;
     height: 1px !important;
-    background: linear-gradient(90deg, #9b102755, #9b102714) !important;
+    background: linear-gradient(90deg, #2a3f9655, #2a3f9614) !important;
   }
   .audit-request .audit-request-grid {
     display: grid !important;
@@ -1401,7 +1401,7 @@
     right: -18px !important;
     width: auto !important;
     height: 2px !important;
-    background: linear-gradient(90deg, #9b102759, #9b102714) !important;
+    background: linear-gradient(90deg, #2a3f9659, #2a3f9614) !important;
   }
   .contact-next-steps .step-card {
     height: 100%;
@@ -1451,7 +1451,7 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: #1a1416 !important;
+  background: #15171b !important;
 }
 :is(.service-hero, .portfolio-hero)::before {
   content: none !important;
@@ -1469,7 +1469,7 @@
   /* Verloop "Gradient" + overlay "Rectangle 3". */
   background:
     linear-gradient(rgb(4 0 27 / 0.11), rgb(4 0 27 / 0.11)),
-    linear-gradient(66.13deg, #1a1416 0%, #1a1416 30%, #6c0a1b 50%, #1a1416 75%, #1a1416 100%);
+    linear-gradient(66.13deg, #15171b 0%, #15171b 30%, #1f2e6e 50%, #15171b 75%, #15171b 100%);
 }
 /* clip i.p.v. hidden: knipt de achtergrond af zonder scrollcontainer te worden, zodat sticky inhoud
  * (bv. de tekst naast het auditformulier) aan het venster blijft hangen. */
@@ -1643,7 +1643,7 @@
 .line-label {
   font-family: var(--font-manrope) !important;
   font-weight: 800 !important;
-  color: #9b1027 !important;
+  color: #2a3f96 !important;
 }
 /* Prijzen: zelfde afstand tussen scheiding en label als op de andere pagina's (desktop). */
 @media (min-width: 1100px) {

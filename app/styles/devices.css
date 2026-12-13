@@ -27,7 +27,7 @@
   position: absolute;
   left: calc(50% - 51.5px * var(--k));
   width: calc(103px * var(--k));
-  background: #1a1416;
+  background: #15171b;
 }
 .device-phone .device-cutout {
   top: calc(26px * var(--k));
@@ -47,7 +47,7 @@
   background: rgb(0 0 0 / 0.5);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
-  box-shadow: 0 0 36px rgb(155 16 39 / 0.45);
+  box-shadow: 0 0 36px rgb(42 63 150 / 0.45);
   color: #fff;
 }
 .case-chip > i {
@@ -79,7 +79,7 @@
   position: relative;
   overflow: hidden;
   font-family: var(--font-inter);
-  color: #1a1416;
+  color: #15171b;
 }
 .scr-shot {
   display: block;
@@ -94,7 +94,7 @@
   height: 54px;
   padding: 6px 30px 0 40px;
   font: 600 16px/1 var(--font-inter);
-  color: #1a1416;
+  color: #15171b;
 }
 .scr-status-icons {
   display: flex;
@@ -108,7 +108,7 @@
   font: 700 12px/1.2 var(--font-inter);
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #9b1027;
+  color: #2a3f96;
 }
 .scr-card {
   padding: 18px;
@@ -128,7 +128,7 @@
 .scr-bars i {
   width: 12px;
   border-radius: 3px;
-  background: #eacecf;
+  background: #d2d6e7;
 }
 .scr-bars i:last-child {
   background: var(--brand-fill);
@@ -168,7 +168,7 @@
 }
 .scr-crew-job .scr-crew-time {
   font-weight: 700;
-  color: #1a1416;
+  color: #15171b;
 }
 .scr-crew-actions {
   display: grid;
@@ -215,11 +215,11 @@
   gap: 8px;
   margin: 0 16px;
   padding: 14px;
-  border: 1.5px dashed #cfb3b5;
+  border: 1.5px dashed #b6bbcc;
   border-radius: 16px;
   font-size: 15px;
   font-weight: 600;
-  color: #9b1027;
+  color: #2a3f96;
 }
 .scr-tabbar {
   position: absolute;
@@ -239,7 +239,7 @@
   color: #999;
 }
 .scr-tabbar .is-active {
-  color: #9b1027;
+  color: #2a3f96;
 }
 
 /* ───────────── Browservenster (Safari op macOS) ───────────── */
@@ -311,18 +311,18 @@
   padding: 16px 18px;
   border-radius: 18px;
   background: #fff;
-  color: #1a1416;
+  color: #15171b;
   font-family: var(--font-inter);
   box-shadow: 0 24px 50px rgb(0 0 0 / 0.55);
 }
 .doc-card.doc-extract,
 .doc-card.doc-mail {
   border: 1px solid rgb(255 255 255 / 0.14);
-  background: rgb(20 6 9 / 0.72);
+  background: rgb(8 10 18 / 0.72);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   color: #fff;
-  box-shadow: 0 0 36px rgb(155 16 39 / 0.45);
+  box-shadow: 0 0 36px rgb(42 63 150 / 0.45);
 }
 .doc-request p {
   margin: 8px 0 6px;
@@ -332,9 +332,9 @@
 .doc-request mark {
   padding: 0 4px;
   border-radius: 5px;
-  background: #fce8ea;
+  background: #ebeef9;
   font-weight: 600;
-  color: #9b1027;
+  color: #2a3f96;
 }
 .doc-request small {
   font-size: 12.5px;
@@ -385,7 +385,7 @@
   padding: 26px 26px 22px;
   border-radius: 6px;
   background: #fff;
-  color: #1a1416;
+  color: #15171b;
   font-family: var(--font-inter);
   box-shadow:
     0 30px 60px rgb(0 0 0 / 0.55),
@@ -396,7 +396,7 @@
   align-items: center;
   justify-content: space-between;
   padding-bottom: 14px;
-  border-bottom: 2px solid #9b1027;
+  border-bottom: 2px solid #2a3f96;
 }
 .doc-brand {
   display: flex;
@@ -419,7 +419,7 @@
   font: 700 11px/1 var(--font-inter);
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #9b1027;
+  color: #2a3f96;
 }
 .doc-meta {
   display: grid;
@@ -465,24 +465,24 @@
   margin-top: 14px;
   padding: 12px 14px;
   border-radius: 10px;
-  background: #f8f2f3;
+  background: #f3f4f7;
   font-size: 12.5px;
 }
 .doc-total strong {
   font: 800 22px/1 var(--font-manrope);
-  color: #9b1027;
+  color: #2a3f96;
 }
 .doc-stamp {
   align-self: flex-start;
   margin-top: 16px;
   padding: 6px 10px;
-  border: 1.5px solid #a42135;
+  border: 1.5px solid #3b56c4;
   border-radius: 8px;
   font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #a42135;
+  color: #3b56c4;
   rotate: -3deg;
 }
 .doc-lines {
@@ -552,17 +552,17 @@
 .doc-wordmark {
   font: 600 13px/1 var(--font-orbitron);
   letter-spacing: 0.3em;
-  color: #9b1027;
+  color: #2a3f96;
 }
 .doc-stamp-small {
   padding: 4px 8px;
-  border: 1.5px solid #a42135;
+  border: 1.5px solid #3b56c4;
   border-radius: 6px;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #a42135;
+  color: #3b56c4;
   rotate: 4deg;
 }
 .doc-stats {
@@ -574,7 +574,7 @@
 .doc-stats div {
   padding: 9px;
   border-radius: 9px;
-  background: #f7f2f3;
+  background: #f3f3f6;
 }
 .doc-stats dt {
   font-size: 10.5px;
@@ -583,7 +583,7 @@
 .doc-stats dd {
   margin: 3px 0 0;
   font: 800 16px/1 var(--font-manrope);
-  color: #9b1027;
+  color: #2a3f96;
 }
 .doc-label {
   margin-bottom: 8px;

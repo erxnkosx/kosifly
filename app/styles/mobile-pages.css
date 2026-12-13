@@ -15,8 +15,8 @@
     overflow: hidden;
     padding-bottom: calc(var(--sheet-overlap) + 44px);
     background:
-      radial-gradient(120% 60% at 100% 0%, #9b102766 0%, transparent 60%),
-      radial-gradient(90% 50% at 0% 70%, #6c0a1b80 0%, transparent 70%), #1a1416;
+      radial-gradient(120% 60% at 100% 0%, #2a3f9666 0%, transparent 60%),
+      radial-gradient(90% 50% at 0% 70%, #1f2e6e80 0%, transparent 70%), #15171b;
   }
   .legal-hero .hero-backdrop,
   .contact-section .hero-backdrop {
@@ -31,8 +31,8 @@
       linear-gradient(#ffffff08 1px, transparent 1px),
       linear-gradient(90deg, #ffffff08 1px, transparent 1px);
     background-size: 32px 32px;
-    -webkit-mask-image: radial-gradient(80% 45% at 50% 22%, #1a1416 0%, transparent 100%);
-    mask-image: radial-gradient(80% 45% at 50% 22%, #1a1416 0%, transparent 100%);
+    -webkit-mask-image: radial-gradient(80% 45% at 50% 22%, #15171b 0%, transparent 100%);
+    mask-image: radial-gradient(80% 45% at 50% 22%, #15171b 0%, transparent 100%);
   }
   .legal-hero .portfolio-hero-copy {
     min-height: 0;
@@ -114,10 +114,10 @@
     justify-content: center;
     min-height: 56px;
     font-size: 15px;
-    background: linear-gradient(180deg, #9b1027 0%, #9b1027 100%);
+    background: linear-gradient(180deg, #2a3f96 0%, #2a3f96 100%);
     box-shadow:
       inset 0 1px 0 #ffffff40,
-      0 10px 30px #9b102759,
+      0 10px 30px #2a3f9659,
       0 0 0 1px #ffffff14;
   }
 
@@ -136,7 +136,7 @@
   .about-principles {
     margin-top: calc(var(--sheet-overlap) * -1);
     border-radius: var(--sheet-radius) var(--sheet-radius) 0 0;
-    box-shadow: 0 -12px 32px #1a14162e;
+    box-shadow: 0 -12px 32px #15171b2e;
   }
   .about-who {
     z-index: 1;
@@ -157,7 +157,7 @@
   .about-principles,
   .about-work,
   .legal-content {
-    background: #f9f9f8;
+    background: #f3f4f6;
   }
 
   /* Scheiding tussen principes en werk (twee lichte secties). */
@@ -176,12 +176,12 @@
     background: linear-gradient(
       90deg,
       transparent,
-      #9b102759 30%,
-      #9b102759 calc(50% - 34px),
+      #2a3f9659 30%,
+      #2a3f9659 calc(50% - 34px),
       transparent calc(50% - 34px),
       transparent calc(50% + 34px),
-      #9b102759 calc(50% + 34px),
-      #9b102759 70%,
+      #2a3f9659 calc(50% + 34px),
+      #2a3f9659 70%,
       transparent
     );
   }
@@ -189,7 +189,7 @@
     top: -11px;
     width: 42px;
     height: 22px;
-    background: #9b1027;
+    background: #2a3f96;
     -webkit-mask: url("/brand/w3bvision-icoon-zwart.svg") center / contain no-repeat;
     mask: url("/brand/w3bvision-icoon-zwart.svg") center / contain no-repeat;
     opacity: 0.9;
@@ -214,7 +214,7 @@
   .about-work .portfolio-heading h2 span {
     color: inherit;
     text-decoration: underline;
-    text-decoration-color: #9b1027;
+    text-decoration-color: #2a3f96;
     text-decoration-thickness: 4px;
     text-underline-offset: 7px;
     text-decoration-skip-ink: none;
@@ -233,7 +233,7 @@
     align-items: center;
     gap: 8px;
     padding: 7px 14px 7px 12px;
-    border: 1px solid #9b102726;
+    border: 1px solid #2a3f9626;
     border-radius: 999px;
     background: #ffffffa6;
     font: 700 12px/1.2 var(--font-inter);
@@ -244,7 +244,7 @@
     flex-shrink: 0;
     width: 18px;
     height: 10px;
-    background: #9b1027;
+    background: #2a3f96;
     -webkit-mask: url("/brand/w3bvision-icoon-zwart.svg") center / contain no-repeat;
     mask: url("/brand/w3bvision-icoon-zwart.svg") center / contain no-repeat;
   }
@@ -267,7 +267,7 @@
     margin-top: 18px;
     font: 800 clamp(28px, 8.4vw, 34px) / 1.15 var(--font-manrope);
     letter-spacing: -0.02em;
-    color: #1a1416;
+    color: #15171b;
   }
   .about-who .about-who-copy p {
     margin: 0;
@@ -279,7 +279,7 @@
   }
   .about-who h2 span {
     text-decoration: underline;
-    text-decoration-color: #9b1027;
+    text-decoration-color: #2a3f96;
     text-decoration-thickness: 4px;
     text-underline-offset: 7px;
     text-decoration-skip-ink: none;
@@ -338,10 +338,10 @@
     width: 48px;
     height: 48px;
     border-radius: 14px;
-    background: linear-gradient(180deg, #9b1027, #9b1027);
+    background: linear-gradient(180deg, #2a3f96, #2a3f96);
     box-shadow:
       inset 0 1px 0 #ffffff40,
-      0 8px 20px #9b10274d;
+      0 8px 20px #2a3f964d;
   }
 
   /* Bolletjes onder swipebare rijen. */
@@ -365,14 +365,14 @@
     width: 7px;
     height: 7px;
     border-radius: 8px;
-    background: #9b102740;
+    background: #2a3f9640;
     transition:
       width 0.3s cubic-bezier(0.22, 1, 0.36, 1),
       background 0.3s;
   }
   .swipe-dots button[aria-pressed="true"]::after {
     width: 22px;
-    background: #9b1027;
+    background: #2a3f96;
   }
   .about-expertise .swipe-dots button::after {
     background: #ffffff38;
@@ -390,11 +390,11 @@
     grid-template-columns: 48px minmax(0, 1fr);
     column-gap: 16px;
     padding: 20px;
-    border: 1px solid #9b102721;
+    border: 1px solid #2a3f9621;
     border-radius: 20px;
     box-shadow:
-      0 1px 2px #1a14160a,
-      0 14px 32px #9b10270f;
+      0 1px 2px #15171b0a,
+      0 14px 32px #2a3f960f;
   }
   .about-principle-card > div {
     grid-row: 1 / span 2;
@@ -431,11 +431,11 @@
     position: relative;
     flex: 0 0 calc(100% - 28px);
     scroll-snap-align: start;
-    border-color: #9b102721;
+    border-color: #2a3f9621;
     border-radius: 22px;
     box-shadow:
-      0 1px 2px #1a14160a,
-      0 14px 32px #9b10270f;
+      0 1px 2px #15171b0a,
+      0 14px 32px #2a3f960f;
   }
   .about-work > .button {
     width: 100%;
@@ -482,10 +482,10 @@
     width: 44px;
     height: 44px;
     border-radius: 12px;
-    background-image: linear-gradient(180deg, #9b1027, #9b1027);
+    background-image: linear-gradient(180deg, #2a3f96, #2a3f96);
     box-shadow:
       inset 0 1px 0 #ffffff40,
-      0 8px 20px #9b10274d;
+      0 8px 20px #2a3f964d;
   }
   .contact-copy > div:nth-child(4) > a > span:nth-child(2) {
     min-width: 0;
@@ -527,7 +527,7 @@
     border-left: 1px solid #ffffff14;
   }
   .contact-section .contact-copy > ul svg circle {
-    fill: #9b1027;
+    fill: #2a3f96;
     fill-opacity: 1;
   }
   .contact-section .contact-copy > ul svg path {
@@ -541,7 +541,7 @@
     position: relative;
     margin-top: calc(var(--sheet-overlap) * -1);
     padding: 72px 20px 64px;
-    box-shadow: 0 -12px 32px #1a14162e;
+    box-shadow: 0 -12px 32px #15171b2e;
   }
   .contact-next-steps {
     z-index: 1;
@@ -570,7 +570,7 @@
   .contact-next-steps .section-heading h2 > span {
     color: inherit;
     text-decoration: underline;
-    text-decoration-color: #9b1027;
+    text-decoration-color: #2a3f96;
     text-decoration-thickness: 4px;
     text-underline-offset: 7px;
     text-decoration-skip-ink: none;
@@ -599,7 +599,7 @@
     left: 19px;
     width: 2px;
     border-radius: 2px;
-    background: linear-gradient(#9b102759, #9b102714);
+    background: linear-gradient(#2a3f9659, #2a3f9614);
   }
   .contact-next-steps .process-steps li:last-child::after {
     display: none;
@@ -608,24 +608,24 @@
     width: 40px;
     height: 40px;
     border: 3px solid #fff;
-    background: linear-gradient(180deg, #9b1027, #9b1027);
-    box-shadow: 0 6px 16px #9b102740;
+    background: linear-gradient(180deg, #2a3f96, #2a3f96);
+    box-shadow: 0 6px 16px #2a3f9640;
     font-size: 16px;
   }
   .contact-next-steps .step-card {
     gap: 8px;
     min-height: 0;
     padding: 18px;
-    border-color: #9b102721;
+    border-color: #2a3f9621;
     border-radius: 20px;
     box-shadow:
-      0 1px 2px #1a14160a,
-      0 14px 32px #9b10270f;
+      0 1px 2px #15171b0a,
+      0 14px 32px #2a3f960f;
     transform: none;
   }
   .contact-next-steps .step-duration {
     padding: 5px 10px;
-    background: #9b10270f;
+    background: #2a3f960f;
     font: 700 12px/1.2 var(--font-inter);
     letter-spacing: 0.1em;
   }
@@ -650,7 +650,7 @@
     flex-shrink: 0;
     padding: 3px 8px;
     border-radius: 6px;
-    background: #9b1027;
+    background: #2a3f96;
     font: 700 12px/1.3 var(--font-inter);
     letter-spacing: 0.08em;
     color: #fff;
@@ -783,7 +783,7 @@
     margin-top: calc(var(--sheet-overlap) * -1);
     padding: 40px 20px 56px;
     border-radius: var(--sheet-radius);
-    box-shadow: 0 -12px 32px #1a14162e;
+    box-shadow: 0 -12px 32px #15171b2e;
   }
   .legal-content .legal-toc {
     display: none;
@@ -793,12 +793,12 @@
   .legal-content .legal-jump {
     display: block;
     margin-bottom: 24px;
-    border: 1px solid #9b102721;
+    border: 1px solid #2a3f9621;
     border-radius: 20px;
     background: #fff;
     box-shadow:
-      0 1px 2px #1a14160a,
-      0 14px 32px #9b10270f;
+      0 1px 2px #15171b0a,
+      0 14px 32px #2a3f960f;
   }
   .legal-jump summary {
     display: flex;
@@ -809,7 +809,7 @@
     list-style: none;
     cursor: pointer;
     font: 700 16px/1.2 var(--font-manrope);
-    color: #1a1416;
+    color: #15171b;
   }
   .legal-jump summary::-webkit-details-marker {
     display: none;
@@ -824,8 +824,8 @@
     width: 8px;
     height: 8px;
     margin: -4px 2px 0 4px;
-    border-right: 2px solid #9b1027;
-    border-bottom: 2px solid #9b1027;
+    border-right: 2px solid #2a3f96;
+    border-bottom: 2px solid #2a3f96;
     rotate: 45deg;
     transition: rotate 0.25s cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -837,7 +837,7 @@
     display: flex;
     flex-direction: column;
     padding: 0 8px 8px;
-    border-top: 1px solid #9b10271a;
+    border-top: 1px solid #2a3f961a;
   }
   .legal-jump nav a {
     display: flex;
@@ -846,11 +846,11 @@
     padding: 6px 10px;
     border-radius: 10px;
     font: 500 15px/1.35 var(--font-inter);
-    color: #9b1027;
+    color: #2a3f96;
     text-decoration: none;
   }
   .legal-jump nav a:active {
-    background: #9b10270f;
+    background: #2a3f960f;
   }
 
   /* Leestekst: 16px/1.7, duidelijke koppen, rustige scheidingen. */
@@ -873,7 +873,7 @@
     scroll-margin-top: calc(var(--nav-height) + 20px);
     margin-top: 36px;
     padding-top: 28px;
-    border-top: 1px solid #9b10271a;
+    border-top: 1px solid #2a3f961a;
   }
   .legal-article > section:first-of-type {
     border-top: 0;
@@ -890,7 +890,7 @@
   }
   .legal-article a {
     overflow-wrap: anywhere;
-    text-decoration-color: #9b102766;
+    text-decoration-color: #2a3f9666;
   }
   .legal-article ul,
   .legal-article ol {
@@ -907,17 +907,17 @@
     display: block;
     margin-top: 24px;
     padding: 20px;
-    border: 1px solid #9b102721;
+    border: 1px solid #2a3f9621;
     border-radius: 20px;
     background: #fff;
     box-shadow:
-      0 1px 2px #1a14160a,
-      0 14px 32px #9b10270f;
+      0 1px 2px #15171b0a,
+      0 14px 32px #2a3f960f;
   }
   .legal-help strong {
     display: block;
     font: 800 18px/1.25 var(--font-manrope);
-    color: #1a1416;
+    color: #15171b;
   }
   .legal-content .legal-help p {
     margin: 6px 0 16px;
@@ -928,10 +928,10 @@
     display: flex;
     width: 100%;
     min-height: 52px;
-    border: 1px solid #9b102740;
+    border: 1px solid #2a3f9640;
     background: #fff;
     box-shadow: none;
-    color: #9b1027;
+    color: #2a3f96;
     text-decoration: none;
   }
 

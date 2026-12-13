@@ -14,8 +14,8 @@ import { useEffect } from "react";
  */
 // De etalagetitels op de homepage komen uit Figma-tekstlagen (geen kop), vandaar .etalage-accent.
 const CANDIDATES = ":is(h1, h2, h3) :is(span, em, u, strong), .etalage-accent";
-/** Kleuren uit --marker-fill (#9b1027) en --accent-text-fill (#9b1027) in globals.css. */
-const ACCENT_COLORS = ["rgb(155, 16, 39)", "rgb(155, 16, 39)"];
+/** Kleuren uit --marker-fill (#2a3f96) en --accent-text-fill (#2a3f96) in globals.css. */
+const ACCENT_COLORS = ["rgb(42, 63, 150)", "rgb(42, 63, 150)"];
 /** Langer wachten op een kop die niet zichtbaar wordt, heeft geen zin: dan toch afspelen. */
 const MAX_WAIT_MS = 2500;
 

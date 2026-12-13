@@ -169,7 +169,7 @@
   .pricing-canvas #vergelijking > div:last-child {
     height: auto;
     overflow-x: auto;
-    border: 1px solid #ecdcdc;
+    border: 1px solid #dee0ea;
   }
   .pricing-canvas #vergelijking table {
     width: 900px;
@@ -370,7 +370,7 @@
     gap: 12px;
     border: 1px solid #ffffff26;
     border-radius: 16px;
-    background: #1a141655;
+    background: #15171b55;
     padding: 16px;
   }
   .etalage-mobile > ol > li > span {
@@ -380,7 +380,7 @@
     width: 28px;
     height: 28px;
     border-radius: 50%;
-    background: #9b1027;
+    background: #2a3f96;
     font-size: 13px;
   }
   .etalage-mobile > ol h3 {

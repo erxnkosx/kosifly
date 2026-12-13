@@ -14,7 +14,7 @@
   padding: 16px;
   border: 0;
   background: transparent;
-  color: #1a1416;
+  color: #15171b;
   overflow: hidden;
 }
 .price-wizard[open] {
@@ -41,7 +41,7 @@ html.pw-lock {
   box-shadow:
     0 0 0 1px rgb(0 0 0 / 0.04),
     0 40px 90px -30px rgb(0 0 0 / 0.55),
-    0 0 80px -20px rgb(155 16 39 / 0.35);
+    0 0 80px -20px rgb(42 63 150 / 0.35);
 }
 
 /* ───────────── Kop ───────────── */
@@ -74,7 +74,7 @@ html.pw-lock {
   display: block;
   font: 500 10px/1 var(--font-orbitron);
   letter-spacing: 0.24em;
-  color: #9b1027;
+  color: #2a3f96;
 }
 .pw-head h2 {
   margin: 6px 0 2px;
@@ -147,7 +147,7 @@ html.pw-lock {
   border-radius: 10px;
   background: #fff;
   font: 600 16px/1 var(--font-inter);
-  color: #1a1416;
+  color: #15171b;
   cursor: pointer;
 }
 .pw-stepper button:disabled {
@@ -179,7 +179,7 @@ html.pw-lock {
 }
 .pw-slider output {
   font-weight: 700;
-  color: #9b1027;
+  color: #2a3f96;
   white-space: nowrap;
 }
 .pw-slider input {
@@ -189,27 +189,27 @@ html.pw-lock {
   margin: 16px 0 0;
   appearance: none;
   border-radius: 3px;
-  background: linear-gradient(to right, #9b1027 var(--progress), #f5e9ec var(--progress));
+  background: linear-gradient(to right, #2a3f96 var(--progress), #e4e7f0 var(--progress));
   cursor: pointer;
 }
 .pw-slider input::-webkit-slider-thumb {
   width: 22px;
   height: 22px;
-  border: 2px solid #9b1027;
+  border: 2px solid #2a3f96;
   border-radius: 50%;
   appearance: none;
   background: #fff;
-  box-shadow: 0 0 10px rgb(155 16 39 / 0.25);
+  box-shadow: 0 0 10px rgb(42 63 150 / 0.25);
 }
 .pw-slider input::-moz-range-thumb {
   width: 20px;
   height: 20px;
-  border: 2px solid #9b1027;
+  border: 2px solid #2a3f96;
   border-radius: 50%;
   background: #fff;
 }
 .pw-slider input:focus-visible {
-  outline: 3px solid rgb(155 16 39 / 0.35);
+  outline: 3px solid rgb(42 63 150 / 0.35);
   outline-offset: 6px;
 }
 /* Bij Groei: welke extra's al in het pakket zitten */
@@ -217,7 +217,7 @@ html.pw-lock {
   margin: -6px 0 16px;
   padding: 12px 16px;
   border-radius: 14px;
-  background: #f5e9ec;
+  background: #e4e7f0;
   font: 400 14px/1.5 var(--font-inter);
   color: #3f3f46;
 }
@@ -225,12 +225,12 @@ html.pw-lock {
   margin: 4px 0 0;
   padding: 14px 18px;
   border-radius: 14px;
-  background: #f5e9ec;
+  background: #e4e7f0;
   font: 400 14px/1.5 var(--font-inter);
   color: #3f3f46;
 }
 .pw-saving strong {
-  color: #9b1027;
+  color: #2a3f96;
 }
 
 /* Resultaat */

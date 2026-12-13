@@ -1,11 +1,11 @@
 import { ClientStrip } from "./ClientStrip";
-import { HeroGlass } from "./HeroGlass";
+import { HeroFlow } from "./HeroFlow";
 
-/** Homepage-hero (components/home/HeroGlass.tsx) met de klantenstrook eronder. */
+/** Homepage-hero (components/home/HeroFlow.tsx) met de klantenstrook eronder. */
 export function Hero() {
   return (
-    <HeroGlass>
+    <HeroFlow>
       <ClientStrip />
-    </HeroGlass>
+    </HeroFlow>
   );
 }

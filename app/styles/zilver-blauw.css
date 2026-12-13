@@ -1,0 +1,228 @@
+/*
+ * Zilver × blauw-huisstijl (Figma oB7fi1VQUh1jrcdT3ceC6p), laadt als allerlaatste stylesheet.
+ * Hier staat wat de hele site deelt: de donkere achtergrond van hero's, slot-cta en footer, en de accentwoorden.
+ * Kleuren: accent #2a3f96, gloed #6f81c2, mist #c9cfe2, vlakken #f3f4f6, achtergrond #e8eaee, inkt #15171b.
+ * Op donker: basis #12141b, gloeden #22388f en #2845ad, accent #93a5e8.
+ */
+
+/* ───────────── Donkere achtergrond (components/ui/HeroBackdrop.tsx) ─────────────
+ * Twee elliptische gloeden die naar buiten toe uitdoven zoals in Figma (dekking × (1 − t)^1.7 en ^1.35),
+ * daarover een wit stippenraster van 20px op 11% dekking (::after, want een achtergrondlaag heeft geen eigen dekking). */
+html:not(#w3bvision-bg) .hero-backdrop {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: -1 !important;
+  display: block !important;
+  width: auto !important;
+  max-width: none !important;
+  height: auto !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  opacity: 1 !important;
+  transform: none !important;
+  pointer-events: none;
+  background-color: #12141b !important;
+  background-image:
+    radial-gradient(
+      90% 66% at 78% 92%,
+      rgb(40 69 173 / 1) 0%,
+      rgb(40 69 173 / 0.835) 12.5%,
+      rgb(40 69 173 / 0.678) 25%,
+      rgb(40 69 173 / 0.53) 37.5%,
+      rgb(40 69 173 / 0.392) 50%,
+      rgb(40 69 173 / 0.266) 62.5%,
+      rgb(40 69 173 / 0.154) 75%,
+      rgb(40 69 173 / 0.06) 87.5%,
+      rgb(40 69 173 / 0) 100%
+    ),
+    radial-gradient(
+      50% 42% at 22% 0%,
+      rgb(34 56 143 / 0.62) 0%,
+      rgb(34 56 143 / 0.494) 12.5%,
+      rgb(34 56 143 / 0.38) 25%,
+      rgb(34 56 143 / 0.279) 37.5%,
+      rgb(34 56 143 / 0.191) 50%,
+      rgb(34 56 143 / 0.117) 62.5%,
+      rgb(34 56 143 / 0.059) 75%,
+      rgb(34 56 143 / 0.018) 87.5%,
+      rgb(34 56 143 / 0) 100%
+    ) !important;
+  background-repeat: no-repeat !important;
+}
+.hero-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/figma/stippen.png") 0 0 / 20px 20px repeat;
+  opacity: 0.11;
+}
+/* Gsm en tablet: de kleine gloed iets lager, smaller en sterker (Figma: breedte ≤ 800). */
+@media (max-width: 800px) {
+  html:not(#w3bvision-bg) .hero-backdrop {
+    background-image:
+      radial-gradient(
+        90% 66% at 78% 92%,
+        rgb(40 69 173 / 1) 0%,
+        rgb(40 69 173 / 0.835) 12.5%,
+        rgb(40 69 173 / 0.678) 25%,
+        rgb(40 69 173 / 0.53) 37.5%,
+        rgb(40 69 173 / 0.392) 50%,
+        rgb(40 69 173 / 0.266) 62.5%,
+        rgb(40 69 173 / 0.154) 75%,
+        rgb(40 69 173 / 0.06) 87.5%,
+        rgb(40 69 173 / 0) 100%
+      ),
+      radial-gradient(
+        42% 36% at 28% 4%,
+        rgb(34 56 143 / 0.8) 0%,
+        rgb(34 56 143 / 0.638) 12.5%,
+        rgb(34 56 143 / 0.49) 25%,
+        rgb(34 56 143 / 0.359) 37.5%,
+        rgb(34 56 143 / 0.246) 50%,
+        rgb(34 56 143 / 0.151) 62.5%,
+        rgb(34 56 143 / 0.076) 75%,
+        rgb(34 56 143 / 0.023) 87.5%,
+        rgb(34 56 143 / 0) 100%
+      ) !important;
+  }
+}
+/* Footer (met slot-cta): een zachte gloed in het midden, een links en de grote rechtsonder. */
+html:not(#w3bvision-bg) .hero-backdrop[data-variant="footer"] {
+  background-image:
+    radial-gradient(
+      90% 66% at 80% 100%,
+      rgb(40 69 173 / 1) 0%,
+      rgb(40 69 173 / 0.835) 12.5%,
+      rgb(40 69 173 / 0.678) 25%,
+      rgb(40 69 173 / 0.53) 37.5%,
+      rgb(40 69 173 / 0.392) 50%,
+      rgb(40 69 173 / 0.266) 62.5%,
+      rgb(40 69 173 / 0.154) 75%,
+      rgb(40 69 173 / 0.06) 87.5%,
+      rgb(40 69 173 / 0) 100%
+    ),
+    radial-gradient(
+      50% 40% at 0% 62%,
+      rgb(34 56 143 / 0.55) 0%,
+      rgb(34 56 143 / 0.438) 12.5%,
+      rgb(34 56 143 / 0.337) 25%,
+      rgb(34 56 143 / 0.247) 37.5%,
+      rgb(34 56 143 / 0.169) 50%,
+      rgb(34 56 143 / 0.104) 62.5%,
+      rgb(34 56 143 / 0.052) 75%,
+      rgb(34 56 143 / 0.016) 87.5%,
+      rgb(34 56 143 / 0) 100%
+    ),
+    radial-gradient(
+      62% 27% at 50% 30%,
+      rgb(34 56 143 / 0.5) 0%,
+      rgb(34 56 143 / 0.399) 12.5%,
+      rgb(34 56 143 / 0.306) 25%,
+      rgb(34 56 143 / 0.225) 37.5%,
+      rgb(34 56 143 / 0.154) 50%,
+      rgb(34 56 143 / 0.094) 62.5%,
+      rgb(34 56 143 / 0.047) 75%,
+      rgb(34 56 143 / 0.015) 87.5%,
+      rgb(34 56 143 / 0) 100%
+    ) !important;
+}
+/* Footer op de gsm: de footer is daar veel hoger dan breed, dus de gloeden worden lager (Figma: hoogte × breedte-verhouding). */
+@media (max-width: 800px) {
+  html:not(#w3bvision-bg) .hero-backdrop[data-variant="footer"] {
+    background-image:
+      radial-gradient(
+        90% 36% at 80% 100%,
+        rgb(40 69 173 / 1) 0%,
+        rgb(40 69 173 / 0.835) 12.5%,
+        rgb(40 69 173 / 0.678) 25%,
+        rgb(40 69 173 / 0.53) 37.5%,
+        rgb(40 69 173 / 0.392) 50%,
+        rgb(40 69 173 / 0.266) 62.5%,
+        rgb(40 69 173 / 0.154) 75%,
+        rgb(40 69 173 / 0.06) 87.5%,
+        rgb(40 69 173 / 0) 100%
+      ),
+      radial-gradient(
+        50% 20% at 0% 62%,
+        rgb(34 56 143 / 0.55) 0%,
+        rgb(34 56 143 / 0.438) 12.5%,
+        rgb(34 56 143 / 0.337) 25%,
+        rgb(34 56 143 / 0.247) 37.5%,
+        rgb(34 56 143 / 0.169) 50%,
+        rgb(34 56 143 / 0.104) 62.5%,
+        rgb(34 56 143 / 0.052) 75%,
+        rgb(34 56 143 / 0.016) 87.5%,
+        rgb(34 56 143 / 0) 100%
+      ),
+      radial-gradient(
+        62% 18% at 50% 30%,
+        rgb(34 56 143 / 0.5) 0%,
+        rgb(34 56 143 / 0.399) 12.5%,
+        rgb(34 56 143 / 0.306) 25%,
+        rgb(34 56 143 / 0.225) 37.5%,
+        rgb(34 56 143 / 0.154) 50%,
+        rgb(34 56 143 / 0.094) 62.5%,
+        rgb(34 56 143 / 0.047) 75%,
+        rgb(34 56 143 / 0.015) 87.5%,
+        rgb(34 56 143 / 0) 100%
+      ) !important;
+}
+}
+
+/* Hero's die op de gsm hun eigen verloop en rasterlijnen tekenden: voortaan overal de gedeelde achtergrond. */
+:is(
+    .home-hero,
+    .service-hero,
+    .legal-hero,
+    .overview-hero,
+    .case-hero,
+    .contact-section,
+    .portfolio-hero,
+    .hero-surface
+  ):has(> .hero-backdrop) {
+  background: #12141b !important;
+
+  &::before {
+    content: none !important;
+  }
+}
+
+/* ───────────── Accentwoorden op donker: lichtblauw, zonder markeerstreep of onderlijning ───────────── */
+html:not(#w3bvision-bg)
+  :is(
+    .home-hero h1 em,
+    .service-hero:not(.home-hero) h1 em,
+    .audit-hero h1 em,
+    .audit-request-copy h2 span,
+    .contact-section .contact-copy > h1 .text-accent-gradient,
+    .contact-location h2 > span,
+    .overview-hero h1 span,
+    .case-hero h1 span,
+    .case-results .portfolio-heading h2 span,
+    .project-invitation h2 > span,
+    .about-expertise .portfolio-heading h2 span,
+    .pricing-page .pricing-section-heading-dark h2 > span,
+    .service-page .showcase-section .section-heading h2 > span,
+    .etalage-mobile .etalage-mobile-title .etalage-accent,
+    .home-page .etalage-slide .etalage-accent,
+    .site-footer .footer-invitation h2 span,
+    .legal-hero h1 span
+  ) {
+  background: none !important;
+  color: #93a5e8 !important;
+  -webkit-text-fill-color: #93a5e8 !important;
+  text-decoration: none !important;
+  box-shadow: none !important;
+}
+
+/* ───────────── Prijzenpagina: accentwoorden zonder onderlijning ─────────────
+ * Op licht wordt het woord blauw (#2a3f96), op donker lichtblauw (#93a5e8). */
+html:not(#w3bvision-bg) .prijs-page .prijs-heading h2 > span {
+  color: #2a3f96 !important;
+  -webkit-text-fill-color: #2a3f96 !important;
+  text-decoration: none !important;
+}
+html:not(#w3bvision-bg) .prijs-page .prijs-dark .prijs-heading h2 > span {
+  color: #93a5e8 !important;
+  -webkit-text-fill-color: #93a5e8 !important;
+}

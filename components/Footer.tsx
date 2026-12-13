@@ -36,7 +36,7 @@ export function Footer({ cta = DEFAULT_FOOTER_CTA }: { cta?: FooterCta | null })
         (cta ? "" : " footer-compact")
       }
     >
-      <HeroBackdrop />
+      <HeroBackdrop variant="footer" />
       <div className="footer-inner">
         {cta && (
           <div className="footer-invitation">

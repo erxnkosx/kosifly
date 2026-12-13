@@ -1,9 +1,9 @@
-/* ═══════════════ Homepage-hero: WEB. SOFTWARE. AI., grote titel, glazen druppels en een automatisatie ═══════════════
-   Component: components/home/HeroGlass.tsx (WebGL-scène in components/home/heroScene.ts).
-   Vanaf 901px staat de tekst links en heeft het glas de rechterhelft; daaronder staat alles gecentreerd
-   met het glas in een eigen vak (.hg-spot) tussen de knoppen en de stappen.
-   Laadt als laatste. De sectie heeft geen service-hero-klasse, dus de algemene sectiepadding wordt hier
-   overschreven. Zonder WebGL of bij minder beweging blijft de CSS-achtergrond van .hg-stage staan. */
+/* ═══════════════ Homepage-hero: WEB. SOFTWARE. AI., grote titel en een automatisatie ═══════════════
+   Component: components/home/HeroFlow.tsx (Figma 67:5 desktop, 67:1383 gsm).
+   Het donkere vlak (.hg-stage) draagt de gedeelde achtergrond (HeroBackdrop); de klantenstrook staat eronder
+   op de lichte achtergrond #e8eaee. Vanaf 901px staat de tekst links, daaronder alles gecentreerd.
+   Laadt na de meeste stylesheets. De sectie heeft geen service-hero-klasse, dus de algemene sectiepadding
+   wordt hier overschreven. */
 
 main.home-page > section.hg.hg {
   padding: 0 0 56px !important;
@@ -13,12 +13,13 @@ main.home-page > section.hg.hg {
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  background: #0b080a;
-  color: #fff;
+  background: #e8eaee;
+  color: #15171b;
 }
 
 .hg-stage {
   position: relative;
+  isolation: isolate;
   box-sizing: border-box;
   min-height: max(720px, 100svh);
   display: flex;
@@ -26,45 +27,8 @@ main.home-page > section.hg.hg {
   align-items: center;
   justify-content: center;
   padding: clamp(118px, 14vh, 150px) clamp(24px, 5.5vw, 96px) clamp(44px, 7vh, 72px);
+  color: #fff;
   text-align: center;
-  background:
-    linear-gradient(#0b080a00 82%, #0b080a),
-    radial-gradient(60% 60% at 50% 40%, #6e0d22 0%, #320710 40%, #0b080a00 100%),
-    radial-gradient(55% 40% at 50% 108%, #5a0a1c88, #0b080a00 70%), #0b080a;
-}
-/* Puntraster, zoals in de WebGL-achtergrond. */
-.hg-stage::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle, #fff 0.8px, transparent 1.2px) 0 0 / 28px 28px;
-  opacity: 0.12;
-  -webkit-mask: radial-gradient(62% 62% at 50% 45%, #000, transparent);
-  mask: radial-gradient(62% 62% at 50% 45%, #000, transparent);
-  pointer-events: none;
-}
-/* Fijne korrel over alles. */
-.hg-stage::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  opacity: 0.08;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-.hg-gl {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  transition: opacity 0.9s ease;
-}
-.hg-gl.is-ready {
-  opacity: 1;
 }
 
 /* ───────── Tekst ───────── */
@@ -96,7 +60,7 @@ main.home-page > section.hg.hg {
   padding-bottom: 10px;
 }
 .hg-word:last-child {
-  color: #f0405c;
+  color: #93a5e8;
 }
 .hg-word i {
   position: absolute;
@@ -105,7 +69,7 @@ main.home-page > section.hg.hg {
   bottom: 0;
   height: 2px;
   border-radius: 2px;
-  background: #ffffff1a;
+  background: #ffffff4d;
 }
 .hg-word i::before {
   content: "";
@@ -113,8 +77,8 @@ main.home-page > section.hg.hg {
   inset: 0 auto 0 0;
   width: 0;
   border-radius: inherit;
-  background: linear-gradient(90deg, #9b1027, #f0405c);
-  box-shadow: 0 0 10px #f0405caa;
+  background: #6f81c2;
+  box-shadow: 0 0 10px #2a3f96ab;
 }
 .hg-word i::after {
   content: "";
@@ -127,8 +91,8 @@ main.home-page > section.hg.hg {
   border-radius: 50%;
   background: #fff;
   box-shadow:
-    0 0 0 3px #f0405c55,
-    0 0 14px 3px #f0405c;
+    0 0 0 3px #93a5e855,
+    0 0 14px 3px #93a5e8;
   opacity: 0;
 }
 .hg-word.run i::before {
@@ -142,7 +106,7 @@ main.home-page > section.hg.hg {
 }
 .hg-word.done i::before {
   width: 100%;
-  background: #f0405c80;
+  background: #6f81c280;
   box-shadow: none;
 }
 .hg-title {
@@ -155,23 +119,18 @@ main.home-page > section.hg.hg {
 .hg-title em {
   display: block;
   font-style: normal;
-  color: #f0405c;
+  color: #93a5e8;
   -webkit-text-fill-color: currentColor;
 }
 .hg-copy > p {
   max-width: 34em;
   margin: 24px 0 0;
   font: 400 clamp(15px, 1.15vw, 18px) / 1.6 var(--font-inter);
-  color: #ffffffb3;
+  color: #ffffffd1;
 }
 .hg-actions {
   justify-content: center;
   margin-top: 30px;
-}
-
-/* Vak voor het glas op tablet en gsm; op desktop staat het glas naast de tekst. */
-.hg-spot {
-  display: none;
 }
 
 /* ───────── Automatisatie: vier stappen, één per woord, en de klant ───────── */
@@ -191,14 +150,12 @@ main.home-page > section.hg.hg {
   flex: 1 1 0;
   min-width: 0;
   padding: 12px 14px 13px;
-  border: 1px solid #ffffff17;
+  border: 1px solid #ffffff38;
   border-radius: 12px;
-  background: #1d0c12b8;
-  -webkit-backdrop-filter: blur(16px) saturate(150%);
-  backdrop-filter: blur(16px) saturate(150%);
-  box-shadow:
-    0 24px 50px -24px #000c,
-    inset 0 1px 0 #ffffff12;
+  background: #ffffff12;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 24px 50px #141a333d;
   text-align: left;
   transition:
     border-color 0.45s,
@@ -210,15 +167,15 @@ main.home-page > section.hg.hg {
   opacity: 0.5;
 }
 .hg-node.run {
-  border-color: #f0405c8c;
+  border-color: #9aa6cf8c;
   box-shadow:
-    0 0 0 1px #f0405c40,
-    0 0 34px -6px #f0405c99,
-    0 24px 50px -24px #000c;
+    0 0 0 1px #2a3f9640,
+    0 0 34px -6px #2a3f9699,
+    0 24px 50px -24px #141a333d;
   transform: translateY(-3px);
 }
 .hg-node.done {
-  border-color: #ffffff24;
+  border-color: #ffffff38;
 }
 .hg-node-k {
   display: flex;
@@ -232,16 +189,16 @@ main.home-page > section.hg.hg {
     monospace;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #ffffff80;
+  color: #ffffff9e;
 }
 .hg-ico {
   display: grid;
   place-items: center;
   width: 22px;
   height: 22px;
-  border: 1px solid #ffffff14;
+  border: 1px solid #ffffff38;
   border-radius: 7px;
-  background: #ffffff0d;
+  background: #ffffff12;
   color: #fff;
 }
 .hg-ico svg {
@@ -254,8 +211,8 @@ main.home-page > section.hg.hg {
   stroke-linejoin: round;
 }
 .hg-node:is(.run, .done) .hg-ico {
-  border-color: #f0405c66;
-  background: #9b102766;
+  border-color: #9aa6cf66;
+  background: #93a5e866;
 }
 /* Status: draaiend tijdens de stap, daarna een vinkje. */
 .hg-st {
@@ -269,7 +226,7 @@ main.home-page > section.hg.hg {
   position: absolute;
   inset: 1px;
   border: 2px solid #ffffff1f;
-  border-top-color: #f0405c;
+  border-top-color: #93a5e8;
   border-radius: 50%;
   opacity: 0;
   animation: hg-spin 0.8s linear infinite;
@@ -283,9 +240,9 @@ main.home-page > section.hg.hg {
   height: 16px;
   padding: 3px;
   border-radius: 50%;
-  background: #c4183a;
+  background: #93a5e8;
   fill: none;
-  stroke: #fff;
+  stroke: #12141b;
   stroke-width: 2.6;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -314,7 +271,7 @@ main.home-page > section.hg.hg {
   margin-top: 4px;
   overflow: hidden;
   font: 400 12px/1.3 var(--font-inter);
-  color: #ffffff8c;
+  color: #ffffffab;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
@@ -326,7 +283,7 @@ main.home-page > section.hg.hg {
     Menlo,
     Consolas,
     monospace;
-  color: #f0405c;
+  color: #93a5e8;
   opacity: 0;
   transition: opacity 0.35s;
 }
@@ -339,7 +296,7 @@ main.home-page > section.hg.hg {
   flex: none;
   width: 30px;
   height: 2px;
-  background: #ffffff1c;
+  background: #ffffff4d;
 }
 .hg-link::before,
 .hg-link::after {
@@ -350,9 +307,9 @@ main.home-page > section.hg.hg {
   height: 7px;
   margin-top: -3.5px;
   box-sizing: border-box;
-  border: 1.5px solid #ffffff40;
+  border: 1px solid #9aa6cf;
   border-radius: 50%;
-  background: #0b080a;
+  background: linear-gradient(#fff, #dfe2e8);
 }
 .hg-link::before {
   left: -4px;
@@ -372,18 +329,18 @@ main.home-page > section.hg.hg {
   bottom: -1px;
   left: -60%;
   width: 60%;
-  background: linear-gradient(90deg, #f0405c00, #ff7d93, #f0405c00);
+  background: linear-gradient(90deg, #93a5e800, #b7c4f0, #93a5e800);
   opacity: 0;
 }
 .hg-link.go i::before {
   animation: hg-pulse 0.55s ease-in both;
 }
 .hg-link.done {
-  background: #f0405c80;
+  background: #6f81c280;
 }
 .hg-link.done::before,
 .hg-link.done::after {
-  border-color: #f0405c;
+  border-color: #9aa6cf;
 }
 .hg-steps {
   display: none;
@@ -402,7 +359,7 @@ main.home-page > section.hg.hg {
     monospace;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #ffffff70;
+  color: #ffffff8f;
 }
 .hg-live b {
   width: 7px;
@@ -476,7 +433,7 @@ main.home-page > section.hg.hg {
   }
 }
 
-/* Desktop: tekst links, het glas rechts ernaast. */
+/* Desktop: tekst links, de automatisatie eronder. */
 @media (min-width: 901px) {
   .hg-stage {
     align-items: stretch;
@@ -501,19 +458,11 @@ main.home-page > section.hg.hg {
     align-self: center;
   }
 }
-/* Tablet en gsm: het glas in een eigen vak en vier streepjes met de naam van elke stap. */
+/* Tablet en gsm: vier streepjes met de naam van elke stap in plaats van de kaartjes. */
 @media (max-width: 900px) {
-  .hg-spot {
-    display: block;
-    position: relative;
-    z-index: 1;
-    width: min(560px, 100%);
-    height: clamp(180px, 50vw, 260px);
-    margin-top: 14px;
-  }
   .hg-flowwrap {
     width: min(460px, 100%);
-    margin-top: 18px;
+    margin-top: 30px;
   }
   .hg-flow {
     flex-direction: column;
@@ -537,14 +486,14 @@ main.home-page > section.hg.hg {
     flex: 1;
     height: 3px;
     border-radius: 3px;
-    background: #ffffff1a;
+    background: #ffffff4d;
   }
   .hg-steps span::before {
     content: "";
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    background: #f0405c;
+    background: #6f81c2;
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 2.6s cubic-bezier(0.45, 0, 0.2, 1);
@@ -565,7 +514,7 @@ main.home-page > section.hg.hg {
       monospace;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #ffffff59;
+    color: #ffffff78;
     transition: color 0.4s;
   }
   .hg-steps span.on::after {
@@ -580,9 +529,6 @@ main.home-page > section.hg.hg {
     min-height: 0;
     justify-content: flex-start;
     padding: 104px 20px 24px;
-  }
-  .hg-stage::before {
-    background-size: 22px 22px;
   }
   .hg-kick {
     gap: 16px;

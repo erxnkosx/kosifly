@@ -1,10 +1,10 @@
 /* Detail fixes shared by the five service pages. */
 .hero-art [data-name="Laptop – Taxi Bornem (live)"] {
   box-shadow: none;
-  filter: drop-shadow(0 30px 60px #1a141688);
+  filter: drop-shadow(0 30px 60px #15171b88);
 }
 .hero-art [data-name="Gloed"] {
-  mask-image: radial-gradient(ellipse at center, #1a1416 20%, transparent 70%);
+  mask-image: radial-gradient(ellipse at center, #15171b 20%, transparent 70%);
 }
 .contact-next-steps .process-steps {
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -19,7 +19,7 @@
   grid-template-columns: 1fr 1fr;
   gap: clamp(30px, 6vw, 100px);
   align-items: center;
-  background: linear-gradient(140deg, #1a1416, #6c0a1b 55%, #1a1416);
+  background: linear-gradient(140deg, #15171b, #1f2e6e 55%, #15171b);
   color: #fff;
 }
 .contact-location .tiny-label {
@@ -30,7 +30,7 @@
   margin: 24px 0 36px;
 }
 .contact-location h2 > span {
-  color: #a42135;
+  color: #3b56c4;
 }
 .contact-location dl > div {
   padding: 18px 0;
@@ -70,7 +70,7 @@
 }
 .process-emphasis {
   text-decoration: underline;
-  text-decoration-color: #9b1027;
+  text-decoration-color: #2a3f96;
   text-decoration-thickness: 6px;
   text-underline-offset: 12px;
 }
@@ -99,7 +99,7 @@
 .module-picker [role="tab"] > .module-tab-arrow {
   display: block;
   margin-left: auto;
-  color: #9b1027;
+  color: #2a3f96;
   font-size: 24px;
   opacity: 0;
 }
@@ -107,16 +107,16 @@
   opacity: 1;
 }
 .module-picker [role="tab"]:focus-visible {
-  outline: 3px solid #9b1027;
+  outline: 3px solid #2a3f96;
   outline-offset: 4px;
 }
 .software-preview {
   background: #fff;
-  color: #1a1416;
+  color: #15171b;
   border-radius: 16px;
   padding: clamp(16px, 1.4vw, 27px);
   font-family: var(--font-manrope);
-  box-shadow: 0 16px 40px #1a141666;
+  box-shadow: 0 16px 40px #15171b66;
   min-width: 0;
 }
 .software-preview h4 {
@@ -131,7 +131,7 @@
   max-width: 600px;
   margin: 28px auto;
   rotate: 1.5deg;
-  filter: drop-shadow(0 18px 25px #9b102740);
+  filter: drop-shadow(0 18px 25px #2a3f9640);
   font-family: var(--font-manrope);
 }
 .receipt-paper {
@@ -148,7 +148,7 @@
 .receipt-heading p {
   font: 400 20px var(--font-michroma);
   letter-spacing: 1.6px;
-  color: #1a1416;
+  color: #15171b;
 }
 .receipt-heading > span {
   display: block;
@@ -183,7 +183,7 @@
   border-radius: 9px;
   display: grid;
   place-items: center;
-  background: linear-gradient(135deg, #a42135, #9b1027);
+  background: linear-gradient(135deg, #3b56c4, #2a3f96);
 }
 .receipt-lines > li > div {
   flex: 1;
@@ -198,12 +198,12 @@
 .receipt-line-title h3 {
   font-size: 17px;
   font-weight: 800;
-  color: #1a1416;
+  color: #15171b;
 }
 .receipt-line-title > span {
   font: 500 10px var(--font-orbitron);
   letter-spacing: 2.2px;
-  color: #9b1027;
+  color: #2a3f96;
 }
 .receipt-lines p {
   font-size: 13px;
@@ -227,7 +227,7 @@
 }
 .receipt-total strong {
   font: 800 24px var(--font-manrope);
-  color: #1a1416;
+  color: #15171b;
 }
 .receipt-total p,
 .receipt-note {
@@ -248,7 +248,7 @@
   position: absolute;
   height: 40px;
   top: 0;
-  background: #1a1416;
+  background: #15171b;
 }
 .receipt-thanks {
   font: 500 9px/1.5 var(--font-orbitron);
