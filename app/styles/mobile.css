@@ -593,25 +593,6 @@
   .process-steps {
     gap: 20px;
   }
-  .calculator-inputs input[type="range"] {
-    height: 44px;
-    margin-top: 4px;
-    background-size: 100% 6px;
-    background-repeat: no-repeat;
-    background-position: center;
-    touch-action: pan-y;
-  }
-  .calculator-inputs input::-webkit-slider-thumb {
-    width: 28px;
-    height: 28px;
-  }
-  .calculator-inputs input::-moz-range-thumb {
-    width: 26px;
-    height: 26px;
-  }
-  .calculator-inputs output {
-    white-space: nowrap;
-  }
   .receipt-heading > span,
   .receipt-line-title > span,
   .receipt-thanks {

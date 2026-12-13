@@ -936,50 +936,6 @@
     color: #5e6166;
   }
 
-  /* AI: rekenmodule. */
-  .service-ai-automatisaties .calculator {
-    padding: 8px;
-    border-radius: 22px;
-  }
-  .service-ai-automatisaties .calculator-title,
-  .service-ai-automatisaties .calculator-result .tiny-label {
-    font-family: var(--font-inter);
-    font-weight: 700;
-    letter-spacing: 0.12em;
-  }
-  .service-ai-automatisaties .calculator-title {
-    font-size: 13px;
-    text-transform: uppercase;
-    color: #2a3f96;
-  }
-  .service-ai-automatisaties .calculator-title small {
-    margin-top: 4px;
-    font-size: 13px;
-    font-weight: 400;
-    letter-spacing: 0;
-    text-transform: none;
-    color: #5e6166;
-  }
-  .service-ai-automatisaties .calculator-result .tiny-label {
-    font-size: 12px;
-  }
-  .service-ai-automatisaties .calculator-result {
-    padding: 24px;
-    border-radius: 18px;
-  }
-  .service-ai-automatisaties .calculator-result .hours {
-    font-family: var(--font-manrope);
-    font-size: 56px;
-  }
-  .service-ai-automatisaties .calculator-result small {
-    font-size: 12.5px;
-  }
-  .service-ai-automatisaties .calculator-result .button {
-    justify-content: center;
-    width: 100%;
-    min-height: 52px;
-    font-size: 15px;
-  }
 
   /* ---------- Wat je krijgt ---------- */
   .service-page .features-content {

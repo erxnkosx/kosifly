@@ -72,12 +72,22 @@ export function ServiceFaq({
 }
 const fmt = (n: number) => Math.round(n).toLocaleString("nl-BE");
 
+/** Uren als tekst: hele uren zonder komma, anders één cijfer na de komma ("1,5"). */
+const fmtHours = (n: number) =>
+  n.toLocaleString("nl-BE", { maximumFractionDigits: Number.isInteger(Math.round(n * 10) / 10) ? 0 : 1 });
+const DAYS = ["Ma", "Di", "Wo", "Do", "Vr"];
+
+/**
+ * AI & automatisaties, rekenblok (Figma 175:3, gsm 175:141): links drie schuifregelaars, rechts wat je nu
+ * verliest, als uren per week, als werkweek van 40 uur (het handwerk staat rechts in elke dag) en per jaar.
+ */
 export function SavingsCalculator() {
   const [requests, setRequests] = useState(12),
     [minutes, setMinutes] = useState(25),
     [rate, setRate] = useState(45);
   const hours = (requests * minutes) / 60,
-    year = hours * 46;
+    year = hours * 46,
+    perDay = Math.min(hours / 5, 8);
   const sliders = [
     {
       label: "Aanvragen per week",
@@ -86,7 +96,7 @@ export function SavingsCalculator() {
       min: 1,
       max: 50,
       set: setRequests,
-      suffix: "",
+      show: (v: number) => String(v),
     },
     {
       label: "Minuten handwerk per aanvraag",
@@ -95,7 +105,7 @@ export function SavingsCalculator() {
       min: 5,
       max: 60,
       set: setMinutes,
-      suffix: " min",
+      show: (v: number) => v + " min",
     },
     {
       label: "Kost van een uur",
@@ -104,26 +114,27 @@ export function SavingsCalculator() {
       min: 20,
       max: 100,
       set: setRate,
-      suffix: "",
+      show: (v: number) => "€ " + v,
     },
   ];
   return (
-    <div className="calculator">
-      <div className="calculator-inputs">
-        <div className="calculator-title">
-          Jouw situatie <small>Sleep om aan te passen</small>
+    <div className="rekenblok">
+      <div className="rb-inputs">
+        <div className="rb-head">
+          <span className="rb-label">Jouw situatie</span>
+          <small>
+            <img src="/figma/aanvraag/sleep.svg" alt="" width={14} height={14} /> Sleep om aan te passen
+          </small>
         </div>
-        {sliders.map((x, i) => (
-          <label key={x.label}>
-            <span>
-              <strong>{x.label}</strong>
-              <output>
-                {i === 2 ? "€ " : ""}
-                {x.value}
-                {x.suffix}
-              </output>
-            </span>{" "}
-            <small>{x.hint}</small>
+        {sliders.map((x) => (
+          <label key={x.label} className="rb-field">
+            <span className="rb-field-head">
+              <span>
+                <strong>{x.label}</strong>
+                <small>{x.hint}</small>
+              </span>
+              <output>{x.show(x.value)}</output>
+            </span>
             <input
               type="range"
               min={x.min}
@@ -136,36 +147,67 @@ export function SavingsCalculator() {
                 } as CSSProperties
               }
             />
+            <span className="rb-scale" aria-hidden="true">
+              <span>{x.show(x.min)}</span>
+              <span>{x.show(x.max)}</span>
+            </span>
           </label>
         ))}
       </div>
-      <div className="calculator-result" aria-live="polite" aria-atomic="true">
-        <span className="tiny-label">JE VERLIEST NU</span>{" "}
-        <strong className="hours">
-          <AnimatedNumber value={hours} format={fmt} /> uur
-        </strong>{" "}
-        <p>per week aan handwerk</p>{" "}
-        <div className="yearly">
+      <div className="rb-result" aria-live="polite" aria-atomic="true">
+        <span className="rb-label">Je verliest nu</span>
+        <p className="rb-hours">
+          <strong>
+            <AnimatedNumber value={hours} format={fmt} /> uur
+          </strong>
+          <span>per week aan handwerk</span>
+        </p>
+        <div className="rb-week" aria-hidden="true">
+          <p>
+            <span>Jouw werkweek van 40 uur</span>
+            <b>= {fmtHours(perDay)} uur per dag</b>
+          </p>
+          {DAYS.map((day) => (
+            <div key={day} className="rb-day">
+              <span>{day}</span>
+              {Array.from({ length: 8 }, (_, h) => (
+                <i
+                  key={h}
+                  style={
+                    {
+                      "--fill": Math.min(Math.max(perDay - (7 - h), 0), 1) * 100 + "%",
+                    } as CSSProperties
+                  }
+                />
+              ))}
+            </div>
+          ))}
+          <ul>
+            <li className="is-work">Handwerk</li>
+            <li>Tijd voor je klanten</li>
+          </ul>
+        </div>
+        <div className="rb-yearly">
           <div>
             <strong>
               <AnimatedNumber value={year} format={fmt} /> uur
-            </strong>{" "}
+            </strong>
             <small>per jaar</small>
           </div>
           <div>
             <strong>
               € <AnimatedNumber value={year * rate} format={fmt} />
-            </strong>{" "}
+            </strong>
             <small>loonkost per jaar</small>
           </div>
         </div>
-        <small>Berekend op 46 werkweken per jaar.</small>
         <Link
-          className="button white"
+          className="rb-button"
           href={`/contact?dienst=Automatisatie&aanvragen=${requests}&minuten=${minutes}&uurtarief=${rate}`}
         >
           Plan een gesprek <BtnArrow />
         </Link>
+        <small className="rb-note">Berekend op 46 werkweken per jaar.</small>
       </div>
     </div>
   );

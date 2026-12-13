@@ -948,97 +948,6 @@ section[id] {
   padding-bottom: 26px;
   padding-right: 30px;
 }
-.calculator {
-  display: grid;
-  grid-template-columns: 1.35fr 1fr;
-  background: #fff;
-  border: 1px solid #2a3f962e;
-  border-radius: 24px;
-  padding: 12px;
-  box-shadow: 0 0 40px #2a3f9638;
-  min-height: 480px;
-  gap: 12px;
-}
-.calculator-inputs {
-  padding: clamp(20px, 2.19vw, 42px);
-}
-.calculator-title {
-  font: 400 clamp(14px, 1.04vw, 20px) var(--font-michroma);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 30px;
-}
-.calculator-title small {
-  font: 400 13px var(--font-inter);
-  color: #aaa;
-}
-.calculator-inputs label {
-  display: block;
-  margin-top: 28px;
-}
-.calculator-inputs label > span {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  font: 700 clamp(15px, 1.15vw, 22px) var(--font-manrope);
-}
-.calculator-inputs output {
-  color: #2a3f96;
-}
-.calculator small {
-  display: block;
-  font: 400 clamp(12px, 0.78vw, 15px)/1.4 var(--font-manrope);
-  color: #737373;
-  margin-top: 8px;
-}
-.calculator-inputs input {
-  display: block;
-  width: 100%;
-  height: 6px;
-  margin: 18px 0 0;
-  appearance: none;
-  background: linear-gradient(to right, #2a3f96 var(--progress), #e4e7f0 var(--progress));
-  border-radius: 3px;
-  cursor: pointer;
-}
-.calculator-inputs input::-webkit-slider-thumb {
-  appearance: none;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  border: 2px solid #2a3f96;
-  background: white;
-  box-shadow: 0 0 10px #2a3f9640;
-}
-.calculator-inputs input::-moz-range-thumb {
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  border: 2px solid #2a3f96;
-  background: white;
-}
-.calculator-result {
-  padding: clamp(28px, 2.08vw, 40px);
-  background: linear-gradient(140deg, #15171b 10%, #2a3f96 54%, #15171b 90%);
-  color: #fff;
-  border-radius: 18px;
-  display: flex;
-  flex-direction: column;
-  align-items: start;
-}
-.calculator-result .hours {
-  font: 800 clamp(54px, 5vw, 96px)/1.1 var(--font-geist);
-  letter-spacing: -0.04em;
-  margin-top: 12px;
-}
-.calculator-result > p {
-  font-size: clamp(16px, 1.04vw, 20px);
-  letter-spacing: 0.06em;
-  color: #fffb;
-  margin-top: 4px;
-}
 .yearly {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1050,18 +959,6 @@ section[id] {
 }
 .yearly strong {
   font-size: clamp(24px, 1.67vw, 32px);
-}
-.calculator-result small {
-  color: #ffffff80;
-  margin-top: 2px;
-}
-.calculator-result > small {
-  margin-top: 12px;
-}
-.calculator-result > .button {
-  margin-top: auto;
-  align-self: start;
-  font-weight: 800;
 }
 .module-picker {
   display: grid;
@@ -1379,19 +1276,6 @@ section[id] {
   .related-grid {
     width: 96%;
   }
-  .calculator {
-    min-height: 410px;
-  }
-  .calculator-inputs {
-    padding: 24px;
-  }
-  .calculator-title small {
-    display: none;
-  }
-  .calculator-result .button {
-    font-size: 14px;
-    margin-top: 26px;
-  }
   .process-steps {
     gap: 16px;
   }
@@ -1473,26 +1357,11 @@ section[id] {
     align-items: start;
     flex-direction: column;
   }
-  .calculator {
-    min-height: 0;
-  }
-  .calculator-result {
-    padding: 24px;
-  }
-  .calculator-result .hours {
-    font-size: 56px;
-  }
   .yearly {
     grid-template-columns: 1fr;
   }
   .yearly strong {
     font-size: 26px;
-  }
-  .calculator-inputs label > span {
-    font-size: 14px;
-  }
-  .calculator-inputs {
-    padding: 18px;
   }
   .contact-section > div:last-child {
     padding-inline: 5%;
@@ -1825,42 +1694,8 @@ section[id] {
     font-size: 15px;
     padding-right: 0;
   }
-  .calculator {
-    grid-template-columns: 1fr;
-    padding: 10px;
-    gap: 14px;
-    border-radius: 18px;
-  }
-  .calculator-inputs {
-    padding: 20px;
-  }
-  .calculator-title {
-    font-size: 14px;
-  }
-  .calculator-title small {
-    display: block;
-    font-size: 10px;
-  }
-  .calculator-inputs label {
-    margin-top: 28px;
-  }
-  .calculator-inputs label > span {
-    font-size: 15px;
-  }
-  .calculator-inputs small {
-    font-size: 12px;
-  }
-  .calculator-result {
-    padding: 28px;
-  }
-  .calculator-result .hours {
-    font-size: 64px;
-  }
   .yearly {
     grid-template-columns: 1fr 1fr;
-  }
-  .calculator-result .button {
-    margin-top: 28px;
   }
   .module-picker {
     display: block;
