@@ -18,7 +18,7 @@ export type FooterCta = {
 export const DEFAULT_FOOTER_CTA: FooterCta = {
   lead: "Laten we een website bouwen die",
   emphasis: "voor jou werkt.",
-  text: "Heb je al een website? Dan bekijken we je site gratis en zeggen we eerlijk wat beter kan. Nog geen site? Plan een gesprek van 30 minuten. Daarna beslis jij.",
+  text: "Heb je al een website? Dan bekijken we je site gratis en zeggen we eerlijk wat beter kan. Nog geen site? Plan een kennismaking van 30 minuten. Daarna beslis jij.",
   primary: { label: "Vraag je gratis website-audit", href: "/website-audit" },
   secondary: { label: "Plan een kennismaking", href: "/contact" },
 };

@@ -168,7 +168,7 @@ export function HeroFlow({ children }: { children?: ReactNode }) {
               ))}
             </span>{" "}
             <span className="hg-title">
-              From idea to <em>unfair advantage.</em>
+              Van idee tot <em>voorsprong.</em>
             </span>
           </h1>
           <p>

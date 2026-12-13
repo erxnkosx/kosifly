@@ -72,7 +72,7 @@ export function ProjectsOverview({ items }: { items: readonly ProjectSummary[] }
               kunnen bouwen?
             </p>
             <Link href="/contact" className="button primary">
-              Bespreek jouw project <BtnArrow />
+              Plan een kennismaking <BtnArrow />
             </Link>
           </div>
         )}
@@ -90,7 +90,7 @@ export function ProjectsOverview({ items }: { items: readonly ProjectSummary[] }
           </div>
           <div className="button-row">
             <Link href="/contact" className="button primary">
-              Plan een gesprek <BtnArrow />
+              Plan een kennismaking <BtnArrow />
             </Link>
             <Link href="/prijzen#prijsberekenaar" className="portfolio-text-link">
               Bereken je prijs <BtnArrow />

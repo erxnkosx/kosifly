@@ -862,7 +862,7 @@ export function PriceWizard() {
                 close();
               }}
             >
-              {track === "website" ? "Vraag deze offerte aan" : "Plan een gesprek"} <BtnArrow />
+              {track === "website" ? "Vraag deze offerte aan" : "Plan een kennismaking"} <BtnArrow />
             </Link>
           ) : (
             <button

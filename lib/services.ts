@@ -3,7 +3,6 @@ export const services = [
     slug: "webdesign",
     label: "Webdesign & development",
     short: "Webdesign",
-    /** Korte titel voor de vaste actiebalk op de gsm. */
     description: "Websites die bezoekers omzetten in klanten",
     title: "Webdesign & development voor KMO’s | W3BVISION",
     meta: "Snelle websites op maat van je KMO, met een strategie die van bezoekers aanvragen maakt. Live in 3 tot 8 weken, met een vaste prijs.",
@@ -12,7 +11,6 @@ export const services = [
     body: "We ontwerpen en bouwen snelle websites op maat van je KMO, met een strategie die van bezoekers aanvragen maakt.",
     cta: "Vraag je gratis website-audit",
     ctaHref: "/website-audit",
-    /** Korte versie voor de vaste actiebalk op de gsm. */
     secondary: { label: "Bekijk de case", href: "#etalage" },
   },
   {
@@ -25,13 +23,14 @@ export const services = [
     lines: ["Wie in je regio", "zoekt, vindt"],
     accent: "jou",
     body: "We maken je beter vindbaar in Google en Google Maps voor wie in je regio zoekt wat jij aanbiedt. Elke maand zie je wat het oplevert.",
-    cta: "Vraag je gratis SEO-check",
+    cta: "Vraag je gratis website-audit",
+    ctaHref: "/website-audit",
     secondary: { label: "Bekijk de case", href: "#etalage" },
     /** Slot-cta onder de pagina (kop: tekst en het benadrukte slot). Zonder footer: de versie van de homepage. */
     footer: {
       lead: "Laten we zorgen dat je regio",
       emphasis: "jou vindt.",
-      text: "In een gratis SEO-check zie je waar je vandaag staat in Google en wat beter kan.",
+      text: "In een gratis website-audit zie je waar je vandaag staat in Google en wat beter kan.",
     },
   },
   {
@@ -44,7 +43,7 @@ export const services = [
     lines: ["Software die", "past bij hoe jij"],
     accent: "werkt",
     body: "Klantenportalen, dashboards en boekingssystemen op maat. Software die zich aanpast aan je bedrijf, niet omgekeerd.",
-    cta: "Bespreek je idee",
+    cta: "Plan een kennismaking",
     secondary: { label: "Bekijk de case", href: "#etalage" },
     footer: {
       lead: "Laten we je werk",
@@ -62,7 +61,7 @@ export const services = [
     lines: ["Minder handwerk.", "Meer tijd om te"],
     accent: "groeien",
     body: "We automatiseren het repetitieve werk, van leadopvolging tot offertes, zodat jij tijd overhoudt voor je klanten.",
-    cta: "Bespreek je idee",
+    cta: "Plan een kennismaking",
     secondary: { label: "Bereken wat je verliest", href: "#rekentool" },
     footer: {
       lead: "Laten we je handwerk",
@@ -80,7 +79,8 @@ export const services = [
     lines: ["Snel, veilig", "en altijd"],
     accent: "online",
     body: "Updates, back-ups, beveiliging en snelle hosting voor één vast bedrag per maand. Problemen lossen we vaak op voor jij ze merkt.",
-    cta: "Vraag een gratis check",
+    cta: "Vraag je gratis website-audit",
+    ctaHref: "/website-audit",
     secondary: { label: "Bekijk de pakketten", href: "#prijs" },
     footer: {
       lead: "Laten we je site",

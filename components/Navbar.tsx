@@ -227,7 +227,7 @@ export function Navbar({ active, tone = "dark" }: { active: string; tone?: "dark
                     <h2>Niet zeker wat je nodig hebt?</h2>
                     <p>In een gesprek van 30 minuten zoeken we samen wat het meeste oplevert.</p>
                     <Link href="/contact" className="button white">
-                      Plan een gesprek <BtnArrow />
+                      Plan een kennismaking <BtnArrow />
                     </Link>
                   </aside>
                 </motion.div>
@@ -248,7 +248,7 @@ export function Navbar({ active, tone = "dark" }: { active: string; tone?: "dark
           </Link>
           {/* Enkel zichtbaar in het opengeklapte mobiele menu. */}
           <Link href="/website-audit" className="button primary nav-menu-cta">
-            Vraag je gratis audit aan <BtnArrow />
+            Vraag je gratis website-audit <BtnArrow />
           </Link>
         </nav>
         <Link className="button nav-cta" href="/website-audit">

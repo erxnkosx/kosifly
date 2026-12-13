@@ -72,7 +72,7 @@ export function HeroConfigurator() {
           <span>{option.note}</span>
         </p>
         <a href={`/prijzen?dienst=${option.id}#prijsberekenaar`} className="sbtn sbtn-primary">
-          Stel je prijs samen <BtnArrow />
+          Bereken je prijs <BtnArrow />
         </a>
       </div>
       <a href="/website-audit" className="hg-conf-alt">
