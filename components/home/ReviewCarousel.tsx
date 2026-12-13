@@ -59,17 +59,19 @@ export function ReviewCarousel({
           </figure>
         ))}
       </div>
-      <div className="review-carousel-dots">
-        {reviews.map((review, n) => (
-          <button
-            key={review.name}
-            type="button"
-            aria-label={`Toon review ${n + 1}`}
-            aria-pressed={n === active}
-            onClick={() => go(n)}
-          />
-        ))}
-      </div>
+      {reviews.length > 1 && (
+        <div className="review-carousel-dots">
+          {reviews.map((review, n) => (
+            <button
+              key={review.name}
+              type="button"
+              aria-label={`Toon review ${n + 1}`}
+              aria-pressed={n === active}
+              onClick={() => go(n)}
+            />
+          ))}
+        </div>
+      )}
     </div>
   );
 }

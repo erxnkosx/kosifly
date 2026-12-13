@@ -61,13 +61,6 @@ const reviews: ReviewItem[] = [
     company: "Personenvervoer · Bornem",
     initial: "TB",
   },
-  {
-    title: "Ons vakmanschap eindelijk goed in beeld.",
-    text: "W3BVISION begreep meteen wat we doen. De site legt onze inspecties helder uit en aanvragen komen nu gestructureerd binnen.",
-    name: "Primelabs",
-    company: "Drone-inspecties · België",
-    initial: "PL",
-  },
 ];
 
 export function Reviews() {

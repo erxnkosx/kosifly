@@ -10,7 +10,6 @@ import { BtnArrow } from "@/components/ui/BtnArrow";
 const filters = [
   ["all", "Alle cases"],
   ["webdesign", "Webdesign"],
-  ["web-apps", "Web apps"],
   ["ai-automatisaties", "AI & automatisaties"],
 ] as const;
 export function ProjectsOverview({ items }: { items: readonly ProjectSummary[] }) {
@@ -28,7 +27,7 @@ export function ProjectsOverview({ items }: { items: readonly ProjectSummary[] }
             <span>echte</span> bedrijven.
           </h1>
           <p>
-            Van een taxidienst in Bornem tot maatwerksoftware voor een juwelier:
+            Van een taxidienst in Bornem tot een decoratie-atelier in Puurs:
             <br className="desktop-break" /> zo helpen we KMO’s online groeien.
           </p>
           <div className="project-filters" role="group" aria-label="Filter cases op dienst">
