@@ -23,9 +23,11 @@ export type MockupSet = {
 /** Verhoudingen (breedte / hoogte) van de bijgesneden mockups (pixelmaten van de WebP's). */
 export const RATIO = { laptop: 2509 / 1552, monitor: 2592 / 1723, phone: 712 / 1452 };
 
-const BACKDROP =
-  "linear-gradient(154.69deg, rgb(0, 0, 0) 14.286%, rgb(42, 63, 150) 50%, rgb(0, 0, 0) 85.714%)";
+/** Projectkaart in de zilver × blauw-stijl (Figma 67:2640): licht kader met een blauwe gloed. */
+const CARD_BACKDROP =
+  "linear-gradient(163.31deg, rgb(232, 234, 238) 20.33%, rgb(170, 182, 220) 50%, rgb(232, 234, 238) 79.67%)";
 const SHADOW_LIGHT = "drop-shadow(0 28px 36px rgb(0 0 0 / 0.22))";
+const SHADOW_CARD = "drop-shadow(0 22px 30px rgb(20 26 51 / 0.24))";
 const SHADOW_DARK = "drop-shadow(0 24px 40px rgb(0 0 0 / 0.55))";
 
 type Box = { left: number; top: number; width: number };
@@ -100,13 +102,13 @@ export function mockupScenes(set: MockupSet) {
     );
   }
 
-  /** Projectkaart: donker kader met gloed en het label, zoals de andere projectkaarten. */
+  /** Projectkaart: licht kader met gloed en het label in wit glas (Figma 67:2640). */
   function MockupCardScene() {
     return (
       <Artwork width={852} height={540}>
         <div
           className="relative h-[540px] w-[852px] overflow-clip"
-          style={{ backgroundImage: BACKDROP }}
+          style={{ backgroundImage: CARD_BACKDROP }}
         >
           <div className="absolute left-[76px] top-[70px] h-[420px] w-[700px]">
             <div className="absolute inset-[-28.57%_-17.14%]">
@@ -115,7 +117,7 @@ export function mockupScenes(set: MockupSet) {
                 decoding="async"
                 alt=""
                 className="block size-full max-w-none"
-                src="/figma/projects/ba1f3.svg"
+                src="/figma/projects/gloed-licht.svg"
               />
             </div>
           </div>
@@ -126,7 +128,7 @@ export function mockupScenes(set: MockupSet) {
                 ratio={desktopRatio}
                 box={{ left: 58, top: 122, width: 600 }}
                 lazy
-                shadow={SHADOW_DARK}
+                shadow={SHADOW_CARD}
               />
               {set.phone && (
                 <Shot
@@ -134,7 +136,7 @@ export function mockupScenes(set: MockupSet) {
                   ratio={RATIO.phone}
                   box={{ left: 606, top: 128, width: 176 }}
                   lazy
-                  shadow={SHADOW_DARK}
+                  shadow={SHADOW_CARD}
                 />
               )}
             </>
@@ -144,10 +146,10 @@ export function mockupScenes(set: MockupSet) {
               ratio={desktopRatio}
               box={{ left: 106, top: 92, width: 640 }}
               lazy
-              shadow={SHADOW_DARK}
+              shadow={SHADOW_CARD}
             />
           )}
-          <div className="absolute left-[28px] top-[28px] flex items-center gap-[8px] overflow-clip rounded-[30px] border border-[rgba(255,255,255,0.2)] bg-[rgba(255,255,255,0.08)] py-[8px] pl-[12px] pr-[14px] backdrop-blur-[7px]">
+          <div className="absolute left-[28px] top-[28px] flex items-center gap-[8px] overflow-clip rounded-[30px] border border-[rgba(21,23,27,0.14)] bg-[rgba(255,255,255,0.72)] py-[8px] pl-[12px] pr-[14px] backdrop-blur-[7px]">
             <img
               loading="lazy"
               decoding="async"
@@ -157,7 +159,7 @@ export function mockupScenes(set: MockupSet) {
               className="block size-[7px] shrink-0"
               src="/figma/projects/193af.svg"
             />
-            <span className="whitespace-pre font-orbitron text-[10px] font-medium leading-[normal] tracking-[2.2px] text-[rgba(255,255,255,0.95)]">
+            <span className="whitespace-pre font-orbitron text-[10px] font-medium leading-[normal] tracking-[2.2px] text-[rgba(21,23,27,0.95)]">
               {set.label}
             </span>
           </div>

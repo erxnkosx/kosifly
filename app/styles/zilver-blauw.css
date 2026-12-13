@@ -422,3 +422,39 @@ html:not(#w3bvision-bg) .home-page {
     }
   }
 }
+
+/* ───────────── Cases-overzicht · "Volgende case" op licht (Figma 67:2845) ─────────────
+ * Licht vlak (#e8eaee) met een lavendelgloed linksboven en rechtsonder, inkt-tekst, het label in een wit
+ * pilletje, de hoofdknop antraciet en "Bereken je prijs" inkt-omlijnd. */
+html:not(#w3bvision-bg) .projects-overview .project-invitation.invitation-licht {
+  border: 1px solid #15171b1a;
+  background:
+    radial-gradient(62% 80% at 0% 0%, rgb(170 182 220 / 0.95), rgb(170 182 220 / 0) 72%),
+    radial-gradient(58% 85% at 100% 100%, rgb(163 175 216 / 0.92), rgb(163 175 216 / 0) 72%),
+    #e8eaee !important;
+  box-shadow: 0 18px 40px #15171b3d;
+  color: #15171b;
+
+  & .tiny-label {
+    border-color: #15171b1c !important;
+    background: #ffffff99 !important;
+    color: #15171be6 !important;
+  }
+  & .tiny-label::before {
+    background: #2a3f96 !important;
+  }
+  & h2 {
+    color: #15171b;
+  }
+  & h2 > span {
+    color: #2a3f96 !important;
+    -webkit-text-fill-color: #2a3f96 !important;
+  }
+  & p {
+    color: #15171bb3;
+  }
+  & .portfolio-text-link {
+    color: #15171b !important;
+    box-shadow: inset 0 0 0 2px #15171bb3 !important;
+  }
+}

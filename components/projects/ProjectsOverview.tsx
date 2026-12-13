@@ -76,8 +76,8 @@ export function ProjectsOverview({ items }: { items: readonly ProjectSummary[] }
             </Link>
           </div>
         )}
-        <div className="project-invitation hero-surface">
-          <HeroBackdrop />
+        {/* Licht vlak met een lavendelgloed, zoals in Figma 67:2845. */}
+        <div className="project-invitation invitation-licht">
           <div>
             <span className="tiny-label">VOLGENDE CASE</span>
             <h2>
@@ -89,7 +89,7 @@ export function ProjectsOverview({ items }: { items: readonly ProjectSummary[] }
             </p>
           </div>
           <div className="button-row">
-            <Link href="/contact" className="button white">
+            <Link href="/contact" className="button primary">
               Plan een gesprek <BtnArrow />
             </Link>
             <Link href="/prijzen#prijsberekenaar" className="portfolio-text-link">
