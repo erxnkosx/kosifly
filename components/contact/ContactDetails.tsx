@@ -3,7 +3,6 @@ import { Artwork } from "@/components/ui/Artwork";
 import { ServiceFaq } from "@/components/services/Interactions";
 import { RegionMap } from "@/components/services/art/RegionMap";
 import { SITE } from "@/lib/site";
-import { HeroBackdrop } from "@/components/ui/HeroBackdrop";
 
 const steps = [
   {
@@ -80,8 +79,8 @@ export function ContactDetails() {
           ))}
         </ol>
       </section>
-      <section className="service-section contact-location hero-surface">
-        <HeroBackdrop />
+      {/* Licht vlak met een lavendelgloed en een lichte kaart, zoals in Figma 67:5331. */}
+      <section className="service-section contact-location locatie-licht">
         <Artwork
           width={700}
           height={595}
