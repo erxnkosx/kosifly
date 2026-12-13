@@ -22,7 +22,7 @@ import { projectSummaries } from "@/lib/projects";
 import { BtnArrow } from "@/components/ui/BtnArrow";
 
 export const metadata: Metadata = {
-  title: "Over ons | W3BVISION",
+  title: "Over ons: digitaal bureau in Puurs | W3BVISION",
   description:
     "Een digitaal bureau voor KMO's in Puurs-Sint-Amands. Websites, lokale SEO, maatwerksoftware en automatisaties met een vaste prijs en één aanspreekpunt.",
   alternates: { canonical: "/over-ons" },

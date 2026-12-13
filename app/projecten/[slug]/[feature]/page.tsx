@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CASE_SEO } from "@/lib/case-seo";
 import { notFound } from "next/navigation";
 import { caseHref, projects } from "@/lib/projects";
 import { Navbar } from "@/components/Navbar";
@@ -21,9 +22,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const found = find(slug, featureSlug);
   if (!found) return {};
   const { project, feature } = found;
+  const seo = CASE_SEO[`${project.slug}/${feature.slug}`];
   return {
-    title: `${project.name} ${feature.name} — ${feature.title.replace(/\.$/, "")} | W3BVISION`,
-    description: feature.intro,
+    title: `${seo?.title ?? `${project.name} ${feature.name} — ${feature.title.replace(/\.$/, "")}`} | W3BVISION`,
+    description: seo?.description ?? feature.intro,
     alternates: { canonical: caseHref(project.slug, feature) },
   };
 }

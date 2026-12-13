@@ -25,7 +25,8 @@ import {
 import { WEBSITE_PACKAGES } from "../websites/Websites.data";
 import { PriceWizardLink } from "../wizard/PriceWizard";
 import { MonthlyTabs } from "./MonthlyTabs";
-import { planCards, SeoStartCard, websiteCards } from "./PlanCards";
+import { CompareDetails } from "./CompareDetails";
+import { PlanRow, planCards, SeoStartCard, websiteCards } from "./PlanCards";
 
 const euro = (n: number) => `€ ${fmt(n)}`;
 const lowest = (plans: readonly { price: number }[]) =>
@@ -175,51 +176,50 @@ export function WebsitePlans() {
         Drie pakketten met een vaste vanaf-prijs. Design op maat, snel, mobiel eerst en vindbaar in
         Google, in elk pakket.
       </Heading>
-      <div className="prijs-grid">
-        {websiteCards()}
-      </div>
+      <PlanRow>{websiteCards()}</PlanRow>
 
       <div id="vergelijking" className="prijs-compare-wrap">
-        <h3 className="prijs-subtitle">Alles naast elkaar</h3>
-        <div
-          className="prijs-compare-scroll"
-          role="region"
-          aria-label="Pakketten vergelijken"
-          tabIndex={0}
-        >
-          <table className="prijs-compare">
-            <caption className="sr-only">Vergelijking van de websitepakketten</caption>
-            <thead>
-              <tr>
-                <th scope="col">
-                  <span className="sr-only">Kenmerk</span>
-                </th>
-                {WEBSITE_PACKAGES.map((pkg) => (
-                  <th key={pkg.id} scope="col" className={pkg.featured ? "is-featured" : undefined}>
-                    {/* Zacht afbreekstreepje: op de smalste gsm's breekt "Professioneel" netjes af. */}
-                    {pkg.title.replace("Professioneel", "Profes\u00adsioneel")}
-                    <small>{euro(pkg.price)}</small>
+        <CompareDetails title="Alles naast elkaar">
+          <div
+            className="prijs-compare-scroll"
+            role="region"
+            aria-label="Pakketten vergelijken"
+            tabIndex={0}
+          >
+            <table className="prijs-compare">
+              <caption className="sr-only">Vergelijking van de websitepakketten</caption>
+              <thead>
+                <tr>
+                  <th scope="col">
+                    <span className="sr-only">Kenmerk</span>
                   </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {COMPARISON_ROWS.map((row) => (
-                <tr key={row.label}>
-                  <th scope="row">{row.label}</th>
-                  {row.cells.map((cell, i) => (
-                    <td
-                      key={i}
-                      className={WEBSITE_PACKAGES[i].featured ? "is-featured" : undefined}
-                    >
-                      <CompareCell cell={cell} />
-                    </td>
+                  {WEBSITE_PACKAGES.map((pkg) => (
+                    <th key={pkg.id} scope="col" className={pkg.featured ? "is-featured" : undefined}>
+                      {/* Zacht afbreekstreepje: op de smalste gsm's breekt "Professioneel" netjes af. */}
+                      {pkg.title.replace("Professioneel", "Profes\u00adsioneel")}
+                      <small>{euro(pkg.price)}</small>
+                    </th>
                   ))}
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                {COMPARISON_ROWS.map((row) => (
+                  <tr key={row.label}>
+                    <th scope="row">{row.label}</th>
+                    {row.cells.map((cell, i) => (
+                      <td
+                        key={i}
+                        className={WEBSITE_PACKAGES[i].featured ? "is-featured" : undefined}
+                      >
+                        <CompareCell cell={cell} />
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </CompareDetails>
         <p className="prijs-footnote">
           Vanaf-prijzen, exclusief 21 % btw. Een webshop komt erbij vanaf {euro(WEBSHOP_PRICE)}.
         </p>
@@ -260,7 +260,7 @@ export function MonthlySection() {
                 <p className="prijs-tab-intro">
                   Voor elke website, ook als we ze niet zelf gebouwd hebben. Maandelijks opzegbaar.
                 </p>
-                <div className="prijs-grid">{planCards(MAINTENANCE_PLANS)}</div>
+                <PlanRow>{planCards(MAINTENANCE_PLANS)}</PlanRow>
               </>
             ),
           },
@@ -274,10 +274,10 @@ export function MonthlySection() {
                   Hoger in Google en Maps in je eigen gemeente en regio. Minimale looptijd van zes
                   maanden, want resultaten vragen tijd.
                 </p>
-                <div className="prijs-grid prijs-grid-seo">
+                <PlanRow className="prijs-grid-seo">
                   {planCards(SEO_PLANS)}
                   <SeoStartCard />
-                </div>
+                </PlanRow>
               </>
             ),
           },
@@ -291,7 +291,7 @@ export function MonthlySection() {
                   Voor web apps en platformen die we voor je bouwen, met een database, logins en
                   koppelingen. Per app, met hosting in de EU tot {SOFTWARE_DATA_GB} GB data.
                 </p>
-                <div className="prijs-grid">{planCards(SOFTWARE_PLANS)}</div>
+                <PlanRow>{planCards(SOFTWARE_PLANS)}</PlanRow>
               </>
             ),
           },

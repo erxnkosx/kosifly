@@ -37,6 +37,9 @@ export function ClientStrip() {
                 <li key={p.slug}>
                   <Link
                     href={caseHref(p.slug)}
+                    // De band staat altijd in beeld: niet vooraf laden, anders haalt elke bezoeker
+                    // de beelden van vier casepagina's binnen.
+                    prefetch={false}
                     aria-label={`Case ${p.name}`}
                     tabIndex={copy > 0 ? -1 : undefined}
                   >

@@ -124,30 +124,37 @@ export default function WebsiteAudit() {
               </RevealItem>
             </RevealGroup>
 
-            <Reveal className="audit-report" onMount delay={0.35} aria-hidden="true">
+            {/* Geen nagemaakt rapport: de kaart toont wat we echt nakijken (dezelfde vijf punten als hieronder). */}
+            <Reveal
+              className="audit-report audit-report-checklist"
+              onMount
+              delay={0.35}
+              aria-hidden="true"
+            >
               <div className="audit-report-head">
-                <span>Websiterapport</span>
-                <small>Voorbeeld</small>
+                <span>Wat we nakijken</span>
+                <small>{checks.length} punten</small>
               </div>
-              <div className="audit-report-url">jouwbedrijf.be</div>
               <ul>
-                {[
-                  ["Snelheid", "warn", "Kan beter"],
-                  ["Gebruik op de gsm", "bad", "Aandachtspunt"],
-                  ["Vindbaarheid", "warn", "Kan beter"],
-                  ["Contact opnemen", "bad", "Aandachtspunt"],
-                  ["Veiligheid", "ok", "In orde"],
-                ].map(([name, level, label]) => (
-                  <li key={name} className={"is-" + level}>
-                    <span>{name}</span>
-                    <i>
-                      <b />
-                    </i>
-                    <em>{label}</em>
+                {checks.map((c) => (
+                  <li key={c.title}>
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.9"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d={c.icon} />
+                    </svg>
+                    <span>{c.title}</span>
                   </li>
                 ))}
               </ul>
-              <div className="audit-report-foot">3 verbeterpunten gevonden</div>
+              <div className="audit-report-foot">
+                Binnen 24 uur lichten we de belangrijkste punten toe
+              </div>
             </Reveal>
           </div>
         </section>

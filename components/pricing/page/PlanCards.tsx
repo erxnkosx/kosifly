@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { SwipeDots } from "@/components/services/SwipeDots";
 import { BtnArrow } from "@/components/ui/BtnArrow";
 import { fmt } from "@/lib/pricing";
 import { SEO_PLANS, type Plan } from "../monthly/MonthlyPlans.data";
@@ -12,11 +13,23 @@ import { PlanCard } from "./PlanCard";
  * dezelfde kaart is. De stijl hangt onder .prijs-page (prijzen.css en zilver-blauw.css).
  */
 
+type RowProps = { children: ReactNode; className?: string };
+
+/** Rij pakketkaarten; op de gsm swipe je erdoor, met bolletjes eronder. */
+export function PlanRow({ children, className }: RowProps) {
+  return (
+    <div className="prijs-row">
+      <div className={"prijs-grid" + (className ? " " + className : "")}>{children}</div>
+      <SwipeDots selector=":scope > .prijs-grid" label="Pakket" />
+    </div>
+  );
+}
+
 /** Kaarten buiten /prijzen: in .prijs-page zodat ze dezelfde stijl krijgen. */
-export function PlanGrid({ children, className }: { children: ReactNode; className?: string }) {
+export function PlanGrid(props: RowProps) {
   return (
     <div className="prijs-page prijs-kaarten">
-      <div className={"prijs-grid" + (className ? " " + className : "")}>{children}</div>
+      <PlanRow {...props} />
     </div>
   );
 }

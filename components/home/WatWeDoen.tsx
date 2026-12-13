@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { srcSet } from "@/lib/responsive";
 import {
   ArrowRight,
   DashedArrow,
@@ -30,14 +30,16 @@ function Visual0() {
             />
           ))}
           <div className="absolute left-[-1px] top-[31px] h-[284px] w-[500px] overflow-hidden">
-            <Image
+            <img
               src="/images/taxibornem-home.webp"
+              srcSet={srcSet("/images/taxibornem-home.webp")}
+              sizes="(max-width: 760px) 70vw, 500px"
               alt="Taxi Bornem"
               width={2880}
               height={1572}
+              loading="lazy"
+              decoding="async"
               className="h-full w-full object-cover object-top"
-              sizes="500px"
-              quality={90}
             />
           </div>
         </div>

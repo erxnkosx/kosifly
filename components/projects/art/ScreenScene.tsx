@@ -1,3 +1,4 @@
+import { canvasSizes, srcSet } from "@/lib/responsive";
 import type { ComponentType } from "react";
 import { Artwork } from "@/components/ui/Artwork";
 
@@ -36,6 +37,8 @@ function ScreenScene({ src }: { src: string }) {
             height={1014}
             className="size-full max-w-none object-cover object-top"
             src={src}
+            srcSet={srcSet(src)}
+            sizes={canvasSizes(780, 920)}
           />
         </div>
       </div>

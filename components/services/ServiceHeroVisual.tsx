@@ -1,3 +1,4 @@
+import { srcSet } from "@/lib/responsive";
 import type { ServiceSlug } from "@/lib/services";
 
 /*
@@ -15,6 +16,8 @@ function WebdesignVisual() {
         <img
           className="shv-web-laptop"
           src="/images/projects/taxi-desktop.webp"
+          srcSet={srcSet("/images/projects/taxi-desktop.webp")}
+          sizes="(max-width: 760px) 80vw, 540px"
           alt="De website van Taxi Bornem op een laptop"
           width={2509}
           height={1552}
@@ -23,6 +26,8 @@ function WebdesignVisual() {
         <img
           className="shv-web-phone"
           src="/images/projects/taxi-mobiel.webp"
+          srcSet={srcSet("/images/projects/taxi-mobiel.webp")}
+          sizes="(max-width: 760px) 25vw, 170px"
           alt="Het reservatieformulier van Taxi Bornem op een gsm"
           width={712}
           height={1452}

@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import { LegalPage, type LegalSection } from "@/components/legal/LegalPage";
 import { SITE } from "@/lib/site";
 export const metadata: Metadata = {
-  title: "Privacy | W3BVISION",
-  description: "Informatie over je contactgegevens, privacy en rechten bij W3BVISION.",
+  title: "Privacyverklaring | W3BVISION",
+  description:
+    "Welke gegevens W3BVISION bewaart als je ons contacteert, waarvoor we ze gebruiken, hoe lang we ze houden en welke rechten je hebt.",
+  alternates: { canonical: "/privacy" },
   robots: { index: false, follow: true },
 };
 const sections: LegalSection[] = [

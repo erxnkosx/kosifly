@@ -2691,6 +2691,158 @@ html:not(#w3bvision-bg) .prijs-kaarten {
   }
 }
 
+/* ───────────── Leesbaar op de gsm: geen tekst kleiner dan 12px ─────────────
+ * Labels die op de gsm op 10,5 tot 11,5px stonden (volgende case, feitjes op Over ons, Optioneel,
+ * de stappen van de bezoekersreis, de rekentool, het regiorooster en de resultaatkaartjes). */
+@media (max-width: 760px) {
+  html:not(#w3bvision-bg)
+    :is(
+      .next-case-kicker,
+      .mo-title,
+      .rb-label,
+      .about-facts dt,
+      .vj-tag,
+      .price-addons > span,
+      .rg12-grid > li > span,
+      .rg12-grid > li > strong,
+      .shv-results span
+    ) {
+    font-size: 12px !important;
+  }
+}
+
+/* ───────────── Scheidingslijnen zonder logo ─────────────
+ * Tussen de lichte secties van de homepage en de dienstpagina's stond telkens dezelfde lijn met het
+ * W3BVISION-icoontje. Het icoontje is weg; een doorlopende, zachte lijn scheidt de secties nog. */
+html:not(#w3bvision-bg) {
+  & :is(.home-process, .home-reviews, .home-faq),
+  & .service-page :is(.features-section, .process-section, .related-section, .faq-section) {
+    &::after {
+      display: none !important;
+    }
+    &::before {
+      background: linear-gradient(90deg, transparent, #2a3f962e 18%, #2a3f962e 82%, transparent) !important;
+    }
+  }
+}
+
+/* ───────────── Prijzen korter op de gsm ─────────────
+ * Pakketkaarten (PlanRow in components/pricing/page/PlanCards.tsx) staan op de gsm naast elkaar en
+ * swipe je door, met bolletjes eronder; de volgende kaart piept rechts in beeld. De vergelijkingstabel
+ * is een uitklapblok (CompareDetails): dicht op de gsm, open vanaf 900px. */
+html:not(#w3bvision-bg) {
+  & .prijs-row > .svc-dots:not([hidden]) {
+    display: flex;
+    justify-content: center;
+    margin-top: 6px;
+  }
+  & .prijs-compare-details > summary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+    & .prijs-subtitle {
+      margin: 0;
+    }
+  }
+  & .prijs-compare-details[open] > summary {
+    margin-bottom: 24px;
+  }
+  & .prijs-compare-toggle {
+    position: relative;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border: 1.5px solid #15171b33;
+    border-radius: 50%;
+    background: #fff;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 12px;
+      height: 2px;
+      border-radius: 2px;
+      background: #15171b;
+      translate: -50% -50%;
+      transition: rotate 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    &::after {
+      rotate: 90deg;
+    }
+  }
+  & .prijs-compare-details[open] .prijs-compare-toggle::after {
+    rotate: 0deg;
+  }
+  & .prijs-compare-details > summary:focus-visible {
+    outline: 2px solid #2a3f96;
+    outline-offset: 6px;
+    border-radius: 12px;
+  }
+}
+@media (max-width: 760px) {
+  html:not(#w3bvision-bg) .prijs-page .prijs-row > .prijs-grid {
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    grid-auto-columns: 84%;
+    gap: 14px;
+    max-width: none;
+    margin-inline: -20px;
+    padding: 18px 20px 10px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 20px;
+    scrollbar-width: none;
+    align-items: stretch;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+    & > * {
+      scroll-snap-align: start;
+      margin-top: 0 !important;
+    }
+  }
+  html:not(#w3bvision-bg) .prijs-compare-details > summary {
+    padding: 14px 0;
+  }
+}
+
+/* ───────────── Website-audit: wat we nakijken in plaats van een nagemaakt rapport ─────────────
+ * De herokaart toont de vijf punten van de audit met hun icoon, zonder scores, balkjes of voorbeeldadres. */
+html:not(#w3bvision-bg) .audit-report-checklist {
+  & ul {
+    margin-top: 14px;
+  }
+  & li {
+    grid-template-columns: 34px 1fr;
+    gap: 14px;
+    padding: 12px 2px;
+    font: 600 15px/1.3 var(--font-inter);
+  }
+  & li svg {
+    width: 34px;
+    height: 34px;
+    padding: 8px;
+    border-radius: 10px;
+    background: #c9cfe2;
+    color: #15171b;
+  }
+  & .audit-report-foot::before {
+    content: "";
+  }
+}
+
 /* ───────────── Webdesign: de reis van een bezoeker (Figma 133:2 / gsm 134:2) ───────────── */
 .vj {
   position: relative;
