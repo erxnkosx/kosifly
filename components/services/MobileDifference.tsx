@@ -2,7 +2,7 @@
 
 import { Fragment, useEffect, useRef, useState, type CSSProperties } from "react";
 import type { ServiceSlug } from "@/lib/services";
-import { SiteTour } from "./SiteTour";
+import { VisitorJourney } from "./VisitorJourney";
 
 /*
  * Mobiele versies van de "verschil"-illustraties. De desktop-art (kaart, toolschema, maandkalender)
@@ -355,10 +355,10 @@ function MonthCalendar() {
 }
 
 export function MobileDifference({ slug }: { slug: ServiceSlug }) {
+  // Webdesign: de reis van een bezoeker (Figma 133:2), op elk scherm en zonder de smd-kaart.
+  if (slug === "webdesign") return <VisitorJourney />;
   const content =
-    slug === "webdesign" ? (
-      <SiteTour />
-    ) : slug === "lokale-seo" ? (
+    slug === "lokale-seo" ? (
       <RegionGrid />
     ) : slug === "web-apps" ? (
       <ExcelVsPlatform />

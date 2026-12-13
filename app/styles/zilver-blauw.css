@@ -198,7 +198,6 @@ html:not(#w3bvision-bg)
     .case-hero h1 span,
     .case-results .portfolio-heading h2 span,
     .pricing-page .pricing-section-heading-dark h2 > span,
-    .service-page .showcase-section .section-heading h2 > span,
     .site-footer .footer-invitation h2 span,
     .legal-hero h1 span
   ) {
@@ -819,6 +818,700 @@ html:not(#w3bvision-bg) .audit-page {
     & .audit-request-copy li::before {
       background: #c9cfe2;
       color: #15171bd9;
+    }
+  }
+}
+
+/* ───────────── Dienstpagina's: hero met een eigen beeld (Figma, pagina Diensten) ─────────────
+ * Alleen voor een dienst met beeld (has-visual, zie ServiceHeroVisual.tsx): tekst links, beeld rechts,
+ * de twee acties als knoppen en de andere diensten als gewone links. Op de gsm staat het beeld onder de tekst. */
+html:not(#w3bvision-bg) .service-overview-hero.has-visual {
+  & .project-filters {
+    flex-wrap: wrap;
+    margin: 30px 0 0;
+    padding: 0;
+    overflow: visible;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  & .project-filters a {
+    padding: 0 22px;
+  }
+  & .project-filters a:not(.is-primary) {
+    border-color: #ffffff3b;
+    background: #ffffff12;
+    color: #fffffff7;
+  }
+  & .service-hero-others {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 22px;
+    margin-top: 22px;
+
+    & a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font: 500 13px/1.3 var(--font-inter);
+      color: #ffffff99;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    & a:hover {
+      color: #fff;
+    }
+  }
+  & .shv {
+    position: relative;
+    margin-top: 40px;
+  }
+
+  @media (max-width: 760px) {
+    & .project-filters {
+      flex-direction: column;
+      gap: 10px;
+    }
+    & .project-filters a {
+      justify-content: center;
+      min-height: 50px;
+    }
+    & .service-hero-others {
+      column-gap: 18px;
+    }
+  }
+  @media (min-width: 761px) and (max-width: 1099px) {
+    & .shv {
+      max-width: 620px;
+    }
+  }
+  @media (min-width: 1100px) {
+    & .portfolio-hero-copy {
+      display: grid;
+      grid-template-columns: minmax(0, 590px) minmax(0, 1fr);
+      grid-auto-rows: auto;
+      align-content: center;
+      column-gap: clamp(48px, 6vw, 84px);
+    }
+    & .portfolio-hero-copy > :not(.shv) {
+      grid-column: 1;
+    }
+    & h1 {
+      font-size: 56px !important;
+      line-height: 60px;
+      letter-spacing: -0.0457em;
+    }
+    & .shv {
+      grid-column: 2;
+      grid-row: 1 / span 6;
+      align-self: center;
+      margin-top: 0;
+    }
+  }
+}
+
+/* Webdesign (Figma 126:1053 / gsm 127:1007): laptop en gsm van Taxi Bornem met twee resultaatkaartjes. */
+.shv-web-stage {
+  position: relative;
+  aspect-ratio: 660 / 420.6;
+
+  & img {
+    position: absolute;
+    height: auto;
+    max-width: none;
+  }
+}
+.shv-web-laptop {
+  left: 0;
+  top: 11.97%;
+  width: 79.66%;
+}
+.shv-web-phone {
+  left: 73.05%;
+  top: 13.83%;
+  width: 24.83%;
+}
+.shv-web-glow {
+  position: absolute;
+  left: 10%;
+  top: 15.2%;
+  width: 80%;
+  height: 63.1%;
+  background: radial-gradient(50% 50% at 50% 50%, rgb(223 226 236 / 0.4), rgb(223 226 236 / 0));
+  filter: blur(14px);
+}
+.shv-results {
+  display: flex;
+  gap: 12px;
+  margin-top: -24px;
+}
+.shv-result {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  padding: 14px 18px;
+  border: 1px solid #ffffff29;
+  border-radius: 14px;
+  background: #171c338c;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 14px 32px -6px #00000059;
+  white-space: nowrap;
+
+  & strong {
+    font: 800 22px/1.15 var(--font-kop);
+    color: #fff;
+  }
+  & span {
+    font: 500 11.5px/1.25 var(--font-inter);
+    color: #ffffffb3;
+  }
+}
+@media (min-width: 761px) {
+  .shv-results {
+    position: absolute;
+    inset: 0;
+    display: block;
+    margin: 0;
+    pointer-events: none;
+  }
+  .shv-result {
+    position: absolute;
+
+    & strong {
+      font-size: 24px;
+    }
+    & span {
+      font-size: 12px;
+    }
+  }
+  .shv-result-google {
+    left: -5.15%;
+    top: 75.25%;
+  }
+  .shv-result-online {
+    left: 71.8%;
+    top: 8.68%;
+  }
+}
+
+/* ───────────── Webdesign: de reis van een bezoeker (Figma 133:2 / gsm 134:2) ───────────── */
+.vj {
+  position: relative;
+  max-width: 560px;
+  margin: 32px auto 0;
+  color: #15171b;
+
+  & .vj-path {
+    display: none;
+  }
+  & .vj-path-gsm {
+    position: absolute;
+    top: 21px;
+    bottom: 40px;
+    left: 20px;
+    width: 2px;
+    height: auto;
+  }
+}
+.vj-steps {
+  position: relative;
+  display: grid;
+  gap: 45px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  & > li {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr);
+    grid-template-areas:
+      "num copy"
+      ". art";
+    column-gap: 16px;
+  }
+}
+.vj-num {
+  grid-area: num;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1.5px solid #2a3f96e6;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 6px 8px #2a3f9624;
+  font: 800 13px/1 var(--font-kop);
+  color: #2a3f96;
+}
+.vj-steps > li:last-child .vj-num {
+  border-color: #2a3f96;
+  background: #2a3f96;
+  box-shadow: 0 6px 8px #2a3f9666;
+  color: #fff;
+}
+html:not(#w3bvision-bg) .vj-copy {
+  grid-area: copy;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+
+  & .vj-tag {
+    font: 700 11px/1.2 var(--font-inter);
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: #2a3f96;
+  }
+  & h3 {
+    margin: 0;
+    font: 800 19px/24px var(--font-kop);
+    color: #15171b;
+  }
+  & p {
+    margin: 0;
+    font: 400 15px/23px var(--font-inter) !important;
+    color: #15171bad !important;
+  }
+}
+html:not(#w3bvision-bg) .vj-art {
+  grid-area: art;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 21px;
+  padding: 18px;
+  overflow: clip;
+  border: 1px solid #15171b12;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 14px 30px -12px #1c2c661a;
+
+  & > small {
+    font: 700 9.5px/1.2 var(--font-inter) !important;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: #2a3f96;
+  }
+  & > strong {
+    font: 800 18px/21px var(--font-kop);
+    color: #15171b;
+  }
+  & > span {
+    font: 400 11px/15px var(--font-inter);
+    color: #15171b99;
+  }
+}
+.vj-skel {
+  display: block;
+  height: 7px;
+  border-radius: 3.5px;
+  background: #15171b17;
+}
+.vj-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #2b2d33, #15171b);
+  font: 700 11.5px/1.2 var(--font-inter);
+  color: #fff;
+  white-space: nowrap;
+}
+.vj-btn-lg {
+  margin-top: 6px;
+  padding: 12px 18px;
+  font-size: 12.5px;
+  box-shadow: 0 8px 11px #2a3f9661;
+}
+.vj-btn-full {
+  align-self: stretch;
+}
+html:not(#w3bvision-bg) .is-action .vj-art {
+  gap: 9px;
+}
+html:not(#w3bvision-bg) .vj-reviews {
+  display: flex !important;
+  flex-direction: column;
+  gap: 3px;
+  padding: 9px 12px;
+  border: 1px solid #2a3f962e;
+  border-radius: 10px;
+  background: #eef1fb;
+
+  & > span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  & em {
+    font: 400 12px/1.2 var(--font-inter);
+    font-style: normal;
+    letter-spacing: 1px;
+    color: #f5b301;
+  }
+  & strong {
+    font: 800 13px/1.2 var(--font-kop);
+    color: #15171b;
+  }
+  & small {
+    font: 500 11px/1.2 var(--font-inter) !important;
+    color: #15171b9e;
+  }
+}
+html:not(#w3bvision-bg) .is-thumb .vj-art {
+  justify-content: flex-end;
+  gap: 9px;
+  height: 128px;
+}
+.vj-thumbzone {
+  position: absolute;
+  right: 0;
+  bottom: -39px;
+  width: 189.8px;
+  height: 189.8px;
+  max-width: none;
+}
+.vj-thumbbar {
+  position: relative;
+  display: flex !important;
+  gap: 8px;
+  align-self: stretch;
+  margin-top: 4px;
+
+  & b {
+    flex: 1;
+    padding: 9px;
+    border-radius: 999px;
+    background: #15171b0f;
+    font: 700 11.5px/1.2 var(--font-inter);
+    text-align: center;
+    color: #15171b;
+  }
+  & b + b {
+    background: #25d366;
+    color: #fff;
+  }
+}
+html:not(#w3bvision-bg) .is-lead .vj-art {
+  gap: 7px;
+  align-items: stretch;
+}
+html:not(#w3bvision-bg) .vj-field {
+  display: flex !important;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #15171b0d;
+  font: 500 11.5px/1.2 var(--font-inter) !important;
+  color: #15171b !important;
+
+  & small {
+    font: 600 8.5px/1.2 var(--font-inter) !important;
+    color: #15171b80;
+  }
+}
+html:not(#w3bvision-bg) .vj-lead {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 50px;
+  padding: 16px 18px 16px 16px;
+  border: 1px solid #ffffff1f;
+  border-radius: 20px;
+  background:
+    linear-gradient(90deg, rgb(40 69 173 / 0.75), rgb(40 69 173 / 0.18) 55%, rgb(40 69 173 / 0)),
+    #12141b;
+  box-shadow: 0 20px 22px #1c2c6659;
+  color: #fff;
+
+  & small {
+    font: 500 13px/1.2 var(--font-inter) !important;
+    color: #ffffff80;
+  }
+}
+.vj-lead-check {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #3350c8;
+  font: 700 16px/1 var(--font-inter);
+}
+.vj-lead-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+
+  & strong {
+    font: 700 16px/1.2 var(--font-inter);
+  }
+  & span {
+    font: 500 13px/1.2 var(--font-inter);
+    color: #ffffffa8;
+  }
+}
+
+@media (min-width: 1180px) {
+  .vj {
+    max-width: 1320px;
+    min-height: 659px;
+    margin-top: 0;
+
+    & .vj-path {
+      display: block;
+      position: absolute;
+      top: 269px;
+      left: 8.94%;
+      width: 88.94%;
+      height: 323px;
+      max-width: none;
+    }
+    & .vj-path-gsm {
+      display: none;
+    }
+  }
+  .vj-steps {
+    grid-template-columns: repeat(5, 17.879%);
+    column-gap: 1.515%;
+    padding-top: 48px;
+
+    & > li {
+      display: flex;
+      flex-direction: column;
+    }
+  }
+  html:not(#w3bvision-bg) .vj-art {
+    order: -1;
+    height: 176px;
+    margin-top: 0;
+    align-self: stretch;
+  }
+  html:not(#w3bvision-bg) .is-thumb .vj-art {
+    height: 176px;
+  }
+  .vj-thumbzone {
+    bottom: 0;
+    width: 153.4px;
+    height: 153.4px;
+  }
+  .vj-num {
+    align-self: center;
+    margin-top: 25px;
+  }
+  .vj-copy {
+    margin-top: 23px;
+  }
+  .vj-lead {
+    position: absolute;
+    top: 547px;
+    left: 25%;
+    width: 45.45%;
+    gap: 16px;
+    margin: 0;
+    padding: 20px 26px 20px 20px;
+    border-radius: 24px;
+
+    & small {
+      font-size: 13px;
+    }
+  }
+  .vj-lead-check {
+    width: 46px;
+    height: 46px;
+    font-size: 19px;
+  }
+  .vj-lead-text {
+    & strong {
+      font-size: 18px;
+    }
+    & span {
+      font-size: 14.5px;
+    }
+  }
+}
+
+/* ───────────── Dienstpagina's: gedeelde blokken volgens Figma (Diensten, o.a. 126:2 en 138:2) ─────────────
+ * Icoontegels en stapnummers mist (#c9cfe2) met een inkt-teken, "Meest gekozen" antraciet en
+ * De etalage licht met een lavendelgloed: inkt-tekst, Klantcase antraciet, de casekaart licht glas,
+ * Bekijk de case antraciet en de tweede knop inkt-omlijnd. */
+html:not(#w3bvision-bg) .service-page {
+  /* Wat je krijgt (webdesign) */
+  & .bento-grid .feature-card-zilver {
+    border: 1px solid #15171b1a;
+    background: #e8eaee;
+    box-shadow: 0 1px 2px #15171b0a, 0 12px 26px #2a3f9614;
+    color: #15171b;
+  }
+  & .bento-grid [data-name="Icoon-tegel"],
+  & .related-card > div:first-child {
+    background: #c9cfe2 !important;
+    box-shadow: none !important;
+
+    & img {
+      filter: brightness(0) invert(8%);
+    }
+  }
+  & .wfa-swatches i {
+    background: #c9cfe2;
+  }
+  & .wfa-swatches i:nth-child(3) {
+    background: #15171b;
+  }
+  & .wfa-swatches i:nth-child(4) {
+    background: #e6e9f1;
+  }
+  & .wfa-mock {
+    background:
+      radial-gradient(70% 55% at 8% 0%, rgb(255 255 255 / 0.5), rgb(255 255 255 / 0)),
+      linear-gradient(164deg, #f4f5f8 0%, #d6dcee 38%, #e6e8ef 62%, #bcc6e6 100%);
+    box-shadow: 0 20px 46px #2a3f9638, 0 2px 6px #15171b0f;
+  }
+  & .wfa-mock-logo {
+    color: #15171b;
+  }
+  & .wfa-mock-logo b {
+    background: #15171b;
+  }
+  & .wfa-mock-line {
+    background: #ffffffb8;
+  }
+  & .wfa-w80 {
+    background: #ffffffd9;
+  }
+  & .wfa-fields > b {
+    background: linear-gradient(180deg, #2b2d33, #15171b);
+    box-shadow: 0 6px 7px #15171b38;
+  }
+  & .wfa-flow li {
+    background: #15171b;
+  }
+  & .wfa-flow i {
+    background: #c9cfe2;
+    color: #15171b;
+  }
+  & .wfa-flow li:first-child i {
+    background: #1f9d55;
+    color: #fff;
+  }
+
+  /* Swipe-stippen op de gsm: de actieve in inkt */
+  & .swipe-dots button[aria-pressed="true"]::after {
+    background: #15171b !important;
+  }
+
+  /* Het proces */
+  & .process-steps .step-number {
+    background: #c9cfe2 !important;
+    color: #15171b !important;
+    box-shadow: none !important;
+  }
+
+  /* Prijzen */
+  & .home-price-chip {
+    background: linear-gradient(180deg, #2b2d33, #15171b) !important;
+    color: #fff !important;
+  }
+
+  /* De etalage */
+  & .showcase-section.etalage-licht {
+    background:
+      radial-gradient(62% 80% at 0% 0%, rgb(170 182 220 / 0.95), rgb(170 182 220 / 0) 72%),
+      radial-gradient(58% 85% at 100% 100%, rgb(163 175 216 / 0.92), rgb(163 175 216 / 0) 72%),
+      #e8eaee !important;
+    box-shadow: 0 -12px 32px #15171b2e;
+    color: #15171b;
+
+    &::before {
+      content: none !important;
+    }
+    & .section-eyebrow {
+      border-color: #15171b1c !important;
+      background: #ffffff99 !important;
+      color: #15171be6 !important;
+    }
+    & .section-eyebrow::before {
+      background: #2a3f96 !important;
+    }
+    & .section-heading h2 {
+      color: #15171b !important;
+    }
+    & .section-heading h2 > span {
+      color: #2a3f96 !important;
+      -webkit-text-fill-color: #2a3f96 !important;
+    }
+    & .section-heading p {
+      color: #15171bb3 !important;
+    }
+    & .sms,
+    & .sms-head {
+      color: #15171b;
+    }
+    & .sms-visual::before {
+      content: none;
+    }
+    & .sms-visual img {
+      filter: drop-shadow(0 10px 12px rgb(28 44 102 / 0.14)) !important;
+    }
+    & .etalage-kind.is-case {
+      background: linear-gradient(180deg, #2b2d33, #15171b) !important;
+      box-shadow: 0 6px 7px #15171b38;
+      color: #fff !important;
+    }
+    & .etalage-kind.is-example {
+      border-color: #15171b59 !important;
+      color: #15171be6 !important;
+    }
+    & .sms-result {
+      color: #15171b;
+    }
+    & .sms-points {
+      border-color: #15171b1a !important;
+      background: linear-gradient(180deg, #ffffff12, #ffffff05) !important;
+      color: #15171b;
+    }
+    & .sms-points :is(h3, strong, .sms-case-name) {
+      color: #15171b !important;
+    }
+    & .sms-points p {
+      color: #15171bc7 !important;
+    }
+    & .sms-points > li > span {
+      background: #c9cfe2 !important;
+      color: #15171b !important;
+      box-shadow: none !important;
+    }
+    & .sms-case .sms-case-more {
+      border-color: #15171b1a !important;
+      color: #15171b99 !important;
+    }
+    & .sms-case li {
+      border-color: #15171b1a !important;
+    }
+    & .sms-case li a {
+      color: #15171bb3 !important;
+    }
+    & .etalage-action-primary {
+      background: linear-gradient(180deg, #2b2d33, #15171b) !important;
+      box-shadow: 0 6px 7px #15171b38 !important;
+      color: #fff !important;
+    }
+    & .etalage-action-secondary {
+      border-color: #15171bb3 !important;
+      box-shadow: inset 0 0 0 2px #15171bb3 !important;
+      background: transparent !important;
+      color: #15171b !important;
     }
   }
 }

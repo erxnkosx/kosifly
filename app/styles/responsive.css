@@ -608,7 +608,6 @@
     width: auto !important;
     min-width: 250px;
   }
-  .site-tour,
   .service-page .sms {
     max-width: 640px;
     margin-inline: auto !important;
@@ -710,20 +709,6 @@
   }
   :is(.service-page, .home-page) .process-end {
     margin-top: 24px !important;
-  }
-
-  /* Rondleiding (webdesign): telefoon links, uitleg rechts. */
-  .site-tour {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
-    align-items: center;
-    gap: 48px;
-    max-width: none;
-    margin: 0 !important;
-  }
-  .site-tour .tour-caption {
-    margin: 0 !important;
-    padding: 28px !important;
   }
 
   /* Etalage (dienstpagina): beeld links, punten en knoppen rechts. */

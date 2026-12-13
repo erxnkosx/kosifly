@@ -120,7 +120,7 @@ function IconSitemap({ className }: { className?: string }) {
 export default function WebFeatures() {
   return (
     <div className="bento-grid">
-      <article className="feature-card feature-card-0 dark-card">
+      <article className="feature-card feature-card-0 feature-card-zilver">
         <div className="feature-copy">
           <div
             className="content-stretch flex items-center justify-between relative shrink-0 w-full"
@@ -136,7 +136,7 @@ export default function WebFeatures() {
             >
               <IconSitemap className="overflow-clip relative shrink-0 size-[24px]" />
             </div>
-            <p className="[word-break:break-word] font-manrope font-normal leading-[21px] relative shrink-0 text-[14px] text-[rgba(255,255,255,0.45)] tracking-[0.4312px] whitespace-nowrap">
+            <p className="[word-break:break-word] font-manrope font-normal leading-[21px] relative shrink-0 text-[14px] text-[#15171b73] tracking-[0.4312px] whitespace-nowrap">
               0 1
             </p>
           </div>
@@ -144,8 +144,8 @@ export default function WebFeatures() {
             className="[word-break:break-word] content-stretch flex flex-col gap-[10px] items-start overflow-clip relative shrink-0 w-full"
             data-name="Inhoud"
           >
-            <h3 className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[26px] text-white tracking-[-0.2262px] w-full">{`Strategie & structuur`}</h3>
-            <p className="font-manrope font-normal leading-[28px] relative shrink-0 text-[19px] text-[rgba(255,255,255,0.65)] w-full">{`We starten bij je klant: wat zoekt die, waar twijfelt die en welke pagina's maken de keuze makkelijk?`}</p>
+            <h3 className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[26px] text-[#15171b] tracking-[-0.2262px] w-full">{`Strategie & structuur`}</h3>
+            <p className="font-manrope font-normal leading-[28px] relative shrink-0 text-[19px] text-[#15171ba6] w-full">{`We starten bij je klant: wat zoekt die, waar twijfelt die en welke pagina's maken de keuze makkelijk?`}</p>
           </div>
         </div>
         <div className="bento-art">
@@ -296,7 +296,7 @@ export default function WebFeatures() {
         </div>
         <WebFeatureArt kind="form" />
       </article>
-      <article className="feature-card feature-card-5 dark-card">
+      <article className="feature-card feature-card-5 feature-card-zilver">
         <div className="feature-copy">
           <div
             className="content-stretch flex items-center justify-between relative shrink-0 w-full"
@@ -312,7 +312,7 @@ export default function WebFeatures() {
             >
               <IconPencil className="overflow-clip relative shrink-0 size-[24px]" />
             </div>
-            <p className="[word-break:break-word] font-manrope font-normal leading-[21px] relative shrink-0 text-[14px] text-[rgba(255,255,255,0.45)] tracking-[0.4312px] whitespace-nowrap">
+            <p className="[word-break:break-word] font-manrope font-normal leading-[21px] relative shrink-0 text-[14px] text-[#15171b73] tracking-[0.4312px] whitespace-nowrap">
               0 6
             </p>
           </div>
@@ -320,10 +320,10 @@ export default function WebFeatures() {
             className="[word-break:break-word] content-stretch flex flex-col gap-[10px] items-start overflow-clip relative shrink-0 w-full"
             data-name="Inhoud"
           >
-            <h3 className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[26px] text-white tracking-[-0.2262px] w-full">
+            <h3 className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[26px] text-[#15171b] tracking-[-0.2262px] w-full">
               Alles zelf in handen
             </h3>
-            <p className="font-manrope font-normal leading-[28px] relative shrink-0 text-[19px] text-[rgba(255,255,255,0.65)] w-full">
+            <p className="font-manrope font-normal leading-[28px] relative shrink-0 text-[19px] text-[#15171ba6] w-full">
               Klik op een tekst of foto op je eigen site en pas hem meteen aan. Jij beslist wat er
               staat, wij tonen je hoe.
             </p>
