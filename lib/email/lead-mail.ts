@@ -44,6 +44,31 @@ function firstName(name: unknown): string | null {
   return /^\p{L}[\p{L}'’-]{0,29}$/u.test(first) ? first : null;
 }
 
+/**
+ * Zolang de site op een gedeeld adres staat (*.pages.dev), past dat niet bij de afzender @w3bvision.be:
+ * spamfilters zien links en afbeeldingen naar een ander domein dan de afzender als een teken van phishing.
+ * Dan gaan er geen links naar de site mee en zitten de twee logo's als bijlage in de mail zelf (cid:).
+ */
+export const INLINE_IMAGES = ["logo-w3bvision.png", "woordmerk-wit.png"];
+export const onSharedHost = (siteUrl: string) => {
+  try {
+    return /\.pages\.dev$/i.test(new URL(siteUrl).hostname);
+  } catch {
+    return false;
+  }
+};
+function withoutSiteLinks(html: string) {
+  return html
+    .replace(/<a href="\{\{site_url\}\}" style="text-decoration:none;">(<img[^>]*>)<\/a>/, "$1")
+    .replace(
+      /<div style="margin-top:34px;margin-bottom:-10px;[^"]*">[\s\S]*?\{\{site_url\}\}\/projecten[\s\S]*?<\/table><\/div>/,
+      "",
+    )
+    .replace(/\s*<a href="\{\{site_url\}\}"[^>]*>Website<\/a><span[^>]*>[^<]*<\/span>/, "")
+    .replace(/\s*<a href="\{\{site_url\}\}\/projecten"[^>]*>Cases<\/a><span[^>]*>[^<]*<\/span>/, "")
+    .replace(/\{\{site_url\}\}\/email\/([a-z0-9-]+\.png)/g, "cid:$1");
+}
+
 export function confirmationMail(
   lead: Lead,
   opts: { reference: string; siteUrl: string; btw?: string },
@@ -52,9 +77,9 @@ export function confirmationMail(
   const names = [...new Set(topics.map((t) => TOPIC_NAMES[t]).filter(Boolean))];
   const audit = lead.type === "audit";
   const voornaam = firstName(lead.name);
-  const template = voornaam
-    ? AANVRAAG_ONTVANGEN
-    : AANVRAAG_ONTVANGEN.replace("Bedankt, {{voornaam}}.", "Bedankt.");
+  const inline = onSharedHost(opts.siteUrl);
+  const base = inline ? withoutSiteLinks(AANVRAAG_ONTVANGEN) : AANVRAAG_ONTVANGEN;
+  const template = voornaam ? base : base.replace("Bedankt, {{voornaam}}.", "Bedankt.");
 
   const html = fillTemplate(template, {
     site_url: opts.siteUrl,
@@ -68,6 +93,7 @@ export function confirmationMail(
   return {
     subject: `We hebben je aanvraag ontvangen (${opts.reference})`,
     html,
+    inlineImages: inline ? INLINE_IMAGES : [],
     text: [
       voornaam ? `Bedankt, ${voornaam}. We hebben je aanvraag.` : "Bedankt. We hebben je aanvraag.",
       "",

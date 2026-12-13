@@ -18,6 +18,8 @@ interface Env {
   /** Adres waarvoor de afbeeldingen en links in de mails gelden, bv. https://w3bvision.be. */
   SITE_URL?: string;
   BTW_NUMMER?: string;
+  /** De statische bestanden van de site (Cloudflare Pages), voor de logo's in de bevestiging. */
+  ASSETS?: { fetch(input: Request | string): Promise<Response> };
 }
 interface Context {
   request: Request;
@@ -56,6 +58,27 @@ interface Mail {
   html: string;
   text: string;
   replyTo: string;
+  attachments?: { filename: string; content: string; content_id: string }[];
+}
+
+/** Haalt de afbeeldingen op die als bijlage (cid:) in de mail komen; een die ontbreekt, slaan we over. */
+async function inlineAttachments(env: Env, origin: string, names: string[]) {
+  const files = await Promise.all(
+    names.map(async (name) => {
+      try {
+        const url = `${origin}/email/${name}`;
+        const response = await (env.ASSETS ? env.ASSETS.fetch(url) : fetch(url));
+        if (!response.ok) return null;
+        let binary = "";
+        for (const byte of new Uint8Array(await response.arrayBuffer()))
+          binary += String.fromCharCode(byte);
+        return { filename: name, content: btoa(binary), content_id: name };
+      } catch {
+        return null;
+      }
+    }),
+  );
+  return files.filter((f) => f !== null);
 }
 
 /** Eén mail via Resend; de sleutel voorkomt dat dezelfde mail twee keer vertrekt bij een herhaalde poging. */
@@ -74,6 +97,7 @@ async function sendMail(env: Env, mail: Mail, key: string) {
       html: mail.html,
       text: mail.text,
       reply_to: mail.replyTo,
+      ...(mail.attachments?.length ? { attachments: mail.attachments } : {}),
     }),
     signal: AbortSignal.timeout(WEBHOOK_TIMEOUT_MS),
   });
@@ -180,15 +204,22 @@ export const onRequestPost = async ({ request, env, waitUntil }: Context) => {
 
   // De aanvraag is binnen; de bevestiging voor de klant mag na het antwoord vertrekken.
   if (resend) {
-    const mail = confirmationMail(lead, {
+    const customer = lead.email;
+    const { inlineImages, ...mail } = confirmationMail(lead, {
       reference,
       siteUrl: (env.SITE_URL || new URL(request.url).origin).replace(/\/$/, ""),
       btw: env.BTW_NUMMER,
     });
     waitUntil(
-      sendMail(env, { to: lead.email, replyTo: owner, ...mail }, `${reference}-klant`).catch(
-        (error) => console.error("contact: bevestiging mislukt", error),
-      ),
+      inlineAttachments(env, new URL(request.url).origin, inlineImages)
+        .then((attachments) =>
+          sendMail(
+            env,
+            { to: customer, replyTo: owner, ...mail, attachments },
+            `${reference}-klant`,
+          ),
+        )
+        .catch((error) => console.error("contact: bevestiging mislukt", error)),
     );
   }
   return json({ ok: true, referentie: reference }, 200);

@@ -27,6 +27,8 @@ const SITE = "https://w3bvision.pages.dev";
 let calls = [];
 let resendStatus = 200;
 globalThis.fetch = async (url, init) => {
+  // De logo's die als bijlage meegaan (op *.pages.dev): een paar vaste bytes volstaan.
+  if (!init || init.method !== "POST") return new Response(new Uint8Array([137, 80, 78, 71]));
   calls.push({ url: String(url), headers: init.headers, body: JSON.parse(init.body) });
   return new Response(JSON.stringify({ id: "test" }), { status: resendStatus });
 };
@@ -78,7 +80,19 @@ const lead = {
   assert.match(klant.html, /€ 2\.000 – 5\.000/);
   assert.match(klant.html, /Binnen 1 à 3 maanden/);
   assert.ok(klant.html.includes(json.referentie));
-  assert.ok(klant.html.includes(`${SITE}/email/logo-w3bvision.png`));
+  // Op *.pages.dev: geen links of afbeeldingen naar dat adres (spamfilters), de logo's zitten in de mail.
+  assert.ok(!klant.html.includes("pages.dev"), "geen links naar pages.dev in de bevestiging");
+  assert.ok(klant.html.includes('src="cid:logo-w3bvision.png"'));
+  assert.ok(klant.html.includes('src="cid:woordmerk-wit.png"'));
+  assert.ok(!klant.html.includes("Bekijk onze cases"));
+  assert.deepEqual(
+    klant.attachments.map((a) => [a.content_id, a.content]),
+    [
+      ["logo-w3bvision.png", "iVBORw=="],
+      ["woordmerk-wit.png", "iVBORw=="],
+    ],
+  );
+  assert.ok(!team.attachments, "teammail zonder bijlagen");
   assert.ok(!/\{\{/.test(klant.html), "geen lege velden in de bevestiging");
   assert.ok(!klant.html.includes("spam.example"), "geen vrije tekst in de bevestiging");
   assert.ok(!klant.html.includes("BTW"), "btw-regel weg zonder btw-nummer");
@@ -96,6 +110,11 @@ const lead = {
   assert.match(klant.html, /Gratis website-audit/);
   assert.match(klant.html, />Gratis</);
   assert.ok(klant.html.includes("https://w3bvision.be/email/logo-w3bvision.png"));
+  assert.ok(
+    klant.html.includes('href="https://w3bvision.be/projecten"'),
+    "eigen domein: links blijven",
+  );
+  assert.ok(!klant.attachments, "eigen domein: geen bijlagen");
   assert.ok(klant.html.includes("BTW BE 0123.456.789"));
 }
 
