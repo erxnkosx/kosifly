@@ -13,7 +13,6 @@
   :where(
     .button.primary,
     .button.white,
-    .mobile-cta-button,
     .audit-cta,
     .audit-submit,
     .project-card-bottom > a,
@@ -57,13 +56,6 @@
   ) {
     --btn-h: 52px;
   }
-  /* Knoppen in een zwevende balk: 48px. */
-  :where(.mobile-cta-button) {
-    --btn-h: 48px;
-    width: auto !important;
-    flex-shrink: 0;
-    font-size: 14px !important;
-  }
 
   /* Tekst in een glasknop zonder onderlijning. */
   :is(.projects-link, .etalage-action-secondary, .portfolio-text-link)
@@ -74,7 +66,6 @@
   :is(
     .button.primary,
     .button.white,
-    .mobile-cta-button,
     .audit-cta,
     .audit-submit,
     .project-card-bottom > a,
@@ -90,7 +81,6 @@
   :is(
       .button.primary,
       .button.white,
-      .mobile-cta-button,
       .audit-cta,
       .audit-submit,
       .project-card-bottom > a,
@@ -123,7 +113,6 @@
   :is(
     .button.primary,
     .button.white,
-    .mobile-cta-button,
     .audit-cta,
     .audit-submit,
     .project-card-bottom > a,
@@ -151,7 +140,6 @@
     :is(
       .button.primary,
       .button.white,
-      .mobile-cta-button,
       .audit-cta,
       .audit-submit,
       .project-card-bottom > a,
@@ -301,19 +289,6 @@
     font-size: 24px !important;
     line-height: 1.2 !important;
     letter-spacing: -0.02em !important;
-  }
-}
-
-@media all /* was (max-width: 760px) */ {
-  /* Zwevende balken: tekst links op één regel, zodat elke balk even hoog is. */
-  .mobile-cta-bar > div {
-    min-width: 0;
-  }
-  .mobile-cta-bar > div > :is(strong, span) {
-    display: block;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
   }
 }
 

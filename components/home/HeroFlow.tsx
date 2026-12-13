@@ -1,8 +1,8 @@
 "use client";
 
 import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
-import { BtnArrow } from "@/components/ui/BtnArrow";
 import { HeroBackdrop } from "@/components/ui/HeroBackdrop";
+import { HeroConfigurator } from "./HeroConfigurator";
 
 /**
  * Homepage-hero (Figma 67:5 desktop, 67:1383 gsm): klein label WEB. SOFTWARE. AI. boven de titel, op de
@@ -175,13 +175,8 @@ export function HeroFlow({ children }: { children?: ReactNode }) {
             Websites die gevonden worden, software op maat en AI die je klanten antwoordt. Eén team,
             van je eerste idee tot je volgende klant.
           </p>
-          <div className="sbtn-row hg-actions">
-            <a href="/website-audit" className="sbtn sbtn-primary sbtn-lg">
-              Vraag je gratis website-audit <BtnArrow />
-            </a>
-            <a href="#projecten" className="sbtn sbtn-outline-dark sbtn-lg">
-              Bekijk ons werk
-            </a>
+          <div className="hg-actions">
+            <HeroConfigurator />
           </div>
         </div>
         <div className="hg-flowwrap" aria-hidden="true">

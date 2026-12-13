@@ -83,12 +83,6 @@
     width: auto !important;
     min-width: 250px;
   }
-
-  /* Vaste mobiele actiebalken: enkel op telefoons. */
-  .mobile-cta-bar,
-  .service-cta-bar {
-    display: none !important;
-  }
 }
 
 /* ───────────────────────── Desktop (≥ 1100px) ───────────────────────── */
@@ -1719,19 +1713,6 @@ main.home-page > section .section-heading {
   }
 }
 
-/* Vaste actiebalk op een kleine gsm: naast de knop past geen leesbare tekst, dus enkel de knop. */
-@media (max-width: 359px) {
-  .service-page .mobile-cta-bar {
-    padding-left: 10px;
-  }
-  .service-page .mobile-cta-bar > div {
-    display: none;
-  }
-  .service-page .mobile-cta-bar .mobile-cta-button {
-    flex: 1;
-    justify-content: center;
-  }
-}
 
 /* Etalage op desktop: precies één schermhoogte (maximaal 956px, dan 120px lucht zoals de andere secties), inhoud verticaal gecentreerd, zodat er boven
  * en onder evenveel lucht is. Beeld links zo groot als die hoogte toelaat, punten en knoppen rechts, gecentreerd
@@ -1829,7 +1810,7 @@ body {
 }
 @media (max-width: 1099px) {
   :is(h1, h2, h3, h4, th, li) {
-    hyphens: auto;
+    hyphens: manual;
   }
 }
 

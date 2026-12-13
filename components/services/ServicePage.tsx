@@ -13,7 +13,6 @@ import { Badge } from "@/components/ui/Badge";
 import { MobileDifference } from "./MobileDifference";
 import { MobileShowcase } from "./MobileShowcase";
 import { SwipeDots } from "./SwipeDots";
-import { ServiceCtaBar } from "./ServiceCtaBar";
 import { ServicePricing } from "./ServicePricing";
 import { ServiceHeroVisual, hasServiceHeroVisual } from "./ServiceHeroVisual";
 import WebFeatures from "./art/WebFeatures";
@@ -261,12 +260,6 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
             ? { ...service.footer, primary: { label: service.cta, href: serviceCtaHref(service) } }
             : undefined
         }
-      />
-      <ServiceCtaBar
-        title={service.bar}
-        subtitle="Antwoord in 24 uur"
-        action={service.barAction}
-        href={serviceCtaHref(service)}
       />
       <script
         type="application/ld+json"

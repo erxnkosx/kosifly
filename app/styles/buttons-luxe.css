@@ -35,7 +35,6 @@ html:not(#w3bvision-btn) {
     .sbtn,
     .service-menu-items > .menu-all,
     .site-header .mobile-toggle,
-    .mobile-cta-button,
     .audit-cta,
     .audit-submit,
     .project-card-bottom > a,
@@ -61,7 +60,6 @@ html:not(#w3bvision-btn) {
     .sbtn-sm,
     .site-header .nav-cta,
     .site-header .mobile-toggle,
-    .mobile-cta-button,
     .project-card-bottom > a
   ) {
     border-radius: var(--btn-r-sm) !important;
@@ -72,7 +70,6 @@ html:not(#w3bvision-btn) {
     .button,
     .sbtn,
     .service-menu-items > .menu-all,
-    .mobile-cta-button,
     .audit-cta,
     .audit-submit,
     .project-card-bottom > a,
@@ -93,7 +90,6 @@ html:not(#w3bvision-btn) {
       .button,
       .sbtn,
       .service-menu-items > .menu-all,
-      .mobile-cta-button,
       .audit-cta,
       .audit-submit,
       .project-card-bottom > a,
@@ -144,7 +140,6 @@ html:not(#w3bvision-btn) {
     .site-header .nav-cta,
     .site-header .nav-menu-cta,
     .service-menu-items > .menu-all,
-    .mobile-cta-button,
     .audit-cta,
     .audit-submit,
     .project-card-bottom > a,
@@ -260,7 +255,6 @@ html:not(#w3bvision-btn) {
     .button,
     .sbtn,
     .service-menu-items > .menu-all,
-    .mobile-cta-button,
     .audit-cta,
     .audit-submit,
     .project-card-bottom > a,

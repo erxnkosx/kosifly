@@ -1344,21 +1344,6 @@
   }
 
   /* Vaste actieknop: titel op één regel, knop iets compacter. */
-  .service-page .mobile-cta-bar > div {
-    min-width: 0;
-  }
-  .service-page .mobile-cta-bar strong {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .service-page .mobile-cta-button {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 0 14px;
-    font-size: 13.5px;
-  }
 }
 
 @keyframes svc-rise {

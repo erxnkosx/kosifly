@@ -36,7 +36,7 @@
   outline: 2px solid var(--sbtn-ring);
   outline-offset: 4px;
 }
-:is(.hg, .etalage-slide, .mobile-cta-bar) .sbtn:focus-visible {
+:is(.hg, .etalage-slide) .sbtn:focus-visible {
   outline-color: var(--sbtn-ring-dark);
 }
 
@@ -87,10 +87,6 @@ html:has(main.home-page) {
     height: 44px !important;
     padding: 0 18px !important;
     font: 600 14px/1 var(--font-inter) !important;
-  }
-  & .mobile-cta-bar {
-    border-radius: 999px !important;
-    padding: 8px 8px 8px 20px !important;
   }
   & :is(.site-header, .site-footer) :is(.button, .menu-all, .mobile-toggle):focus-visible {
     outline: 2px solid var(--sbtn-ring-dark) !important;

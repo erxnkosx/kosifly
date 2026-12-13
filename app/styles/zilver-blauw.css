@@ -2480,6 +2480,166 @@ html:not(#w3bvision-bg) .next-case-arrow {
   box-shadow: 0 6px 14px -4px #15171b38;
 }
 
+/* ───────────── Wat we doen: altijd lucht tussen de vinkjeslijst en de knop ─────────────
+ * De knop staat met margin-top: auto onderaan; bij de langste kaart werd die marge 0 en raakte de lijst de knop. */
+html:not(#w3bvision-bg) .home-page .home-services-grid .home-service-perks {
+  margin-bottom: 24px !important;
+}
+
+/* ───────────── Navigatie: zwevende glazen pil ─────────────
+ * De balk over de volle breedte is weg; de inhoud zit in een afgeronde pil van donker glas die altijd zichtbaar is.
+ * Tijdens het scrollen wordt het glas iets dichter, zodat het witte logo ook boven lichte secties leesbaar blijft.
+ * Op de gsm opent het menu als een afgeronde glazen kaart onder de pil. */
+html:not(#w3bvision-bg) .site-header {
+  &::before {
+    display: none !important;
+  }
+  & .nav-inner {
+    position: relative;
+    width: calc(100% - 32px) !important;
+    max-width: 1240px !important;
+    height: 64px !important;
+    min-height: 0 !important;
+    margin: 12px auto 0 !important;
+    padding: 0 8px 0 24px !important;
+    border: 1px solid rgb(255 255 255 / 0.14) !important;
+    border-radius: 999px !important;
+    background: rgb(18 20 27 / 0.5) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    backdrop-filter: blur(18px) saturate(150%);
+    box-shadow:
+      0 12px 32px -12px rgb(10 12 20 / 0.45),
+      inset 0 1px 0 rgb(255 255 255 / 0.08) !important;
+    transition: background-color 0.25s ease;
+  }
+  &.is-scrolled .nav-inner,
+  &.is-menu-open .nav-inner {
+    background: rgb(18 20 27 / 0.74) !important;
+  }
+  @media (min-width: 1100px) {
+    & .nav-links {
+      inset: auto !important;
+    }
+  }
+  @media (max-width: 1099px) {
+    & .nav-inner {
+      width: calc(100% - 20px) !important;
+      height: 58px !important;
+      margin-top: 10px !important;
+      padding: 0 7px 0 18px !important;
+      border-radius: 20px !important;
+    }
+    & .nav-links {
+      inset: calc(100% + 8px) -1px auto !important;
+      border: 1px solid rgb(255 255 255 / 0.12) !important;
+      border-radius: 20px !important;
+      background: rgb(18 20 27 / 0.94) !important;
+      box-shadow: 0 24px 48px -16px rgb(10 12 20 / 0.6) !important;
+      overflow: hidden auto;
+    }
+  }
+}
+
+/* ───────────── Homepage-hero: mini-prijsconfigurator (HeroConfigurator.tsx) ───────────── */
+html:not(#w3bvision-bg) .hg-actions:has(> .hg-conf) {
+  display: block;
+  width: min(100%, 540px);
+}
+html:not(#w3bvision-bg) .hg-conf {
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  border-radius: 20px;
+  background: rgb(255 255 255 / 0.06);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  text-align: left;
+
+  & .hg-conf-q {
+    margin: 0 !important;
+    font: 600 12px/1 var(--font-inter) !important;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgb(255 255 255 / 0.62) !important;
+  }
+  & .hg-conf-seg {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    padding: 4px;
+    border-radius: 12px;
+    background: rgb(0 0 0 / 0.28);
+  }
+  & .hg-conf-seg button {
+    height: 42px;
+    border: 0;
+    border-radius: 9px;
+    background: none;
+    font: 600 14px/1 var(--font-inter);
+    color: rgb(255 255 255 / 0.75);
+    cursor: pointer;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+  }
+  & .hg-conf-seg button:hover {
+    color: #fff;
+  }
+  & .hg-conf-seg button[aria-checked="true"] {
+    background: #fff;
+    color: #15171b;
+    box-shadow: 0 4px 12px rgb(0 0 0 / 0.25);
+  }
+  & .hg-conf-seg button:focus-visible {
+    outline: 2px solid #93a5e8;
+    outline-offset: 2px;
+  }
+  & .hg-conf-result {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px 18px;
+  }
+  & .hg-conf-result p {
+    display: grid;
+    gap: 4px;
+    flex: 1 1 220px;
+    margin: 0 !important;
+  }
+  & .hg-conf-result strong {
+    font: 800 26px/1.1 var(--font-kop);
+    letter-spacing: -0.02em;
+    color: #fff;
+  }
+  & .hg-conf-result span {
+    font: 500 13px/1.4 var(--font-inter) !important;
+    color: rgb(255 255 255 / 0.66) !important;
+  }
+  & .hg-conf-result .sbtn {
+    flex: 0 0 auto;
+    width: auto !important;
+  }
+  & .hg-conf-alt {
+    justify-self: start;
+    font: 500 14px/1.4 var(--font-inter);
+    color: #93a5e8;
+    text-decoration: none;
+  }
+  & .hg-conf-alt:hover {
+    color: #c9cfe2;
+  }
+  @media (max-width: 560px) {
+    padding: 14px;
+
+    & .hg-conf-result .sbtn {
+      flex-basis: 100%;
+      justify-content: center;
+    }
+  }
+}
+
 /* ───────────── Webdesign: de reis van een bezoeker (Figma 133:2 / gsm 134:2) ───────────── */
 .vj {
   position: relative;
