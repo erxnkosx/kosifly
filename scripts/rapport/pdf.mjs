@@ -353,7 +353,7 @@ ${sample ? '<div class="sample">VOORBEELD</div>' : ""}
 </header>
 <div class="wrap">
 ${parts.join("\n")}
-<div class="sign"><span>Vragen over dit rapport? Antwoord op de mail of bel ons.<br><b>info@w3bvision.com</b> · <b>+32 483 69 04 26</b></span><span style="text-align:right">Het team van<br><b>W3BVISION</b></span></div>
+<div class="sign"><span>Vragen over dit rapport? Antwoord op de mail of bel ons.<br><b>info@w3bvision.be</b> · <b>+32 483 69 04 26</b></span><span style="text-align:right">Het team van<br><b>W3BVISION</b></span></div>
 </div>
 </body></html>`;
 }

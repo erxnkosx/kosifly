@@ -175,7 +175,7 @@ test("contact sends the backend field names, handles server failure and allows r
   await expect(page.getByRole("status")).toContainText("Je aanvraag kon niet verstuurd worden");
   await expect(page.getByRole("status").getByRole("link")).toHaveAttribute(
     "href",
-    "mailto:info@w3bvision.com",
+    "mailto:info@w3bvision.be",
   );
   await expect(page.locator('[name="naam"]')).toHaveValue("Mobiele test");
   await page.getByRole("button", { name: /Verstuur je aanvraag/ }).tap();

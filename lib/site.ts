@@ -4,7 +4,7 @@ export const SITE = {
   url: "https://w3bvision.be",
   description:
     "Websites die klanten opleveren, software op maat en AI-automatisaties die je tijd besparen. Vaste prijs vooraf en één aanspreekpunt.",
-  email: "info@w3bvision.com",
+  email: "info@w3bvision.be",
   phone: "+32 483 69 04 26",
   phoneHref: "tel:+32483690426",
   locality: "Puurs-Sint-Amands",

@@ -84,9 +84,9 @@ export async function sendViaResend({ to, subject, html, attachments = [], idemp
       ...(idempotencyKey ? { "Idempotency-Key": idempotencyKey } : {}),
     },
     body: JSON.stringify({
-      from: process.env.MAIL_FROM || "W3BVISION <info@w3bvision.com>",
+      from: process.env.MAIL_FROM || "W3BVISION <info@w3bvision.be>",
       to: Array.isArray(to) ? to : [to],
-      reply_to: process.env.MAIL_TO || "info@w3bvision.com",
+      reply_to: process.env.MAIL_TO || "info@w3bvision.be",
       subject,
       html,
       text: toText(html),
