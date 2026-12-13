@@ -125,21 +125,17 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
               {clean(service.lines.join(" "))} <span>{service.accent}</span>.
             </h1>
             <p>{service.body}</p>
-            <nav
-              className="project-filters"
-              aria-label={heroVisual ? "Volgende stap" : "Volgende stap of een andere dienst"}
-            >
-              <Link href={serviceCtaHref(service)} className="is-primary">
-                {service.cta}
+            <div className="button-row hero-actions">
+              <Link href={serviceCtaHref(service)} className="button white">
+                {service.cta} <BtnArrow />
               </Link>
-              <a href={service.secondary.href}>{service.secondary.label}</a>
-              {!heroVisual && otherServices}
+              <a href={service.secondary.href} className="portfolio-text-link">
+                {service.secondary.label} <BtnArrow />
+              </a>
+            </div>
+            <nav className="service-hero-others" aria-label="Andere diensten">
+              {otherServices}
             </nav>
-            {heroVisual && (
-              <nav className="service-hero-others" aria-label="Andere diensten">
-                {otherServices}
-              </nav>
-            )}
             {heroVisual && <ServiceHeroVisual slug={slug} />}
           </div>
         </section>
@@ -241,7 +237,7 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
                   <Icon />
                   <h3>{r.title}</h3> <p>{r.description}</p>{" "}
                   <strong>
-                    Bekijk de dienst <img src="/figma/6aad4.svg" width="18" height="18" alt="" />
+                    Bekijk de dienst <img src="/figma/6aad4.svg?v=2" width="18" height="18" alt="" />
                   </strong>
                 </Link>
               );

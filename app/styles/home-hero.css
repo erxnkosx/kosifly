@@ -197,7 +197,7 @@ main.home-page > section.hg.hg {
   width: 22px;
   height: 22px;
   border: 1px solid #ffffff38;
-  border-radius: 7px;
+  border-radius: 6px;
   background: #ffffff12;
   color: #fff;
 }
@@ -485,7 +485,7 @@ main.home-page > section.hg.hg {
     position: relative;
     flex: 1;
     height: 3px;
-    border-radius: 3px;
+    border-radius: 6px;
     background: #ffffff4d;
   }
   .hg-steps span::before {

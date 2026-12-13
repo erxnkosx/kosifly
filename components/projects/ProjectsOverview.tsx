@@ -29,7 +29,7 @@ export function ProjectsOverview({ items }: { items: readonly ProjectSummary[] }
           </h1>
           <p>
             Van een taxidienst in Bornem tot maatwerksoftware voor een juwelier:
-            <br className="desktop-break" /> zo helpen we KMO&apos;s online groeien.
+            <br className="desktop-break" /> zo helpen we KMO’s online groeien.
           </p>
           <div className="project-filters" role="group" aria-label="Filter cases op dienst">
             {filters.map(([value, label]) => (

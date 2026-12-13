@@ -149,6 +149,7 @@ function AppsStage({ l }: { l: Layout }) {
   return (
     <div className={`shv-apps-stage shv-apps-${l.key}`} style={{ aspectRatio: `${l.w} / ${l.h}` }}>
       <img
+        {...(l.key === "desk" ? { width: 408, height: 408 } : { width: 269, height: 269 })}
         className="shv-apps-glow"
         src={`/figma/tools/gloed${l.suffix}.svg`}
         alt=""
@@ -157,6 +158,8 @@ function AppsStage({ l }: { l: Layout }) {
       {l.lines.map((n) => (
         <img
           key={n.name}
+          width={Math.round(n.w)}
+          height={Math.round(n.h)}
           className="shv-apps-line"
           src={`/figma/tools/lijn-${n.name}${l.suffix}.svg`}
           alt=""
@@ -182,6 +185,8 @@ function AppsStage({ l }: { l: Layout }) {
       ))}
       {l.points.map(([px, py]) => (
         <img
+          width="6"
+          height="6"
           key={`${px}-${py}`}
           className="shv-apps-point"
           src="/figma/tools/punt.svg"
@@ -190,6 +195,7 @@ function AppsStage({ l }: { l: Layout }) {
         />
       ))}
       <img
+        {...(l.key === "desk" ? { width: 250, height: 250 } : { width: 192, height: 192 })}
         className="shv-apps-hub"
         src={`/figma/tools/w3-tegel${l.suffix}.svg`}
         alt=""
@@ -212,6 +218,8 @@ function WebAppsVisual() {
 /* ───────────── Lokale SEO: een zoekopdracht vindt jouw speld in de regio (Figma 159:5, gsm 160:3) ─────────────
  * Maten in Figma-pixels; de gsm-opstelling gebruikt de waarden van desktop × 0,8 via --u in de CSS. */
 type Box = [number, number, number, number];
+/** Breedte en hoogte als attributen, zodat de browser de plaats al kent voor het beeld geladen is. */
+const dims = ([, , w, h]: Box) => ({ width: Math.round(w), height: Math.round(h) });
 type RegioLayout = {
   key: "desk" | "gsm";
   suffix: string;
@@ -293,13 +301,17 @@ function RegioStage({ l }: { l: RegioLayout }) {
   const box = ([bx, by, bw, bh]: Box) => ({ left: x(bx), top: y(by), width: x(bw), height: y(bh) });
   const pad = 0.7; // de lijnen in Figma steken 0,7 px buiten hun kader (dikte van de stippellijn)
   return (
-    <div className={`shv-regio-stage shv-regio-${l.key}`} style={{ aspectRatio: `${l.w} / ${l.h}` }}>
-      <img src={`/figma/regio/gloed${l.suffix}.svg`} alt="" style={box(l.glow)} />
+    <div
+      className={`shv-regio-stage shv-regio-${l.key}`}
+      style={{ aspectRatio: `${l.w} / ${l.h}` }}
+    >
+      <img src={`/figma/regio/gloed${l.suffix}.svg`} alt="" {...dims(l.glow)} style={box(l.glow)} />
       {l.rings.map((r, i) => (
         <img
           key={i}
           src={`/figma/regio/straal-${i + 1}${l.suffix}.${i === 2 ? "png" : "svg"}`}
           alt=""
+          {...dims(r)}
           style={box(r)}
         />
       ))}
@@ -308,6 +320,7 @@ function RegioStage({ l }: { l: RegioLayout }) {
           key={name}
           src={`/figma/regio/lijn-${name}${l.suffix}.svg`}
           alt=""
+          {...dims([lx - pad, ly - pad, lw + 2 * pad, lh + 2 * pad])}
           style={box([lx - pad, ly - pad, lw + 2 * pad, lh + 2 * pad])}
         />
       ))}
@@ -328,8 +341,13 @@ function RegioStage({ l }: { l: RegioLayout }) {
           {name}
         </span>
       ))}
-      <img src={`/figma/regio/schaduw${l.suffix}.svg`} alt="" style={box(l.shadow)} />
-      <img src={`/figma/regio/speld${l.suffix}.svg`} alt="" style={box(l.pin)} />
+      <img
+        src={`/figma/regio/schaduw${l.suffix}.svg`}
+        alt=""
+        {...dims(l.shadow)}
+        style={box(l.shadow)}
+      />
+      <img src={`/figma/regio/speld${l.suffix}.svg`} alt="" {...dims(l.pin)} style={box(l.pin)} />
       <span className="shv-regio-result" style={{ left: x(l.result[0]), top: y(l.result[1]) }}>
         <b>1</b>
         <span>
@@ -356,10 +374,25 @@ function LokaleSeoVisual() {
 /* ───────────── AI & automatisaties: een offerteaanvraag loopt vanzelf door vier stappen (Figma 173:883, gsm 173:1766) ─────────────
  * Kaartjes in Figma-pixels; de inhoud schaalt via --u (gsm = desktop × 0,86). */
 const AI_STEPS = [
-  { icon: "mail", title: "Nieuwe offerteaanvraag", text: "Carport · via je website", time: "09:12" },
-  { icon: "user", title: "Klant in je CRM gezet", text: "Naam, adres en vraag ingevuld", time: "0:02" },
+  {
+    icon: "mail",
+    title: "Nieuwe offerteaanvraag",
+    text: "Carport · via je website",
+    time: "09:12",
+  },
+  {
+    icon: "user",
+    title: "Klant in je CRM gezet",
+    text: "Naam, adres en vraag ingevuld",
+    time: "0:02",
+  },
   { icon: "file", title: "Offerte opgemaakt", text: "Op basis van jouw prijslijst", time: "0:08" },
-  { icon: "send", title: "Verstuurd + opvolging gepland", text: "Herinnering na 3 dagen", time: "0:12" },
+  {
+    icon: "send",
+    title: "Verstuurd + opvolging gepland",
+    text: "Herinnering na 3 dagen",
+    time: "0:12",
+  },
 ];
 type AiLayout = {
   key: "desk" | "gsm";
@@ -430,12 +463,30 @@ function AiStage({ l }: { l: AiLayout }) {
   const box = ([bx, by, bw, bh]: Box) => ({ left: x(bx), top: y(by), width: x(bw), height: y(bh) });
   return (
     <div className={`shv-ai-stage shv-ai-${l.key}`} style={{ aspectRatio: `${l.w} / ${l.h}` }}>
-      <img src={`/figma/aanvraag/gloed${l.suffix}.svg`} alt="" style={box(l.glow)} />
+      <img
+        src={`/figma/aanvraag/gloed${l.suffix}.svg`}
+        alt=""
+        {...dims(l.glow)}
+        style={box(l.glow)}
+      />
       {l.lines.map((b, i) => (
-        <img key={i} src={`/figma/aanvraag/lijn${l.suffix}.svg`} alt="" style={box(b)} />
+        <img
+          key={i}
+          src={`/figma/aanvraag/lijn${l.suffix}.svg`}
+          alt=""
+          {...dims(b)}
+          style={box(b)}
+        />
       ))}
       {l.points.map(([px, py]) => (
-        <img key={px} src="/figma/aanvraag/punt.svg" alt="" style={box([px, py, 6, 6])} />
+        <img
+          width="6"
+          height="6"
+          key={px}
+          src="/figma/aanvraag/punt.svg"
+          alt=""
+          style={box([px, py, 6, 6])}
+        />
       ))}
       {AI_STEPS.map((s, i) => {
         const last = i === AI_STEPS.length - 1;
@@ -576,8 +627,16 @@ function SchildStage({ l }: { l: SchildLayout }) {
   const box = ([bx, by, bw, bh]: Box) => ({ left: x(bx), top: y(by), width: x(bw), height: y(bh) });
   const pad = 0.7; // de stippellijnen steken 0,7 px buiten hun kader
   return (
-    <div className={`shv-schild-stage shv-schild-${l.key}`} style={{ aspectRatio: `${l.w} / ${l.h}` }}>
-      <img src={`/figma/schild/gloed${l.suffix}.svg`} alt="" style={box(l.glow)} />
+    <div
+      className={`shv-schild-stage shv-schild-${l.key}`}
+      style={{ aspectRatio: `${l.w} / ${l.h}` }}
+    >
+      <img
+        src={`/figma/schild/gloed${l.suffix}.svg`}
+        alt=""
+        {...dims(l.glow)}
+        style={box(l.glow)}
+      />
       {l.rings.map((r, i) => (
         <img
           key={i}
@@ -587,6 +646,7 @@ function SchildStage({ l }: { l: SchildLayout }) {
               : `/figma/schild/straal-${i + 1}${l.suffix}.svg`
           }
           alt=""
+          {...dims(r)}
           style={box(r)}
         />
       ))}
@@ -595,6 +655,7 @@ function SchildStage({ l }: { l: SchildLayout }) {
           key={name}
           src={`/figma/schild/lijn-${name}${l.suffix}.svg`}
           alt=""
+          {...dims([lx - pad, ly - pad, lw + 2 * pad, lh + 2 * pad])}
           style={box([lx - pad, ly - pad, lw + 2 * pad, lh + 2 * pad])}
         />
       ))}
@@ -614,8 +675,18 @@ function SchildStage({ l }: { l: SchildLayout }) {
           {name}
         </span>
       ))}
-      <img src={`/figma/schild/schaduw${l.suffix}.svg`} alt="" style={box(l.shadow)} />
-      <img src={`/figma/schild/schild${l.suffix}.svg`} alt="" style={box(l.shield)} />
+      <img
+        src={`/figma/schild/schaduw${l.suffix}.svg`}
+        alt=""
+        {...dims(l.shadow)}
+        style={box(l.shadow)}
+      />
+      <img
+        src={`/figma/schild/schild${l.suffix}.svg`}
+        alt=""
+        {...dims(l.shield)}
+        style={box(l.shield)}
+      />
       <span className="shv-schild-status" style={{ left: x(l.status[0]), top: y(l.status[1]) }}>
         <i>
           <img src="/figma/schild/vink.svg" alt="" width={20} height={20} />

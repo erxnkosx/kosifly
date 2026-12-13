@@ -1,8 +1,8 @@
 const CHECKS = {
   /** Merkrode cirkel op een lichte achtergrond. */
-  brand: { src: "/figma/pricing/shared/check-brand.svg", size: 20 },
+  brand: { src: "/figma/pricing/shared/check-brand.svg?v=2", size: 20 },
   /** Idem, iets groter (vergelijkingstabel). */
-  brandLarge: { src: "/figma/pricing/shared/check-brand-large.svg", size: 22 },
+  brandLarge: { src: "/figma/pricing/shared/check-brand-large.svg?v=2", size: 22 },
   /** Doorschijnend witte cirkel op een donkere achtergrond. */
   onDark: { src: "/figma/pricing/shared/check-on-dark.svg", size: 20 },
   /** Idem, met 16 % in plaats van 20 % dekking (uitgelicht websitepakket). */

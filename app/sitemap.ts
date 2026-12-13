@@ -6,7 +6,7 @@ import { SITE } from "@/lib/site";
 
 export const dynamic = "force-static";
 
-/** Alle indexeerbare pagina's. Privacy en voorwaarden ontbreken bewust: die staan nog op noindex (concept). */
+/** Alle indexeerbare pagina’s. Privacy en voorwaarden ontbreken bewust: die staan nog op noindex (concept). */
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     "/",

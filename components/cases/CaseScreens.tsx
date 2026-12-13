@@ -152,7 +152,7 @@ export function CrewScreen() {
         </span>
         <span>
           <Icon d={ICON.camera} size={22} />
-          Foto&apos;s
+          Foto’s
         </span>
         <span>
           <Icon d={ICON.user} size={22} />
@@ -270,7 +270,7 @@ const reportDone = [
   "Afbeeldingen geoptimaliseerd",
 ];
 
-/** Het maandrapport als document (A4), met twee pagina's erachter. */
+/** Het maandrapport als document (A4), met twee pagina’s erachter. */
 export function ReportDocument() {
   return (
     <div className="doc-stack">

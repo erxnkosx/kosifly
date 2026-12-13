@@ -1,7 +1,7 @@
 import { Artwork } from "@/components/ui/Artwork";
 const imgFoto = "/figma/projects/68b77.webp";
-const imgGloed1 = "/figma/projects/7414f.svg";
-const imgGroup1 = "/figma/projects/5427f.svg";
+const imgGloed1 = "/figma/projects/7414f.svg?v=2";
+const imgGroup1 = "/figma/projects/5427f.svg?v=2";
 const imgFrame4 = "/figma/projects/e5e62.svg";
 const imgFrame5 = "/figma/projects/167c4.svg";
 const imgFrame6 = "/figma/projects/58397.svg";
@@ -16,7 +16,7 @@ export function TaxiSearchScene() {
   return (
     <Artwork width={920} height={580}>
       <div
-        className="relative h-[580px]  overflow-clip rounded-[28px] shadow-[0px_20px_50px_0px_rgba(42,63,150,0.3)]  w-[920px]"
+        className="relative h-[580px]  overflow-clip rounded-[24px] shadow-[0px_20px_50px_0px_rgba(42,63,150,0.3)]  w-[920px]"
         style={{
           backgroundImage:
             "linear-gradient(163.4014220605622deg, rgb(232, 234, 238) 20.33%, rgb(170, 182, 220) 50%, rgb(232, 234, 238) 79.67%)",
@@ -25,6 +25,8 @@ export function TaxiSearchScene() {
         <div className="absolute h-[460px] left-[80px] top-[60px] w-[760px]">
           <div className="absolute inset-[-26.09%_-15.79%]">
             <img
+              width="1000"
+              height="700"
               loading="lazy"
               decoding="async"
               alt=""
@@ -34,12 +36,14 @@ export function TaxiSearchScene() {
           </div>
         </div>
         <div className="absolute h-[490px] left-[88px] top-[45px] w-[744.01px]">
-          <div className="absolute bg-white h-[480.56px] left-0 overflow-clip rounded-[17.163px] shadow-[0px_0px_68.651px_0px_rgba(42,63,150,0.5),0px_25.744px_51.489px_0px_rgba(0,0,0,0.5)] top-0 w-[738.003px]">
-            <div className="absolute bg-white border-[#e8e8e8] border-[0.858px] border-solid content-stretch flex gap-[10.298px] h-[39.475px] items-center left-[27.46px] overflow-clip px-[17.163px] rounded-[19.737px] shadow-[0px_1.716px_6.865px_0px_rgba(0,0,0,0.08)] top-[20.6px] w-[446.235px]">
+          <div className="absolute bg-white h-[480.56px] left-0 overflow-clip rounded-[16px] shadow-[0px_0px_68.651px_0px_rgba(42,63,150,0.5),0px_25.744px_51.489px_0px_rgba(0,0,0,0.5)] top-0 w-[738.003px]">
+            <div className="absolute bg-white border-[#e8e8e8] border-[0.858px] border-solid content-stretch flex gap-[10.298px] h-[39.475px] items-center left-[27.46px] overflow-clip px-[17.163px] rounded-[24px] shadow-[0px_1.716px_6.865px_0px_rgba(0,0,0,0.08)] top-[20.6px] w-[446.235px]">
               <div className="overflow-clip relative shrink-0 size-[16.476px]">
                 <div className="absolute inset-[16.67%_14.58%_14.58%_16.67%]">
                   <div className="absolute inset-[-6.06%]">
                     <img
+                      width="13"
+                      height="13"
                       loading="lazy"
                       decoding="async"
                       alt=""
@@ -67,7 +71,7 @@ export function TaxiSearchScene() {
               Nieuws
             </p>
             <div className="absolute bg-[#e8e8e8] h-[0.858px] left-0 top-[95.25px] w-[738.003px]" />
-            <div className="absolute bg-[#ffc73d] content-stretch flex items-center justify-center left-[34.33px] overflow-clip rounded-[12.014px] size-[24.028px] top-[120.14px]">
+            <div className="absolute bg-[#ffc73d] content-stretch flex items-center justify-center left-[34.33px] overflow-clip rounded-[12px] size-[24.028px] top-[120.14px]">
               <p className="[word-break:break-word] font-inter font-bold leading-[normal] not-italic relative shrink-0 text-[#15171b] text-[11.156px] whitespace-nowrap">
                 T
               </p>
@@ -81,7 +85,7 @@ export function TaxiSearchScene() {
             <p className="[word-break:break-word] absolute font-inter font-normal leading-[normal] left-[34.33px] not-italic text-[#2a3f96] text-[17.163px] top-[156.18px] whitespace-nowrap">
               Uw betrouwbare taxi in Bornem en omgeving
             </p>
-            <p className="[word-break:break-word] absolute font-inter font-normal leading-[18.879px] left-[34.33px] not-italic text-[#4d4d4d] text-[12.014px] top-[183.64px] w-[403.327px]">
+            <p className="[word-break:break-word] absolute font-inter font-normal leading-[18.879px] left-[34.33px] not-italic text-[#3d4048] text-[12.014px] top-[183.64px] w-[403.327px]">
               Stipt, betrouwbaar en persoonlijk. Taxi Bornem brengt u comfortabel en veilig naar
               elke bestemming, 24 uur per dag, 7 dagen per week.
             </p>
@@ -92,18 +96,20 @@ export function TaxiSearchScene() {
               Contact
             </p>
             <div className="absolute bg-[#e8e8e8] h-[17.163px] left-[34.33px] top-[247.15px] w-[1.716px]" />
-            <div className="absolute bg-[#ebebeb] h-[7.723px] left-[34.33px] rounded-[3.433px] top-[291.77px] w-[120.14px]" />
-            <div className="absolute bg-[#d9d9d9] h-[12.014px] left-[34.33px] rounded-[3.433px] top-[310.65px] w-[326.095px]" />
-            <div className="absolute bg-[#ebebeb] h-[7.723px] left-[34.33px] rounded-[3.433px] top-[338.11px] w-[403.327px]" />
-            <div className="absolute bg-[#ebebeb] h-[7.723px] left-[34.33px] rounded-[3.433px] top-[353.56px] w-[343.257px]" />
-            <div className="absolute bg-[#ededed] h-[7.723px] left-[34.33px] rounded-[3.433px] top-[386.16px] w-[102.977px]" />
-            <div className="absolute bg-[#dedede] h-[12.014px] left-[34.33px] rounded-[3.433px] top-[405.04px] w-[291.769px]" />
-            <div className="absolute bg-[#ededed] h-[7.723px] left-[34.33px] rounded-[3.433px] top-[432.5px] w-[386.165px]" />
-            <div className="absolute bg-[#ededed] h-[7.723px] left-[34.33px] rounded-[3.433px] top-[447.95px] w-[326.095px]" />
-            <div className="absolute bg-white border-[#e8e8e8] border-[0.858px] border-solid h-[360.42px] left-[468.55px] overflow-clip rounded-[12.014px] top-[109.84px] w-[248.862px]">
+            <div className="absolute bg-[#ebebeb] h-[7.723px] left-[34.33px] rounded-[6px] top-[291.77px] w-[120.14px]" />
+            <div className="absolute bg-[#d9d9d9] h-[12.014px] left-[34.33px] rounded-[6px] top-[310.65px] w-[326.095px]" />
+            <div className="absolute bg-[#ebebeb] h-[7.723px] left-[34.33px] rounded-[6px] top-[338.11px] w-[403.327px]" />
+            <div className="absolute bg-[#ebebeb] h-[7.723px] left-[34.33px] rounded-[6px] top-[353.56px] w-[343.257px]" />
+            <div className="absolute bg-[#ededed] h-[7.723px] left-[34.33px] rounded-[6px] top-[386.16px] w-[102.977px]" />
+            <div className="absolute bg-[#dedede] h-[12.014px] left-[34.33px] rounded-[6px] top-[405.04px] w-[291.769px]" />
+            <div className="absolute bg-[#ededed] h-[7.723px] left-[34.33px] rounded-[6px] top-[432.5px] w-[386.165px]" />
+            <div className="absolute bg-[#ededed] h-[7.723px] left-[34.33px] rounded-[6px] top-[447.95px] w-[326.095px]" />
+            <div className="absolute bg-white border-[#e8e8e8] border-[0.858px] border-solid h-[360.42px] left-[468.55px] overflow-clip rounded-[12px] top-[109.84px] w-[248.862px]">
               <div className="absolute h-[128.722px] left-[-0.86px] top-[-0.86px] w-[248.862px]">
                 <div className="absolute inset-0 overflow-hidden pointer-events-none">
                   <img
+                    width="600"
+                    height="1306"
                     loading="lazy"
                     decoding="async"
                     alt=""
@@ -121,6 +127,8 @@ export function TaxiSearchScene() {
                 </p>
                 <div className="relative shrink-0 size-[11.156px]">
                   <img
+                    width="11"
+                    height="11"
                     loading="lazy"
                     decoding="async"
                     alt=""
@@ -130,6 +138,8 @@ export function TaxiSearchScene() {
                 </div>
                 <div className="relative shrink-0 size-[11.156px]">
                   <img
+                    width="11"
+                    height="11"
                     loading="lazy"
                     decoding="async"
                     alt=""
@@ -139,6 +149,8 @@ export function TaxiSearchScene() {
                 </div>
                 <div className="relative shrink-0 size-[11.156px]">
                   <img
+                    width="11"
+                    height="11"
                     loading="lazy"
                     decoding="async"
                     alt=""
@@ -148,6 +160,8 @@ export function TaxiSearchScene() {
                 </div>
                 <div className="relative shrink-0 size-[11.156px]">
                   <img
+                    width="11"
+                    height="11"
                     loading="lazy"
                     decoding="async"
                     alt=""
@@ -157,6 +171,8 @@ export function TaxiSearchScene() {
                 </div>
                 <div className="relative shrink-0 size-[11.156px]">
                   <img
+                    width="11"
+                    height="11"
                     loading="lazy"
                     decoding="async"
                     alt=""
@@ -171,17 +187,17 @@ export function TaxiSearchScene() {
               <p className="[word-break:break-word] absolute font-inter font-normal leading-[normal] left-[14.59px] not-italic text-[#5e6166] text-[10.298px] top-[187.93px] whitespace-nowrap">
                 Taxidienst in Bornem
               </p>
-              <div className="absolute bg-white border-[#e8e8e8] border-[0.858px] border-solid content-stretch flex items-start left-[14.59px] overflow-clip px-[10.298px] py-[6.007px] rounded-[13.73px] top-[213.68px]">
+              <div className="absolute bg-white border-[#e8e8e8] border-[0.858px] border-solid content-stretch flex items-start left-[14.59px] overflow-clip px-[10.298px] py-[6.007px] rounded-[16px] top-[213.68px]">
                 <p className="[word-break:break-word] font-inter font-semibold leading-[normal] not-italic relative shrink-0 text-[#2a3f96] text-[10.298px] whitespace-nowrap">
                   Website
                 </p>
               </div>
-              <div className="absolute bg-white border-[#e8e8e8] border-[0.858px] border-solid content-stretch flex items-start left-[88.39px] overflow-clip px-[10.298px] py-[6.007px] rounded-[13.73px] top-[213.68px]">
+              <div className="absolute bg-white border-[#e8e8e8] border-[0.858px] border-solid content-stretch flex items-start left-[88.39px] overflow-clip px-[10.298px] py-[6.007px] rounded-[16px] top-[213.68px]">
                 <p className="[word-break:break-word] font-inter font-semibold leading-[normal] not-italic relative shrink-0 text-[#2a3f96] text-[10.298px] whitespace-nowrap">
                   Route
                 </p>
               </div>
-              <div className="absolute bg-[#2a3f96] content-stretch flex items-start left-[162.19px] overflow-clip px-[10.298px] py-[6.007px] rounded-[13.73px] top-[213.68px]">
+              <div className="absolute bg-[#2a3f96] content-stretch flex items-start left-[162.19px] overflow-clip px-[10.298px] py-[6.007px] rounded-[16px] top-[213.68px]">
                 <p className="[word-break:break-word] font-inter font-semibold leading-[normal] not-italic relative shrink-0 text-[10.298px] text-white whitespace-nowrap">
                   Bellen
                 </p>
@@ -207,9 +223,11 @@ export function TaxiSearchScene() {
               </p>
             </div>
           </div>
-          <div className="absolute backdrop-blur-[10.298px] bg-[rgba(0,0,0,0.65)] border-[0.858px] border-[rgba(255,255,255,0.14)] border-solid content-stretch flex gap-[6.865px] items-center left-[463.4px] overflow-clip pl-[13.73px] pr-[15.447px] py-[10.298px] rounded-[13.73px] shadow-[0px_0px_30.893px_0px_rgba(42,63,150,0.6)] top-[453.1px]">
+          <div className="absolute backdrop-blur-[10.298px] bg-[rgba(0,0,0,0.65)] border-[0.858px] border-[rgba(255,255,255,0.14)] border-solid content-stretch flex gap-[6.865px] items-center left-[463.4px] overflow-clip pl-[13.73px] pr-[15.447px] py-[10.298px] rounded-[16px] shadow-[0px_0px_30.893px_0px_rgba(42,63,150,0.6)] top-[453.1px]">
             <div className="relative shrink-0 size-[11.156px]">
               <img
+                width="11"
+                height="11"
                 loading="lazy"
                 decoding="async"
                 alt=""
@@ -219,6 +237,8 @@ export function TaxiSearchScene() {
             </div>
             <div className="relative shrink-0 size-[11.156px]">
               <img
+                width="11"
+                height="11"
                 loading="lazy"
                 decoding="async"
                 alt=""
@@ -228,6 +248,8 @@ export function TaxiSearchScene() {
             </div>
             <div className="relative shrink-0 size-[11.156px]">
               <img
+                width="11"
+                height="11"
                 loading="lazy"
                 decoding="async"
                 alt=""
@@ -237,6 +259,8 @@ export function TaxiSearchScene() {
             </div>
             <div className="relative shrink-0 size-[11.156px]">
               <img
+                width="11"
+                height="11"
                 loading="lazy"
                 decoding="async"
                 alt=""
@@ -246,6 +270,8 @@ export function TaxiSearchScene() {
             </div>
             <div className="relative shrink-0 size-[11.156px]">
               <img
+                width="11"
+                height="11"
                 loading="lazy"
                 decoding="async"
                 alt=""

@@ -4,7 +4,7 @@ import { caseHref, projects } from "@/lib/projects";
 
 /**
  * Klanten met een case op /projecten, met hun logo in inkt (public/images/clients/*-inkt.webp, uit Figma).
- * Breedte en hoogte zijn de weergavematen; de hoogtes verschillen zodat de logo's optisch even groot ogen.
+ * Breedte en hoogte zijn de weergavematen; de hoogtes verschillen zodat de logo’s optisch even groot ogen.
  */
 const LOGOS: Record<string, { width: number; height: number }> = {
   "taxi-bornem": { width: 98, height: 44 },
@@ -18,8 +18,8 @@ const CLIENTS = Object.keys(LOGOS)
   .filter((p) => p !== undefined);
 
 /**
- * Smalle strook onder de hero: voor wie W3BVISION al bouwde, als een glijdende band van logo's.
- * De band bestaat uit twee identieke helften die elk drie keer de logo's tonen, zodat hij ook op een breed
+ * Smalle strook onder de hero: voor wie W3BVISION al bouwde, als een glijdende band van logo’s.
+ * De band bestaat uit twee identieke helften die elk drie keer de logo’s tonen, zodat hij ook op een breed
  * scherm vol is; hij schuift telkens een halve breedte op en begint dan naadloos opnieuw. Enkel de eerste
  * reeks is bereikbaar voor schermlezers en het toetsenbord, de herhalingen zijn decoratief.
  */
@@ -38,7 +38,7 @@ export function ClientStrip() {
                   <Link
                     href={caseHref(p.slug)}
                     // De band staat altijd in beeld: niet vooraf laden, anders haalt elke bezoeker
-                    // de beelden van vier casepagina's binnen.
+                    // de beelden van vier casepagina’s binnen.
                     prefetch={false}
                     aria-label={`Case ${p.name}`}
                     tabIndex={copy > 0 ? -1 : undefined}

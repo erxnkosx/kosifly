@@ -7,6 +7,8 @@ function IconServer({ className }: { className?: string }) {
       <div className="absolute inset-[12.5%_10.42%]" data-name="Group">
         <div className="absolute inset-[-5.56%_-5.26%]">
           <img
+            width="21"
+            height="20"
             loading="lazy"
             decoding="async"
             alt=""

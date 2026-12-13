@@ -63,7 +63,7 @@ export function MobileSlide({
           {primary.label} <BtnArrow />
         </Link>
         <Link href="/projecten" className="sbtn sbtn-outline-dark sbtn-lg">
-          Alle cases
+          Alle cases <BtnArrow />
         </Link>
       </div>
     </div>

@@ -9,7 +9,7 @@ import { calculatorHref } from "../wizard/calculatorHref";
 import { PlanCard } from "./PlanCard";
 
 /*
- * De pakketkaarten van /prijzen, ook voor de homepage en de dienstpagina's, zodat een pakket overal
+ * De pakketkaarten van /prijzen, ook voor de homepage en de dienstpagina’s, zodat een pakket overal
  * dezelfde kaart is. De stijl hangt onder .prijs-page (prijzen.css en zilver-blauw.css).
  */
 

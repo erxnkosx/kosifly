@@ -21,12 +21,24 @@ const featureCases: CaseEntry[] = projects.flatMap((p) =>
         {
           key: `${p.slug}/${p.feature.slug}`,
           href: caseHref(p.slug, p.feature),
-          name: `${p.name} · ${p.feature.name}`,
+          name: `${p.feature.name} van ${p.name}`,
           title: p.feature.title,
         },
       ]
     : [],
 );
+
+/** Kop met het slotwoord in de accentkleur, zoals op de rest van de site ("klanten.", "Bornem."). */
+function AccentLast({ text }: { text: string }) {
+  const at = text.trimEnd().lastIndexOf(" ");
+  if (at < 0) return <span>{text}</span>;
+  return (
+    <>
+      {text.slice(0, at + 1)}
+      <span>{text.slice(at + 1)}</span>
+    </>
+  );
+}
 
 /**
  * Casepagina van een project. Met `feature`: de gerichte case over dat onderdeel, met dezelfde opbouw
@@ -51,7 +63,7 @@ export function CasePage({
   const next = ring[nextIndex];
   const NextScene = caseScenes[next.key].hero;
   const { link } = project;
-  const title = feature ? `${full.name} · ${feature.name}` : full.name;
+  const title = feature ? `${feature.name} van ${full.name}` : full.name;
   // Compacte case: alleen wat in het opgeleverde ontwerp zichtbaar is, zonder vraag en resultaten.
   const compact = project.kind === "compact";
   return (
@@ -59,12 +71,15 @@ export function CasePage({
       <section className="portfolio-hero case-hero">
         <HeroBackdrop />
         <div className="portfolio-hero-copy page-content">
-          <Badge section="Cases" page={title} />
+          {feature ? (
+            <Badge section="Cases" parent={full.name} page={feature.name} />
+          ) : (
+            <Badge section="Cases" page={full.name} />
+          )}
           <h1>
             {project.headline.lead}
             <br />
-            <span>{project.headline.accent}</span>
-            {project.headline.rest}
+            <AccentLast text={`${project.headline.accent}${project.headline.rest}`} />
           </h1>
           <p>{project.intro}</p>
           <dl className="case-meta">
@@ -103,6 +118,10 @@ export function CasePage({
               <Link href={caseHref(full.slug)} className="portfolio-text-link">
                 Volledige case <BtnArrow />
               </Link>
+            ) : full.feature ? (
+              <Link href={caseHref(full.slug, full.feature)} className="portfolio-text-link">
+                Bekijk de {full.feature.name} <BtnArrow />
+              </Link>
             ) : (
               <Link href="/projecten" className="portfolio-text-link">
                 Alle cases <BtnArrow />
@@ -122,17 +141,7 @@ export function CasePage({
         <div>
           <span className="portfolio-eyebrow">{compact ? "HET PROJECT" : "DE VRAAG"}</span>
           <h2>
-            {(() => {
-              const at = project.question.indexOf(project.questionAccent);
-              if (at < 0) return project.question;
-              return (
-                <>
-                  {project.question.slice(0, at)}
-                  <span>{project.questionAccent}</span>
-                  {project.question.slice(at + project.questionAccent.length)}
-                </>
-              );
-            })()}
+            <AccentLast text={project.question} />
           </h2>
         </div>
         <div>

@@ -30,7 +30,7 @@ export const faqItems: readonly FaqItem[] = [
   {
     question: "Kan ik later nog uitbreiden?",
     answer:
-      "Ja. Extra pagina's, talen of modules voegen we toe wanneer je wil, aan de prijzen op deze pagina.",
+      "Ja. Extra pagina’s, talen of modules voegen we toe wanneer je wil, aan de prijzen op deze pagina.",
   },
   {
     question: "Hoe zeg ik een maandpakket op?",

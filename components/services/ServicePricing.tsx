@@ -30,7 +30,13 @@ type Step = {
 type Addon = { title: string; price: string; unit: string };
 type Action = { label: string; href: string };
 /** Pakketten met een eigen kop, zodat website- en software-onderhoud apart staan. */
-type PlanGroup = { kicker: string; title: string; note: string; plans: readonly Plan[]; more?: Action };
+type PlanGroup = {
+  kicker: string;
+  title: string;
+  note: string;
+  plans: readonly Plan[];
+  more?: Action;
+};
 type Compare = {
   title: string;
   intro: string;
@@ -103,7 +109,7 @@ function model(slug: ServiceSlug): Model {
           "Alle prijzen zijn vanaf-prijzen, exclusief btw. Je vaste prijs krijg je na een gratis gesprek.",
         cards: true,
         footnote:
-          "Extra's zoals copywriting, een extra taal of een boekingsmodule vind je op de prijzenpagina.",
+          "Extra’s zoals copywriting, een extra taal of een boekingsmodule vind je op de prijzenpagina.",
         primary: primaryAction("webdesign"),
         secondary: { label: "Bekijk alle pakketten", href: "/prijzen#websites" },
       };

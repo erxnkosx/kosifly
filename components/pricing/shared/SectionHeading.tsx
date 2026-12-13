@@ -20,7 +20,7 @@ const TONES = {
  * lijn lezen. Figma levert per sectie een iets andere rij; die verschillen zijn pixelcompensaties.
  */
 const DASHES = {
-  /** 12 streepjes van 20 px, letterafstand −5 px (websites, vergelijking, maatwerk, extra's). */
+  /** 12 streepjes van 20 px, letterafstand −5 px (websites, vergelijking, maatwerk, extra’s). */
   dashes: {
     box: "w-[490px] -translate-x-px translate-y-px leading-[16.5px]",
     dash: "font-extralight tracking-[-5px]",

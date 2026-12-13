@@ -18,7 +18,7 @@ export const services = [
     label: "Lokale SEO",
     short: "Lokale SEO",
     description: "Gevonden worden in je eigen regio",
-    title: "Lokale SEO voor KMO’s | Gevonden in je regio | W3BVISION",
+    title: "Lokale SEO voor KMO’s: gevonden in je regio | W3BVISION",
     meta: "Beter vindbaar in Google en Google Maps voor wie in je regio zoekt wat jij aanbiedt. Opstart in twee weken, elke maand een rapport.",
     lines: ["Wie in je regio", "zoekt, vindt"],
     accent: "jou",

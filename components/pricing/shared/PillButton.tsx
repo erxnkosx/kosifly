@@ -10,7 +10,7 @@ const TONES = {
   brand: "bg-brand text-white",
 } as const;
 
-const RADII = { 30: "rounded-[30px]", 40: "rounded-[40px]" } as const;
+const RADII = { 30: "rounded-[24px]", 40: "rounded-[40px]" } as const;
 
 type PillButtonProps = Omit<ComponentProps<typeof Link>, "children" | "aria-label"> & {
   tone: keyof typeof TONES;

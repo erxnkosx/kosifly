@@ -14,7 +14,7 @@ type ComparisonRow = {
 };
 
 export const COMPARISON_ROWS: readonly ComparisonRow[] = [
-  { label: "Aantal pagina's", cells: pages },
+  { label: "Aantal pagina’s", cells: pages },
   { label: "Design op maat", cells: [true, true, true] },
   { label: "Mobiel eerst", cells: [true, true, true] },
   { label: "SEO-basis", cells: [true, true, true] },
@@ -24,7 +24,7 @@ export const COMPARISON_ROWS: readonly ComparisonRow[] = [
   { label: "Analytics", cells: [null, true, { check: "+ doelen" }] },
   { label: "Meertalig", cells: [null, "als extra", "NL, FR, EN"] },
   { label: "Boekings- of offertemodule", cells: ["als extra", "als extra", true] },
-  { label: "Lokale landingspagina's", cells: [null, null, true] },
+  { label: "Lokale landingspagina’s", cells: [null, null, true] },
   { label: "Feedbackrondes", cells: ["1", "2", "3"] },
   { label: "Training", cells: [null, true, true] },
   { label: "Nazorg", cells: ["30 dagen", "30 dagen", "30 dagen"] },

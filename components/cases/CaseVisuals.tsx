@@ -16,7 +16,7 @@ import {
 
 /**
  * Case-beelden op een canvas van 920 × 560: in de etalage op de homepage (tussen de uitlegkaders) en op de
- * dienstpagina's. Per beeld de punten (zelfde volgorde als de vier uitlegkaders) waar de lijnen op de
+ * dienstpagina’s. Per beeld de punten (zelfde volgorde als de vier uitlegkaders) waar de lijnen op de
  * homepage naartoe wijzen; ze liggen op de rand van een toestel, kaart of document, nooit op de inhoud.
  */
 export const CASE_W = 920;
@@ -271,7 +271,7 @@ export const reportVisual: CaseVisual = {
   ],
 };
 
-/** Beeld dat met zijn container meeschaalt (dienstpagina's en de mobiele etalage). */
+/** Beeld dat met zijn container meeschaalt (dienstpagina’s en de mobiele etalage). */
 export function CaseArtwork({ visual, label }: { visual: CaseVisual; label?: string }) {
   const { Visual } = visual;
   return (

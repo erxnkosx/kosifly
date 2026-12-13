@@ -1,6 +1,6 @@
 /**
  * Prijzen van de calculator. Ze volgen de bedragen die op /prijzen getoond worden (pakketkaarten, maandkaarten,
- * extra's en maatwerk), zodat een berekening altijd klopt met wat de bezoeker ziet. Alle bedragen excl. btw.
+ * extra’s en maatwerk), zodat een berekening altijd klopt met wat de bezoeker ziet. Alle bedragen excl. btw.
  */
 export const PACKAGES = [
   { id: "starter", name: "Starter", price: 1450, pages: 5, weeks: 3, weeksMax: 4 },
@@ -31,7 +31,7 @@ export const EXTRAS = [
   { id: "chatbot", name: "AI-chatbot", unit: 750, from: true },
   { id: "nieuwsbrief", name: "Nieuwsbriefkoppeling", unit: 150 },
 ] as const;
-/** Extra's die niet in de calculator zitten maar wel op /prijzen staan. */
+/** Extra’s die niet in de calculator zitten maar wel op /prijzen staan. */
 export const EXTRA_PAGE_PRICE = 150;
 export const INTEGRATION_FROM = 950;
 export const SERVICES = [
@@ -74,7 +74,7 @@ export type Service = (typeof SERVICES)[number];
 export type PackageId = (typeof PACKAGES)[number]["id"];
 
 /**
- * Extra's die een pakket al bevat (zie de vergelijking op /prijzen): Groei heeft teksten door ons, NL/FR/EN en
+ * Extra’s die een pakket al bevat (zie de vergelijking op /prijzen): Groei heeft teksten door ons, NL/FR/EN en
  * een boekings- of offertemodule. Die worden niet nog eens aangerekend; "Extra taal" is bij Groei een vierde taal.
  */
 export const INCLUDED_EXTRAS: Record<PackageId, readonly string[]> = {
@@ -94,7 +94,7 @@ export type QuoteInput = {
   extras: string[];
   onderhoud: string;
   seo: string;
-  /** Aantal pagina's voor copywriting; zonder waarde het aantal pagina's van het pakket. */
+  /** Aantal pagina’s voor copywriting; zonder waarde het aantal pagina’s van het pakket. */
   pages?: number;
   /** Aantal extra talen; zonder waarde 1. */
   languages?: number;
@@ -108,7 +108,7 @@ export type QuoteLine = {
   bundled?: boolean;
 };
 
-/** Hoeveel keer een extra verrekend wordt: aantal pagina's, aantal talen of 1. */
+/** Hoeveel keer een extra verrekend wordt: aantal pagina’s, aantal talen of 1. */
 function extraQuantity(extra: Extra, q: QuoteInput) {
   if ("perPage" in extra) return q.pages ?? findPackage(q.pkg).pages;
   if ("perLanguage" in extra) return q.languages ?? 1;
@@ -140,7 +140,7 @@ export function calcQuote(q: QuoteInput) {
     const count = extraQuantity(e, q);
     const label =
       "perPage" in e
-        ? `${e.name} · ${countLabel(count, "pagina", "pagina's")}`
+        ? `${e.name} · ${countLabel(count, "pagina", "pagina’s")}`
         : "perLanguage" in e
           ? `${e.name} · ${countLabel(count, "taal", "talen")}`
           : e.name;

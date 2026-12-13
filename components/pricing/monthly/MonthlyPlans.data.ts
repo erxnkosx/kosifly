@@ -46,7 +46,7 @@ const MAINTENANCE_DETAILS = {
     ],
   },
   plus: {
-    tagline: "Voor KMO's die hun site zorgeloos willen laten groeien.",
+    tagline: "Voor KMO’s die hun site zorgeloos willen laten groeien.",
     note: "excl. btw · per website",
     tone: "featured",
     popular: true,
@@ -172,7 +172,7 @@ export const SEO_PLANS: readonly Plan[] = [
   {
     id: "regio",
     name: "Regio",
-    tagline: "Voor KMO's die in de hele regio klanten willen.",
+    tagline: "Voor KMO’s die in de hele regio klanten willen.",
     price: euro(seoPrice("regio")),
     unit: "/ maand",
     note: "excl. btw",
@@ -181,7 +181,7 @@ export const SEO_PLANS: readonly Plan[] = [
     popular: true,
     features: [
       "Tot 6 gemeenten en 6 diensten",
-      "2 nieuwe lokale pagina's per maand",
+      "2 nieuwe lokale pagina’s per maand",
       "Vermeldingen en gidsen",
       "Maandrapport en gesprek",
     ],
@@ -189,7 +189,7 @@ export const SEO_PLANS: readonly Plan[] = [
   {
     id: "opstart",
     name: "Opstart",
-    tagline: "SEO-analyse, Google-profiel en je eerste lokale pagina's, klaar in twee weken.",
+    tagline: "SEO-analyse, Google-profiel en je eerste lokale pagina’s, klaar in twee weken.",
     price: euro(SEO_SETUP_PRICE),
     unit: "eenmalig",
     note: "€ 0 als je site door W3BVISION gebouwd is",
@@ -198,7 +198,7 @@ export const SEO_PLANS: readonly Plan[] = [
     features: [
       "Gratis SEO-check vooraf",
       "Google Bedrijfsprofiel ingericht",
-      "Eerste lokale pagina's",
+      "Eerste lokale pagina’s",
     ],
   },
 ];

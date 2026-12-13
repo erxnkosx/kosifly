@@ -17,6 +17,8 @@ function IconPencil({ className }: { className?: string }) {
       <div className="absolute inset-[11.99%_12.5%_16.67%_12.5%]" data-name="Group">
         <div className="absolute inset-[-5.84%_-5.56%]">
           <img
+            width="20"
+            height="20"
             loading="lazy"
             decoding="async"
             alt=""
@@ -34,6 +36,8 @@ function IconMail({ className }: { className?: string }) {
       <div className="absolute inset-[18.75%_10.42%]" data-name="Group">
         <div className="absolute inset-[-6.67%_-5.26%]">
           <img
+            width="21"
+            height="17"
             loading="lazy"
             decoding="async"
             alt=""
@@ -51,6 +55,8 @@ function IconZap({ className }: { className?: string }) {
       <div className="absolute inset-[8.33%_20.83%_8.33%_16.67%]" data-name="Group">
         <div className="absolute inset-[-5%_-6.67%]">
           <img
+            width="17"
+            height="22"
             loading="lazy"
             decoding="async"
             alt=""
@@ -68,6 +74,8 @@ function IconLayout({ className }: { className?: string }) {
       <div className="absolute inset-[12.5%]" data-name="Group">
         <div className="absolute inset-[-5.56%]">
           <img
+            width="20"
+            height="20"
             loading="lazy"
             decoding="async"
             alt=""
@@ -88,6 +96,8 @@ function IconSmartphone({ className }: { className?: string }) {
       <div className="absolute bottom-[8.33%] left-1/4 right-1/4 top-[8.33%]" data-name="Group">
         <div className="absolute inset-[-5%_-8.33%]">
           <img
+            width="14"
+            height="22"
             loading="lazy"
             decoding="async"
             alt=""
@@ -105,6 +115,8 @@ function IconSitemap({ className }: { className?: string }) {
       <div className="absolute inset-[10.42%]" data-name="Group">
         <div className="absolute inset-[-5.26%]">
           <img
+            width="21"
+            height="21"
             loading="lazy"
             decoding="async"
             alt=""
@@ -127,7 +139,7 @@ export default function WebFeatures() {
             data-name="Top"
           >
             <div
-              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[14px] shadow-[0px_0px_22px_0px_rgba(59,86,196,0.45)] shrink-0 size-[56px]"
+              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[16px] shadow-[0px_0px_22px_0px_rgba(59,86,196,0.45)] shrink-0 size-[56px]"
               style={{
                 backgroundImage:
                   "linear-gradient(135deg, rgb(59, 86, 196) 14.286%, rgb(42, 63, 150) 85.714%)",
@@ -136,7 +148,7 @@ export default function WebFeatures() {
             >
               <IconSitemap className="overflow-clip relative shrink-0 size-[24px]" />
             </div>
-            <p className="[word-break:break-word] font-manrope font-normal leading-[21px] relative shrink-0 text-[14px] text-[#15171b73] tracking-[0.4312px] whitespace-nowrap">
+            <p className="[word-break:break-word] font-manrope font-normal leading-[21px] relative shrink-0 text-[14px] text-[rgb(21_23_27_/_0.62)] tracking-[0.4312px] whitespace-nowrap">
               0 1
             </p>
           </div>
@@ -145,7 +157,7 @@ export default function WebFeatures() {
             data-name="Inhoud"
           >
             <h3 className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[26px] text-[#15171b] tracking-[-0.2262px] w-full">{`Strategie & structuur`}</h3>
-            <p className="font-manrope font-normal leading-[28px] relative shrink-0 text-[19px] text-[#15171ba6] w-full">{`We starten bij je klant: wat zoekt die, waar twijfelt die en welke pagina's maken de keuze makkelijk?`}</p>
+            <p className="font-manrope font-normal leading-[28px] relative shrink-0 text-[19px] text-[rgb(21_23_27_/_0.72)] w-full">{`We starten bij je klant: wat zoekt die, waar twijfelt die en welke pagina’s maken de keuze makkelijk?`}</p>
           </div>
         </div>
         <div className="bento-art">
@@ -161,7 +173,7 @@ export default function WebFeatures() {
             data-name="Top"
           >
             <div
-              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[14px] shadow-[0px_0px_22px_0px_rgba(59,86,196,0.45)] shrink-0 size-[56px]"
+              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[16px] shadow-[0px_0px_22px_0px_rgba(59,86,196,0.45)] shrink-0 size-[56px]"
               style={{
                 backgroundImage:
                   "linear-gradient(135deg, rgb(59, 86, 196) 14.286%, rgb(42, 63, 150) 85.714%)",
@@ -170,7 +182,7 @@ export default function WebFeatures() {
             >
               <IconSmartphone className="overflow-clip relative shrink-0 size-[24px]" />
             </div>
-            <p className="[word-break:break-word] font-manrope font-normal leading-[21px] relative shrink-0 text-[#aaa] text-[14px] tracking-[0.4312px] whitespace-nowrap">
+            <p className="[word-break:break-word] font-manrope font-normal leading-[21px] relative shrink-0 text-[#6b6f78] text-[14px] tracking-[0.4312px] whitespace-nowrap">
               0 2
             </p>
           </div>
@@ -200,7 +212,7 @@ export default function WebFeatures() {
             data-name="Top"
           >
             <div
-              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[14px] shadow-[0px_0px_22px_0px_rgba(59,86,196,0.45)] shrink-0 size-[56px]"
+              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[16px] shadow-[0px_0px_22px_0px_rgba(59,86,196,0.45)] shrink-0 size-[56px]"
               style={{
                 backgroundImage:
                   "linear-gradient(135deg, rgb(59, 86, 196) 14.286%, rgb(42, 63, 150) 85.714%)",
@@ -209,7 +221,7 @@ export default function WebFeatures() {
             >
               <IconLayout className="overflow-clip relative shrink-0 size-[24px]" />
             </div>
-            <p className="[word-break:break-word] font-manrope font-normal leading-[21px] relative shrink-0 text-[#aaa] text-[14px] tracking-[0.4312px] whitespace-nowrap">
+            <p className="[word-break:break-word] font-manrope font-normal leading-[21px] relative shrink-0 text-[#6b6f78] text-[14px] tracking-[0.4312px] whitespace-nowrap">
               0 3
             </p>
           </div>
@@ -235,7 +247,7 @@ export default function WebFeatures() {
             data-name="Top"
           >
             <div
-              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[14px] shadow-[0px_0px_22px_0px_rgba(59,86,196,0.45)] shrink-0 size-[56px]"
+              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[16px] shadow-[0px_0px_22px_0px_rgba(59,86,196,0.45)] shrink-0 size-[56px]"
               style={{
                 backgroundImage:
                   "linear-gradient(135deg, rgb(59, 86, 196) 14.286%, rgb(42, 63, 150) 85.714%)",
@@ -244,7 +256,7 @@ export default function WebFeatures() {
             >
               <IconZap className="overflow-clip relative shrink-0 size-[24px]" />
             </div>
-            <p className="[word-break:break-word] font-manrope font-normal leading-[21px] relative shrink-0 text-[#aaa] text-[14px] tracking-[0.4312px] whitespace-nowrap">
+            <p className="[word-break:break-word] font-manrope font-normal leading-[21px] relative shrink-0 text-[#6b6f78] text-[14px] tracking-[0.4312px] whitespace-nowrap">
               0 4
             </p>
           </div>
@@ -268,7 +280,7 @@ export default function WebFeatures() {
             data-name="Top"
           >
             <div
-              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[14px] shadow-[0px_0px_22px_0px_rgba(59,86,196,0.45)] shrink-0 size-[56px]"
+              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[16px] shadow-[0px_0px_22px_0px_rgba(59,86,196,0.45)] shrink-0 size-[56px]"
               style={{
                 backgroundImage:
                   "linear-gradient(135deg, rgb(59, 86, 196) 14.286%, rgb(42, 63, 150) 85.714%)",
@@ -277,7 +289,7 @@ export default function WebFeatures() {
             >
               <IconMail className="overflow-clip relative shrink-0 size-[24px]" />
             </div>
-            <p className="[word-break:break-word] font-manrope font-normal leading-[21px] relative shrink-0 text-[#aaa] text-[14px] tracking-[0.4312px] whitespace-nowrap">
+            <p className="[word-break:break-word] font-manrope font-normal leading-[21px] relative shrink-0 text-[#6b6f78] text-[14px] tracking-[0.4312px] whitespace-nowrap">
               0 5
             </p>
           </div>
@@ -303,7 +315,7 @@ export default function WebFeatures() {
             data-name="Top"
           >
             <div
-              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[14px] shadow-[0px_0px_22px_0px_rgba(59,86,196,0.45)] shrink-0 size-[56px]"
+              className="content-stretch flex items-center justify-center overflow-clip relative rounded-[16px] shadow-[0px_0px_22px_0px_rgba(59,86,196,0.45)] shrink-0 size-[56px]"
               style={{
                 backgroundImage:
                   "linear-gradient(135deg, rgb(59, 86, 196) 14.286%, rgb(42, 63, 150) 85.714%)",
@@ -312,7 +324,7 @@ export default function WebFeatures() {
             >
               <IconPencil className="overflow-clip relative shrink-0 size-[24px]" />
             </div>
-            <p className="[word-break:break-word] font-manrope font-normal leading-[21px] relative shrink-0 text-[14px] text-[#15171b73] tracking-[0.4312px] whitespace-nowrap">
+            <p className="[word-break:break-word] font-manrope font-normal leading-[21px] relative shrink-0 text-[14px] text-[rgb(21_23_27_/_0.62)] tracking-[0.4312px] whitespace-nowrap">
               0 6
             </p>
           </div>
@@ -323,7 +335,7 @@ export default function WebFeatures() {
             <h3 className="font-manrope font-extrabold leading-[34px] relative shrink-0 text-[26px] text-[#15171b] tracking-[-0.2262px] w-full">
               Alles zelf in handen
             </h3>
-            <p className="font-manrope font-normal leading-[28px] relative shrink-0 text-[19px] text-[#15171ba6] w-full">
+            <p className="font-manrope font-normal leading-[28px] relative shrink-0 text-[19px] text-[rgb(21_23_27_/_0.72)] w-full">
               Klik op een tekst of foto op je eigen site en pas hem meteen aan. Jij beslist wat er
               staat, wij tonen je hoe.
             </p>

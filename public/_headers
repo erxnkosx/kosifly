@@ -12,11 +12,13 @@
 /_next/static/*
   Cache-Control: public, max-age=31536000, immutable
 
+# Afbeeldingen hebben geen hash in hun naam: een dag bewaren, zodat een aangepast bestand snel overal te zien is.
+# Verandert een bestand van inhoud, zet dan ?v=… achter de verwijzingen (zoals ?v=2 na de blauwe huisstijl).
 /figma/*
-  Cache-Control: public, max-age=604800
+  Cache-Control: public, max-age=86400
 
 /images/*
-  Cache-Control: public, max-age=604800
+  Cache-Control: public, max-age=86400
 
 /brand/*
-  Cache-Control: public, max-age=604800
+  Cache-Control: public, max-age=86400

@@ -147,7 +147,7 @@
     align-items: flex-start;
     gap: 16px;
     padding: 24px;
-    border-radius: 20px;
+    border-radius: 24px;
   }
   .pricing-canvas #zo-werkt-het > div:nth-child(2) {
     height: auto;
@@ -424,7 +424,7 @@
     content: "";
     width: 8px;
     height: 8px;
-    border-radius: 20px;
+    border-radius: 24px;
     background: #ffffff80;
   }
   .etalage-dots button[aria-pressed="true"]::after {

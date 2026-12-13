@@ -57,7 +57,7 @@ const STEPS = [
   { id: "gegevens", title: "Hoe bereiken we je?", hint: "Je krijgt binnen 24 uur antwoord." },
 ] as const;
 
-/** ?dienst= van de dienstpagina's en de prijsberekenaar. */
+/** ?dienst= van de dienstpagina’s en de prijsberekenaar. */
 const SERVICE_ALIASES: Record<string, string> = {
   Webdesign: "Website",
   "Web apps & maatwerk": "Web app",
@@ -112,7 +112,10 @@ function Field({
 }) {
   return (
     <label className="cf-field">
-      <span>{text}</span>
+      <span>
+        {text}
+        {!required && <em> (optioneel)</em>}
+      </span>
       <input
         name={name}
         type={type}
@@ -349,11 +352,11 @@ export function ContactForm() {
       {/* Altijd in het formulier (verborgen tot de laatste stap), zodat ingevulde gegevens blijven staan. */}
       <div className="cf-fields" hidden={!last}>
         <div className="cf-row">
-          <Field name="naam" text="Naam *" placeholder="Je naam" autoComplete="name" required />
+          <Field name="naam" text="Naam" placeholder="Je naam" autoComplete="name" required />
           <Field
             name="email"
             type="email"
-            text="E-mail *"
+            text="E-mail"
             placeholder="jij@bedrijf.be"
             autoComplete="email"
             required
@@ -363,19 +366,21 @@ export function ContactForm() {
           <Field
             name="bedrijf"
             text="Bedrijf"
-            placeholder="Optioneel"
+            placeholder="Je bedrijf"
             autoComplete="organization"
           />
           <Field
             name="telefoon"
             type="tel"
             text="Telefoon"
-            placeholder="Optioneel"
+            placeholder="+32 …"
             autoComplete="tel"
           />
         </div>
         <label className="cf-field">
-          <span>Je bericht</span>
+          <span>
+            Je bericht <em>(optioneel)</em>
+          </span>
           <textarea
             key={prefill ? "prefill" : "leeg"}
             name="bericht"
@@ -384,12 +389,12 @@ export function ContactForm() {
           />
         </label>
         <label className="cf-consent">
-          <input type="checkbox" required aria-label="Ik ga akkoord met het privacybeleid" />
+          <input type="checkbox" required aria-label="Ik ga akkoord met de privacyverklaring" />
           <span aria-hidden="true">
             <CheckSmall />
           </span>
           <span>
-            Ik ga akkoord met het <a href="/privacy">privacybeleid</a>.
+            Ik ga akkoord met de <a href="/privacy">privacyverklaring</a>.
           </span>
         </label>
       </div>

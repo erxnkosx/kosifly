@@ -34,15 +34,15 @@ function useInView<T extends HTMLElement>() {
 
 const towns = ["Puurs", "Bornem", "Willebroek", "Boom"];
 /* Lokale SEO (Figma 161:2, gsm 161:195): links de som (diensten × gemeenten = 12), rechts de twaalf
-   pagina's die eruit volgen, per dienst een kolom. Voorbeeld: een bedrijf in veranda's, carports en zonwering. */
-const jobs = ["Veranda's", "Carports", "Zonwering"];
+   pagina’s die eruit volgen, per dienst een kolom. Voorbeeld: een bedrijf in veranda’s, carports en zonwering. */
+const jobs = ["Veranda’s", "Carports", "Zonwering"];
 
 function RegionGrid() {
   const [ref, inView] = useInView<HTMLDivElement>();
   return (
     <div ref={ref} className={"rg12" + (inView ? " is-in" : "")}>
       <div className="rg12-som">
-        <span className="rg12-label">Voorbeeld: veranda&apos;s</span>
+        <span className="rg12-label">Voorbeeld: veranda’s</span>
         <p className="rg12-sum">3 diensten × 4 gemeenten</p>
         <ul className="rg12-chips">
           {jobs.map((job) => (
@@ -67,7 +67,7 @@ function RegionGrid() {
           =
         </span>
         <p className="rg12-total">
-          <strong>12</strong> <span>extra pagina&apos;s waar je gevonden wordt</span>
+          <strong>12</strong> <span>extra pagina’s waar je gevonden wordt</span>
         </p>
       </div>
       <div className="rg12-pages">
@@ -76,7 +76,7 @@ function RegionGrid() {
             towns.map((town, r) => (
               <li
                 key={job + town}
-                className={job === "Veranda's" && town === "Bornem" ? "is-on" : undefined}
+                className={job === "Veranda’s" && town === "Bornem" ? "is-on" : undefined}
                 style={{ "--i": r * jobs.length + c } as CSSProperties}
               >
                 <strong>{job}</strong>

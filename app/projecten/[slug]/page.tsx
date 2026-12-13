@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = projects.find((p) => p.slug === slug);
   return project
     ? {
-        title: `${CASE_SEO[project.slug]?.title ?? `${project.name} — ${project.title.replace(/\.$/, "")}`} | W3BVISION`,
+        title: `${CASE_SEO[project.slug]?.title ?? `${project.name}: ${project.title.replace(/\.$/, "")}`} | W3BVISION`,
         description: CASE_SEO[project.slug]?.description ?? project.intro,
         alternates: { canonical: `/projecten/${project.slug}` },
       }

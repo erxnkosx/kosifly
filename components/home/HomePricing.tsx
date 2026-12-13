@@ -36,10 +36,10 @@ export function HomePricing() {
           een vaste prijs ({softwarePrice}). {software.note}
         </p>
         <div className="home-pricing-links">
-          <Link href={calculatorHref()} className="sbtn sbtn-outline">
+          <Link href={calculatorHref()} className="sbtn sbtn-primary">
             Bereken je prijs <BtnArrow />
           </Link>
-          <Link href="/prijzen#maatwerk" className="home-pricing-textlink">
+          <Link href="/prijzen#maatwerk" className="sbtn sbtn-outline">
             Software op maat <BtnArrow />
           </Link>
         </div>

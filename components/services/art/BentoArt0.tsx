@@ -46,7 +46,7 @@ export default function BentoArt0() {
         data-name="Pad naar actie"
       />
       <div
-        className="absolute bg-[#ffffffb8] border border-[#15171b26] border-solid content-stretch flex items-start left-[184.5px] overflow-clip px-[16px] py-[9px] rounded-[10px] top-0"
+        className="absolute bg-[#ffffffb8] border border-[#15171b26] border-solid content-stretch flex items-start left-[184.5px] overflow-clip px-[16px] py-[9px] rounded-[12px] top-0"
         data-name="Pagina – Home"
       >
         <p className="[word-break:break-word] font-inter font-semibold leading-[normal] not-italic relative shrink-0 text-[13px] text-[#15171b] whitespace-nowrap">
@@ -54,7 +54,7 @@ export default function BentoArt0() {
         </p>
       </div>
       <div
-        className="absolute bg-[#ffffffb8] border border-[#15171b26] border-solid content-stretch flex items-start left-[44.5px] overflow-clip px-[16px] py-[9px] rounded-[10px] top-[88px]"
+        className="absolute bg-[#ffffffb8] border border-[#15171b26] border-solid content-stretch flex items-start left-[44.5px] overflow-clip px-[16px] py-[9px] rounded-[12px] top-[88px]"
         data-name="Pagina – Diensten"
       >
         <p className="[word-break:break-word] font-inter font-semibold leading-[normal] not-italic relative shrink-0 text-[13px] text-[#15171b] whitespace-nowrap">
@@ -62,7 +62,7 @@ export default function BentoArt0() {
         </p>
       </div>
       <div
-        className="absolute bg-[#ffffffb8] border border-[#15171b26] border-solid content-stretch flex items-start left-[192.5px] overflow-clip px-[16px] py-[9px] rounded-[10px] top-[88px]"
+        className="absolute bg-[#ffffffb8] border border-[#15171b26] border-solid content-stretch flex items-start left-[192.5px] overflow-clip px-[16px] py-[9px] rounded-[12px] top-[88px]"
         data-name="Pagina – Projecten"
       >
         <p className="[word-break:break-word] font-inter font-semibold leading-[normal] not-italic relative shrink-0 text-[13px] text-[#15171b] whitespace-nowrap">
@@ -70,7 +70,7 @@ export default function BentoArt0() {
         </p>
       </div>
       <div
-        className="absolute bg-[#ffffffb8] border border-[#15171b26] border-solid content-stretch flex items-start left-[337.5px] overflow-clip px-[16px] py-[9px] rounded-[10px] top-[88px]"
+        className="absolute bg-[#ffffffb8] border border-[#15171b26] border-solid content-stretch flex items-start left-[337.5px] overflow-clip px-[16px] py-[9px] rounded-[12px] top-[88px]"
         data-name="Pagina – Contact"
       >
         <p className="[word-break:break-word] font-inter font-semibold leading-[normal] not-italic relative shrink-0 text-[13px] text-[#15171b] whitespace-nowrap">
@@ -78,7 +78,7 @@ export default function BentoArt0() {
         </p>
       </div>
       <div
-        className="absolute bg-[#ffffffb8] border border-[#15171b26] border-solid content-stretch flex items-start left-[5px] overflow-clip px-[16px] py-[9px] rounded-[10px] top-[176px]"
+        className="absolute bg-[#ffffffb8] border border-[#15171b26] border-solid content-stretch flex items-start left-[5px] overflow-clip px-[16px] py-[9px] rounded-[12px] top-[176px]"
         data-name="Pagina – Lekken"
       >
         <p className="[word-break:break-word] font-inter font-semibold leading-[normal] not-italic relative shrink-0 text-[13px] text-[#15171b] whitespace-nowrap">
@@ -86,7 +86,7 @@ export default function BentoArt0() {
         </p>
       </div>
       <div
-        className="absolute bg-[#ffffffb8] border border-[#15171b26] border-solid content-stretch flex items-start left-[93.5px] overflow-clip px-[16px] py-[9px] rounded-[10px] top-[176px]"
+        className="absolute bg-[#ffffffb8] border border-[#15171b26] border-solid content-stretch flex items-start left-[93.5px] overflow-clip px-[16px] py-[9px] rounded-[12px] top-[176px]"
         data-name="Pagina – Sanitair"
       >
         <p className="[word-break:break-word] font-inter font-semibold leading-[normal] not-italic relative shrink-0 text-[13px] text-[#15171b] whitespace-nowrap">
@@ -94,7 +94,7 @@ export default function BentoArt0() {
         </p>
       </div>
       <div
-        className="absolute content-stretch flex items-start left-[341px] overflow-clip px-[16px] py-[9px] rounded-[10px] shadow-[0px_6px_14px_-4px_#15171b38] top-[176px]"
+        className="absolute content-stretch flex items-start left-[341px] overflow-clip px-[16px] py-[9px] rounded-[12px] shadow-[0px_6px_14px_-4px_#15171b38] top-[176px]"
         style={{
           backgroundImage:
             "linear-gradient(180deg, rgb(43, 45, 51) 0%, rgb(21, 23, 27) 100%)",

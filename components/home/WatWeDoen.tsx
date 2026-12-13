@@ -21,7 +21,7 @@ function Visual0() {
   return (
     <Artwork width={500} height={340} className="!overflow-visible">
       <div style={{ position: "absolute", left: -479, top: -51, width: 1032, height: 440 }}>
-        <div className="absolute left-[479px] top-[51px] h-[316px] w-[500px] overflow-hidden rounded-[14px] border border-white/18 bg-[#141417] shadow-[0_12px_24px_-10px_rgba(42,63,150,0.24),0_6px_12px_-6px_rgba(0,0,0,0.16)]">
+        <div className="absolute left-[479px] top-[51px] h-[316px] w-[500px] overflow-hidden rounded-[16px] border border-white/18 bg-[#141417] shadow-[0_12px_24px_-10px_rgba(42,63,150,0.24),0_6px_12px_-6px_rgba(0,0,0,0.16)]">
           {[13, 27, 41].map((l) => (
             <span
               key={l}
@@ -58,7 +58,7 @@ function Visual1() {
               Taxi Bornem
             </span>
             {/* Het profiel van een klant, niet de score van W3BVISION. */}
-            <span className="ml-auto rounded-[14px] bg-[#2a3f9614] px-[10px] py-[4px] font-inter text-[11px] font-semibold leading-[normal] text-brand">
+            <span className="ml-auto rounded-[16px] bg-[#2a3f9614] px-[10px] py-[4px] font-inter text-[11px] font-semibold leading-[normal] text-brand">
               Klantvoorbeeld
             </span>
           </div>
@@ -77,12 +77,12 @@ function Visual1() {
             {["Website", "Route"].map((l) => (
               <span
                 key={l}
-                className="rounded-[14px] border border-[#e6e6e6] bg-white px-[12px] py-[6px] font-inter text-[11px] font-semibold leading-[normal] text-brand"
+                className="rounded-[16px] border border-[#e6e6e6] bg-white px-[12px] py-[6px] font-inter text-[11px] font-semibold leading-[normal] text-brand"
               >
                 {l}
               </span>
             ))}
-            <span className="rounded-[14px] bg-[linear-gradient(180deg,#2b2d33,#15171b)] px-[12px] py-[6px] font-inter text-[11px] font-semibold leading-[normal] text-white shadow-[0_6px_7px_rgb(21_23_27/0.22)]">
+            <span className="rounded-[16px] bg-[linear-gradient(180deg,#2b2d33,#15171b)] px-[12px] py-[6px] font-inter text-[11px] font-semibold leading-[normal] text-white shadow-[0_6px_7px_rgb(21_23_27/0.22)]">
               Bellen
             </span>
           </div>
@@ -95,12 +95,12 @@ function Visual2() {
   return (
     <Artwork width={430} height={150}>
       <div style={{ position: "absolute", left: -35, top: -233, width: 502, height: 440 }}>
-        <div className="absolute left-[35px] top-[233px] h-[150px] w-[430px] overflow-hidden rounded-[14px] border border-[#e6e6e6] bg-[#f6f6f6]">
+        <div className="absolute left-[35px] top-[233px] h-[150px] w-[430px] overflow-hidden rounded-[16px] border border-[#e6e6e6] bg-[#f6f6f6]">
           <div className="absolute left-[-1px] top-[-1px] h-[150px] w-[70px] bg-[#121214]" />
           {[21, 43, 65, 87].map((t, i) => (
             <span
               key={t}
-              className={`absolute left-[14px] h-[6px] w-[40px] rounded-[3px] ${i === 0 ? "" : "bg-white/25"}`}
+              className={`absolute left-[14px] h-[6px] w-[40px] rounded-[6px] ${i === 0 ? "" : "bg-white/25"}`}
               style={{ top: t, background: i === 0 ? antraciet : undefined }}
             />
           ))}
@@ -111,7 +111,7 @@ function Visual2() {
           ].map(([l, v, x]) => (
             <div
               key={l as string}
-              className="absolute top-[13px] h-[46px] w-[90px] overflow-hidden whitespace-nowrap rounded-[8px] border border-[#e6e6e6] bg-white leading-[normal]"
+              className="absolute top-[13px] h-[46px] w-[90px] overflow-hidden whitespace-nowrap rounded-[12px] border border-[#e6e6e6] bg-white leading-[normal]"
               style={{ left: x as number }}
             >
               <span className="absolute left-[7px] top-[6px] font-inter text-[9px] font-medium text-grey">
@@ -133,7 +133,7 @@ function Visual2() {
           ].map(([l, h, t], i) => (
             <span
               key={l}
-              className="absolute w-[22px] rounded-[4px]"
+              className="absolute w-[22px] rounded-[6px]"
               style={{
                 left: l,
                 height: h,
@@ -161,15 +161,15 @@ function Visual3() {
             <div key={s.n} className="flex items-center">
               <div className="flex flex-col items-center gap-[10px]">
                 {s.ai ? (
-                  <span className="home-service-ai flex size-[68px] items-center justify-center rounded-[18px]">
+                  <span className="home-service-ai flex size-[68px] items-center justify-center rounded-[16px]">
                     <SparklesIcon className="text-white" />
                   </span>
                 ) : (
-                  <span className="flex size-[56px] items-center justify-center rounded-[18px] border border-[#e6e6e6] bg-white shadow-[0_8px_18px_rgba(0,0,0,0.06)]">
+                  <span className="flex size-[56px] items-center justify-center rounded-[16px] border border-[#e6e6e6] bg-white shadow-[0_8px_18px_rgba(0,0,0,0.06)]">
                     {s.i}
                   </span>
                 )}
-                <span className="font-inter text-[13px] font-medium leading-[normal] text-[rgba(21,23,27,0.7)]">
+                <span className="font-inter text-[13px] font-medium leading-[normal] text-[rgba(21,23,27,0.72)]">
                   {s.n}
                 </span>
               </div>
@@ -205,7 +205,7 @@ function Visual4() {
           {["Back-up gelukt", "Updates getest", "SSL geldig"].map((t) => (
             <li
               key={t}
-              className="flex items-center gap-[8px] font-inter text-[14px] font-medium leading-[normal] text-[rgba(21,23,27,0.75)]"
+              className="flex items-center gap-[8px] font-inter text-[14px] font-medium leading-[normal] text-[rgba(21,23,27,0.72)]"
             >
               <Dot />
               {t}

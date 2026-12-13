@@ -129,12 +129,12 @@ test("mobile price controls, comparison scroll and quote handoff", async ({ page
   await wizard.locator('input[name="pakket"][value="bedrijfssite"]').locator("..").tap();
   await wizard.locator(".pw-foot .sbtn-primary").tap();
   await wizard.locator(".choice label", { hasText: "Copywriting" }).tap();
-  const plus = wizard.getByRole("button", { name: "Meer pagina's" });
+  const plus = wizard.getByRole("button", { name: "Meer pagina’s" });
   const box = await plus.boundingBox();
   expect(box!.width).toBeGreaterThanOrEqual(44);
   const pages = Number((await wizard.locator(".pw-stepper output").innerText()).split(" ")[0]);
   await plus.tap();
-  await expect(wizard.locator(".pw-stepper output")).toHaveText(`${pages + 1} pagina's`);
+  await expect(wizard.locator(".pw-stepper output")).toHaveText(`${pages + 1} pagina’s`);
   for (let step = 0; step < 2; step++) await wizard.locator(".pw-foot .sbtn-primary").tap();
   await wizard.getByRole("link", { name: /Vraag deze offerte aan/ }).tap();
   await expect(page).toHaveURL(/tab=offerte/);

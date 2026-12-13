@@ -4,7 +4,7 @@ import { Artwork } from "@/components/ui/Artwork";
 
 /**
  * Beelden uit de Canva-mockups van de projectshowcase (laptop of monitor, eventueel met gsm), in de vaste
- * kaders van de casepagina's: hero (1180 × 752), projectkaart (852 × 540) en stappen (920 × 580).
+ * kaders van de casepagina’s: hero (1180 × 752), projectkaart (852 × 540) en stappen (920 × 580).
  * De mockups staan als WebP met transparante achtergrond in public/images/projects.
  */
 export type MockupSet = {
@@ -21,7 +21,7 @@ export type MockupSet = {
   label: string;
 };
 
-/** Verhoudingen (breedte / hoogte) van de bijgesneden mockups (pixelmaten van de WebP's). */
+/** Verhoudingen (breedte / hoogte) van de bijgesneden mockups (pixelmaten van de WebP’s). */
 export const RATIO = { laptop: 2509 / 1552, monitor: 2592 / 1723, phone: 712 / 1452 };
 
 /** Projectkaart in de zilver × blauw-stijl (Figma 67:2640): licht kader met een blauwe gloed. */
@@ -122,6 +122,8 @@ export function mockupScenes(set: MockupSet) {
           <div className="absolute left-[76px] top-[70px] h-[420px] w-[700px]">
             <div className="absolute inset-[-28.57%_-17.14%]">
               <img
+                width="940"
+                height="660"
                 loading="lazy"
                 decoding="async"
                 alt=""
@@ -161,7 +163,7 @@ export function mockupScenes(set: MockupSet) {
               shadow={SHADOW_CARD}
             />
           )}
-          <div className="absolute left-[28px] top-[28px] flex items-center gap-[8px] overflow-clip rounded-[30px] border border-[rgba(21,23,27,0.14)] bg-[rgba(255,255,255,0.72)] py-[8px] pl-[12px] pr-[14px] backdrop-blur-[7px]">
+          <div className="absolute left-[28px] top-[28px] flex items-center gap-[8px] overflow-clip rounded-[24px] border border-[rgba(21,23,27,0.14)] bg-[rgba(255,255,255,0.72)] py-[8px] pl-[12px] pr-[14px] backdrop-blur-[7px]">
             <img
               loading="lazy"
               decoding="async"
@@ -171,7 +173,7 @@ export function mockupScenes(set: MockupSet) {
               className="block size-[7px] shrink-0"
               src="/figma/projects/193af.svg"
             />
-            <span className="whitespace-pre font-orbitron text-[10px] font-medium leading-[normal] tracking-[2.2px] text-[rgba(21,23,27,0.95)]">
+            <span className="whitespace-pre font-orbitron text-[10px] font-medium leading-[normal] tracking-[2.2px] text-[rgba(21,23,27,0.9)]">
               {set.label}
             </span>
           </div>

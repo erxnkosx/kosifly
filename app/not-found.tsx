@@ -8,7 +8,7 @@ import { HeroBackdrop } from "@/components/ui/HeroBackdrop";
 // Next.js zet zelf noindex op de 404-pagina.
 export const metadata: Metadata = { title: "Pagina niet gevonden | W3BVISION" };
 
-/** 404: zelfde hero als de auditpagina, met de weg terug naar de belangrijkste pagina's. */
+/** 404: zelfde hero als de auditpagina, met de weg terug naar de belangrijkste pagina’s. */
 export default function NotFound() {
   return (
     <>

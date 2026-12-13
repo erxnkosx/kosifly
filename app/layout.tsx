@@ -40,13 +40,14 @@ import "./styles/home-refine.css";
 import "./styles/prijzen.css";
 import "./styles/home-hero.css";
 import "./styles/zilver-blauw.css";
+import "./styles/consistentie.css";
 import { AccentReveal } from "@/components/motion/AccentReveal";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { ORGANIZATION_ID, SITE } from "@/lib/site";
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#2a3f96" };
 
-// Pagina's zetten hun eigen title, description en canonical; Open Graph-afbeelding en iconen komen uit app/.
+// Pagina’s zetten hun eigen title, description en canonical; Open Graph-afbeelding en iconen komen uit app/.
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: "Webdesign, SEO en AI | W3BVISION",

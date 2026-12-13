@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { project, feature } = found;
   const seo = CASE_SEO[`${project.slug}/${feature.slug}`];
   return {
-    title: `${seo?.title ?? `${project.name} ${feature.name} — ${feature.title.replace(/\.$/, "")}`} | W3BVISION`,
+    title: `${seo?.title ?? `${project.name} ${feature.name}: ${feature.title.replace(/\.$/, "")}`} | W3BVISION`,
     description: seo?.description ?? feature.intro,
     alternates: { canonical: caseHref(project.slug, feature) },
   };
