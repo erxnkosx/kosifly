@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { SwipeDots } from "./SwipeDots";
 import { OFFERS } from "@/components/pricing/custom/CustomWork.data";
 import { EXTRAS } from "@/components/pricing/extras/Extras.data";
 import {
@@ -10,6 +9,7 @@ import {
   type Plan,
 } from "@/components/pricing/monthly/MonthlyPlans.data";
 import { WebsitePriceCards } from "@/components/home/HomePricing";
+import { PlanGrid, planCards, SeoStartCard } from "@/components/pricing/page/PlanCards";
 import { BtnArrow } from "@/components/ui/BtnArrow";
 import { fmt, ONDERHOUD, SOFTWARE_DATA_GB, SOFTWARE_ONDERHOUD } from "@/lib/pricing";
 import { services, serviceCtaHref, type ServiceSlug } from "@/lib/services";
@@ -19,16 +19,6 @@ import { services, serviceCtaHref, type ServiceSlug } from "@/lib/services";
  * prijzen overal gelijk zijn. Hier staan geen eigen bedragen.
  */
 
-type Tier = {
-  name: string;
-  meta: string;
-  price: string;
-  unit: string;
-  note?: string;
-  /** Kernpunten uit /prijzen (MonthlyPlans.data.ts). */
-  points?: readonly string[];
-  featured?: boolean;
-};
 type Step = {
   kicker: string;
   title: string;
@@ -40,7 +30,7 @@ type Step = {
 type Addon = { title: string; price: string; unit: string };
 type Action = { label: string; href: string };
 /** Pakketten met een eigen kop, zodat website- en software-onderhoud apart staan. */
-type TierGroup = { kicker: string; title: string; note: string; tiers: Tier[]; more?: Action };
+type PlanGroup = { kicker: string; title: string; note: string; plans: readonly Plan[]; more?: Action };
 type Compare = {
   title: string;
   intro: string;
@@ -51,10 +41,10 @@ type Model = {
   intro: string;
   /** De websitepakketten als kaarten, zoals op de homepage. */
   cards?: boolean;
-  tiers?: Tier[];
-  oneOff?: Tier;
+  /** Maandpakketten van lokale SEO, met de eenmalige opstart ernaast. */
+  seo?: boolean;
   steps?: Step[];
-  groups?: TierGroup[];
+  groups?: PlanGroup[];
   compare?: Compare;
   addons?: Addon[];
   footnote: string;
@@ -81,31 +71,22 @@ const primaryAction = (slug: ServiceSlug): Action => {
   const service = services.find((s) => s.slug === slug)!;
   return { label: service.cta, href: serviceCtaHref(service) };
 };
-const planTiers = (plans: readonly Plan[], unit: string): Tier[] =>
-  plans.map((p) => ({
-    name: p.name,
-    meta: p.tagline,
-    points: p.features.slice(0, 4),
-    price: p.price,
-    unit,
-    featured: p.popular,
-  }));
 /** Laagste maandprijs van een reeks onderhoudspakketten ("geen" telt niet mee). */
 const lowest = (plans: readonly { price: number }[]) =>
   `€ ${fmt(Math.min(...plans.map((p) => p.price).filter((price) => price > 0)))}`;
 
-const WEBSITE_GROUP: TierGroup = {
+const WEBSITE_GROUP: PlanGroup = {
   kicker: "Voor websites",
   title: "Website-onderhoud",
   note: "Hosting, updates, back-ups en monitoring voor je site. Per website, per maand.",
-  tiers: planTiers(MAINTENANCE_PLANS, "per maand"),
+  plans: MAINTENANCE_PLANS,
   more: { label: "Alle details", href: "/prijzen#maandpakketten" },
 };
-const SOFTWARE_GROUP: TierGroup = {
+const SOFTWARE_GROUP: PlanGroup = {
   kicker: "Voor software op maat",
   title: "Software-onderhoud",
   note: `Voor web apps en platformen met een database, logins en koppelingen. Per app, met hosting in de EU tot ${SOFTWARE_DATA_GB} GB data.`,
-  tiers: planTiers(SOFTWARE_PLANS, "per app · per maand"),
+  plans: SOFTWARE_PLANS,
   more: { label: "Alle details", href: "/prijzen#software-hosting" },
 };
 
@@ -127,8 +108,6 @@ function model(slug: ServiceSlug): Model {
         secondary: { label: "Bekijk alle pakketten", href: "/prijzen#websites" },
       };
     case "lokale-seo": {
-      const monthly = SEO_PLANS.filter((p) => p.unit !== "eenmalig");
-      const start = SEO_PLANS.find((p) => p.unit === "eenmalig");
       return {
         heading: (
           <>
@@ -137,21 +116,7 @@ function model(slug: ServiceSlug): Model {
         ),
         intro:
           "Je kiest hoeveel gemeenten en diensten je wil laten groeien. Na een gratis website-audit weet je precies wat het kost.",
-        tiers: monthly.map((p) => ({
-          name: p.name,
-          meta: p.tagline,
-          points: p.features.slice(0, 4),
-          price: p.price,
-          unit: p.unit.replace("/ ", "per "),
-          featured: p.popular,
-        })),
-        oneOff: start && {
-          name: start.name,
-          meta: start.tagline,
-          price: start.price,
-          unit: "eenmalig",
-          note: start.note,
-        },
+        seo: true,
         footnote: "Alle prijzen excl. btw. Maandpakketten betaal je per maand.",
         primary: primaryAction("lokale-seo"),
         secondary: { label: "Alle prijzen", href: "/prijzen#maandpakketten" },
@@ -270,47 +235,16 @@ function model(slug: ServiceSlug): Model {
   }
 }
 
-function TierRow({ tier }: { tier: Tier }) {
-  return (
-    <li className={"price-tier" + (tier.featured ? " is-featured" : "")}>
-      {tier.featured && <span className="price-badge">Meest gekozen</span>}{" "}
-      <div className="price-tier-copy">
-        <strong>{tier.name}</strong> <span>{tier.meta}</span>
-        {tier.note && <em>{tier.note}</em>}
-        {tier.points && (
-          <ul className="price-tier-points">
-            {tier.points.map((point) => (
-              <li key={point}>{point}</li>
-            ))}
-          </ul>
-        )}
-      </div>
-      <div className="price-tier-amount">
-        <b>{tier.price}</b> <small>{tier.unit}</small>
-      </div>
-    </li>
-  );
-}
-
 /** Inhoud van het prijsblok (pakketten of prijsladder, opties, voetnoot en knoppen). */
 function PricingBody({ m }: { m: Model }) {
   return (
     <>
       {m.cards && <WebsitePriceCards />}
-      {m.tiers && (
-        <>
-          <ul className="price-tiers">
-            {m.tiers.map((t) => (
-              <TierRow key={t.name} tier={t} />
-            ))}
-          </ul>
-          <SwipeDots selector=".price-tiers" label="Pakket" />
-        </>
-      )}
-      {m.oneOff && (
-        <ul className="price-tiers price-tiers-oneoff">
-          <TierRow tier={m.oneOff} />
-        </ul>
+      {m.seo && (
+        <PlanGrid className="prijs-grid-seo">
+          {planCards(SEO_PLANS)}
+          <SeoStartCard />
+        </PlanGrid>
       )}
       {m.steps && (
         <ol className="price-ladder">
@@ -340,12 +274,7 @@ function PricingBody({ m }: { m: Model }) {
             <span className="price-group-kicker">{g.kicker}</span> <h3>{g.title}</h3>{" "}
             <p>{g.note}</p>
           </div>
-          <ul className="price-tiers">
-            {g.tiers.map((t) => (
-              <TierRow key={t.name} tier={t} />
-            ))}
-          </ul>
-          <SwipeDots selector=".price-tiers" label="Pakket" />
+          <PlanGrid>{planCards(g.plans)}</PlanGrid>
           {g.more && (
             <Link href={g.more.href} className="price-group-more">
               {g.more.label} <span aria-hidden="true">→</span>

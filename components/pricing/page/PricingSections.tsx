@@ -21,13 +21,11 @@ import {
   MAINTENANCE_PLANS,
   SEO_PLANS,
   SOFTWARE_PLANS,
-  type Plan,
 } from "../monthly/MonthlyPlans.data";
 import { WEBSITE_PACKAGES } from "../websites/Websites.data";
-import { calculatorHref } from "../wizard/calculatorHref";
 import { PriceWizardLink } from "../wizard/PriceWizard";
 import { MonthlyTabs } from "./MonthlyTabs";
-import { PlanCard } from "./PlanCard";
+import { planCards, SeoStartCard, websiteCards } from "./PlanCards";
 
 const euro = (n: number) => `€ ${fmt(n)}`;
 const lowest = (plans: readonly { price: number }[]) =>
@@ -178,21 +176,7 @@ export function WebsitePlans() {
         Google, in elk pakket.
       </Heading>
       <div className="prijs-grid">
-        {WEBSITE_PACKAGES.map((pkg) => (
-          <PlanCard
-            key={pkg.id}
-            name={pkg.title}
-            tagline={pkg.description}
-            price={euro(pkg.price)}
-            from
-            note="eenmalig · excl. btw"
-            delivery={pkg.delivery}
-            features={pkg.features}
-            featured={pkg.featured}
-            chip={pkg.featured ? "Meest gekozen" : undefined}
-            cta={{ label: `Kies ${pkg.title}`, href: calculatorHref({ pakket: pkg.id }) }}
-          />
-        ))}
+        {websiteCards()}
       </div>
 
       <div id="vergelijking" className="prijs-compare-wrap">
@@ -246,26 +230,6 @@ export function WebsitePlans() {
 
 /* ───────────────────────── Maandpakketten ───────────────────────── */
 
-const planCards = (plans: readonly Plan[], kind?: string) =>
-  plans
-    .filter((plan) => plan.tone !== "outline")
-    .map((plan) => (
-      <PlanCard
-        key={plan.id}
-        name={plan.name}
-        kind={kind}
-        tagline={plan.tagline}
-        price={plan.price}
-        unit={plan.unit}
-        note={plan.note}
-        features={plan.features}
-        featured={plan.tone === "featured"}
-        cta={plan.cta}
-      />
-    ));
-
-const seoStart = SEO_PLANS.find((plan) => plan.id === "opstart")!;
-
 export function MonthlySection() {
   return (
     <section
@@ -312,23 +276,7 @@ export function MonthlySection() {
                 </p>
                 <div className="prijs-grid prijs-grid-seo">
                   {planCards(SEO_PLANS)}
-                  <article className="prijs-card prijs-card-start">
-                    <p className="prijs-card-kind">Eenmalig, bij de start</p>
-                    <h3>{seoStart.name}</h3>
-                    <p className="prijs-card-tagline">{seoStart.tagline}</p>
-                    <p className="prijs-card-price">
-                      <b>{seoStart.price}</b>
-                    </p>
-                    <p className="prijs-card-note">{seoStart.note}</p>
-                    <ul className="prijs-check">
-                      {seoStart.features.map((feature) => (
-                        <li key={feature}>{feature}</li>
-                      ))}
-                    </ul>
-                    <Link href={seoStart.cta.href} className="sbtn sbtn-outline prijs-card-cta">
-                      {seoStart.cta.label} <BtnArrow />
-                    </Link>
-                  </article>
+                  <SeoStartCard />
                 </div>
               </>
             ),

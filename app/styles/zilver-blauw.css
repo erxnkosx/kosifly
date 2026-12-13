@@ -2657,6 +2657,40 @@ html:not(#w3bvision-bg) .hg-conf {
   }
 }
 
+/* ───────────── Pakketkaarten buiten /prijzen (homepage en dienstpagina's) ─────────────
+ * Dezelfde kaart als op /prijzen (PlanGrid in components/pricing/page/PlanCards.tsx). Op de lichte
+ * dienstsecties kleurt de tekst van de sectie de prijs anders grijs, en de Opstart-kaart is hier licht
+ * met een stippellijn, zoals in het lichte maandblok van /prijzen. */
+html:not(#w3bvision-bg) .prijs-kaarten {
+  /* Het bedrag zelf; de alinea krijgt op dienstpagina's een grijze !important-kleur. */
+  & .prijs-card-price b {
+    color: #15171b;
+  }
+  & .prijs-card-start {
+    border: 1.5px dashed #15171b33;
+    background: #ffffff80;
+    color: #15171b;
+
+    & :is(.prijs-card-tagline, .prijs-card-note, .prijs-card-kind) {
+      color: #15171bb3;
+    }
+    & .prijs-check {
+      border-top-color: #15171b1c;
+    }
+    & .prijs-check li {
+      color: #15171b;
+    }
+    & .prijs-check li::before {
+      background-color: #c9cfe2;
+    }
+    & .prijs-card-cta {
+      color: #15171b !important;
+      background: transparent !important;
+      box-shadow: inset 0 0 0 2px #15171bb3 !important;
+    }
+  }
+}
+
 /* ───────────── Webdesign: de reis van een bezoeker (Figma 133:2 / gsm 134:2) ───────────── */
 .vj {
   position: relative;
