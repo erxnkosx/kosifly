@@ -24,3 +24,8 @@ next-env.d.ts
 .DS_Store
 npm-debug.log*
 .vercel
+
+# Maandrapporten: klantgegevens, cijfers en pdf's blijven lokaal (de repository is openbaar)
+/rapporten/klanten/
+/rapporten/data/
+/rapporten/pdf/

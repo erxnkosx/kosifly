@@ -1,0 +1,18 @@
+{
+  "naam": "Taxi Bornem",
+  "website": "https://www.taxibornem.be",
+  "contact": {
+    "voornaam": "Voornaam",
+    "email": "klant@voorbeeld.be",
+    "cc": []
+  },
+  "pakketten": ["seo-lokaal", "onderhoud-plus"],
+  "searchConsole": "sc-domain:taxibornem.be",
+  "zoekwoorden": ["taxi bornem", "taxi puurs", "luchthavenvervoer bornem"],
+  "analytics": "123456789",
+  "bedrijfsprofiel": {
+    "account": "accounts/123456789012345678901",
+    "locatie": "locations/12345678901234567890"
+  },
+  "uptimerobot": 798765432
+}
