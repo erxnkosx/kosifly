@@ -196,7 +196,6 @@ html:not(#w3bvision-bg)
     .contact-section .contact-copy > h1 .text-accent-gradient,
     .overview-hero h1 span,
     .case-hero h1 span,
-    .case-results .portfolio-heading h2 span,
     .pricing-page .pricing-section-heading-dark h2 > span,
     .site-footer .footer-invitation h2 span,
     .legal-hero h1 span
@@ -2401,6 +2400,84 @@ html:not(#w3bvision-bg) .mo {
     opacity: 1;
     transform: none;
   }
+}
+
+/* ───────────── Cases: Wat het opleverde licht (Figma 67:8780) ─────────────
+ * Lavendelgloed op #e8eaee, inkt-tekst, cijfertegels #e8ebf4 met blauwe cijfers, het kader In het kort fijn omlijnd. */
+html:not(#w3bvision-bg) .case-results.results-licht {
+  background:
+    radial-gradient(62% 80% at 0% 0%, rgb(170 182 220 / 0.95), rgb(170 182 220 / 0) 72%),
+    radial-gradient(58% 85% at 100% 100%, rgb(163 175 216 / 0.92), rgb(163 175 216 / 0) 72%),
+    #e8eaee !important;
+  color: #15171b;
+
+  & .section-eyebrow {
+    border-color: #15171b1c !important;
+    background: #ffffff99 !important;
+    color: #15171be6 !important;
+  }
+  & .section-eyebrow::before {
+    background: #2a3f96 !important;
+    opacity: 1 !important;
+  }
+  & .portfolio-heading h2 {
+    color: #15171b !important;
+  }
+  & .portfolio-heading h2 span {
+    background: none !important;
+    color: #2a3f96 !important;
+    -webkit-text-fill-color: #2a3f96 !important;
+    text-decoration: none !important;
+  }
+  & .case-metrics > div {
+    background: #e8ebf4;
+    box-shadow: 0 10px 26px #15171b40;
+  }
+  & .case-metrics dt {
+    color: #2a3f96;
+  }
+  & .case-metrics dd {
+    color: #4b4f5b;
+  }
+  & .case-metrics small {
+    color: #15171b80;
+  }
+  & .case-metrics > div.is-pending {
+    border-color: #15171b33;
+    background: #ffffff66;
+    box-shadow: none;
+  }
+  & .case-metrics > div.is-pending dt {
+    color: #15171b66;
+  }
+  & .case-metrics > div.is-pending dd {
+    color: #15171bc7;
+  }
+  & .case-result-note {
+    border-color: #15171b1a;
+    background: linear-gradient(180deg, #ffffff0f, #ffffff03);
+  }
+  & .case-result-label,
+  & .case-result-note > span:last-child {
+    color: #15171b99;
+  }
+  & .case-result-note p {
+    color: #15171b;
+  }
+  & .portfolio-quote-mark {
+    color: #15171b40;
+  }
+}
+/* Case-onderdelen op de gsm: het gekozen tabblad antraciet (Figma 67:9032). */
+html:not(#w3bvision-bg) .case-steps-nav button[aria-pressed="true"] {
+  border-color: transparent !important;
+  background: linear-gradient(180deg, #2b2d33, #15171b) !important;
+  box-shadow: 0 6px 14px -4px #15171b59 !important;
+}
+/* Volgende case: de pijlknop inkt (Figma 67:8809). */
+html:not(#w3bvision-bg) .next-case-arrow {
+  background: #15171b;
+  box-shadow: 0 6px 14px -4px #15171b38;
 }
 
 /* ───────────── Webdesign: de reis van een bezoeker (Figma 133:2 / gsm 134:2) ───────────── */
