@@ -1749,19 +1749,6 @@ main.home-page > section .section-heading {
   }
 }
 
-/* Lokale SEO, regiotabel op een smalle gsm: kolomkoppen mogen over twee regels breken. */
-@media (max-width: 400px) {
-  .smd-region thead th {
-    font-size: 11px;
-    white-space: normal;
-    hyphens: manual;
-    vertical-align: bottom;
-  }
-  .smd-region thead th:first-child {
-    width: 72px;
-  }
-}
-
 /* Etalage op desktop: precies één schermhoogte (maximaal 956px, dan 120px lucht zoals de andere secties), inhoud verticaal gecentreerd, zodat er boven
  * en onder evenveel lucht is. Beeld links zo groot als die hoogte toelaat, punten en knoppen rechts, gecentreerd
  * naast het beeld. De volgende sectie schuift 28px over de onderrand (--sheet-overlap), vandaar de extra 28px. */

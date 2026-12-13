@@ -33,57 +33,74 @@ function useInView<T extends HTMLElement>() {
 }
 
 const towns = ["Puurs", "Bornem", "Willebroek", "Boom"];
-// Zachte afbreekstreepjes: op een smalle gsm breken de kolomkoppen netjes over twee regels.
-const jobs = ["Lood­gieter", "Ont­stopping", "Bad­kamer"];
+/* Lokale SEO (Figma 161:2, gsm 161:195): links de som (diensten × gemeenten = 12), rechts de twaalf
+   pagina's die eruit volgen, per dienst een kolom. Voorbeeld: een bedrijf in veranda's, carports en zonwering. */
+const jobs = ["Veranda's", "Carports", "Zonwering"];
 
 function RegionGrid() {
   const [ref, inView] = useInView<HTMLDivElement>();
   return (
-    <div ref={ref} className={"smd-card smd-region" + (inView ? " is-in" : "")}>
-      <div className="smd-card-head">
-        <span>Voorbeeld: loodgieter</span> <small>3 diensten × 4 gemeenten</small>
-      </div>
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">
-              <span className="sr-only">Gemeente</span>
-            </th>
-            {jobs.map((job) => (
-              <th key={job} scope="col">
-                {job}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {towns.map((town, r) => (
-            <tr key={town}>
-              <th scope="row">{town}</th>
-              {jobs.map((job, c) => (
-                <td key={job}>
-                  <span
-                    className="smd-page"
-                    style={{ "--i": r * jobs.length + c } as CSSProperties}
-                    title={`${job} ${town}`}
-                  >
-                    <span className="sr-only">
-                      Pagina {job} {town}
-                    </span>
-                  </span>
-                </td>
-              ))}
-            </tr>
+    <div ref={ref} className={"rg12" + (inView ? " is-in" : "")}>
+      <div className="rg12-som">
+        <span className="rg12-label">Voorbeeld: veranda&apos;s</span>
+        <p className="rg12-sum">3 diensten × 4 gemeenten</p>
+        <ul className="rg12-chips">
+          {jobs.map((job) => (
+            <li key={job}>
+              <i aria-hidden="true" />
+              {job}
+            </li>
           ))}
-        </tbody>
-      </table>
-      <div className="smd-total">
-        <strong>12</strong> <span>extra pagina&apos;s waar je gevonden wordt</span>
+        </ul>
+        <span className="rg12-op" aria-hidden="true">
+          ×
+        </span>
+        <ul className="rg12-chips">
+          {towns.map((town) => (
+            <li key={town}>
+              <img src="/figma/regio/pin-inkt.svg" alt="" width={14} height={14} />
+              {town}
+            </li>
+          ))}
+        </ul>
+        <span className="rg12-op" aria-hidden="true">
+          =
+        </span>
+        <p className="rg12-total">
+          <strong>12</strong> <span>extra pagina&apos;s waar je gevonden wordt</span>
+        </p>
       </div>
-      <p className="smd-note">
-        Elke pagina is uniek geschreven, met lokale info en echte reviews. Geen kopieën met een
-        andere plaatsnaam.
-      </p>
+      <div className="rg12-pages">
+        <ul className="rg12-grid">
+          {jobs.map((job, c) =>
+            towns.map((town, r) => (
+              <li
+                key={job + town}
+                className={job === "Veranda's" && town === "Bornem" ? "is-on" : undefined}
+                style={{ "--i": r * jobs.length + c } as CSSProperties}
+              >
+                <strong>{job}</strong>
+                <span>
+                  <img src="/figma/regio/pin-blauw.svg" alt="" width={13} height={13} />
+                  {town}
+                </span>
+                <b aria-hidden="true">
+                  <img src="/figma/regio/vink.svg" alt="" width={12} height={12} />
+                </b>
+                <i aria-hidden="true" />
+                <i aria-hidden="true" />
+              </li>
+            )),
+          )}
+        </ul>
+        <p className="rg12-note">
+          <i aria-hidden="true">
+            <img src="/figma/regio/uniek.svg" alt="" width={16} height={16} />
+          </i>
+          Elke pagina is uniek geschreven, met lokale info en echte reviews. Geen kopieën met een
+          andere plaatsnaam.
+        </p>
+      </div>
     </div>
   );
 }

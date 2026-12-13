@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="494.5" height="494.5" viewBox="0 0 494.5 494.5" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle id="Gloed" cx="247.25" cy="247.25" r="247.25" fill="url(#paint0_radial_0_22)"/>
+<defs>
+<radialGradient id="paint0_radial_0_22" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(247.25 247.25) scale(247.25)">
+<stop stop-color="#3350C8" stop-opacity="0.5"/>
+<stop offset="0.6" stop-color="#3350C8" stop-opacity="0.12"/>
+<stop offset="1" stop-color="#3350C8" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>
