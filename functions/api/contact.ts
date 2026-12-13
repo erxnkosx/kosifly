@@ -28,9 +28,9 @@ interface Context {
 const MAX_BODY_BYTES = 20_000;
 const WEBHOOK_TIMEOUT_MS = 8_000;
 const RESEND_URL = "https://api.resend.com/emails";
-const DEFAULT_FROM = "W3BVISION <info@w3bvision.com>";
-const DEFAULT_TO = "info@w3bvision.com";
-const FALLBACK = "Mail je aanvraag naar info@w3bvision.com of bel +32 483 69 04 26.";
+const DEFAULT_FROM = "W3BVISION <info@w3bvision.be>";
+const DEFAULT_TO = "info@w3bvision.be";
+const FALLBACK = "Mail je aanvraag naar info@w3bvision.be of bel +32 483 69 04 26.";
 
 /** Tekstvelden die we doorsturen, met hun maximale lengte. Andere velden worden genegeerd. */
 const TEXT_FIELDS: Record<string, number> = {

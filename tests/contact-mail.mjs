@@ -67,12 +67,12 @@ const lead = {
   assert.ok(calls.every((c) => c.url === "https://api.resend.com/emails"));
   assert.equal(calls[0].headers.Authorization, "Bearer re_test");
   assert.equal(calls[0].headers["Idempotency-Key"], `${json.referentie}-team`);
-  assert.deepEqual(team.to, ["info@w3bvision.com"]);
+  assert.deepEqual(team.to, ["info@w3bvision.be"]);
   assert.equal(team.reply_to, "sarah@voorbeeld.be");
   assert.match(team.html, /&lt;b&gt;een nieuwe site&lt;\/b&gt;/, "teammail is HTML-veilig");
   assert.deepEqual(klant.to, ["sarah@voorbeeld.be"]);
-  assert.equal(klant.reply_to, "info@w3bvision.com");
-  assert.equal(klant.from, "W3BVISION <info@w3bvision.com>");
+  assert.equal(klant.reply_to, "info@w3bvision.be");
+  assert.equal(klant.from, "W3BVISION <info@w3bvision.be>");
   assert.match(klant.html, /Bedankt, Sarah\./);
   assert.match(klant.html, /Website, Lokale SEO/);
   assert.match(klant.html, /€ 2\.000 – 5\.000/);
