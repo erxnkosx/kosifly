@@ -488,11 +488,161 @@ function AiVisual() {
   );
 }
 
+/* ───────────── Onderhoud & hosting: je site wordt bewaakt (Figma 179:1164, gsm 179:2308) ─────────────
+ * Een schild in het midden, met stippellijnen naar de adresbalk en de vier taken; de gsm is desktop × 0,8. */
+type SchildLayout = {
+  key: "desk" | "gsm";
+  suffix: string;
+  w: number;
+  h: number;
+  glow: Box;
+  rings: Box[];
+  lines: [string, number, number, number, number][];
+  address: [number, number];
+  tasks: [string, string, number, number][];
+  shadow: Box;
+  shield: Box;
+  status: [number, number];
+};
+const SCHILD: SchildLayout[] = [
+  {
+    key: "desk",
+    suffix: "",
+    w: 700,
+    h: 480,
+    glow: [142.75, 14.75, 494.5, 494.5],
+    rings: [
+      [320, 192, 140, 140],
+      [250, 122, 280, 280],
+      [175, 47, 430, 430],
+    ],
+    lines: [
+      ["beveiliging", 404, 248, 152, 54],
+      ["backup", 404, 161, 156, 87],
+      ["monitoring", 176, 248, 200, 74],
+      ["updates", 173, 172, 203, 76],
+      ["adres", 390, 45, 0, 173],
+    ],
+    address: [299.75, 0],
+    tasks: [
+      ["Updates", "refresh", 70, 150],
+      ["Monitoring", "activity", 40, 300],
+      ["Back-up", "backup", 560, 140],
+      ["Beveiliging", "slot", 556, 280],
+    ],
+    shadow: [362, 286, 56, 24],
+    shield: [332, 205, 116, 130],
+    status: [396, 392],
+  },
+  {
+    key: "gsm",
+    suffix: "-gsm",
+    w: 350,
+    h: 360,
+    glow: [14, 17, 322, 322],
+    rings: [
+      [125, 128, 100, 100],
+      [80, 83, 190, 190],
+      [35, 38, 280, 280],
+    ],
+    lines: [
+      ["beveiliging", 186.2, 166.8, 65.8, 73],
+      ["backup", 186.2, 94.8, 59.8, 72],
+      ["monitoring", 108.8, 166.8, 55, 89],
+      ["updates", 82.8, 105.8, 81, 61],
+      ["adres", 175, 36.2, 0, 106.6],
+    ],
+    address: [102.55, 0],
+    tasks: [
+      ["Updates", "refresh", 0, 88],
+      ["Monitoring", "activity", 0, 238],
+      ["Back-up", "backup", 246, 78],
+      ["Beveiliging", "slot", 252, 222],
+    ],
+    shadow: [151.4, 196, 47.2, 21.6],
+    shield: [122.6, 129.2, 104.8, 116],
+    status: [62.7, 300],
+  },
+];
+
+function SchildStage({ l }: { l: SchildLayout }) {
+  const x = (v: number) => `${(v / l.w) * 100}%`;
+  const y = (v: number) => `${(v / l.h) * 100}%`;
+  const box = ([bx, by, bw, bh]: Box) => ({ left: x(bx), top: y(by), width: x(bw), height: y(bh) });
+  const pad = 0.7; // de stippellijnen steken 0,7 px buiten hun kader
+  return (
+    <div className={`shv-schild-stage shv-schild-${l.key}`} style={{ aspectRatio: `${l.w} / ${l.h}` }}>
+      <img src={`/figma/schild/gloed${l.suffix}.svg`} alt="" style={box(l.glow)} />
+      {l.rings.map((r, i) => (
+        <img
+          key={i}
+          src={
+            i === 2
+              ? `/figma/regio/straal-3${l.suffix}.png`
+              : `/figma/schild/straal-${i + 1}${l.suffix}.svg`
+          }
+          alt=""
+          style={box(r)}
+        />
+      ))}
+      {l.lines.map(([name, lx, ly, lw, lh]) => (
+        <img
+          key={name}
+          src={`/figma/schild/lijn-${name}${l.suffix}.svg`}
+          alt=""
+          style={box([lx - pad, ly - pad, lw + 2 * pad, lh + 2 * pad])}
+        />
+      ))}
+      <span className="shv-schild-address" style={{ left: x(l.address[0]), top: y(l.address[1]) }}>
+        <img src="/figma/schild/slot-groen.svg" alt="" width={18} height={18} />
+        jouwbedrijf.be
+      </span>
+      {l.tasks.map(([name, icon, tx, ty]) => (
+        <span
+          key={name}
+          className={"shv-schild-task" + (name === "Back-up" ? " is-on" : "")}
+          style={{ left: x(tx), top: y(ty) }}
+        >
+          <i>
+            <img src={`/figma/schild/${icon}.svg`} alt="" width={16} height={16} />
+          </i>
+          {name}
+        </span>
+      ))}
+      <img src={`/figma/schild/schaduw${l.suffix}.svg`} alt="" style={box(l.shadow)} />
+      <img src={`/figma/schild/schild${l.suffix}.svg`} alt="" style={box(l.shield)} />
+      <span className="shv-schild-status" style={{ left: x(l.status[0]), top: y(l.status[1]) }}>
+        <i>
+          <img src="/figma/schild/vink.svg" alt="" width={20} height={20} />
+        </i>
+        <span>
+          <strong>Alles in orde · 99,98 % online</strong>
+          <small>
+            <img src="/figma/schild/punt.svg" alt="" width={8} height={8} />
+            Laatste controle <span>vandaag, 03:00</span>
+          </small>
+        </span>
+      </span>
+    </div>
+  );
+}
+
+function OnderhoudVisual() {
+  return (
+    <div className="shv shv-schild" aria-hidden="true">
+      {SCHILD.map((l) => (
+        <SchildStage key={l.key} l={l} />
+      ))}
+    </div>
+  );
+}
+
 export function ServiceHeroVisual({ slug }: { slug: ServiceSlug }) {
   if (slug === "webdesign") return <WebdesignVisual />;
   if (slug === "web-apps") return <WebAppsVisual />;
   if (slug === "lokale-seo") return <LokaleSeoVisual />;
   if (slug === "ai-automatisaties") return <AiVisual />;
+  if (slug === "onderhoud-hosting") return <OnderhoudVisual />;
   return null;
 }
 
@@ -502,6 +652,7 @@ export function hasServiceHeroVisual(slug: ServiceSlug) {
     slug === "webdesign" ||
     slug === "web-apps" ||
     slug === "lokale-seo" ||
-    slug === "ai-automatisaties"
+    slug === "ai-automatisaties" ||
+    slug === "onderhoud-hosting"
   );
 }

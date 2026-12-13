@@ -1,0 +1,18 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="104.8" height="116.009" viewBox="0 0 104.8 116.009" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Schild &#194;&#183; jouw site" filter="url(#filter0_d_0_7)">
+<path id="Vector" d="M74.8 46.8013C74.8 60.8013 65 67.8013 53.352 71.8613C52.7421 72.068 52.0795 72.0581 51.476 71.8333C39.8 67.8013 30 60.8013 30 46.8013V27.2013C30 26.4587 30.295 25.7465 30.8201 25.2214C31.3452 24.6963 32.0574 24.4013 32.8 24.4013C38.4 24.4013 45.4 21.0413 50.272 16.7853C50.8652 16.2785 51.6198 16 52.4 16C53.1802 16 53.9348 16.2785 54.528 16.7853C59.428 21.0693 66.4 24.4013 72 24.4013C72.7426 24.4013 73.4548 24.6963 73.9799 25.2214C74.505 25.7465 74.8 26.4587 74.8 27.2013V46.8013Z" fill="white"/>
+<path id="Vector_2" d="M42.88 44.5613L49.6 51.2813L62.48 37.8413" stroke-width="5.32" stroke-linecap="round" stroke-linejoin="round" stroke="#2A3F96"/>
+</g>
+<defs>
+<filter id="filter0_d_0_7" x="-11.2" y="-5.59874" width="127.2" height="127.2" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feMorphology radius="6" operator="erode" in="SourceAlpha" result="effect1_dropShadow_0_7"/>
+<feOffset dy="14"/>
+<feGaussianBlur stdDeviation="18"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.2 0 0 0 0 0.313726 0 0 0 0 0.784314 0 0 0 0.6 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_7"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_7" result="shape"/>
+</filter>
+</defs>
+</svg>

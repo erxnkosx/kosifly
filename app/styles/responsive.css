@@ -836,10 +836,6 @@
     max-width: 680px;
     margin-inline: auto !important;
   }
-  .service-page .smd-cal span {
-    aspect-ratio: auto !important;
-    min-height: 64px;
-  }
   /* Onderhoud: kop met knop, bonnetje breder. */
   .service-onderhoud-hosting .receipt-section .section-heading .button {
     width: auto !important;
