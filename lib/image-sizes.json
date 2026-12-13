@@ -1,19 +1,102 @@
 {
-  "/images/projects/aygold-desktop.webp": [480, 960, 1600, 2592],
-  "/images/projects/bloem-belofte-desktop.webp": [480, 960, 1600, 2509],
-  "/images/projects/bloem-belofte-studio-ai.webp": [480, 960, 1560],
-  "/images/projects/bloem-belofte-studio-desktop.webp": [480, 960, 1600, 2509],
-  "/images/projects/bloem-belofte-studio-offerte.webp": [480, 960, 1560],
-  "/images/projects/bloem-belofte-studio-ruimte.webp": [480, 960, 1560],
-  "/images/projects/bloem-belofte-studio-samenstellen.webp": [480, 960, 1560],
-  "/images/projects/futsalytix-desktop.webp": [480, 960, 1600, 2509],
-  "/images/projects/primelabs-desktop.webp": [480, 960, 1600, 2509],
-  "/images/projects/taxi-desktop.webp": [480, 960, 1600, 2509],
-  "/images/projects/vteck-desktop.webp": [480, 960, 1600, 2509],
-  "/images/projects/vteck-visualiser-desktop.webp": [480, 960, 1600, 2509],
-  "/images/projects/vteck-visualiser-foto.webp": [480, 960, 1560],
-  "/images/projects/vteck-visualiser-offerte.webp": [480, 960, 1560],
-  "/images/projects/vteck-visualiser-plaatsen.webp": [480, 960, 1560],
-  "/images/projects/vteck-visualiser-resultaat.webp": [480, 960, 1560],
-  "/images/taxibornem-home.webp": [480, 960, 1600, 2880]
+  "/images/projects/aygold-desktop.webp": [
+    480,
+    960,
+    1600,
+    2592
+  ],
+  "/images/projects/bloem-belofte-desktop.webp": [
+    480,
+    960,
+    1600,
+    2509
+  ],
+  "/images/projects/bloem-belofte-studio-ai.webp": [
+    480,
+    960,
+    1560
+  ],
+  "/images/projects/bloem-belofte-studio-desktop.webp": [
+    480,
+    960,
+    1600,
+    2509
+  ],
+  "/images/projects/bloem-belofte-studio-offerte.webp": [
+    480,
+    960,
+    1560
+  ],
+  "/images/projects/bloem-belofte-studio-ruimte.webp": [
+    480,
+    960,
+    1560
+  ],
+  "/images/projects/bloem-belofte-studio-samenstellen.webp": [
+    480,
+    960,
+    1560
+  ],
+  "/images/projects/futsalytix-desktop.webp": [
+    480,
+    960,
+    1600,
+    2509
+  ],
+  "/images/projects/primelabs-desktop.webp": [
+    480,
+    960,
+    1600,
+    2509
+  ],
+  "/images/projects/taxi-desktop.webp": [
+    480,
+    960,
+    1600,
+    2509
+  ],
+  "/images/projects/vteck-desktop.webp": [
+    480,
+    960,
+    1600,
+    2509
+  ],
+  "/images/projects/vteck-visualiser-desktop.webp": [
+    480,
+    960,
+    1600,
+    2509
+  ],
+  "/images/projects/vteck-visualiser-foto.webp": [
+    480,
+    960,
+    1560
+  ],
+  "/images/projects/vteck-visualiser-offerte.webp": [
+    480,
+    960,
+    1560
+  ],
+  "/images/projects/vteck-visualiser-plaatsen.webp": [
+    480,
+    960,
+    1560
+  ],
+  "/images/projects/vteck-visualiser-resultaat.webp": [
+    480,
+    960,
+    1560
+  ],
+  "/images/taxibornem-home.webp": [
+    480,
+    960,
+    1600,
+    2880
+  ],
+  "/images/taxi-bornem-google-v3.webp": [
+    480,
+    960,
+    1600,
+    2550
+  ]
 }

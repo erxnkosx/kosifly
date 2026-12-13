@@ -3,6 +3,7 @@
  * de documenten met kaartjes voor de offerte en het maandrapport. Teksten en cijfers komen uit de etalages;
  * stijl in app/styles/devices.css.
  */
+import { srcSet } from "@/lib/responsive";
 
 const PHONE_H = 845;
 
@@ -93,7 +94,9 @@ export function GoogleDesktopScreen() {
   return (
     <img
       className="scr-shot"
-      src="/images/taxi-bornem-google-v2.webp"
+      src="/images/taxi-bornem-google-v3.webp"
+      srcSet={srcSet("/images/taxi-bornem-google-v3.webp")}
+      sizes="(max-width: 760px) 100vw, 760px"
       alt=""
       width={1700}
       height={1108}
