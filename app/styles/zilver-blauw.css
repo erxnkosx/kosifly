@@ -458,3 +458,143 @@ html:not(#w3bvision-bg) .projects-overview .project-invitation.invitation-licht 
     box-shadow: inset 0 0 0 2px #15171bb3 !important;
   }
 }
+
+/* ───────────── Prijzen volgens Figma (67:3335 / gsm 67:4239) ─────────────
+ * Geen donkere blokken meer onder de hero: de uitgelichte kaarten en de bouwstap zijn zilverglas
+ * (wit naar lavendel), het maandblok is licht met een lavendelgloed, de vinkjes en stapnummers zijn mist
+ * (#c9cfe2) met een inkt-teken en "Twijfel je tussen twee pakketten?" is een licht vlak. */
+html:not(#w3bvision-bg) .prijs-page {
+  --prijs-glas:
+    radial-gradient(70% 55% at 8% 0%, rgb(255 255 255 / 0.5), rgb(255 255 255 / 0)),
+    linear-gradient(125deg, #f4f5f8 0%, #d6dcee 38%, #e6e8ef 62%, #bcc6e6 100%);
+  --prijs-glas-schaduw: 0 20px 46px #2a3f9638, 0 2px 6px #15171b0f;
+
+  /* Vinkjes (kaarten en vergelijkingstabel): mist met een inkt-teken. */
+  & .prijs-check li::before,
+  & .prijs-yes {
+    background: #c9cfe2
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='m5 9.2 2.6 2.6L13 6.4' fill='none' stroke='%2315171b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+      center / 100% no-repeat;
+  }
+
+  /* Uitgelichte pakketkaart (Professioneel, Plus ...): zilverglas met inkt-tekst. */
+  & .prijs-card.is-featured {
+    border: 1px solid #ffffffcc;
+    background: var(--prijs-glas);
+    box-shadow: var(--prijs-glas-schaduw);
+    color: #15171b;
+
+    & :is(.prijs-card-tagline, .prijs-card-from, .prijs-card-unit, .prijs-card-note, .prijs-card-kind) {
+      color: #15171bcc;
+    }
+    & .prijs-card-delivery {
+      background: #ffffffb8;
+      color: #15171b;
+    }
+    & .prijs-check {
+      border-top-color: #15171b1c;
+    }
+    & .prijs-check li {
+      color: #15171b;
+    }
+    & .prijs-check li::before {
+      background-color: #c9cfe2;
+    }
+  }
+
+  /* Maandpakketten: licht vlak met een lavendelgloed linksboven en rechtsonder (Figma 67:3680). */
+  & .prijs-licht {
+    background:
+      radial-gradient(62% 80% at 0% 0%, rgb(170 182 220 / 0.95), rgb(170 182 220 / 0) 72%),
+      radial-gradient(58% 85% at 100% 100%, rgb(163 175 216 / 0.92), rgb(163 175 216 / 0) 72%),
+      #e8eaee;
+    color: #15171b;
+
+    & .section-eyebrow {
+      border-color: #15171b1c;
+      background: #ffffff99;
+      color: #15171be6;
+    }
+    & .prijs-heading > p,
+    & .prijs-tab-intro {
+      color: #15171bb3;
+    }
+    & .prijs-tabs {
+      border-color: #15171b1a;
+      background: #ffffff99;
+    }
+    & .prijs-tabs button {
+      color: #15171bb3;
+    }
+    & .prijs-tabs button:hover {
+      color: #15171b;
+    }
+    & .prijs-tabs button[aria-selected="true"] {
+      background: linear-gradient(180deg, #2b2d33, #15171b);
+      box-shadow: 0 6px 7px #15171b38;
+      color: #fff;
+    }
+    & .prijs-textlink {
+      color: #2a3f96;
+    }
+    /* Opstart van lokale SEO: licht, met een stippellijn. */
+    & .prijs-card-start {
+      border: 1.5px dashed #15171b33;
+      background: #ffffff80;
+      color: #15171b;
+
+      & :is(.prijs-card-tagline, .prijs-card-note, .prijs-card-kind) {
+        color: #15171bb3;
+      }
+      & .prijs-check {
+        border-top-color: #15171b1c;
+      }
+      & .prijs-check li {
+        color: #15171b;
+      }
+      & .prijs-check li::before {
+        background-color: #c9cfe2;
+      }
+      & .prijs-card-cta {
+        color: #15171b !important;
+        background: transparent !important;
+        box-shadow: inset 0 0 0 2px #15171bb3 !important;
+      }
+    }
+  }
+
+  /* Software en AI op maat: de bouwstap is zilverglas (Figma 67:3834). */
+  & .prijs-steps li.is-build {
+    border-color: #ffffffcc;
+    background: var(--prijs-glas);
+    box-shadow: var(--prijs-glas-schaduw);
+    color: #15171b;
+
+    & .prijs-step-kicker {
+      color: #15171bb3;
+    }
+    & .prijs-step-note {
+      color: #15171bcc;
+    }
+  }
+
+  /* Van vraag tot vaste prijs: nummers in mist (Figma 67:3993). */
+  & .prijs-process-n {
+    background: #c9cfe2;
+    color: #15171b;
+  }
+
+  /* Twijfel je tussen twee pakketten? (Figma 67:4034) */
+  & .prijs-cta {
+    background: linear-gradient(178deg, #cdd1df 8%, #e8eaee 58%);
+    color: #15171b;
+
+    & p {
+      color: #15171bc7;
+    }
+    & .sbtn-outline-dark {
+      color: #15171b !important;
+      box-shadow: inset 0 0 0 2px #15171bb3 !important;
+    }
+  }
+}

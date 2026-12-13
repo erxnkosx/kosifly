@@ -51,7 +51,7 @@ export function PlanCard({
       {delivery && <p className="prijs-card-delivery">Klaar in {delivery}</p>}
       <Link
         href={cta.href}
-        className={"sbtn " + (featured ? "sbtn-light" : "sbtn-primary") + " prijs-card-cta"}
+        className="sbtn sbtn-primary prijs-card-cta"
       >
         {cta.label} <BtnArrow />
       </Link>

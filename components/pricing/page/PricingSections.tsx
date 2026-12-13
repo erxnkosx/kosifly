@@ -271,9 +271,8 @@ export function MonthlySection() {
     <section
       id="maandpakketten"
       aria-labelledby="maandpakketten-title"
-      className="service-section hero-surface prijs-section prijs-dark prijs-sheet"
+      className="service-section prijs-section prijs-sheet prijs-licht"
     >
-      <HeroBackdrop />
       <Heading
         id="maandpakketten-title"
         eyebrow="MAANDPAKKETTEN"
@@ -522,7 +521,7 @@ export function ProcessSection() {
           <p>Beantwoord een paar korte vragen en zie meteen je prijsindicatie.</p>
         </div>
         <div className="sbtn-row">
-          <PriceWizardLink className="sbtn sbtn-light sbtn-lg">
+          <PriceWizardLink className="sbtn sbtn-primary sbtn-lg">
             Bereken je prijs <BtnArrow />
           </PriceWizardLink>
           <Link href="/contact" className="sbtn sbtn-outline-dark sbtn-lg">
