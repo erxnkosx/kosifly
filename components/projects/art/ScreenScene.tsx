@@ -7,7 +7,7 @@ import { Artwork } from "@/components/ui/Artwork";
  */
 
 const BACKDROP =
-  "linear-gradient(154.69deg, rgb(0, 0, 0) 14.286%, rgb(42, 63, 150) 50%, rgb(0, 0, 0) 85.714%)";
+  "linear-gradient(163.4014220605622deg, rgb(232, 234, 238) 20.33%, rgb(170, 182, 220) 50%, rgb(232, 234, 238) 79.67%)";
 
 function ScreenScene({ src }: { src: string }) {
   return (

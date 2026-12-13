@@ -185,7 +185,7 @@ export function CasePage({
                   <ul className="case-checks">
                     {step.points.map((point) => (
                       <li key={point}>
-                        <img src="/figma/e3d74.svg" width="22" height="22" alt="" />
+                        <img src="/figma/projects/vink-mist.svg" width="20" height="20" alt="" />
                         {point}
                       </li>
                     ))}
@@ -197,8 +197,7 @@ export function CasePage({
         </CaseSteps>
       </section>
       {project.metrics?.length ? (
-        <section className="case-results page-section hero-surface">
-          <HeroBackdrop />
+        <section className="case-results page-section results-licht">
           <div className="portfolio-heading">
             <span className="section-eyebrow">HET RESULTAAT</span>
             <h2>
