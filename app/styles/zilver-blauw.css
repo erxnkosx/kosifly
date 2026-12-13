@@ -2895,6 +2895,86 @@ html:not(#w3bvision-bg) main
   background: #fff !important;
 }
 
+/* ───────────── Secties: afgerond enkel onder de hero en boven de footer ─────────────
+ * Alleen de eerste sectie na de hero schuift met een afgeronde bovenrand over de hero, en de laatste sectie
+ * heeft een afgeronde onderrand boven de footer. Alle andere secties sluiten recht op elkaar aan, wit, met
+ * tussen elke twee secties dezelfde scheidingslijn met het W3BVISION-icoontje. Geldt op elke pagina. */
+html:not(#w3bvision-bg) main > :is(section, div.home-visual) + :is(section, div.home-visual):not(:nth-child(2)) {
+  position: relative;
+  margin-top: 0 !important;
+  border-top-left-radius: 0 !important;
+  border-top-right-radius: 0 !important;
+  box-shadow: none !important;
+
+  &::before,
+  &::after {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    left: 50% !important;
+    right: auto !important;
+    bottom: auto !important;
+    translate: -50% 0 !important;
+    pointer-events: none;
+    z-index: 2;
+  }
+  &::before {
+    top: 11px !important;
+    width: calc(100% - 40px) !important;
+    max-width: none !important;
+    height: 1px !important;
+    border: 0 !important;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      #2a3f9659 30%,
+      #2a3f9659 calc(50% - 34px),
+      transparent calc(50% - 34px),
+      transparent calc(50% + 34px),
+      #2a3f9659 calc(50% + 34px),
+      #2a3f9659 70%,
+      transparent
+    ) !important;
+    opacity: 1 !important;
+  }
+  &::after {
+    top: 0 !important;
+    width: 42px !important;
+    height: 22px !important;
+    border: 0 !important;
+    background: #2a3f96 !important;
+    -webkit-mask: url("/brand/w3bvision-icoon-zwart.svg") center / contain no-repeat !important;
+    mask: url("/brand/w3bvision-icoon-zwart.svg") center / contain no-repeat !important;
+    opacity: 0.9 !important;
+  }
+}
+/* De laatste sectie van elke pagina rondt af boven de footer. */
+html:not(#w3bvision-bg) main > :is(section, div.home-visual):not(:has(~ section)) {
+  position: relative;
+  z-index: 8;
+  border-bottom-left-radius: 28px !important;
+  border-bottom-right-radius: 28px !important;
+}
+/* Homepage: de witte band onder de donkere hero krijgt dezelfde afgeronde bovenrand als de andere pagina's. */
+html:not(#w3bvision-bg) .hg-stage {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 29px;
+    border-radius: 28px 28px 0 0;
+    background: #fff;
+    box-shadow: 0 -12px 32px 0 rgb(21 23 27 / 0.18);
+    clip-path: inset(-60px 0 0 0);
+    pointer-events: none;
+    z-index: 3;
+  }
+}
+
 /* ───────────── Webdesign: de reis van een bezoeker (Figma 133:2 / gsm 134:2) ───────────── */
 .vj {
   position: relative;
