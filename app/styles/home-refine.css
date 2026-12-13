@@ -859,7 +859,8 @@
     .home-price-card *,
     .section-heading > p,
     .price-step-amount,
-    .smd-list-title,
+    .rekenblok *,
+    .mo *,
     .receipt-thanks,
     .faq-contact *,
     [class*="text-underline"]

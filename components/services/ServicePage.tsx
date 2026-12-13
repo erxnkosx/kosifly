@@ -86,9 +86,6 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
   const diffWord = ["verkoopt", "vindbaar", "groeien", "slimmer", "scherp"][index];
   const showWord = ["verkoopt", "gevonden", "jouw software", "zichzelf", "maandrapport"][index];
   const heroVisual = hasServiceHeroVisual(slug);
-  // De lichte etalage uit Figma, per dienst aangezet zodra die dienst volgens Figma is omgezet.
-  const lightShowcase =
-    slug === "webdesign" || slug === "web-apps" || slug === "lokale-seo" || slug === "ai-automatisaties";
   const otherServices = services
     .filter((s) => s.slug !== slug)
     .map((s) => (
@@ -219,13 +216,7 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
             </Link>
           }
         />
-        <section
-          id="etalage"
-          className={
-            "service-section showcase-section " + (lightShowcase ? "etalage-licht" : "hero-surface")
-          }
-        >
-          {!lightShowcase && <HeroBackdrop />}
+        <section id="etalage" className="service-section showcase-section etalage-licht">
           <div className="section-heading">
             <span className="section-eyebrow">DE ETALAGE</span>{" "}
             <h2>

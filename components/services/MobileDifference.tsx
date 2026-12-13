@@ -330,43 +330,78 @@ const events: Record<number, "update" | "tweak" | "report"> = {
   24: "update",
   30: "report",
 };
+const chips = { update: "Updates", tweak: "Aanpassing", report: "Rapport" } as const;
 const included = [
-  { key: "backup", title: "Back-up", text: "elke nacht" },
-  { key: "update", title: "Updates & tests", text: "elke week" },
-  { key: "monitor", title: "Monitoring", text: "24/7" },
-  { key: "tweak", title: "Kleine aanpassingen", text: "op vraag" },
-  { key: "report", title: "Rapport", text: "op het einde van de maand" },
+  { key: "backup", icon: "backup", title: "Back-up", text: "elke nacht" },
+  { key: "update", icon: "refresh", title: "Updates & tests", text: "elke week" },
+  { key: "monitor", icon: "activity", title: "Monitoring", text: "24/7" },
+  { key: "tweak", icon: "pencil", title: "Kleine aanpassingen", text: "op vraag" },
+  { key: "report", icon: "file", title: "Rapport", text: "einde van de maand", lead: "op het " },
 ];
 
+/**
+ * Onderhoud: een maand in één kaart (Figma 180:3, gsm 180:212). Links de kalender met de updates op
+ * woensdag, een aanpassing en het rapport; rechts wat elke maand inbegrepen is. Op de gsm onder elkaar.
+ */
 function MonthCalendar() {
   const [ref, inView] = useInView<HTMLDivElement>();
   return (
-    <div ref={ref} className={"smd-card smd-month" + (inView ? " is-in" : "")}>
-      <div className="smd-card-head">
-        <span>Een maand bij W3BVISION</span> <small>Voorbeeld · vanaf Plus</small>
-      </div>
-      <div className="smd-cal" aria-hidden="true">
-        {weekdays.map((d) => (
-          <b key={d}>{d}</b>
-        ))}
-        {Array.from({ length: 30 }, (_, n) => n + 1).map((day) => (
-          <span
-            key={day}
-            className={events[day] ? "is-" + events[day] : undefined}
-            style={{ "--i": day } as CSSProperties}
-          >
-            {day}
+    <div ref={ref} className={"mo" + (inView ? " is-in" : "")}>
+      <div className="mo-month">
+        <div className="mo-head">
+          <p>
+            <strong>Een maand bij W3BVISION</strong>
+            <small>Voorbeeld · vanaf Plus</small>
+          </p>
+          <span className="mo-live">
+            <img src="/figma/maand/live.svg" alt="" width={20} height={20} />
+            Monitoring · 24/7
           </span>
-        ))}
+        </div>
+        <div className="mo-cal" aria-hidden="true">
+          {weekdays.map((d) => (
+            <b key={d}>{d}</b>
+          ))}
+          {Array.from({ length: 30 }, (_, n) => n + 1).map((day) => {
+            const event = events[day];
+            return (
+              <span
+                key={day}
+                className={"mo-day" + (event ? " is-" + event : "")}
+                style={{ "--i": day } as CSSProperties}
+              >
+                <strong>{day}</strong>
+                <span>
+                  <img
+                    src={event === "report" ? "/figma/maand/punt-wit.svg" : "/figma/maand/punt.svg"}
+                    alt=""
+                    width={6}
+                    height={6}
+                  />
+                  {event && <em>{chips[event]}</em>}
+                </span>
+              </span>
+            );
+          })}
+        </div>
       </div>
-      <p className="smd-list-title">Elke maand inbegrepen vanaf Plus</p>
-      <ul className="smd-legend">
-        {included.map((x) => (
-          <li key={x.key} className={"is-" + x.key}>
-            <strong>{x.title}</strong> <span>{x.text}</span>
-          </li>
-        ))}
-      </ul>
+      <div className="mo-inc">
+        <p className="mo-title">Elke maand inbegrepen vanaf Plus</p>
+        <ul>
+          {included.map((x) => (
+            <li key={x.key} className={"is-" + x.key}>
+              <i>
+                <img src={`/figma/maand/${x.icon}.svg`} alt="" width={18} height={18} />
+              </i>
+              <strong>{x.title}</strong>
+              <span>
+                {x.lead && <small>{x.lead}</small>}
+                {x.text}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }
