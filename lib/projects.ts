@@ -250,66 +250,6 @@ export const projects: readonly Project[] = [
       ],
     },
   },
-  {
-    slug: "primelabs",
-    name: "Primelabs",
-    place: "België",
-    region: "Heel België",
-    sector: "Inspecties & bouw",
-    title: "Drone-inspecties, helder in beeld.",
-    headline: { lead: "Drone-inspecties,", accent: "helder", rest: " in beeld." },
-    summary:
-      "Een strakke site voor een specialist in drone-inspecties van daken, gevels en werven, met een duidelijke weg naar een inspectieaanvraag.",
-    intro:
-      "Een strakke site voor een specialist in drone-inspecties, met een duidelijke weg naar een inspectieaanvraag.",
-    tags: ["Webdesign", "Ontwikkeling", "Aanvraagformulier"],
-    categories: ["webdesign"],
-    note: "Inspecties & bouw · Heel België",
-    link: { href: "/contact?dienst=Webdesign", label: "Plan een kennismaking" },
-    highlight: { label: "Platform", value: "Desktop en mobiel" },
-    question: "Een inspectiebedrijf dat zijn vakmanschap ook online wilde tonen.",
-    questionAccent: "vakmanschap",
-    situation:
-      "Primelabs voert visuele drone-inspecties uit van daken, gevels, werven en infrastructuur in heel België. Het werk is technisch en precies, en dat moest online meteen duidelijk worden voor bedrijven en particulieren.",
-    approach:
-      "We maakten het complexe eenvoudig: een heldere belofte, sterke beelden van echte inspecties, uitleg over wat je krijgt en een duidelijke knop om een inspectie aan te vragen, op elk toestel.",
-    steps: [
-      {
-        label: "01 · EERSTE INDRUK",
-        title: "Een belofte die meteen vertrouwen geeft.",
-        description:
-          "Wie op de site landt, ziet in één oogopslag wat Primelabs doet: een duidelijke titel, een sterk beeld van een echte inspectie en twee heldere knoppen.",
-        points: [
-          "Heldere belofte bovenaan",
-          "Beelden van echte inspecties",
-          "Meteen een inspectie aanvragen",
-        ],
-      },
-      {
-        label: "02 · WAT JE KRIJGT",
-        title: "Het resultaat van een inspectie, meteen zichtbaar.",
-        description:
-          "Aandachtspunten, beelden en een rapport: de site toont meteen wat een inspectie oplevert en hoe ze verloopt, in vijf stappen.",
-        points: ["Aandachtspunten in kaart", "Rapport als pdf", "Werkwijze in vijf stappen"],
-      },
-      {
-        label: "03 · MOBIEL",
-        title: "Een inspectie aanvragen vanaf de gsm.",
-        description:
-          "Ook op de werf of onderweg vraag je in een paar tikken een inspectie aan. Alles is ontworpen om op een klein scherm vlot te werken.",
-        points: [
-          "Mobiel eerst ontworpen",
-          "Aanvragen in een paar stappen",
-          "Dezelfde sterke beelden",
-        ],
-      },
-    ],
-    metrics: [
-      { value: "5", label: "stappen van aanvraag tot rapport" },
-      { value: "PDF", label: "rapport na elke inspectie" },
-    ],
-    conclusion: "Een snelle, heldere website met een duidelijke weg naar een inspectieaanvraag.",
-  },
 
   {
     slug: "bloem-en-belofte",
@@ -463,55 +403,6 @@ export const projects: readonly Project[] = [
           "Live tracking en topsnelheid",
           "Account maken in één tik",
           "Sportieve, eigen huisstijl",
-        ],
-      },
-    ],
-  },
-
-  {
-    slug: "ay-gold",
-    name: "Ay Gold",
-    kind: "compact",
-    sector: "Juwelier",
-    title: "Bestellingen en betalingen in één overzicht.",
-    headline: { lead: "Van losse Excel-bestanden", accent: "naar één platform", rest: "." },
-    summary:
-      "Maatwerksoftware voor juwelier Ay Gold: bestellingen per categorie, betalingen en voorschotten, herinneringen en klanten in één overzicht.",
-    intro:
-      "Maatwerksoftware voor juwelier Ay Gold. Elke bestelling, betaling en afhaling staat in één overzicht, in plaats van in losse Excel-bestanden.",
-    tags: ["Software op maat", "Bestelbeheer", "Betalingsopvolging"],
-    categories: ["web-apps"],
-    note: "Juwelier · Maatwerksoftware",
-    link: { href: "/contact?dienst=Web%20apps%20%26%20maatwerk", label: "Plan een kennismaking" },
-    // Zacht afbreekstreepje: in de halve kolom op de gsm breekt het woord netjes af.
-    highlight: { label: "Project", value: "Maatwerk­software" },
-    question: "Elke bestelling en elke betaling op één plek.",
-    questionAccent: "op één plek",
-    situation:
-      "Ay Gold is een juwelier met bestellingen in vier categorieën: Bilezik, Ziynet, Fantasy Ürünler en sets. Per bestelling moet duidelijk zijn of ze klaar is, afgehaald en betaald.",
-    approach:
-      "We bouwden software op maat rond hun manier van werken: een overzicht met de stand van alle bestellingen, openstaande betalingen en voorschotten, en per categorie snel een nieuwe bestelling.",
-    steps: [
-      {
-        label: "01 · OVERZICHT",
-        title: "Alles wat openstaat, in één oogopslag.",
-        description:
-          "Het overzicht toont welke bestellingen nog niet afgehaald zijn, welke betalingen nog openstaan en wat met een voorschot is betaald.",
-        points: [
-          "Openstaande betalingen en voorschotten",
-          "Afgeleverd en geannuleerd apart geteld",
-          "Zoeken op klant, telefoon of bonnummer",
-        ],
-      },
-      {
-        label: "02 · CATEGORIEËN",
-        title: "Per categorie een nieuwe bestelling.",
-        description:
-          "Voor elke categorie zie je meteen hoeveel bestellingen openstaan en wat de laatste bon was, met één knop voor een nieuwe bestelling.",
-        points: [
-          "Bilezik, Ziynet, Fantasy Ürünler en sets",
-          "Laatste bon per categorie",
-          "Herinneringen en klantenbestand",
         ],
       },
     ],

@@ -1,9 +1,6 @@
 import type { ComponentType } from "react";
 import { mockupScenes } from "./art/MockupScenes";
 import { screenScenes } from "./art/ScreenScene";
-import { PrimeDesktopScene } from "./art/PrimeDesktopScene";
-import { PrimeInspectionScene } from "./art/PrimeInspectionScene";
-import { PrimeMobileScene } from "./art/PrimeMobileScene";
 import { TaxiBookingScene } from "./art/TaxiBookingScene";
 import { TaxiMailScene } from "./art/TaxiMailScene";
 import { TaxiSearchScene } from "./art/TaxiSearchScene";
@@ -25,18 +22,11 @@ const taxi = mockupScenes({
   device: "laptop",
   label: "PERSONENVERVOER  ·  LIVE",
 });
-const primelabs = mockupScenes({
-  desktop: "/images/projects/primelabs-desktop.webp",
-  phone: "/images/projects/primelabs-mobiel.webp",
-  device: "laptop",
-  label: "DRONE-INSPECTIES  ·  WEBSITE",
-});
 
 /** Beelden per case (slug uit lib/projects.ts). */
 export const caseScenes: Record<string, CaseScenes> = {
   // De stappen van de uitgebreide cases tonen wat er gebouwd is (formulier, mail, zoekresultaat ...).
   "taxi-bornem": { ...taxi, steps: [TaxiBookingScene, TaxiMailScene, TaxiSearchScene] },
-  primelabs: { ...primelabs, steps: [PrimeDesktopScene, PrimeInspectionScene, PrimeMobileScene] },
   vteck: mockupScenes({
     desktop: "/images/projects/vteck-desktop.webp",
     phone: "/images/projects/vteck-mobiel.webp",
@@ -54,13 +44,6 @@ export const caseScenes: Record<string, CaseScenes> = {
     phone: "/images/projects/futsalytix-mobiel.webp",
     device: "laptop",
     label: "SPORTTECH  ·  WEBSITE",
-  }),
-  "ay-gold": mockupScenes({
-    desktop: "/images/projects/aygold-desktop.webp",
-    device: "monitor",
-    // Close-up van het blok "Per categorie" voor de tweede stap.
-    closeUp: { x: 0.2, y: 0.11, width: 0.785 },
-    label: "JUWELIER  ·  MAATWERKSOFTWARE",
   }),
   // Gerichte cases ("{slug}/{feature.slug}"): het onderdeel op laptop en gsm, en per stap het scherm uit Figma.
   "vteck/visualiser": {

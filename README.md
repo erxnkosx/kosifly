@@ -89,6 +89,6 @@ beelden niet bij een statische export.
 - **Reviews:** `components/home/Reviews.tsx` bevat voorbeeldreviews op naam van klanten. Vervang ze door
   echte reviews (met toestemming) en link het Google-bedrijfsprofiel.
 - **Social media:** de iconen in footer en contactpagina linken nog nergens naartoe.
-- **Inhoud nakijken:** Primelabs linkt naar een `pages.dev`-voorbeeld (`lib/projects.ts`), twee cases
+- **Inhoud nakijken:** twee cases
   tonen "Metingen volgen", de Google-score van Taxi Bornem, openingsuren (ma–zo) tegenover "op werkdagen"
   in de FAQ, en de inhoud van de audit (`app/website-audit/page.tsx`).

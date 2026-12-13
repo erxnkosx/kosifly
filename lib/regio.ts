@@ -190,7 +190,7 @@ export const GEMEENTEN: readonly Gemeente[] = [
     aanpak:
       "Mechelen heeft een druk handelscentrum en veel dienstverleners. In Google betekent dat meer concurrentie: wie 'kapper mechelen' zoekt, ziet in Maps eerst drie zaken en pas daaronder de rest. Daarom werken we met wat echt het verschil maakt: een snelle site met duidelijke diensten en prijzen, een volledig profiel en reviews die blijven binnenkomen.",
     zoekopdrachten: ["kapper mechelen", "boekhouder mechelen", "elektricien muizen"],
-    cases: ["vteck", "taxi-bornem", "ay-gold"],
+    cases: ["vteck", "taxi-bornem", "bloem-en-belofte"],
     buren: ["willebroek", "rumst", "lier", "antwerpen"],
     vraag: {
       q: "Hoe kom ik in Mechelen in de top drie van Google Maps?",
@@ -219,7 +219,7 @@ export const GEMEENTEN: readonly Gemeente[] = [
     aanpak:
       "In Antwerpen concurreer je online met honderden zaken. Google toont in Maps vooral zaken dicht bij wie zoekt, dus een kapper in Deurne wint niet op 'kapper antwerpen' voor de hele stad, maar wel bij wie in Deurne of Borgerhout zoekt. We richten je site en je profiel daarom op je eigen district en de buurt eromheen, waar je echt kunt winnen.",
     zoekopdrachten: ["kapper deurne", "webshop antwerpen", "kinesist berchem"],
-    cases: ["ay-gold", "vteck", "primelabs"],
+    cases: ["vteck", "bloem-en-belofte", "taxi-bornem"],
     buren: ["hemiksem", "mechelen", "lier", "sint-niklaas"],
     vraag: {
       q: "Is lokale SEO zinvol in een grote stad als Antwerpen?",
@@ -239,7 +239,7 @@ export const GEMEENTEN: readonly Gemeente[] = [
     aanpak:
       "Als winkelstad trekt Sint-Niklaas klanten uit heel het Waasland, van Temse tot Stekene. Wie alleen op 'Sint-Niklaas' mikt, laat die klanten liggen. We zorgen dat je website en profiel tonen voor welke gemeenten je werkt of levert, zodat je ook buiten de stad zelf gevonden wordt.",
     zoekopdrachten: ["juwelier sint-niklaas", "dakwerker belsele", "fotograaf waasland"],
-    cases: ["ay-gold", "taxi-bornem", "vteck"],
+    cases: ["taxi-bornem", "vteck", "bloem-en-belofte"],
     buren: ["bornem", "dendermonde", "antwerpen", "puurs-sint-amands"],
     vraag: {
       q: "Ik lever of werk in heel het Waasland. Hoe pak je dat aan?",
@@ -287,7 +287,7 @@ export const GEMEENTEN: readonly Gemeente[] = [
     aanpak:
       "Lier is een stad van handelaars en vrije beroepen, waar klanten vaak onderweg op hun gsm zoeken. Een site die op de gsm in één tik belt, de route toont of een afspraak boekt, maakt daar het verschil. Die mobiele ervaring is het startpunt van elke site die we bouwen.",
     zoekopdrachten: ["tandarts lier", "kapper koningshooikt", "interieur lier"],
-    cases: ["vteck", "ay-gold", "taxi-bornem"],
+    cases: ["vteck", "bloem-en-belofte", "taxi-bornem"],
     buren: ["mechelen", "antwerpen", "rumst"],
     vraag: {
       q: "Kan ik klanten online een afspraak laten maken?",
@@ -316,7 +316,7 @@ export const GEMEENTEN: readonly Gemeente[] = [
     aanpak:
       "Door de ligging aan de E40 werken veel bedrijven uit Aalst voor klanten tussen Gent en Brussel. Wie overal tegelijk gevonden wil worden, wordt nergens echt gevonden. We kiezen samen de gemeenten waar je de meeste klanten haalt en bouwen je site en profiel daarrond.",
     zoekopdrachten: ["aannemer aalst", "kapper erembodegem", "boekhouder moorsel"],
-    cases: ["vteck", "taxi-bornem", "primelabs"],
+    cases: ["vteck", "taxi-bornem", "futsalytix"],
     buren: ["dendermonde", "gent", "brussel"],
     vraag: {
       q: "Werken jullie ook voor bedrijven in de Denderstreek?",
@@ -350,7 +350,7 @@ export const GEMEENTEN: readonly Gemeente[] = [
     aanpak:
       "In Gent kiezen klanten tussen tientallen zaken binnen fietsafstand, en ze vergelijken op hun gsm. Een snelle site met duidelijke prijzen, echte foto’s en een makkelijke manier om te boeken of te bestellen maakt dan het verschil. Wie zijn zaak niet in de binnenstad heeft, richt zich best op zijn eigen wijk of deelgemeente.",
     zoekopdrachten: ["kapper gentbrugge", "koffiebar gent", "fietsherstelling sint-amandsberg"],
-    cases: ["ay-gold", "primelabs", "vteck"],
+    cases: ["vteck", "futsalytix", "taxi-bornem"],
     buren: ["aalst", "dendermonde", "sint-niklaas"],
     vraag: {
       q: "Gent ligt een eind van Puurs. Is dat een probleem?",
@@ -389,7 +389,7 @@ export const GEMEENTEN: readonly Gemeente[] = [
     aanpak:
       "Een Brusselse klant zoekt in het Frans, het Nederlands en vaak ook in het Engels. Een site in één taal laat dus klanten liggen. We bouwen meertalige websites, zoals die van Futsalytix in het Nederlands, Frans en Engels, en zorgen dat elke taal apart gevonden wordt in Google.",
     zoekopdrachten: ["webdesign bruxelles", "boekhouder schaarbeek", "coiffeur ixelles"],
-    cases: ["futsalytix", "primelabs", "ay-gold"],
+    cases: ["futsalytix", "taxi-bornem", "vteck"],
     buren: ["aalst", "mechelen", "willebroek"],
     vraag: {
       q: "Kunnen jullie mijn website ook in het Frans en Engels maken?",

@@ -1,7 +1,7 @@
 import { canvasSizes, srcSet } from "@/lib/responsive";
 import type { ReactNode } from "react";
 import { Artwork } from "@/components/ui/Artwork";
-import { BrowserWindow, MONITOR, Phone, bezelPoint, browserPoint } from "@/components/ui/Devices";
+import { BrowserWindow, Phone, bezelPoint, browserPoint } from "@/components/ui/Devices";
 import { RATIO } from "@/components/projects/art/MockupScenes";
 import {
   ApproveCard,
@@ -148,24 +148,6 @@ export const seoVisual: CaseVisual = {
     serp(26, 353), // links van het eerste resultaat
     serp(1664, 390), // rechts van het bedrijfsprofiel
     serp(1664, 592), // rechts van de sterren
-  ],
-};
-
-/* ───────────── Web apps (case): Ay Gold op de monitor ───────────── */
-const AYGOLD_MONITOR = { left: 80, top: 20, width: 760 };
-export const ayGoldVisual: CaseVisual = {
-  Visual: () => (
-    <Shot
-      src="/images/projects/aygold-desktop.webp"
-      ratio={MONITOR.w / MONITOR.h}
-      {...AYGOLD_MONITOR}
-    />
-  ),
-  points: [
-    bezelPoint("monitor", AYGOLD_MONITOR, "left", 0.14), // menu "Overzicht"
-    bezelPoint("monitor", AYGOLD_MONITOR, "left", 0.59), // "Herinneringen"
-    bezelPoint("monitor", AYGOLD_MONITOR, "right", 0.06), // knop "Nieuwe bestelling"
-    bezelPoint("monitor", AYGOLD_MONITOR, "right", 0.8), // blok "Per categorie"
   ],
 };
 

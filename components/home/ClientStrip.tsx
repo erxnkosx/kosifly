@@ -9,7 +9,6 @@ import { caseHref, projects } from "@/lib/projects";
 const LOGOS: Record<string, { width: number; height: number }> = {
   "taxi-bornem": { width: 98, height: 44 },
   vteck: { width: 90, height: 22 },
-  primelabs: { width: 107, height: 30 },
   "bloem-en-belofte": { width: 70, height: 38 },
 };
 
@@ -38,7 +37,7 @@ export function ClientStrip() {
                   <Link
                     href={caseHref(p.slug)}
                     // De band staat altijd in beeld: niet vooraf laden, anders haalt elke bezoeker
-                    // de beelden van vier casepagina’s binnen.
+                    // de beelden van alle casepagina’s binnen.
                     prefetch={false}
                     aria-label={`Case ${p.name}`}
                     tabIndex={copy > 0 ? -1 : undefined}

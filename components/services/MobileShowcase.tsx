@@ -1,10 +1,8 @@
 import Link from "next/link";
-import aygoldEtalage from "@/data/etalage-3.json";
 import { caseHref, projects } from "@/lib/projects";
 import { services, serviceCtaHref, type ServiceSlug } from "@/lib/services";
 import {
   aiVisual,
-  ayGoldVisual,
   CaseArtwork,
   crewVisual,
   reportVisual,
@@ -12,7 +10,6 @@ import {
   websiteVisual,
   type CaseVisual,
 } from "@/components/cases/CaseVisuals";
-import type { FigNode } from "@/components/home/Fig";
 import type { EtalageKind } from "@/components/home/etalage/Shell";
 import { RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { BtnArrow } from "@/components/ui/BtnArrow";
@@ -42,17 +39,6 @@ type Example = {
 
 const service = (slug: ServiceSlug) => services.find((s) => s.slug === slug)!;
 const project = (slug: string) => projects.find((p) => p.slug === slug)!;
-
-/** Tekstlagen van een Figma-node (nummer, titel en uitleg van een uitlegkader). */
-const texts = (node: FigNode): string[] =>
-  node.t === "T"
-    ? [(node.s ?? []).map((s) => String(s[0])).join("")]
-    : (node.k2 ?? []).flatMap(texts);
-/** De vier toelichtingen van Ay Gold, zoals in de etalage op de homepage. */
-const aygoldPoints: Point[] = (aygoldEtalage.call as unknown as FigNode[]).map((call) => {
-  const [, title, text] = texts(call);
-  return { title, text };
-});
 
 const taxi = project("taxi-bornem");
 /** Andere websites op /projecten (filter Webdesign), voor het caseblok van webdesign. */
@@ -92,16 +78,6 @@ const EXAMPLES: Record<ServiceSlug, Example[]> = {
     },
   ],
   "web-apps": [
-    {
-      kind: "Klantcase",
-      label: "Ay Gold: bestellingen en betalingen in één overzicht",
-      visual: ayGoldVisual,
-      points: aygoldPoints,
-      action: "Bekijk de case",
-      href: caseHref("ay-gold"),
-      secondary: "Alle cases",
-      secondaryHref: "/projecten",
-    },
     {
       kind: "Voorbeeld",
       label: "Voorbeeld: werfplanning voor een aannemer",

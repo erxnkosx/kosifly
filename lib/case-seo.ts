@@ -7,12 +7,6 @@ export const CASE_SEO: Record<string, { title: string; description?: string }> =
   "taxi-bornem": {
     title: "Taxi Bornem: online ritaanvragen",
   },
-  primelabs: {
-    title: "Primelabs: drone-inspecties, helder in beeld",
-  },
-  "ay-gold": {
-    title: "Ay Gold: bestellingen en betalingen",
-  },
   "bloem-en-belofte": {
     title: "Bloem & Belofte: decor, ook online",
     description:

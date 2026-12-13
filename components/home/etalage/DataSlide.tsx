@@ -1,6 +1,6 @@
 import {
   aiVisual,
-  ayGoldVisual,
+  crewVisual,
   reportVisual,
   seoVisual,
   type CaseVisual,
@@ -24,7 +24,7 @@ const dienst = (name: string) => "/contact?dienst=" + encodeURIComponent(name);
 /** Doel van de hoofdknop per etalage (Figma: Slot). */
 const LINKS: Record<string, string> = {
   "project-2": "/projecten/taxi-bornem",
-  "project-3": "/projecten/ay-gold",
+  "project-3": dienst("Web apps & maatwerk"),
   "project-4": dienst("AI & automatisaties"),
   "project-5": dienst("Onderhoud & hosting"),
 };
@@ -32,7 +32,7 @@ const LINKS: Record<string, string> = {
 /** Beeld per etalage: de Canva-toestellen uit components/cases/CaseVisuals.tsx in plaats van de Figma-lagen. */
 const VISUALS: Record<string, CaseVisual> = {
   "project-2": seoVisual,
-  "project-3": ayGoldVisual,
+  "project-3": crewVisual,
   "project-4": aiVisual,
   "project-5": reportVisual,
 };
@@ -64,11 +64,10 @@ const text = (node: FigNode): string =>
 
 /**
  * Soort etalage en een eventueel resultaat. Enkel echte, op de site gekende resultaten; geen verzonnen cijfers.
- * Ay Gold heeft (nog) geen gekend resultaat.
  */
 const META: Record<string, { kind: EtalageKind; result?: string }> = {
   "project-2": { kind: "Klantcase", result: "Eerste resultaat op “taxi bornem”" },
-  "project-3": { kind: "Klantcase" },
+  "project-3": { kind: "Voorbeeld" },
   "project-4": { kind: "Voorbeeld" },
   "project-5": { kind: "Voorbeeld" },
 };

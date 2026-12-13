@@ -12,13 +12,11 @@ const routes = [
   "/diensten/onderhoud-hosting",
   "/projecten",
   "/projecten/taxi-bornem",
-  "/projecten/primelabs",
   "/projecten/vteck",
   "/projecten/bloem-en-belofte",
   "/projecten/vteck/visualiser",
   "/projecten/bloem-en-belofte/decor-studio",
   "/projecten/futsalytix",
-  "/projecten/ay-gold",
   "/over-ons",
   "/privacy",
   "/algemene-voorwaarden",
@@ -117,19 +115,15 @@ const added = routes.slice(9);
     }
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto("http://127.0.0.1:3000/projecten");
-    assert.equal(await page.locator(".project-card").count(), 6);
-    // Filters: Lokale SEO en Onderhoud staan er niet (meer) tussen.
+    assert.equal(await page.locator(".project-card").count(), 4);
+    // Filters: Lokale SEO, Onderhoud en Web apps (geen case) staan er niet (meer) tussen.
     assert.deepEqual(await page.locator(".project-filters button").allInnerTexts(), [
       "Alle cases",
       "Webdesign",
-      "Web apps",
       "AI & automatisaties",
     ]);
     await page.getByRole("button", { name: "Webdesign", exact: true }).click();
-    assert.equal(await page.locator(".project-card").count(), 5);
-    await page.getByRole("button", { name: "Web apps", exact: true }).click();
-    assert.equal(await page.locator(".project-card").count(), 1);
-    assert.match(await page.locator(".project-card").innerText(), /Ay Gold/);
+    assert.equal(await page.locator(".project-card").count(), 4);
     await page.getByRole("button", { name: "AI & automatisaties", exact: true }).click();
     assert.equal(await page.locator(".project-card").count(), 2);
     assert.match(await page.locator(".project-grid").innerText(), /Vteck[\s\S]*Bloem & Belofte/);
@@ -143,14 +137,7 @@ const added = routes.slice(9);
     await page.getByRole("link", { name: "Bekijk de case van Taxi Bornem" }).click();
     await page.waitForURL("**/projecten/taxi-bornem");
     // "Volgende case" loopt in een kring door alle cases, in de volgorde van lib/projects.ts.
-    for (const slug of [
-      "vteck",
-      "primelabs",
-      "bloem-en-belofte",
-      "futsalytix",
-      "ay-gold",
-      "taxi-bornem",
-    ]) {
+    for (const slug of ["vteck", "bloem-en-belofte", "futsalytix", "taxi-bornem"]) {
       await page.locator(".next-case").click();
       await page.waitForURL(`**/projecten/${slug}`);
     }
