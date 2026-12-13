@@ -15,6 +15,7 @@ import { MobileShowcase } from "./MobileShowcase";
 import { SwipeDots } from "./SwipeDots";
 import { ServiceCtaBar } from "./ServiceCtaBar";
 import { ServicePricing } from "./ServicePricing";
+import { ServiceHeroVisual, hasServiceHeroVisual } from "./ServiceHeroVisual";
 import WebFeatures from "./art/WebFeatures";
 import AiFeatures from "./art/AiFeatures";
 import SeoResults from "./art/SeoResults";
@@ -84,6 +85,16 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
   ];
   const diffWord = ["verkoopt", "vindbaar", "groeien", "slimmer", "scherp"][index];
   const showWord = ["verkoopt", "gevonden", "jouw software", "zichzelf", "maandrapport"][index];
+  const heroVisual = hasServiceHeroVisual(slug);
+  // De lichte etalage uit Figma, per dienst aangezet zodra die dienst volgens Figma is omgezet.
+  const lightShowcase = slug === "webdesign";
+  const otherServices = services
+    .filter((s) => s.slug !== slug)
+    .map((s) => (
+      <Link key={s.slug} href={`/diensten/${s.slug}`}>
+        {s.short}
+      </Link>
+    ));
   const schema = {
     "@context": "https://schema.org",
     "@graph": [
@@ -102,8 +113,14 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
     <div className={"service-page service-" + slug}>
       <Navbar active="Services" />
       <main id="main-content">
-        {/* Zelfde hero als /over-ons en /projecten (overview-hero): badge, kop, intro en één rij pillen. */}
-        <section className="portfolio-hero overview-hero service-overview-hero">
+        {/* Zelfde hero als /over-ons en /projecten (overview-hero): badge, kop, intro en één rij pillen.
+            Met een eigen beeld (Figma, pagina Diensten) staat de tekst links en het beeld rechts; de twee
+            acties zijn dan knoppen en de andere diensten gewone links eronder. */}
+        <section
+          className={
+            "portfolio-hero overview-hero service-overview-hero" + (heroVisual ? " has-visual" : "")
+          }
+        >
           <HeroBackdrop />
           <div className="portfolio-hero-copy page-content">
             <Badge section="Diensten" page={service.label} />
@@ -111,19 +128,22 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
               {clean(service.lines.join(" "))} <span>{service.accent}</span>.
             </h1>
             <p>{service.body}</p>
-            <nav className="project-filters" aria-label="Volgende stap of een andere dienst">
+            <nav
+              className="project-filters"
+              aria-label={heroVisual ? "Volgende stap" : "Volgende stap of een andere dienst"}
+            >
               <Link href={serviceCtaHref(service)} className="is-primary">
                 {service.cta}
               </Link>
               <a href={service.secondary.href}>{service.secondary.label}</a>
-              {services
-                .filter((s) => s.slug !== slug)
-                .map((s) => (
-                  <Link key={s.slug} href={`/diensten/${s.slug}`}>
-                    {s.short}
-                  </Link>
-                ))}
+              {!heroVisual && otherServices}
             </nav>
+            {heroVisual && (
+              <nav className="service-hero-others" aria-label="Andere diensten">
+                {otherServices}
+              </nav>
+            )}
+            {heroVisual && <ServiceHeroVisual slug={slug} />}
           </div>
         </section>
         <section className="service-section difference-section light-section">
@@ -198,8 +218,13 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
             </Link>
           }
         />
-        <section id="etalage" className="service-section showcase-section hero-surface">
-          <HeroBackdrop />
+        <section
+          id="etalage"
+          className={
+            "service-section showcase-section " + (lightShowcase ? "etalage-licht" : "hero-surface")
+          }
+        >
+          {!lightShowcase && <HeroBackdrop />}
           <div className="section-heading">
             <span className="section-eyebrow">DE ETALAGE</span>{" "}
             <h2>

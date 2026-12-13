@@ -37,7 +37,7 @@ export default function BentoArt1() {
         data-name="Tekst 2"
       />
       <div
-        className="absolute bg-[#2a3f96] content-stretch flex items-start left-[163px] overflow-clip px-[14px] py-[8px] rounded-[15px] top-[182px]"
+        className="absolute bg-[linear-gradient(180deg,#2b2d33,#15171b)] shadow-[0px_6px_14px_-4px_#15171b38] content-stretch flex items-start left-[163px] overflow-clip px-[14px] py-[8px] rounded-[15px] top-[182px]"
         data-name="Knop"
       >
         <p className="[word-break:break-word] font-inter font-semibold leading-[normal] not-italic relative shrink-0 text-[11px] text-white whitespace-nowrap">
@@ -48,7 +48,7 @@ export default function BentoArt1() {
         className="absolute h-[110px] left-[163px] rounded-[12px] top-[228px] w-[174px]"
         style={{
           backgroundImage:
-            "linear-gradient(147.69958448959738deg, rgb(59, 86, 196) 14.286%, rgb(42, 63, 150) 85.714%)",
+            "linear-gradient(180deg, rgb(43, 45, 51) 0%, rgb(21, 23, 27) 100%)",
         }}
         data-name="Beeld"
       />
