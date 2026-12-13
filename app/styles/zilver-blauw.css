@@ -2516,6 +2516,23 @@ html:not(#w3bvision-bg) .site-header {
   &.is-menu-open .nav-inner {
     background: rgb(18 20 27 / 0.74) !important;
   }
+  /* De knop volgt de vorm van de pil: zelf een pil op desktop, op de gsm een hoek van 13px
+   * (20px van de pil min 7px marge), zodat de rondingen evenwijdig lopen. */
+  & .nav-cta {
+    border-radius: 999px !important;
+    padding-inline: 22px 20px !important;
+  }
+  & .nav-cta::before,
+  & .nav-cta::after {
+    border-radius: inherit !important;
+  }
+  @media (max-width: 1099px) {
+    & .mobile-toggle,
+    & .mobile-toggle::before,
+    & .mobile-toggle::after {
+      border-radius: 13px !important;
+    }
+  }
   @media (min-width: 1100px) {
     & .nav-links {
       inset: auto !important;
