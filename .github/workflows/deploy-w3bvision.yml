@@ -1,0 +1,42 @@
+# Bouwt de site bij elke wijziging op main en zet ze op Cloudflare Pages, project "w3bvision" (w3bvision.pages.dev).
+# De Git-koppeling van Cloudflare kan niet: deze repository hangt al aan een ander Cloudflare-account.
+# Nodig in GitHub (Settings > Secrets and variables > Actions): CLOUDFLARE_API_TOKEN (Cloudflare Pages: Edit)
+# en CLOUDFLARE_ACCOUNT_ID. Zonder token bouwt de workflow enkel, zonder te publiceren.
+name: Publiceren op w3bvision.pages.dev
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-w3bvision
+  cancel-in-progress: true
+
+jobs:
+  publiceren:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Publiceren op Cloudflare Pages
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        run: |
+          # Maakt het project de eerste keer aan; bestaat het al, dan gaat het gewoon verder.
+          npx --yes wrangler@4 pages project create w3bvision --production-branch main || true
+          # Publiceert out/ en bundelt functions/ (contactformulier) mee.
+          npx --yes wrangler@4 pages deploy out --project-name w3bvision --branch main --commit-dirty=true
+      - name: Geen token
+        if: env.CLOUDFLARE_API_TOKEN == ''
+        run: echo "::notice::CLOUDFLARE_API_TOKEN ontbreekt; de site is gebouwd maar niet gepubliceerd."

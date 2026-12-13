@@ -42,7 +42,7 @@ export const templateFields = (html) =>
 
 /** Vaste waarden voor elke mail, uit .env.local of de omgeving. */
 export const baseValues = () => ({
-  site_url: (process.env.SITE_URL || "https://kosifly.pages.dev").replace(/\/$/, ""),
+  site_url: (process.env.SITE_URL || "https://w3bvision.pages.dev").replace(/\/$/, ""),
   btw_nummer: process.env.BTW_NUMMER,
   iban: process.env.IBAN,
   bic: process.env.BIC,
