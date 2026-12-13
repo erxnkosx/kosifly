@@ -292,10 +292,34 @@
 }
 .home-page .home-clients ul {
   display: flex;
-  flex-wrap: wrap;
+  flex: none;
   align-items: center;
-  justify-content: center;
-  gap: 14px 44px;
+  gap: 64px;
+  padding-right: 64px;
+}
+/* Glijdende band: altijd één horizontale rij, aan beide kanten zacht weggevaagd. */
+.home-page .home-clients-marquee {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 1040px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.home-page .home-clients-track {
+  display: flex;
+  width: max-content;
+  animation: home-clients-slide 48s linear infinite;
+}
+/* Even stilstaan om een logo aan te klikken. */
+.home-page .home-clients-marquee:hover .home-clients-track,
+.home-page .home-clients-marquee:focus-within .home-clients-track {
+  animation-play-state: paused;
+}
+@keyframes home-clients-slide {
+  to {
+    transform: translateX(-50%);
+  }
 }
 /* Klantlogo's in inkt op de lichte band, gedempt tot je erover gaat. */
 .home-page .home-clients a {
@@ -313,12 +337,33 @@
   display: block;
   max-width: none;
 }
+/* Zonder beweging: één rij die je zelf horizontaal kan verschuiven. */
+@media (prefers-reduced-motion: reduce) {
+  .home-page .home-clients-marquee {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .home-page .home-clients-track {
+    animation: none;
+  }
+  .home-page .home-clients-track > ul[aria-hidden] {
+    display: none;
+  }
+}
 @media (max-width: 760px) {
+  .home-page .home-clients {
+    flex-direction: column;
+    gap: 6px;
+    padding-inline: 0;
+  }
+  .home-page .home-clients-marquee {
+    flex: none;
+    width: 100%;
+  }
   .home-page .home-clients ul {
-    display: grid;
-    grid-template-columns: repeat(2, auto);
-    justify-items: center;
-    gap: 14px 36px;
+    gap: 44px;
+    padding-right: 44px;
   }
   .home-page .home-clients img {
     width: auto;
