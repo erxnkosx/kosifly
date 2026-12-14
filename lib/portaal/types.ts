@@ -21,6 +21,8 @@ export interface Ik {
   klant: Klant | null;
   klanten: { id: string; naam: string }[];
   betaling: { iban: string; begunstigde: string } | null;
+  /** AI-hulp staat aan (enkel voor beheer, met ANTHROPIC_API_KEY). */
+  ai?: boolean;
 }
 
 export interface Klant {
@@ -155,4 +157,13 @@ export interface Overzicht {
   facturen: { open: number; bedrag: number; vervallen: number };
   updates: Update[];
   bestanden: Bestand[];
+}
+
+/** Voorstel van de AI-hulp bij een aanvraag (enkel voor beheer). */
+export interface AiAnalyse {
+  samenvatting: string;
+  soort: AanvraagSoort;
+  prioriteit: Prioriteit;
+  reden: string;
+  antwoord: string;
 }

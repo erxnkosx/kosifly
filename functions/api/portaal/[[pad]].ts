@@ -52,6 +52,7 @@ import {
   type Gebruiker,
   type Row,
 } from "../../../lib/portaal/server";
+import { aiAan, analyseerAanvraag, rapportSamenvatting } from "../../../lib/portaal/ai";
 
 interface Context {
   request: Request;
@@ -376,6 +377,7 @@ async function ik(r: Req) {
     betaling: r.env.PORTAAL_IBAN
       ? { iban: r.env.PORTAAL_IBAN, begunstigde: r.env.PORTAAL_BEGUNSTIGDE || "W3BVISION" }
       : null,
+    ai: isBeheer(r) && aiAan(r.env),
   });
 }
 
@@ -875,11 +877,13 @@ async function wijzigAanvraag(r: Req) {
     throw fout(403, "Dat kan enkel W3BVISION.");
   const prioriteit =
     isBeheer(r) && "prioriteit" in body ? keuze(body.prioriteit, PRIORITEITEN) : a.prioriteit;
+  const soort = isBeheer(r) && "soort" in body ? keuze(body.soort, AANVRAAG_SOORTEN) : a.soort;
   await voer(
     r.env,
-    "UPDATE aanvragen SET status = ?, prioriteit = ?, bijgewerkt = ? WHERE id = ?",
+    "UPDATE aanvragen SET status = ?, prioriteit = ?, soort = ?, bijgewerkt = ? WHERE id = ?",
     status,
     prioriteit,
+    soort,
     nu(),
     a.id,
   );
@@ -1290,6 +1294,98 @@ async function inbox(r: Req) {
 }
 
 /* ───────────── Router ───────────── */
+/* ───────────── AI-hulp (enkel beheer) ───────────── */
+/** Voorstellen van Claude; er gaat niets naar de klant tot beheer zelf bewaart of verstuurt. */
+/** Status zoals het team ze ziet ("wacht" = wacht op de klant). */
+const AI_STATUS: Record<AanvraagStatus, string> = {
+  nieuw: "nieuw, nog niet behandeld",
+  bezig: "in behandeling",
+  wacht: "wacht op een antwoord van de klant",
+  klaar: "afgerond",
+};
+const aiBasis = (r: Req) => (devModus(r) ? r.env.PORTAAL_AI_BASE_URL : undefined);
+async function aiLimiet(r: Req) {
+  if (!aiAan(r.env)) throw fout(503, "AI-hulp staat nog uit: ANTHROPIC_API_KEY is niet ingesteld.");
+  // Houdt de kosten in de hand, ook bij een fout in een script of een vergeten tabblad.
+  await beperk(r.env, `ai:${r.user.id}`, 60, 3600);
+  await beperk(r.env, "ai:dag", 300, 86400);
+}
+
+async function aiRapport(r: Req) {
+  const klantId = await klantVan(r);
+  const body = await leesJson(r.request, 20_000);
+  const maand = String(body.maand ?? "");
+  if (!MAAND.test(maand)) throw fout(400, "Kies een maand.");
+  const lijst = leesCijfers(JSON.stringify(body.cijfers ?? []));
+  if (!lijst.length) throw fout(400, "Vul eerst minstens één cijfer in.");
+  const k = await een<{ naam: string; pakket: string | null }>(
+    r.env,
+    "SELECT naam, pakket FROM klanten WHERE id = ?",
+    klantId,
+  );
+  await aiLimiet(r);
+  const samenvatting = await rapportSamenvatting(
+    r.env,
+    {
+      klant: k?.naam ?? "",
+      pakket: k?.pakket ?? null,
+      maand: maandNaam(maand),
+      cijfers: lijst,
+      aantekeningen: tekst(body.aantekeningen, 3000),
+    },
+    aiBasis(r),
+  );
+  return json({ samenvatting });
+}
+
+async function aiAanvraag(r: Req) {
+  const a = await rijVan(r, "SELECT * FROM aanvragen WHERE id = ?", r.params.id);
+  const k = await een<{ naam: string; pakket: string | null; notities: string | null }>(
+    r.env,
+    "SELECT naam, pakket, notities FROM klanten WHERE id = ?",
+    a.klant_id,
+  );
+  // Enkel namen, geen e-mailadressen; van bijlagen gaat alleen de bestandsnaam mee.
+  const berichten = await alle<{
+    tekst: string;
+    aangemaakt: string;
+    auteur_id: string | null;
+    auteur_naam: string | null;
+    auteur_rol: string | null;
+    bijlagen: string | null;
+  }>(
+    r.env,
+    `SELECT b.tekst, b.aangemaakt, b.auteur_id, g.naam AS auteur_naam, g.rol AS auteur_rol,
+       (SELECT group_concat(f.naam, ', ') FROM bestanden f WHERE f.bericht_id = b.id) AS bijlagen
+     FROM berichten b LEFT JOIN gebruikers g ON g.id = b.auteur_id
+     WHERE b.aanvraag_id = ? ORDER BY b.aangemaakt`,
+    a.id,
+  );
+  await aiLimiet(r);
+  const analyse = await analyseerAanvraag(
+    r.env,
+    {
+      klant: k?.naam ?? "",
+      pakket: k?.pakket ?? null,
+      notities: k?.notities ?? null,
+      nummer: Number(a.nummer),
+      titel: String(a.titel),
+      soort: String(a.soort),
+      prioriteit: String(a.prioriteit),
+      status: AI_STATUS[a.status as AanvraagStatus] ?? String(a.status),
+      draad: berichten.map((b) => ({
+        tekst: b.tekst,
+        aangemaakt: b.aangemaakt,
+        vanTeam: !b.auteur_id || b.auteur_rol === "beheer",
+        auteur: b.auteur_naam,
+        bijlagen: b.bijlagen,
+      })),
+    },
+    aiBasis(r),
+  );
+  return json(analyse);
+}
+
 const ROUTES: [string, string, Handler, Toegang][] = [
   ["POST", "login/code", loginCode, "publiek"],
   ["POST", "login/verifieer", loginVerifieer, "publiek"],
@@ -1330,6 +1426,8 @@ const ROUTES: [string, string, Handler, Toegang][] = [
   ["POST", "beheer/klanten", nieuweKlant, "beheer"],
   ["PATCH", "beheer/klanten/:id", wijzigKlant, "beheer"],
   ["GET", "beheer/inbox", inbox, "beheer"],
+  ["POST", "ai/rapport", aiRapport, "beheer"],
+  ["POST", "ai/aanvragen/:id", aiAanvraag, "beheer"],
 ];
 
 function zoek(method: string, segmenten: string[]) {

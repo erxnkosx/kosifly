@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import {
   AANVRAAG_SOORTEN,
   AANVRAAG_STATUSSEN,
   PRIORITEITEN,
   type Aanvraag,
   type AanvraagDetail,
+  type AiAnalyse,
   type AanvraagSoort,
   type Prioriteit,
 } from "@/lib/portaal/types";
@@ -36,6 +37,11 @@ const SOORT_UITLEG: Record<AanvraagSoort, { titel: string; tekst: string }> = {
   probleem: { titel: "Probleem", tekst: "Iets werkt niet zoals het hoort" },
   vraag: { titel: "Vraag", tekst: "Je wil iets weten" },
   idee: { titel: "Nieuw idee", tekst: "Een uitbreiding of nieuwe functie" },
+};
+const PRIORITEIT_TEKST: Record<Prioriteit, string> = {
+  dringend: "Dringend",
+  normaal: "Normaal",
+  laag: "Geen haast",
 };
 
 export function Aanvragen() {
@@ -228,6 +234,16 @@ function Detail({ id }: { id: string }) {
   const [nieuweStatus, setNieuweStatus] = useState("");
   const [bezig, setBezig] = useState(false);
   const [actieFout, setActieFout] = useState<string | null>(null);
+  const antwoordVak = useRef<HTMLTextAreaElement>(null);
+
+  /** Zet een voorstel van de AI-hulp in het antwoordvak, om na te lezen en zelf te versturen. */
+  function naarVak(voorstel: string) {
+    setTekst(voorstel);
+    requestAnimationFrame(() => {
+      antwoordVak.current?.scrollIntoView({ block: "center" });
+      antwoordVak.current?.focus();
+    });
+  }
 
   async function antwoord(e: FormEvent) {
     e.preventDefault();
@@ -307,6 +323,7 @@ function Detail({ id }: { id: string }) {
             <Kaart titel="Reageren" className="pt-formkaart">
               <form className="pt-form" onSubmit={antwoord}>
                 <textarea
+                  ref={antwoordVak}
                   required
                   rows={4}
                   value={tekst}
@@ -339,6 +356,9 @@ function Detail({ id }: { id: string }) {
             </Kaart>
           </div>
           <div className="pt-stapel">
+            {isBeheer && (
+              <AiHulp key={data.draad.length} aanvraag={data} naarVak={naarVak} herlaad={herlaad} />
+            )}
             <Kaart titel="Details">
               <dl className="pt-details">
                 <div>
@@ -412,5 +432,118 @@ function Detail({ id }: { id: string }) {
         </div>
       )}
     </>
+  );
+}
+
+/** Voor beheer: Claude vat de draad samen en stelt soort, prioriteit en een antwoord voor. */
+function AiHulp({
+  aanvraag,
+  naarVak,
+  herlaad,
+}: {
+  aanvraag: AanvraagDetail;
+  naarVak: (tekst: string) => void;
+  herlaad: () => Promise<void>;
+}) {
+  const { pad, ik } = usePortaal();
+  const [analyse, setAnalyse] = useState<AiAnalyse | null>(null);
+  const [bezig, setBezig] = useState(false);
+  const [fout, setFout] = useState<string | null>(null);
+
+  async function analyseer() {
+    setBezig(true);
+    setFout(null);
+    try {
+      setAnalyse(await api.post<AiAnalyse>(pad(`ai/aanvragen/${aanvraag.id}`)));
+    } catch (err) {
+      setFout(err instanceof Error ? err.message : "Er ging iets mis.");
+    } finally {
+      setBezig(false);
+    }
+  }
+  async function neemOver(a: AiAnalyse) {
+    setFout(null);
+    try {
+      await api.patch(pad(`aanvragen/${aanvraag.id}`), {
+        status: aanvraag.status,
+        soort: a.soort,
+        prioriteit: a.prioriteit,
+      });
+      await herlaad();
+    } catch (err) {
+      setFout(err instanceof Error ? err.message : "Er ging iets mis.");
+    }
+  }
+
+  if (!ik.ai)
+    return (
+      <Kaart titel="AI-hulp" className="pt-ai">
+        <p className="pt-zacht">
+          Staat nog uit. Zet ANTHROPIC_API_KEY in Cloudflare; de uitleg staat in
+          lib/portaal/LEESMIJ.md.
+        </p>
+      </Kaart>
+    );
+
+  const anders =
+    analyse && (analyse.soort !== aanvraag.soort || analyse.prioriteit !== aanvraag.prioriteit);
+  return (
+    <Kaart
+      titel="AI-hulp"
+      className="pt-ai"
+      actie={
+        analyse && (
+          <button
+            type="button"
+            className="pt-link"
+            disabled={bezig}
+            onClick={() => void analyseer()}
+          >
+            {bezig ? "Bezig…" : "Opnieuw"}
+          </button>
+        )
+      }
+    >
+      {!analyse ? (
+        <>
+          <p className="pt-zacht">
+            Claude leest de hele draad en stelt een samenvatting, soort, prioriteit en antwoord
+            voor. Er gaat niets naar de klant tot jij op Versturen drukt.
+          </p>
+          {fout && <Melding>{fout}</Melding>}
+          <Knop soort="secundair" icoon="ai" bezig={bezig} onClick={() => void analyseer()}>
+            Analyseer met AI
+          </Knop>
+        </>
+      ) : (
+        <>
+          <p className="pt-ai-samenvatting">{analyse.samenvatting}</p>
+          <dl className="pt-details">
+            <div>
+              <dt>Soort</dt>
+              <dd>{SOORT_UITLEG[analyse.soort].titel}</dd>
+            </div>
+            <div>
+              <dt>Prioriteit</dt>
+              <dd>{PRIORITEIT_TEKST[analyse.prioriteit]}</dd>
+            </div>
+          </dl>
+          <p className="pt-zacht">{analyse.reden}</p>
+          {anders && (
+            <Knop soort="secundair" icoon="check" onClick={() => void neemOver(analyse)}>
+              Soort en prioriteit overnemen
+            </Knop>
+          )}
+          <div className="pt-ai-antwoord">
+            <span className="pt-veld-label">Voorstel van antwoord</span>
+            <p>{analyse.antwoord}</p>
+          </div>
+          {fout && <Melding>{fout}</Melding>}
+          <Knop soort="secundair" onClick={() => naarVak(analyse.antwoord)}>
+            In het antwoordvak zetten
+          </Knop>
+        </>
+      )}
+    </Kaart>
   );
 }
