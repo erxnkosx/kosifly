@@ -1,0 +1,90 @@
+/* ═══════════════ Kennisgidsen (app/gidsen) ═══════════════
+   De gids gebruikt de opmaak van de juridische pagina's (.legal-*, portfolio.css en mobile-pages.css);
+   hier staan enkel de lijsten, de regel met leestijd en het blok onderaan. */
+
+.gids-hero .gids-meta {
+  margin-top: 18px;
+  font: 500 14px/1.4 var(--font-inter);
+  color: #ffffff99;
+}
+
+.gids-content .legal-article :is(ul, ol) {
+  margin: 0 0 16px;
+  padding-left: 22px;
+}
+.gids-content .legal-article ul {
+  list-style: disc;
+}
+.gids-content .legal-article ol {
+  list-style: decimal;
+}
+.gids-content .legal-article li {
+  margin-bottom: 10px;
+  padding-left: 4px;
+}
+.gids-content .legal-article li::marker {
+  color: #2a3f96;
+  font-weight: 700;
+}
+.gids-content .legal-article strong {
+  font-weight: 700;
+  color: #15171b;
+}
+
+/* Blok onderaan: de audit of een kennismaking, en de dienst. */
+.gids-content .gids-cta {
+  margin-top: 56px;
+  padding: clamp(24px, 3vw, 36px);
+  border: 1px solid #2a3f9633;
+  border-radius: 24px;
+  background: #f6f8fe;
+}
+.gids-content .gids-cta .gids-cta-title {
+  margin: 0 0 10px;
+  font: 800 clamp(22px, 2vw, 28px) / 1.2 var(--font-manrope);
+  letter-spacing: -0.02em;
+  color: #15171b;
+}
+.gids-content .gids-cta p {
+  margin-bottom: 0;
+}
+.gids-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+  margin-top: 22px;
+}
+.gids-content .gids-cta-actions a {
+  text-decoration: none;
+}
+.gids-content .gids-cta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 15px/1 var(--font-inter);
+  color: #2a3f96;
+}
+.gids-content .gids-cta-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 760px) {
+  .gids-content .gids-cta-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .gids-content .gids-cta-actions .button {
+    justify-content: center;
+  }
+  .gids-content .gids-cta-link {
+    justify-content: center;
+  }
+}
+
+/* Onder een gids staan de drie andere gidsen: drie kolommen in plaats van vier. */
+@media (min-width: 1024px) {
+  html:not(#w3bvision-bg) .gidsen-more .regio-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
