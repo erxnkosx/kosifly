@@ -88,10 +88,38 @@ export interface Cijfer {
 export interface Rapport {
   id: string;
   maand: string;
+  /** Een concept (van het rapportscript of bewaard als concept) ziet enkel beheer. */
+  status: "concept" | "gepubliceerd";
   samenvatting: string | null;
   cijfers: Cijfer[];
+  /** Wat we deze maand deden en wat we volgende maand doen, één regel per punt. */
+  gedaan: string[];
+  volgende: string[];
+  /** "script" als het rapportscript de cijfers klaarzette. */
+  bron: string | null;
   bestandId: string | null;
   aangemaakt: string;
+}
+
+/** Een conceptrapport in de inbox van beheer. */
+export interface RapportConcept {
+  id: string;
+  klantId: string;
+  klant: string;
+  maand: string;
+  metSamenvatting: boolean;
+  aangemaakt: string;
+}
+
+/** Een gekoppeld rapportscript (Beheer). */
+export interface Koppeling {
+  id: string;
+  naam: string;
+  /** Goedgekeurd, maar het script haalde zijn sleutel nog niet op. */
+  wacht: boolean;
+  aangemaakt: string;
+  laatstGebruikt: string | null;
+  door: string | null;
 }
 
 export interface Aanvraag {

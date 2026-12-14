@@ -9,6 +9,7 @@ import * as bron from "../scripts/rapport/bronnen.mjs";
 import { delta, headline, renderReport } from "../scripts/rapport/pdf.mjs";
 import { sampleData } from "../scripts/rapport/voorbeeld.mjs";
 import { fill, root, templateFields } from "../scripts/lib/mail.mjs";
+import { portaalCijfers, portaalUrl, zoekPortaalKlant } from "../scripts/rapport/portaal.mjs";
 
 process.env.GOOGLE_CLIENT_ID = "id";
 process.env.GOOGLE_CLIENT_SECRET = "geheim";
@@ -250,5 +251,33 @@ const mail = fill(
   Object.fromEntries(expected.map((k) => [k, k === "samenvatting" ? "<b>x</b>" : "v"])),
 );
 assert.ok(!mail.includes("{{") && mail.includes("&lt;b&gt;x&lt;/b&gt;"));
+
+// Klantenportaal: tegels, de juiste klant en enkel https
+{
+  const d = sampleData(bron.period("2026-11"));
+  const tegels = portaalCijfers(d);
+  assert.ok(tegels.length >= 6 && tegels.length <= 24);
+  for (const t of tegels) {
+    assert.ok(t.label.length <= 60 && t.waarde.length <= 40, JSON.stringify(t));
+    assert.ok(!t.uitleg || t.uitleg.length <= 160);
+  }
+  const klikken = tegels.find((t) => t.label === "Klikken uit Google");
+  assert.equal(klikken.waarde, new Intl.NumberFormat("nl-BE").format(d.zoeken.klikken));
+  assert.equal(klikken.vorige, new Intl.NumberFormat("nl-BE").format(d.zoeken.vorige.klikken));
+  // Een positie krijgt geen "vorige": lager is beter, een procent zou het omgekeerde zeggen.
+  assert.ok(tegels.filter((t) => t.waarde.startsWith("Plaats")).every((t) => !t.vorige));
+  assert.deepEqual(portaalCijfers({ periode: d.periode }), []);
+  const klanten = [
+    { id: "1", naam: "Vteck", website: "https://vteck.be/" },
+    { id: "2", naam: "Bakkerij De Testkorst", website: null },
+  ];
+  assert.equal(zoekPortaalKlant({ naam: "x", website: "https://www.vteck.be" }, klanten).id, "1");
+  assert.equal(zoekPortaalKlant({ naam: "bakkerij de testkorst" }, klanten).id, "2");
+  assert.equal(zoekPortaalKlant({ portaal: "Vteck" }, klanten).id, "1");
+  assert.equal(zoekPortaalKlant({ naam: "Onbekend", website: "https://ander.be" }, klanten), null);
+  assert.equal(portaalUrl("https://w3bvision.pages.dev/portaal"), "https://w3bvision.pages.dev");
+  assert.equal(portaalUrl("http://127.0.0.1:8788"), "http://127.0.0.1:8788");
+  assert.throws(() => portaalUrl("http://w3bvision.pages.dev"));
+}
 
 console.log("Maandrapport checks passed.");

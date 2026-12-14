@@ -29,6 +29,31 @@ Een rapport dat al verstuurd is, gaat niet nog eens weg (tenzij met `--opnieuw`)
 `--maand 2026-11`. Een pdf zonder samenvatting om naar te kijken: `maak <klant> --concept` (met watermerk).
 De opmaak bekijken met verzonnen cijfers: `npm run rapport -- voorbeeld`.
 
+## Via het klantenportaal (aanbevolen)
+
+Klanten in het portaal krijgen hun rapport daar. Eenmalig koppel je deze computer:
+
+```
+npm run rapport -- portaal-koppel
+```
+
+Het script toont een code en opent een link naar Beheer; klik op **Toestaan** als je dezelfde code ziet. De
+sleutel komt in `rapporten/.portaal.json` (in `.gitignore`).
+
+Daarna elke maand, rond de 3e:
+
+```
+npm run rapport -- portaal alle
+```
+
+Dat verzamelt de cijfers en zet per klant een **concept** in het portaal, met een voorstel van samenvatting door
+AI. In Beheer staan ze bij "Rapporten om na te lezen": kijk de cijfers na, vul eventueel aan wat jullie deden en
+wat er volgende maand komt, en klik op **Publiceren**. Pas dan ziet de klant het en krijgt hij een mail.
+
+De klant in het portaal wordt gevonden via de website in het klantbestand. Lukt dat niet, zet dan
+`"portaal": "<naam van de klant in het portaal>"` in `rapporten/klanten/<klant>.json`. Al verzameld? Dan
+slaat `--niet-verzamelen` het verzamelen over.
+
 ## Een klant toevoegen
 
 Kopieer `rapporten/voorbeeld-klant.json` naar `rapporten/klanten/<klant>.json` en vul in wat er is.

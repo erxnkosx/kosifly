@@ -1543,6 +1543,9 @@ li.bezig > .pt-fase-punt {
 .pt-maanden a.actief .pt-icoon {
   color: var(--pt-accent);
 }
+.pt-maanden a .pt-badge {
+  margin-left: auto;
+}
 .pt-cijferinvoer {
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) 34px;
@@ -2087,5 +2090,80 @@ li.bezig > .pt-fase-punt {
   .pt-bewaard {
     animation: none;
   }
+}
+
+/* Maandrapporten: concept, lijsten "wat we deden" en "volgende maand". */
+.pt-concept-balk .pt-knop {
+  flex: none;
+}
+.pt-rapport-lijsten {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px 28px;
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid var(--pt-lijn-zacht);
+}
+.pt-rapport-lijsten h3 {
+  margin: 0 0 10px;
+  color: var(--pt-inkt);
+  font-size: 14px;
+  font-weight: 700;
+}
+.pt-rapport-lijsten ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pt-rapport-lijsten li {
+  position: relative;
+  padding-left: 18px;
+  color: var(--pt-tekst);
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+.pt-rapport-lijsten li::before {
+  content: "";
+  position: absolute;
+  top: 0.62em;
+  left: 2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--pt-accent);
+}
+.pt-formkaart .pt-knoppen {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* Rapportscript koppelen */
+.pt-koppelverzoek {
+  border-color: var(--pt-accent);
+  box-shadow: 0 0 0 3px rgba(42, 63, 150, 0.08);
+}
+.pt-koppelverzoek .pt-mono,
+.pt-koppelcode input {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: 0.06em;
+}
+.pt-koppelcode {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+}
+.pt-koppelcode .pt-veld {
+  flex: 1 1 180px;
+}
+.pt-kaart code {
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--pt-vlak);
+  color: var(--pt-inkt);
+  font-size: 0.92em;
+  white-space: nowrap;
 }
 

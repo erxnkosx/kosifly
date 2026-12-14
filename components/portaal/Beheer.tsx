@@ -2,11 +2,12 @@
 
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
-import type { Aanvraag, BeheerKlant } from "@/lib/portaal/types";
+import type { Aanvraag, BeheerKlant, RapportConcept } from "@/lib/portaal/types";
 import { api, useData } from "./api";
 import { LEGE_KEUZE } from "@/lib/portaal/pakket";
 import { Beveiliging } from "./Beveiliging";
 import { PakketKiezer } from "./PakketKiezer";
+import { KoppelVerzoek, Rapportscript } from "./Rapportscript";
 import { usePortaal } from "./Shell";
 import {
   Badge,
@@ -20,6 +21,7 @@ import {
   Veld,
   datumTijd,
   euro,
+  maandNaam,
   relatief,
   statusTekst,
 } from "./ui";
@@ -29,8 +31,11 @@ export function Beheer() {
   const { ik, isBeheer, kiesKlant, herlaadIk } = usePortaal();
   const router = useRouter();
   const klanten = useData<{ klanten: BeheerKlant[] }>(isBeheer ? "beheer/klanten" : null);
-  const inbox = useData<{ aanvragen: Aanvraag[] }>(isBeheer ? "beheer/inbox" : null);
+  const inbox = useData<{ aanvragen: Aanvraag[]; concepten: RapportConcept[] }>(
+    isBeheer ? "beheer/inbox" : null,
+  );
   const [nieuw, setNieuw] = useState(false);
+  const [koppelVersie, setKoppelVersie] = useState(0);
   const [bewerk, setBewerk] = useState<BeheerKlant | null>(null);
 
   if (!isBeheer) return <Melding>Deze pagina is enkel voor W3BVISION.</Melding>;
@@ -53,7 +58,8 @@ export function Beheer() {
           </Knop>
         }
       />
-      {isBeheer && ik.gebruiker.id !== "script" && !ik.tweestaps && (
+      <KoppelVerzoek gekoppeld={() => setKoppelVersie((v) => v + 1)} />
+      {isBeheer && !ik.tweestaps && (
         <div className="pt-melding-balk" role="status">
           <span>
             <strong>Beveilig je beheeraccount.</strong> Zet tweestapsverificatie aan: dan is je
@@ -111,6 +117,33 @@ export function Beheer() {
       </div>
 
       <div className="pt-raster">
+        {!!inbox.data?.concepten.length && (
+          <Kaart titel="Rapporten om na te lezen" className="pt-vol pt-tabelkaart">
+            <ul className="pt-rijen">
+              {inbox.data.concepten.map((c) => (
+                <li key={c.id}>
+                  <button
+                    type="button"
+                    className="pt-rij"
+                    onClick={() => open(c.klantId, `/portaal/rapporten?maand=${c.maand}&nalezen=1`)}
+                  >
+                    <span className="pt-rij-hoofd">
+                      <span className="pt-lijst-titel">
+                        {c.klant}: {maandNaam(c.maand)}
+                      </span>
+                      <span className="pt-zacht">
+                        Klaargezet {relatief(c.aangemaakt)} ·{" "}
+                        {c.metSamenvatting ? "samenvatting door AI" : "nog zonder samenvatting"}
+                      </span>
+                    </span>
+                    <Badge waarde="concept" />
+                    <Icoon naam="pijl" className="pt-rij-pijl" />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </Kaart>
+        )}
         <Kaart titel="Inbox: open aanvragen" className="pt-vol pt-tabelkaart">
           {inbox.fout && <Melding>{inbox.fout}</Melding>}
           {inbox.laden && !inbox.data && <Laden regels={3} />}
@@ -225,6 +258,7 @@ export function Beheer() {
             ))}
         </Kaart>
         {isBeheer && <Logboek klanten={lijst} />}
+        {isBeheer && <Rapportscript key={koppelVersie} />}
         {isBeheer && (
           <div id="beveiliging" className="pt-stapel">
             <Beveiliging />

@@ -29,3 +29,5 @@ npm-debug.log*
 /rapporten/klanten/
 /rapporten/data/
 /rapporten/pdf/
+# Sleutel van de koppeling met het klantenportaal
+/rapporten/.portaal.json
