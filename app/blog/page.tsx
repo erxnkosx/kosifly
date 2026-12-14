@@ -4,7 +4,7 @@ import { Footer } from "@/components/Footer";
 import { Badge } from "@/components/ui/Badge";
 import { HeroBackdrop } from "@/components/ui/HeroBackdrop";
 import { BlogIndex } from "@/components/blog/BlogIndex";
-import { POSTS, datumLabel, leestijd } from "@/lib/blog";
+import { POSTS, coverFoto, datumLabel, leestijd } from "@/lib/blog";
 import { ORGANIZATION_ID, SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -55,6 +55,7 @@ export default function BlogPage() {
     dateLabel: datumLabel(p.date),
     minutes: leestijd(p),
     cover: p.cover,
+    foto: coverFoto(p),
   }));
   return (
     <>

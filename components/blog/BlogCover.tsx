@@ -1,8 +1,9 @@
-import type { Cover } from "@/lib/blog";
+import type { Cover, CoverFoto } from "@/lib/blog";
 
 /**
- * Omslag van een blogartikel: de donkere achtergrond van de huisstijl (blauwe gloed en stippenraster) met één
- * lijntekening per onderwerp. Geen foto’s en geen nagemaakte schermen. Schaalt mee met zijn kader (16:9).
+ * Omslag van een blogartikel. Met een foto: de foto in de koele blauwe toon van de huisstijl (blog.css).
+ * Zonder foto: de donkere achtergrond (blauwe gloed en stippenraster) met één lijntekening per onderwerp.
+ * Schaalt mee met zijn kader (16:9).
  */
 const ART: Record<Cover, React.ReactNode> = {
   // Een speld op de kaart met golven eromheen.
@@ -104,7 +105,35 @@ const ART: Record<Cover, React.ReactNode> = {
   ),
 };
 
-export function BlogCover({ cover, className = "" }: { cover: Cover; className?: string }) {
+export function BlogCover({
+  cover,
+  foto,
+  sizes = "(max-width: 760px) 100vw, (max-width: 1023px) 50vw, 33vw",
+  priority = false,
+  className = "",
+}: {
+  cover: Cover;
+  foto?: CoverFoto;
+  sizes?: string;
+  priority?: boolean;
+  className?: string;
+}) {
+  if (foto)
+    return (
+      <div className={"blog-cover has-foto " + className} data-cover={cover} aria-hidden="true">
+        <img
+          src={foto.src}
+          srcSet={foto.srcSet}
+          sizes={sizes}
+          width={foto.width}
+          height={foto.height}
+          alt=""
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : undefined}
+          decoding="async"
+        />
+      </div>
+    );
   return (
     <div className={"blog-cover " + className} data-cover={cover} aria-hidden="true">
       <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">

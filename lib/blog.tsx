@@ -12,6 +12,7 @@ import {
   WEB_APP_RANGE,
   fmt,
 } from "@/lib/pricing";
+import { srcSet } from "@/lib/responsive";
 
 /**
  * Blogartikelen op /blog/<slug> (app/blog). Elk artikel beantwoordt één vraag die KMO’s in Google stellen en
@@ -42,6 +43,9 @@ export type Post = {
   category: Categorie;
   date: string;
   cover: Cover;
+  /** Omslagfoto in public/images/blog/<slug>.webp (Pexels-licentie: gratis, ook commercieel). `bron` is de
+   *  pagina op Pexels, enkel als naslag. Zonder foto valt de omslag terug op de tekening van `cover`. */
+  foto?: { width: number; height: number; bron: string };
   service: { slug: string; label: string };
   cta: "audit" | "kennismaking";
   sections: PostSectie[];
@@ -68,6 +72,7 @@ export const POSTS: Post[] = [
     category: "Webdesign",
     date: "2026-12-14",
     cover: "prijs",
+    foto: { width: 2400, height: 1600, bron: "https://www.pexels.com/photo/8296979/" },
     faq: [
       {
         q: "Wat kost een eenvoudige website bij W3BVISION?",
@@ -235,6 +240,7 @@ export const POSTS: Post[] = [
     service: { slug: "lokale-seo", label: "Lokale SEO" },
     cta: "audit",
     cover: "maps",
+    foto: { width: 2400, height: 1600, bron: "https://www.pexels.com/photo/5448160/" },
     faq: [
       {
         q: "Kost een Google Bedrijfsprofiel iets?",
@@ -442,6 +448,7 @@ export const POSTS: Post[] = [
     service: { slug: "webdesign", label: "Webdesign" },
     cta: "audit",
     cover: "stappen",
+    foto: { width: 2400, height: 1600, bron: "https://www.pexels.com/photo/196645/" },
     faq: [
       {
         q: "Hoe lang duurt het om een website te laten maken?",
@@ -659,6 +666,7 @@ export const POSTS: Post[] = [
     service: { slug: "web-apps", label: "Web apps & maatwerk" },
     cta: "kennismaking",
     cover: "software",
+    foto: { width: 2400, height: 1600, bron: "https://www.pexels.com/photo/6474459/" },
     faq: [
       {
         q: "Is maatwerk niet altijd duurder dan een pakket?",
@@ -790,6 +798,7 @@ export const POSTS: Post[] = [
     service: { slug: "ai-automatisaties", label: "AI & automatisaties" },
     cta: "kennismaking",
     cover: "ai",
+    foto: { width: 2400, height: 1600, bron: "https://www.pexels.com/photo/4491912/" },
     faq: [
       {
         q: "Heb ik technische kennis nodig om AI te gebruiken?",
@@ -933,6 +942,7 @@ export const POSTS: Post[] = [
     category: "Onderhoud & hosting",
     date: "2026-12-14",
     cover: "onderhoud",
+    foto: { width: 2400, height: 1589, bron: "https://www.pexels.com/photo/574080/" },
     faq: [
       {
         q: "Wat kost website-onderhoud bij W3BVISION?",
@@ -1090,3 +1100,11 @@ export const datumLabel = (iso: string) =>
     month: "long",
     year: "numeric",
   });
+
+export type CoverFoto = { src: string; srcSet?: string; width: number; height: number };
+/** De omslagfoto van een artikel met zijn kleinere versies (lib/responsive.ts), of undefined zonder foto. */
+export function coverFoto(p: Post): CoverFoto | undefined {
+  if (!p.foto) return undefined;
+  const src = `/images/blog/${p.slug}.webp`;
+  return { src, srcSet: srcSet(src), width: p.foto.width, height: p.foto.height };
+}

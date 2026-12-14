@@ -7,7 +7,7 @@ import { BtnArrow } from "@/components/ui/BtnArrow";
 import { BlogCover } from "@/components/blog/BlogCover";
 import { ShareLinks } from "@/components/blog/ShareLinks";
 import { ServiceFaq } from "@/components/services/Interactions";
-import { POSTS, datumLabel, leestijd, post, type Post } from "@/lib/blog";
+import { POSTS, coverFoto, datumLabel, leestijd, post, type Post } from "@/lib/blog";
 import { ORGANIZATION_ID, SITE } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -29,6 +29,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: p.seoTitle,
       description: p.description,
       publishedTime: p.date,
+      ...(p.foto && {
+        images: [
+          {
+            url: `/images/blog/${p.slug}-1600w.webp`,
+            width: 1600,
+            height: Math.round((1600 * p.foto.height) / p.foto.width),
+          },
+        ],
+      }),
     },
   };
 }
@@ -49,6 +58,7 @@ function schema(p: Post) {
         datePublished: p.date,
         dateModified: p.date,
         articleSection: p.category,
+        ...(p.foto && { image: `${SITE.url}/images/blog/${p.slug}-1600w.webp` }),
         keywords: p.tags.join(", "),
         author: { "@id": ORGANIZATION_ID },
         publisher: { "@id": ORGANIZATION_ID },
@@ -111,7 +121,7 @@ export default async function BlogPostPage({ params }: Props) {
       <Navbar active="Blog" />
       <main id="main-content" className="blog-post-page">
         <div className="blog-post-band">
-          <BlogCover cover={p.cover} />
+          <BlogCover cover={p.cover} foto={coverFoto(p)} sizes="100vw" priority />
         </div>
         <div className="blog-post-wrap">
           <article className="blog-post">
@@ -176,7 +186,7 @@ export default async function BlogPostPage({ params }: Props) {
             {related(p).map((o) => (
               <li key={o.slug}>
                 <Link href={`/blog/${o.slug}`} className="blog-card">
-                  <BlogCover cover={o.cover} />
+                  <BlogCover cover={o.cover} foto={coverFoto(o)} />
                   <div className="blog-card-body">
                     <span className="blog-pill">{o.category}</span>
                     <h3>{o.title}</h3>
