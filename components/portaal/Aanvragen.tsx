@@ -25,6 +25,7 @@ import {
   Leeg,
   Melding,
   PaginaKop,
+  TeamAvatar,
   Veld,
   datumTijd,
   grootte,
@@ -298,9 +299,13 @@ function Detail({ id }: { id: string }) {
               {data.draad.map((b) => (
                 <li key={b.id} className={b.vanTeam ? "team" : "klant"}>
                   <div className="pt-bericht-kop">
-                    <span className="pt-avatar klein" aria-hidden="true">
-                      {b.vanTeam ? "W" : (b.auteur ?? "?").charAt(0).toUpperCase()}
-                    </span>
+                    {b.vanTeam ? (
+                      <TeamAvatar klein />
+                    ) : (
+                      <span className="pt-avatar klein" aria-hidden="true">
+                        {(b.auteur ?? "?").charAt(0).toUpperCase()}
+                      </span>
+                    )}
                     <strong>{b.auteur}</strong>
                     <span className="pt-zacht">{datumTijd(b.aangemaakt)}</span>
                   </div>

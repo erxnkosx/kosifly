@@ -13,7 +13,7 @@ import {
 } from "react";
 import type { Ik } from "@/lib/portaal/types";
 import { api, metKlant } from "./api";
-import { Icoon, Laden, type IcoonNaam } from "./ui";
+import { Icoon, Laden, TeamAvatar, type IcoonNaam } from "./ui";
 
 /**
  * Kader van het klantenportaal: menu links (op gsm bovenaan met een uitklapmenu), de ingelogde gebruiker en,
@@ -188,9 +188,13 @@ export function Shell({ children }: { children: ReactNode }) {
 
             <div className="pt-zij-voet">
               <div className="pt-ik">
-                <span className="pt-avatar" aria-hidden="true">
-                  {naam.charAt(0).toUpperCase()}
-                </span>
+                {isBeheer ? (
+                  <TeamAvatar />
+                ) : (
+                  <span className="pt-avatar" aria-hidden="true">
+                    {naam.charAt(0).toUpperCase()}
+                  </span>
+                )}
                 <span className="pt-ik-tekst">
                   <span className="pt-ik-naam">{naam}</span>
                   <span className="pt-ik-rol">{isBeheer ? "W3BVISION" : ik!.gebruiker.email}</span>

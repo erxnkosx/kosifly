@@ -96,6 +96,16 @@ export function Icoon({ naam, className }: { naam: IcoonNaam; className?: string
 }
 
 /* ───────────── Bouwstenen ───────────── */
+/** Ronde avatar met de profielfoto van W3BVISION, voor beheer en antwoorden van het team. */
+export function TeamAvatar({ klein }: { klein?: boolean }) {
+  const maat = klein ? 28 : 34;
+  return (
+    <span className={`pt-avatar pt-avatar-logo${klein ? " klein" : ""}`} aria-hidden="true">
+      <img src="/images/portaal/w3bvision-profiel.webp" alt="" width={maat} height={maat} />
+    </span>
+  );
+}
+
 export function PaginaKop({
   titel,
   tekst,
