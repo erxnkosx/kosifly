@@ -679,3 +679,41 @@
     justify-content: center;
   }
 }
+
+/* ───────── Omslag met foto ─────────
+   Elke foto krijgt dezelfde koele toon: minder verzadiging, een blauwe kleurlaag en onderaan wat donkerder,
+   zodat ze naast elkaar één reeks vormen en bij de huisstijl passen. */
+.blog-cover.has-foto {
+  background: #12141b;
+}
+.blog-cover.has-foto img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.55) contrast(1.06) brightness(0.92);
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.blog-cover.has-foto::before {
+  z-index: 1;
+  background: #2a3f96;
+  opacity: 0.42;
+  mix-blend-mode: color;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.blog-cover.has-foto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, #12141b00 45%, #12141b4d);
+}
+:is(.blog-featured-link, .blog-card):hover .blog-cover.has-foto img {
+  transform: scale(1.04);
+}
+/* Artikel: bovenaan donkerder, zodat de menubalk leesbaar blijft. */
+.blog-post-band .blog-cover.has-foto::after {
+  background: linear-gradient(180deg, #12141bd9 0, #12141b59 38%, #12141b80 100%);
+}

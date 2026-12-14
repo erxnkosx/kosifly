@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { BlogCover } from "./BlogCover";
-import { CATEGORIEEN, type Categorie, type Cover } from "@/lib/blog";
+import { CATEGORIEEN, type Categorie, type Cover, type CoverFoto } from "@/lib/blog";
 
 export type PostCard = {
   slug: string;
@@ -14,6 +14,7 @@ export type PostCard = {
   dateLabel: string;
   minutes: number;
   cover: Cover;
+  foto?: CoverFoto;
 };
 
 const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
@@ -84,7 +85,12 @@ export function BlogIndex({ posts }: { posts: PostCard[] }) {
         <div className="blog-top">
           <article className="blog-featured">
             <Link href={`/blog/${featured.slug}`} className="blog-featured-link">
-              <BlogCover cover={featured.cover} />
+              <BlogCover
+                cover={featured.cover}
+                foto={featured.foto}
+                sizes="(max-width: 1023px) 100vw, 66vw"
+                priority
+              />
               <div className="blog-featured-body">
                 <span className="blog-pill">{featured.category}</span>
                 <h2>{featured.title}</h2>
@@ -103,7 +109,7 @@ export function BlogIndex({ posts }: { posts: PostCard[] }) {
               {side.map((p) => (
                 <li key={p.slug}>
                   <Link href={`/blog/${p.slug}`} className="blog-card blog-card-small">
-                    <BlogCover cover={p.cover} />
+                    <BlogCover cover={p.cover} foto={p.foto} />
                     <div className="blog-card-body">
                       <span className="blog-pill">{p.category}</span>
                       <h3>{p.title}</h3>
@@ -122,7 +128,7 @@ export function BlogIndex({ posts }: { posts: PostCard[] }) {
           {rest.map((p) => (
             <li key={p.slug}>
               <Link href={`/blog/${p.slug}`} className="blog-card">
-                <BlogCover cover={p.cover} />
+                <BlogCover cover={p.cover} foto={p.foto} />
                 <div className="blog-card-body">
                   <span className="blog-pill">{p.category}</span>
                   <h3>{p.title}</h3>
