@@ -19,6 +19,19 @@ import { AANVRAAG_SOORTEN, PRIORITEITEN, type Cijfer } from "./types";
 
 const MODEL = "claude-opus-5-5";
 
+/** Een fout van Anthropic in gewone taal, met de reden erbij, zodat beheer weet wat er moet gebeuren. */
+function aiFoutTekst(e: InstanceType<typeof APIError>): string {
+  const body = e.error as { error?: { message?: unknown } } | undefined;
+  const reden = String(body?.error?.message ?? "").trim();
+  if (/credit balance/i.test(reden))
+    return "Je tegoed bij Anthropic is op. Vul het aan in de Claude Console (Billing); daarna werkt de AI-hulp weer.";
+  if (e.status === undefined)
+    return "AI-hulp is nu niet bereikbaar (geen verbinding met Anthropic). Probeer het straks opnieuw.";
+  if (e.status >= 500)
+    return `AI-hulp is nu niet bereikbaar (fout ${e.status} bij Anthropic). Probeer het straks opnieuw.`;
+  return `Anthropic weigerde de vraag (fout ${e.status})${reden ? `: ${reden.slice(0, 200)}` : "."}`;
+}
+
 export const aiAan = (env: Env) => Boolean(env.ANTHROPIC_API_KEY);
 
 /** Eén vraag aan Claude met een vast antwoordformaat (structured output). */
@@ -64,7 +77,7 @@ async function vraag<S extends z.ZodType>(
       throw fout(429, "AI-hulp is even overbelast. Probeer het over een minuut opnieuw.");
     if (e instanceof APIError) {
       console.error("portaal ai:", e.status, e.message);
-      throw fout(502, "AI-hulp is nu niet bereikbaar. Probeer het straks opnieuw.");
+      throw fout(502, aiFoutTekst(e));
     }
     if (e instanceof AnthropicError) {
       // Bv. een antwoord dat niet in het formaat past.
