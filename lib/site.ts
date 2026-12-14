@@ -1,7 +1,10 @@
 /** Domein en bedrijfsgegevens: de enige bron voor metadata, structured data en contactgegevens op de site. */
 export const SITE = {
   name: "W3BVISION",
-  url: "https://w3bvision.be",
+  /* Voorlopig het adres waarop de site echt staat. w3bvision.be is gekocht maar nog niet aan de site gekoppeld;
+   * zolang dat zo is, moeten canonieke adressen, sitemap, deelknoppen en deelbeeld naar een adres wijzen dat opent.
+   * Zet dit terug op https://w3bvision.be zodra het domein aan Cloudflare Pages gekoppeld is. */
+  url: "https://w3bvision.pages.dev",
   description:
     "Websites die klanten opleveren, software op maat en AI-automatisaties die je tijd besparen. Vaste prijs vooraf en één aanspreekpunt.",
   email: "info@w3bvision.be",
