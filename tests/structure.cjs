@@ -11,10 +11,10 @@ const regio = [
     .readFileSync(path.join(__dirname, "../lib/regio.ts"), "utf8")
     .matchAll(/^    slug: "([^"]+)",$/gm),
 ].map((m) => m[1]);
-// Kennisgidsen (lib/gidsen.tsx): de slugs uit de broncode.
-const gidsen = [
+// Blogartikels (lib/blog.tsx): de slugs uit de broncode.
+const blog = [
   ...fs
-    .readFileSync(path.join(__dirname, "../lib/gidsen.tsx"), "utf8")
+    .readFileSync(path.join(__dirname, "../lib/blog.tsx"), "utf8")
     .matchAll(/^    slug: "([^"]+)",$/gm),
 ].map((m) => m[1]);
 const normalize = (text) => text.replace(/\s+/g, " ").trim();
@@ -36,8 +36,8 @@ const routes = [
   ...Object.keys(design).map((slug) => "/diensten/" + slug),
   "/regio",
   ...regio.map((slug) => "/regio/" + slug),
-  "/gidsen",
-  ...gidsen.map((slug) => "/gidsen/" + slug),
+  "/blog",
+  ...blog.map((slug) => "/blog/" + slug),
 ];
 const pages = [];
 const knownMissingRoutes = new Set();
