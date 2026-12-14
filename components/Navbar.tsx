@@ -243,6 +243,9 @@ export function Navbar({ active, tone = "dark" }: { active: string; tone?: "dark
           <Link href="/over-ons" aria-current={active === "About" ? "page" : undefined}>
             Over ons
           </Link>
+          <Link href="/blog" aria-current={active === "Blog" ? "page" : undefined}>
+            Blog
+          </Link>
           <Link href="/contact" aria-current={active === "Contact" ? "page" : undefined}>
             Contact
           </Link>

@@ -1,0 +1,5 @@
+# Cloudflare Pages: doorverwijzingen (wordt mee gekopieerd naar out/_redirects).
+# De kennisgidsen staan sinds 14 december 2026 op /blog.
+/gidsen /blog 301
+/gidsen/ /blog 301
+/gidsen/:slug /blog/:slug 301

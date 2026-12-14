@@ -41,7 +41,7 @@ import "./styles/prijzen.css";
 import "./styles/home-hero.css";
 import "./styles/zilver-blauw.css";
 import "./styles/consistentie.css";
-import "./styles/gidsen.css";
+import "./styles/blog.css";
 import { AccentReveal } from "@/components/motion/AccentReveal";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { ORGANIZATION_ID, SITE } from "@/lib/site";

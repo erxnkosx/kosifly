@@ -108,7 +108,7 @@ export function Footer({ cta = DEFAULT_FOOTER_CTA }: { cta?: FooterCta | null })
             <Link href="/prijzen">Prijzen</Link>
             <Link href="/over-ons">Over ons</Link>
             <Link href="/regio">Werkgebied</Link>
-            <Link href="/gidsen">Gidsen</Link>
+            <Link href="/blog">Blog</Link>
             <Link href="/contact">Contact</Link>
           </div>
           <div>

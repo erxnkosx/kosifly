@@ -1,51 +1,255 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
-import { MAATWERK_FROM, MAATWERK_START, PACKAGES, WEB_APP_RANGE, fmt } from "@/lib/pricing";
+import { isValidElement, type ReactNode } from "react";
+import {
+  EXTRAS,
+  EXTRA_PAGE_PRICE,
+  INTEGRATION_FROM,
+  MAATWERK_FROM,
+  MAATWERK_START,
+  ONDERHOUD,
+  PACKAGES,
+  WEBSHOP_PRICE,
+  WEB_APP_RANGE,
+  fmt,
+} from "@/lib/pricing";
 
 /**
- * Kennisgidsen op /gidsen/<slug> (app/gidsen). Elke gids beantwoordt één vraag die KMO’s in Google stellen
- * en eindigt bij de gratis website-audit of een kennismaking. Bedragen komen uit lib/pricing.ts, de werkwijze
- * uit data/services-design.json: pas je daar iets aan, kijk dan ook hier.
- * `updated` is de datum van de laatste inhoudelijke wijziging (ISO), die staat ook in de structured data.
+ * Blogartikelen op /blog/<slug> (app/blog). Elk artikel beantwoordt één vraag die KMO’s in Google stellen en
+ * eindigt bij de gratis website-audit of een kennismaking. Bedragen komen uit lib/pricing.ts, de werkwijze uit
+ * data/services-design.json: pas je daar iets aan, kijk dan ook hier.
+ * `date` is de datum van publicatie of de laatste inhoudelijke wijziging (ISO), die staat ook in de structured
+ * data. `cover` kiest de omslag (components/blog/BlogCover.tsx). Nieuwste artikel bovenaan: dat wordt uitgelicht.
  */
-export type GidsSectie = { id: string; title: string; content: ReactNode };
-export type Gids = {
+export type PostSectie = { id: string; title: string; content: ReactNode };
+export const CATEGORIEEN = [
+  "Webdesign",
+  "Lokale SEO",
+  "Software op maat",
+  "AI & automatisaties",
+  "Onderhoud & hosting",
+] as const;
+export type Categorie = (typeof CATEGORIEEN)[number];
+export type Cover = "maps" | "stappen" | "software" | "ai" | "prijs" | "onderhoud";
+export type Post = {
   slug: string;
   /** Titel op de pagina (h1). */
   title: string;
   /** Paginatitel in de browser en in Google, zonder "| W3BVISION". */
   seoTitle: string;
   description: string;
-  /** Korte inleiding onder de titel. */
-  intro: string;
-  /** Eén zin op de kaart in het overzicht. */
-  teaser: string;
-  label: string;
-  updated: string;
+  /** Eén of twee zinnen onder de titel en op de kaart in het overzicht. */
+  excerpt: string;
+  category: Categorie;
+  date: string;
+  cover: Cover;
   service: { slug: string; label: string };
   cta: "audit" | "kennismaking";
-  sections: GidsSectie[];
+  sections: PostSectie[];
+  faq: { q: string; a: string }[];
+  tags: string[];
 };
 
-const eur = (n: number) => `€ ${fmt(n)}`;
+const eur = (n: number) => `€ ${fmt(n)}`;
 const [starter, pro, groei] = PACKAGES;
 const app = MAATWERK_START["Web app"];
 const ai = MAATWERK_START.Automatisatie;
+const [, basis, plus, partner] = ONDERHOUD;
+const extra = (id: (typeof EXTRAS)[number]["id"]) => EXTRAS.find((e) => e.id === id)!.unit;
 
-export const GIDSEN: Gids[] = [
+export const POSTS: Post[] = [
+  {
+    slug: "wat-kost-een-website-laten-maken",
+    title: "Wat kost een website laten maken?",
+    seoTitle: "Wat kost een website laten maken? Eerlijke prijzen",
+    description:
+      "Wat een website voor een KMO kost: de prijzen per pakket, wat de prijs bepaalt, de kosten per maand en de extra’s, met echte bedragen.",
+    excerpt:
+      "Van een paar honderd euro tot tienduizenden: de prijzen lopen ver uiteen. Wat bepaalt de prijs, wat kost een KMO-site echt, en waar let je op in een offerte?",
+    category: "Webdesign",
+    date: "2026-12-14",
+    cover: "prijs",
+    faq: [
+      {
+        q: "Wat kost een eenvoudige website bij W3BVISION?",
+        a: "Een compacte site (Starter) kost vanaf € 1.450 exclusief btw, met vijf pagina’s en live in 3 tot 4 weken.",
+      },
+      {
+        q: "Zijn er ook kosten per maand?",
+        a: "Ja: hosting en onderhoud. Bij W3BVISION is dat € 49, € 99 of € 199 per maand, afhankelijk van wat erin zit. Het is maandelijks opzegbaar.",
+      },
+      {
+        q: "Hoe weet ik vooraf wat mijn site kost?",
+        a: "Met de prijsberekenaar op de prijzenpagina zie je meteen een richtprijs. Na een gratis kennismaking krijg je een vaste prijs, zonder verrassingen achteraf.",
+      },
+    ],
+    tags: ["prijs website", "website laten maken", "webdesign", "offerte"],
+    service: { slug: "webdesign", label: "Webdesign" },
+    cta: "audit",
+    sections: [
+      {
+        id: "waarom-verschil",
+        title: "Waarom de prijzen zo ver uiteenlopen",
+        content: (
+          <>
+            <p>
+              Vraag drie offertes aan en je krijgt drie heel verschillende bedragen. Dat komt omdat
+              ‘een website’ veel kan betekenen: een sjabloon dat je zelf invult, een site op maat
+              met teksten die verkopen, of een platform met boekingen en koppelingen.
+            </p>
+            <p>De prijs hangt vooral af van vier dingen:</p>
+            <ul>
+              <li>
+                <strong>Het aantal pagina’s</strong> en hoeveel verschillende soorten pagina’s er
+                zijn.
+              </li>
+              <li>
+                <strong>Wie de teksten schrijft.</strong> Goede teksten kosten tijd, maar maken het
+                verschil tussen bezoekers en aanvragen.
+              </li>
+              <li>
+                <strong>Ontwerp op maat of een sjabloon.</strong>
+              </li>
+              <li>
+                <strong>Functies</strong> zoals boekingen, een offerteformulier, meerdere talen of
+                een webshop.
+              </li>
+            </ul>
+          </>
+        ),
+      },
+      {
+        id: "prijzen",
+        title: "Wat een KMO-site kost bij W3BVISION",
+        content: (
+          <>
+            <p>Ter vergelijking, onze vaste vanafprijzen, exclusief btw:</p>
+            <ul>
+              <li>
+                <strong>Starter, vanaf {eur(starter.price)}:</strong> tot {starter.pages} pagina’s,
+                live in {starter.weeks} tot {starter.weeksMax} weken. Je levert de teksten zelf aan.
+              </li>
+              <li>
+                <strong>Professioneel, vanaf {eur(pro.price)}:</strong> tot {pro.pages} pagina’s, en
+                we schrijven mee aan je teksten. Live in {pro.weeks} tot {pro.weeksMax} weken.
+              </li>
+              <li>
+                <strong>Groei, vanaf {eur(groei.price)}:</strong> tot {groei.pages} pagina’s, met de
+                teksten volledig door ons geschreven. Live in {groei.weeks} tot {groei.weeksMax}{" "}
+                weken.
+              </li>
+            </ul>
+            <p>
+              Een webshop komt erbij vanaf {eur(WEBSHOP_PRICE)}. In elk pakket zitten een ontwerp op
+              maat, een site die eerst voor de gsm gemaakt is en de SEO-basis.
+            </p>
+          </>
+        ),
+      },
+      {
+        id: "extras",
+        title: "Extra’s die de prijs bepalen",
+        content: (
+          <ul>
+            <li>Een extra pagina: {eur(EXTRA_PAGE_PRICE)}.</li>
+            <li>Copywriting: {eur(extra("copywriting"))} per pagina.</li>
+            <li>Een extra taal: {eur(extra("taal"))} per taal.</li>
+            <li>Een boekings- of offertemodule: vanaf {eur(extra("boeking"))}.</li>
+            <li>Een AI-chatbot op je site: vanaf {eur(extra("chatbot"))}.</li>
+            <li>Logo en huisstijl: vanaf {eur(extra("logo"))}.</li>
+            <li>Een koppeling met je CRM of een andere tool: vanaf {eur(INTEGRATION_FROM)}.</li>
+          </ul>
+        ),
+      },
+      {
+        id: "per-maand",
+        title: "Vergeet de kosten per maand niet",
+        content: (
+          <>
+            <p>
+              Een website heeft hosting, updates en back-ups nodig. Sommige bureaus rekenen dat
+              apart aan, andere stoppen het in een abonnement. Vraag het altijd na. Bij W3BVISION
+              kost onderhoud en hosting {eur(basis.price)}, {eur(plus.price)} of{" "}
+              {eur(partner.price)} per maand, maandelijks opzegbaar.
+            </p>
+            <p>
+              Een domeinnaam komt er nog bij, maar die kost meestal maar enkele euro’s per jaar.
+            </p>
+          </>
+        ),
+      },
+      {
+        id: "goedkoop",
+        title: "Is een goedkope site een slecht idee?",
+        content: (
+          <>
+            <p>
+              Niet altijd. Een eenvoudige site met je gegevens en diensten kan volstaan als je
+              vooral via mond-tot-mondreclame werkt. Maar let op deze valkuilen:
+            </p>
+            <ul>
+              <li>
+                De site blijft eigendom van het bureau, en je kan niet weg zonder alles kwijt te
+                zijn.
+              </li>
+              <li>Je betaalt een laag bedrag vooraf, maar een hoog abonnement zonder einde.</li>
+              <li>Er staan geen teksten in die vertellen waarom een klant voor jou kiest.</li>
+              <li>De site is traag op de gsm, waardoor bezoekers afhaken.</li>
+            </ul>
+          </>
+        ),
+      },
+      {
+        id: "offerte",
+        title: "Zo vergelijk je offertes",
+        content: (
+          <>
+            <p>Leg offertes naast elkaar en vraag bij elke offerte:</p>
+            <ul>
+              <li>Is dit een vaste prijs, en wat valt erbuiten?</li>
+              <li>Hoeveel pagina’s en feedbackrondes zitten erin?</li>
+              <li>Wie schrijft de teksten?</li>
+              <li>Wat kost de site per maand na de livegang?</li>
+              <li>Is de site, het domein en de inhoud daarna van mij?</li>
+            </ul>
+            <p>
+              Benieuwd wat jouw site kost? Met de{" "}
+              <Link href="/prijzen#prijsberekenaar">prijsberekenaar</Link> zie je het meteen. Heb je
+              al een site? Vraag dan eerst een{" "}
+              <Link href="/website-audit">gratis website-audit</Link>.
+            </p>
+          </>
+        ),
+      },
+    ],
+  },
   {
     slug: "bovenaan-in-google-maps",
     title: "Hoe kom je bovenaan in Google Maps?",
     seoTitle: "Bovenaan in Google Maps: zo pak je het aan",
     description:
       "Hoe Google de volgorde in Maps bepaalt en wat je als lokale KMO zelf kan doen: je bedrijfsprofiel, reviews, je website en wat je beter laat.",
-    intro:
+    excerpt:
       "Wie ‘loodgieter Mechelen’ of ‘kapper in de buurt’ zoekt, kijkt eerst naar de kaart. Zo bepaalt Google wie daar bovenaan staat, en dit kan je er zelf aan doen.",
-    teaser: "Je bedrijfsprofiel, reviews en je website: wat telt voor Google en wat je beter laat.",
-    label: "Lokale SEO",
-    updated: "2026-12-14",
+    category: "Lokale SEO",
+    date: "2026-12-14",
     service: { slug: "lokale-seo", label: "Lokale SEO" },
     cta: "audit",
+    cover: "maps",
+    faq: [
+      {
+        q: "Kost een Google Bedrijfsprofiel iets?",
+        a: "Nee. Een Google Bedrijfsprofiel aanmaken en beheren is gratis. Je betaalt enkel als je zelf advertenties wil tonen.",
+      },
+      {
+        q: "Kan ik in Google Maps staan zonder winkel of kantoor?",
+        a: "Ja. Ga je bij klanten langs, dan stel je een werkgebied in en verberg je je adres. Je verschijnt dan in de gemeenten waar je echt werkt.",
+      },
+      {
+        q: "Helpen reviews echt om hoger te staan?",
+        a: "Reviews tellen mee voor de bekendheid van je zaak, en ze overtuigen wie twijfelt. Een regelmatige stroom echte reviews werkt beter dan veel reviews in één keer.",
+      },
+    ],
+    tags: ["Google Maps", "Google Bedrijfsprofiel", "reviews", "lokale SEO"],
     sections: [
       {
         id: "hoe-google-kiest",
@@ -231,13 +435,28 @@ export const GIDSEN: Gids[] = [
     seoTitle: "Website laten maken: stappenplan voor KMO’s",
     description:
       "Een website laten maken in acht stappen: van doel en budget tot een bureau kiezen, teksten aanleveren en de checklist voor je livegang.",
-    intro:
+    excerpt:
       "Een nieuwe website is een project van enkele weken, en een goede voorbereiding scheelt tijd en geld. Dit zijn de stappen, met de vragen die je beter vooraf stelt.",
-    teaser: "Van doel en budget tot de checklist voor je livegang, in acht stappen.",
-    label: "Webdesign",
-    updated: "2026-12-14",
+    category: "Webdesign",
+    date: "2026-12-14",
     service: { slug: "webdesign", label: "Webdesign" },
     cta: "audit",
+    cover: "stappen",
+    faq: [
+      {
+        q: "Hoe lang duurt het om een website te laten maken?",
+        a: "Bij W3BVISION 3 tot 4 weken voor Starter, 4 tot 6 weken voor Professioneel en 6 tot 8 weken voor Groei, als je feedback binnen twee werkdagen terugkomt.",
+      },
+      {
+        q: "Moet ik zelf de teksten schrijven?",
+        a: "Dat hoeft niet. In Professioneel schrijven we mee aan je teksten, in Groei schrijven we ze volledig. Bij Starter lever je ze zelf aan of kies je copywriting als extra.",
+      },
+      {
+        q: "Is de website daarna van mij?",
+        a: "Bij W3BVISION wel: na de oplevering zijn je website, je domein en je inhoud volledig van jou.",
+      },
+    ],
+    tags: ["website laten maken", "stappenplan", "webdesign", "livegang"],
     sections: [
       {
         id: "doel",
@@ -433,13 +652,28 @@ export const GIDSEN: Gids[] = [
     seoTitle: "Software op maat: wanneer loont het voor je KMO?",
     description:
       "Zes signalen dat je KMO baat heeft bij software op maat, wanneer een standaardpakket volstaat en hoe je klein en zonder risico begint.",
-    intro:
+    excerpt:
       "Excel-lijsten, drie programma’s die niet met elkaar praten en dezelfde gegevens twee keer intikken: herkenbaar? Zo weet je of software op maat de moeite waard is, en wanneer niet.",
-    teaser: "Zes signalen dat maatwerk loont, en wanneer een standaardpakket volstaat.",
-    label: "Software op maat",
-    updated: "2026-12-14",
+    category: "Software op maat",
+    date: "2026-12-14",
     service: { slug: "web-apps", label: "Web apps & maatwerk" },
     cta: "kennismaking",
+    cover: "software",
+    faq: [
+      {
+        q: "Is maatwerk niet altijd duurder dan een pakket?",
+        a: "Bij de start soms wel. Maar je betaalt geen licenties voor functies die je niet gebruikt en je werkt niet langer rond je software heen. Op termijn is maatwerk vaak voordeliger.",
+      },
+      {
+        q: "Hoe lang duurt het bouwen van software op maat?",
+        a: "Een gemiddeld traject duurt ongeveer twaalf weken. Na week vier heb je al een klikbaar prototype, en kleine tools staan er vaak sneller.",
+      },
+      {
+        q: "Wie is eigenaar van de software?",
+        a: "Bij W3BVISION jij: na de oplevering zijn de software en de broncode van jou.",
+      },
+    ],
+    tags: ["software op maat", "web app", "Excel", "digitaliseren"],
     sections: [
       {
         id: "signalen",
@@ -499,7 +733,7 @@ export const GIDSEN: Gids[] = [
             <p>
               Stel: drie medewerkers verliezen elk vier uur per week aan overtikken, zoeken en
               nabellen. Dat is twaalf uur per week, of zo’n 550 uur per jaar bij 46 werkweken. Aan €
-              40 per uur kost dat handwerk ongeveer € 22.000 per jaar.
+              40 per uur kost dat handwerk ongeveer € 22.000 per jaar.
             </p>
             <p>
               Vul je eigen cijfers in: het aantal mensen, de uren en wat een uur je kost. Ligt het
@@ -549,13 +783,28 @@ export const GIDSEN: Gids[] = [
     seoTitle: "AI voor KMO’s: waar begin je en wat levert het op?",
     description:
       "Wat AI vandaag goed kan voor een KMO, wat (nog) niet, waar de winst zit en hoe je in vier stappen veilig begint met een eerste automatisatie.",
-    intro:
+    excerpt:
       "Iedereen praat over AI, maar wat heb je er als KMO concreet aan? Een nuchtere gids: waar AI je vandaag tijd bespaart, waar je beter voorzichtig bent en hoe je begint.",
-    teaser: "Wat AI vandaag goed kan, wat niet, en hoe je veilig begint.",
-    label: "AI & automatisaties",
-    updated: "2026-12-14",
+    category: "AI & automatisaties",
+    date: "2026-12-14",
     service: { slug: "ai-automatisaties", label: "AI & automatisaties" },
     cta: "kennismaking",
+    cover: "ai",
+    faq: [
+      {
+        q: "Heb ik technische kennis nodig om AI te gebruiken?",
+        a: "Nee. Wij bouwen en onderhouden de automatisaties. Jij krijgt een korte training en ziet in één overzicht wat er automatisch gebeurt.",
+      },
+      {
+        q: "Is een AI-chatbot betrouwbaar?",
+        a: "Een chatbot is zo goed als de informatie die hij krijgt. Laat hem enkel met jouw informatie werken en doorverwijzen naar een mens als hij het antwoord niet zeker weet.",
+      },
+      {
+        q: "Welke taak automatiseer ik best eerst?",
+        a: "Een taak die elke week meerdere uren kost en telkens op dezelfde manier verloopt, zoals aanvragen verwerken of offertes opvolgen.",
+      },
+    ],
+    tags: ["AI", "automatisatie", "chatbot", "offertes"],
     sections: [
       {
         id: "wat-het-kan",
@@ -673,6 +922,171 @@ export const GIDSEN: Gids[] = [
       },
     ],
   },
+  {
+    slug: "website-onderhoud-wat-zit-erin",
+    title: "Website-onderhoud: wat zit erin en heb je het nodig?",
+    seoTitle: "Website-onderhoud: wat zit erin en heb je het nodig?",
+    description:
+      "Wat website-onderhoud inhoudt, waarom een site zonder onderhoud risico loopt en waar je op let bij een onderhoudspakket, met echte prijzen.",
+    excerpt:
+      "Een website is nooit helemaal af. Wat houdt onderhoud in, wat gebeurt er als je het overslaat, en waar let je op bij een onderhoudspakket?",
+    category: "Onderhoud & hosting",
+    date: "2026-12-14",
+    cover: "onderhoud",
+    faq: [
+      {
+        q: "Wat kost website-onderhoud bij W3BVISION?",
+        a: "Eén vast bedrag per maand: € 49 (Basis), € 99 (Plus) of € 199 (Partner), exclusief btw. Het is maandelijks opzegbaar.",
+      },
+      {
+        q: "Kan ik overstappen met een site die niet door jullie gebouwd is?",
+        a: "Ja. We starten met een gratis check en zeggen eerlijk of overstappen de moeite waard is. Daarna ben je in vijf werkdagen overgestapt, zonder dat je site offline gaat.",
+      },
+      {
+        q: "Zijn kleine aanpassingen inbegrepen?",
+        a: "Vanaf het pakket Plus wel: 1 uur per maand bij Plus, 3 uur bij Partner. Grotere aanpassingen bespreken we vooraf.",
+      },
+    ],
+    tags: ["website onderhoud", "hosting", "back-ups", "beveiliging"],
+    service: { slug: "onderhoud-hosting", label: "Onderhoud & hosting" },
+    cta: "audit",
+    sections: [
+      {
+        id: "wat-is-het",
+        title: "Wat is website-onderhoud?",
+        content: (
+          <>
+            <p>
+              Onderhoud is alles wat nodig is om je site snel, veilig en up-to-date te houden nadat
+              hij live staat. Meestal gaat het om:
+            </p>
+            <ul>
+              <li>
+                <strong>Hosting:</strong> de server waarop je site draait, met een SSL-certificaat
+                (het slotje in de adresbalk).
+              </li>
+              <li>
+                <strong>Updates</strong> van de software, plugins en onderdelen waarop je site
+                gebouwd is.
+              </li>
+              <li>
+                <strong>Back-ups,</strong> liefst elke dag en op een andere plek dan je site zelf.
+              </li>
+              <li>
+                <strong>Monitoring:</strong> een melding als je site plat ligt of trager wordt.
+              </li>
+              <li>
+                <strong>Kleine aanpassingen</strong> zoals een nieuwe foto, tekst of openingsuren.
+              </li>
+            </ul>
+          </>
+        ),
+      },
+      {
+        id: "zonder-onderhoud",
+        title: "Wat gebeurt er als je het overslaat?",
+        content: (
+          <>
+            <p>Een site zonder onderhoud werkt vaak nog een tijd gewoon. Tot er iets misgaat:</p>
+            <ul>
+              <li>
+                <strong>Lekken in verouderde software</strong> worden misbruikt om spam te versturen
+                of je bezoekers door te sturen naar andere sites.
+              </li>
+              <li>
+                <strong>Na een fout of een hack is er geen recente back-up,</strong> en moet je site
+                deels opnieuw gemaakt worden.
+              </li>
+              <li>
+                <strong>Formulieren werken niet meer</strong> zonder dat iemand het merkt, en
+                aanvragen gaan verloren.
+              </li>
+              <li>
+                <strong>De site wordt trager,</strong> waardoor bezoekers afhaken en je in Google
+                zakt.
+              </li>
+            </ul>
+          </>
+        ),
+      },
+      {
+        id: "zelf-of-laten-doen",
+        title: "Zelf doen of laten doen?",
+        content: (
+          <>
+            <p>
+              Heb je tijd en wat technische kennis, dan kan je veel zelf: updates installeren,
+              back-ups controleren en je formulieren af en toe testen. Doe het dan wel vast,
+              bijvoorbeeld elke eerste maandag van de maand.
+            </p>
+            <p>
+              Laat je het liever over aan iemand anders, kies dan een vast pakket per maand. Dan
+              weet je wat het kost en word je gewaarschuwd als er iets misloopt.
+            </p>
+          </>
+        ),
+      },
+      {
+        id: "pakket-kiezen",
+        title: "Waar let je op bij een onderhoudspakket?",
+        content: (
+          <ul>
+            <li>Hoe vaak worden er back-ups gemaakt, en waar worden ze bewaard?</li>
+            <li>Wie houdt in het oog of je site online is, en hoe snel wordt er gereageerd?</li>
+            <li>Zitten kleine aanpassingen erin, en hoeveel?</li>
+            <li>Is het maandelijks opzegbaar?</li>
+            <li>Krijg je een volledige kopie van je site als je stopt?</li>
+          </ul>
+        ),
+      },
+      {
+        id: "prijs",
+        title: "Wat kost het?",
+        content: (
+          <>
+            <p>
+              Bij W3BVISION betaal je één vast bedrag per maand, exclusief btw:{" "}
+              <strong>Basis</strong> {eur(basis.price)}, <strong>Plus</strong> {eur(plus.price)} of{" "}
+              <strong>Partner</strong> {eur(partner.price)}. In elk pakket zitten snelle hosting met
+              SSL, updates, dagelijkse back-ups en monitoring. Vanaf Plus komen daar kleine
+              aanpassingen en een maandrapport bij.
+            </p>
+            <p>
+              Twijfel je of je huidige site nog in orde is? In een{" "}
+              <Link href="/website-audit">gratis website-audit</Link> bekijken we snelheid,
+              beveiliging en vindbaarheid.
+            </p>
+          </>
+        ),
+      },
+    ],
+  },
 ];
 
-export const gids = (slug: string) => GIDSEN.find((g) => g.slug === slug);
+export const post = (slug: string) => POSTS.find((p) => p.slug === slug);
+
+/** Alle tekst in een stuk JSX, om de woorden te tellen voor de leestijd. */
+function textOf(node: ReactNode): string {
+  if (typeof node === "string" || typeof node === "number") return String(node);
+  if (Array.isArray(node)) return node.map(textOf).join(" ");
+  if (isValidElement<{ children?: ReactNode }>(node)) return textOf(node.props.children);
+  return "";
+}
+
+/** Leestijd in minuten (± 200 woorden per minuut), met de veelgestelde vragen erbij. */
+export function leestijd(p: Post) {
+  const text = [
+    p.excerpt,
+    ...p.sections.map((s) => s.title + " " + textOf(s.content)),
+    ...p.faq.map((f) => f.q + " " + f.a),
+  ].join(" ");
+  return Math.max(2, Math.round(text.split(/\s+/).filter(Boolean).length / 200));
+}
+
+/** "14 december 2026". */
+export const datumLabel = (iso: string) =>
+  new Date(iso + "T12:00:00").toLocaleDateString("nl-BE", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
