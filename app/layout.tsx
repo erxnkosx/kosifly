@@ -39,6 +39,7 @@ import "./styles/module-picker.css";
 import "./styles/home-refine.css";
 import "./styles/prijzen.css";
 import "./styles/home-hero.css";
+import "./styles/hero-werk.css";
 import "./styles/zilver-blauw.css";
 import "./styles/consistentie.css";
 import "./styles/blog.css";
