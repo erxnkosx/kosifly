@@ -38,7 +38,12 @@
 }
 .prijs-page .prijs-section-flat {
   z-index: 3;
-  padding-top: 24px !important;
+}
+/* Op gsm dezelfde ruimte tussen scheidingslijn en label als op de andere pagina's. */
+@media (max-width: 760px) {
+  .prijs-page .prijs-section {
+    padding-top: 72px;
+  }
 }
 .prijs-page .prijs-heading {
   margin: 0 auto 40px;
