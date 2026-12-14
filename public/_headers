@@ -22,3 +22,10 @@
 
 /brand/*
   Cache-Control: public, max-age=86400
+
+# Klantenportaal: achter een login, niet in zoekmachines.
+/portaal
+  X-Robots-Tag: noindex, nofollow
+
+/portaal/*
+  X-Robots-Tag: noindex, nofollow

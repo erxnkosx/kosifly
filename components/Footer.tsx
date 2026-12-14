@@ -127,6 +127,7 @@ export function Footer({ cta = DEFAULT_FOOTER_CTA }: { cta?: FooterCta | null })
               {SITE.locality}, {SITE.country}
             </p>
             <p>Ma–zo, 9–18u</p>
+            <a href="/portaal/login">Klantenportaal</a>
           </div>
           <div className="footer-legal-col">
             <p className="footer-col-title">Juridisch</p>
