@@ -1,5 +1,7 @@
 /** Gegevens die de portaal-API (functions/api/portaal) teruggeeft, gedeeld met de schermen. */
 
+import type { PakketKeuze } from "./pakket";
+
 export type Rol = "beheer" | "eigenaar" | "lid";
 export type ProjectStatus = "gepland" | "bezig" | "opgeleverd" | "gepauzeerd";
 export type MijlpaalStatus = "gepland" | "bezig" | "klaar";
@@ -32,7 +34,11 @@ export interface Klant {
   naam: string;
   website: string | null;
   pakket: string | null;
+  /** Aangevinkte extra's, bv. AI-chatbot. */
+  extras?: string[];
   notities?: string | null;
+  /** Enkel voor beheer: de keuze uit de lijsten, om het pakket te bewerken. */
+  keuze?: PakketKeuze | null;
   actief: boolean;
 }
 

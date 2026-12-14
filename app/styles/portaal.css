@@ -803,6 +803,57 @@ p > .pt-link.gevaar {
   background: var(--pt-vlak-blauw);
   box-shadow: inset 0 0 0 1px var(--pt-accent);
 }
+/* Pakket kiezen in Beheer: extra's als vinkkaarten en een voorbeeld van wat de klant ziet. */
+.pt-pakketkiezer {
+  display: grid;
+  gap: 16px;
+}
+.pt-extras {
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+.pt-extra {
+  grid-template-columns: 18px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 10px;
+  padding: 11px 14px;
+}
+.pt-extra .pt-keuze-tekst {
+  grid-column: 2;
+}
+.pt-extra-vak {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid #b9c0d2;
+  border-radius: 5px;
+  background: #fff;
+}
+.pt-extra.actief .pt-extra-vak {
+  border-color: var(--pt-accent);
+  background: var(--pt-accent);
+  color: #fff;
+}
+.pt-extra-vak svg {
+  width: 13px;
+  height: 13px;
+}
+.pt-extra.inbegrepen {
+  cursor: default;
+  opacity: 0.7;
+}
+.pt-pakket-voorbeeld {
+  display: grid;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--pt-vlak);
+}
+.pt-pakket-voorbeeld p {
+  margin: 0;
+  color: var(--pt-inkt);
+  font-size: 14.5px;
+}
 .pt-keuze-titel {
   color: var(--pt-inkt);
   font-weight: 600;
@@ -952,6 +1003,8 @@ p > .pt-link.gevaar {
 }
 
 .pt-tabel-scroll {
+  /* Houdt ook verborgen labels (sr-only, absoluut) binnen het scrollvak, anders wordt de pagina op gsm breder. */
+  position: relative;
   overflow-x: auto;
 }
 .pt-tabel {
@@ -1973,4 +2026,10 @@ li.bezig > .pt-fase-punt {
 }
 .pt-logboek td:first-child {
   white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .pt-keuzes.pt-extras {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
