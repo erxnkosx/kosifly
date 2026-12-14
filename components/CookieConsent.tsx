@@ -13,7 +13,7 @@ import {
 } from "@/lib/analytics";
 
 /**
- * Cookiebanner: Google Analytics laadt pas na "Accepteren". Weigeren is even groot en even makkelijk als
+ * Cookiebanner (opbouw zoals op taxibornem.be): Google Analytics laadt pas na "Accepteren". Weigeren is even groot en even makkelijk als
  * accepteren, en de keuze is achteraf te wijzigen via Cookie-instellingen in de footer. Zonder GA_ID
  * (lib/analytics.ts) toont dit niets.
  */
@@ -45,17 +45,26 @@ export function CookieConsent() {
   };
 
   return (
-    <section className="cookie-banner" aria-label="Cookies">
-      <p className="cookie-text">
-        Mogen we met Google Analytics meten hoe je de site gebruikt?{" "}
-        <Link href="/privacy#cookies">Meer info</Link>
-      </p>
+    <section className="cookie-banner" aria-labelledby="cookie-title">
+      <div className="cookie-copy">
+        <p className="cookie-eyebrow">
+          <img src="/brand/w3bvision-icoon-zwart.svg" alt="" width="18" height="18" />
+          W3BVISION <span>/ Privacy</span>
+        </p>
+        <p id="cookie-title" className="cookie-title">
+          Jouw bezoek, jouw keuze.
+        </p>
+        <p className="cookie-text">
+          Mogen we met Google Analytics meten hoe je de site gebruikt? Meer in de{" "}
+          <Link href="/privacy#cookies">privacyverklaring</Link>.
+        </p>
+      </div>
       <div className="cookie-actions">
-        <button type="button" onClick={() => choose("nee")}>
-          Weigeren
-        </button>
         <button type="button" onClick={() => choose("ja")}>
           Accepteren
+        </button>
+        <button type="button" onClick={() => choose("nee")}>
+          Weigeren
         </button>
       </div>
     </section>
