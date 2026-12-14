@@ -18,6 +18,8 @@ import {
   datumKort,
   euro,
   statusTekst,
+  meldBewaard,
+  meldFout,
 } from "./ui";
 
 export function Facturen() {
@@ -197,10 +199,15 @@ export function Facturen() {
                               value={f.status}
                               aria-label={`Status van factuur ${f.nummer}`}
                               onChange={async (e) => {
-                                await api.patch(pad(`facturen/${f.id}`), {
-                                  status: e.target.value,
-                                });
-                                void herlaad();
+                                try {
+                                  await api.patch(pad(`facturen/${f.id}`), {
+                                    status: e.target.value,
+                                  });
+                                  await herlaad();
+                                  meldBewaard();
+                                } catch (err) {
+                                  meldFout(err instanceof Error ? err.message : undefined);
+                                }
                               }}
                             >
                               {FACTUUR_STATUSSEN.map((s) => (

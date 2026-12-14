@@ -23,6 +23,7 @@ import {
   datumKort,
   relatief,
   statusTekst,
+  meldBewaard,
 } from "./ui";
 
 interface Data {
@@ -118,6 +119,7 @@ function ProjectKaart({ p, herlaad }: { p: ProjectData; herlaad: () => Promise<v
     try {
       await actie;
       await herlaad();
+      meldBewaard();
     } catch (e) {
       setFout(e instanceof Error ? e.message : "Er ging iets mis.");
     }
@@ -369,6 +371,7 @@ function NieuweUpdate({
       await api.post(pad("updates"), v);
       setV({ ...v, titel: "", tekst: "" });
       await klaar();
+      meldBewaard(v.melden ? "Update geplaatst en gemaild" : "Update geplaatst");
     } catch (err) {
       setFout(err instanceof Error ? err.message : "Er ging iets mis.");
     } finally {

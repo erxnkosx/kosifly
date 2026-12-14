@@ -13,7 +13,7 @@ import {
 } from "react";
 import type { Ik } from "@/lib/portaal/types";
 import { api, metKlant } from "./api";
-import { Icoon, Laden, TeamAvatar, type IcoonNaam } from "./ui";
+import { BewaardMelding, Icoon, Laden, TeamAvatar, type IcoonNaam } from "./ui";
 
 /**
  * Kader van het klantenportaal: menu links (op gsm bovenaan met een uitklapmenu), de ingelogde gebruiker en,
@@ -232,6 +232,7 @@ export function Shell({ children }: { children: ReactNode }) {
             <div className="pt-inhoud">{children}</div>
           )}
         </div>
+        <BewaardMelding />
       </div>
     </Context.Provider>
   );
