@@ -217,6 +217,9 @@ const TONEN: Record<
   idee: { tekst: "Idee", toon: "grijs" },
   dringend: { tekst: "Dringend", toon: "oranje" },
   laag: { tekst: "Lage prioriteit", toon: "grijs" },
+  // rapporten
+  concept: { tekst: "Concept", toon: "oranje" },
+  gepubliceerd: { tekst: "Gepubliceerd", toon: "groen" },
   // rollen
   beheer: { tekst: "W3BVISION", toon: "donker" },
   eigenaar: { tekst: "Eigenaar", toon: "blauw" },

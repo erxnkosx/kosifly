@@ -8,6 +8,9 @@
  *   npm run rapport -- maak <klant|alle> [--maand ...] [--concept]
  *   npm run rapport -- mail <klant|alle> [--maand ...] [--send]
  *   npm run rapport -- voorbeeld                      pdf met verzonnen cijfers en het watermerk VOORBEELD
+ *   npm run rapport -- portaal-koppel                 eenmalig: deze computer aan het klantenportaal koppelen
+ *   npm run rapport -- portaal <klant|alle> [--maand ...] [--niet-verzamelen]
+ *                                                     cijfers verzamelen en als concept in het portaal zetten
  *
  * Klanten staan in rapporten/klanten/<klant>.json, de cijfers per maand in rapporten/data/ en de pdf's in
  * rapporten/pdf/. Die drie mappen staan in .gitignore: de repository is openbaar.
@@ -29,6 +32,7 @@ import * as bron from "./rapport/bronnen.mjs";
 import { headline, monthName, renderReport, toPdf } from "./rapport/pdf.mjs";
 import { sampleData } from "./rapport/voorbeeld.mjs";
 import { overview } from "./rapport/overzicht.mjs";
+import { koppelPortaal, zetKlaar } from "./rapport/portaal.mjs";
 
 const DIR = path.join(root, "rapporten");
 const KLANTEN = path.join(DIR, "klanten");
@@ -48,6 +52,9 @@ function parseArgs(argv) {
     else if (a === "--send") args.send = true;
     else if (a === "--concept") args.concept = true;
     else if (a === "--opnieuw") args.opnieuw = true;
+    else if (a === "--niet-verzamelen") args.nietVerzamelen = true;
+    else if (a === "--url") args.url = argv[++i];
+    else if (a === "--geen-browser") args.geenBrowser = true;
     else if (a.startsWith("--")) fail(`onbekende optie ${a}`);
     else args._.push(a);
   }
@@ -232,6 +239,22 @@ const args = parseArgs(process.argv.slice(2));
 const [command, which] = args._;
 try {
   if (command === "koppel") await connect();
+  else if (command === "portaal-koppel")
+    await koppelPortaal({ url: args.url, geenBrowser: args.geenBrowser });
+  else if (command === "portaal") {
+    const p = bron.period(args.maand);
+    const lijst = clients(which);
+    if (!args.nietVerzamelen) for (const client of lijst) await collect(client, p);
+    await zetKlaar(
+      lijst,
+      p,
+      (client) => {
+        const f = dataFile(client.slug, p);
+        return fs.existsSync(f) ? readJson(f) : null;
+      },
+      { url: args.url },
+    );
+  }
   else if (command === "overzicht") await overview();
   else if (command === "voorbeeld") {
     const p = bron.period(args.maand);
@@ -250,7 +273,7 @@ try {
     }
   } else {
     console.log(
-      "Gebruik: npm run rapport -- <koppel|overzicht|verzamel|maak|mail|voorbeeld> [klant|alle] [--maand 2026-11] [--concept] [--send]\nUitleg: rapporten/LEESMIJ.md",
+      "Gebruik: npm run rapport -- <koppel|overzicht|verzamel|maak|mail|voorbeeld|portaal-koppel|portaal> [klant|alle] [--maand 2026-11] [--concept] [--send] [--niet-verzamelen]\nUitleg: rapporten/LEESMIJ.md",
     );
   }
 } catch (error) {

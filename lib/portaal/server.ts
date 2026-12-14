@@ -8,7 +8,8 @@
  * - ADMIN_EMAILS: komma-gescheiden adressen die als beheerder (W3BVISION) mogen inloggen.
  * - RESEND_API_KEY, MAIL_FROM, MAIL_TO, SITE_URL: dezelfde als voor het contactformulier.
  * - PORTAAL_GEHEIM: willekeurige tekst die de inlogcodes mee versleutelt (aanbevolen).
- * - PORTAAL_API_TOKEN: voor scripts/maandrapport.mjs (rapporten uploaden), optioneel.
+ * - Het rapportscript (scripts/maandrapport.mjs) koppel je in Beheer; het krijgt een eigen sleutel die enkel
+ *   conceptrapporten mag klaarzetten (tabel koppelingen), geen algemene beheersleutel.
  * - PORTAAL_IBAN en PORTAAL_BEGUNSTIGDE: betaalgegevens bij de facturen, optioneel.
  * - PORTAAL_DEV=1: enkel lokaal (wrangler pages dev): toont de inlogcode zonder mail.
  */
@@ -55,7 +56,6 @@ export interface Env {
   MAIL_TO?: string;
   SITE_URL?: string;
   PORTAAL_GEHEIM?: string;
-  PORTAAL_API_TOKEN?: string;
   PORTAAL_IBAN?: string;
   PORTAAL_BEGUNSTIGDE?: string;
   PORTAAL_DEV?: string;
@@ -179,6 +179,9 @@ export const SCHEMA = [
     actief INTEGER NOT NULL DEFAULT 0, laatste_stap INTEGER NOT NULL DEFAULT 0, aangemaakt TEXT NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS logboek (id TEXT PRIMARY KEY, moment TEXT NOT NULL, gebruiker_id TEXT, wie TEXT,
     klant_id TEXT, actie TEXT NOT NULL, details TEXT, bron TEXT)`,
+  `CREATE TABLE IF NOT EXISTS koppelingen (id TEXT PRIMARY KEY, naam TEXT NOT NULL, code_hash TEXT NOT NULL,
+    apparaat_hash TEXT, sleutel_hash TEXT, status TEXT NOT NULL, verloopt INTEGER NOT NULL,
+    goedgekeurd_door TEXT, aangemaakt TEXT NOT NULL, laatst_gebruikt TEXT)`,
   `CREATE INDEX IF NOT EXISTS logboek_moment ON logboek (moment)`,
   `CREATE INDEX IF NOT EXISTS logboek_klant ON logboek (klant_id, moment)`,
   `CREATE INDEX IF NOT EXISTS gebruikers_klant ON gebruikers (klant_id)`,
@@ -200,7 +203,14 @@ export function db(env: Env): D1Database {
   return database;
 }
 /** Kolommen die later bijkwamen: bestaat de kolom al, dan negeren we de fout. */
-const NIEUWE_KOLOMMEN = ["ALTER TABLE klanten ADD COLUMN pakket_keuze TEXT"];
+const NIEUWE_KOLOMMEN = [
+  "ALTER TABLE klanten ADD COLUMN pakket_keuze TEXT",
+  // Conceptrapporten (van het rapportscript) ziet de klant pas na Publiceren.
+  "ALTER TABLE rapporten ADD COLUMN status TEXT NOT NULL DEFAULT 'gepubliceerd'",
+  "ALTER TABLE rapporten ADD COLUMN gedaan TEXT",
+  "ALTER TABLE rapporten ADD COLUMN volgende TEXT",
+  "ALTER TABLE rapporten ADD COLUMN bron TEXT",
+];
 
 export async function zorgVoorSchema(env: Env) {
   const database = db(env);
@@ -395,21 +405,8 @@ function cookieToken(request: Request) {
   return null;
 }
 
-/** De ingelogde gebruiker, of null. Een geldige PORTAAL_API_TOKEN geldt als beheerder (scripts). */
+/** De ingelogde gebruiker (sessiecookie), of null. Scripts loggen niet zo in: zie koppelingen hieronder. */
 export async function huidigeGebruiker(env: Env, request: Request): Promise<Gebruiker | null> {
-  const auth = request.headers.get("authorization");
-  if (auth?.startsWith("Bearer ") && env.PORTAAL_API_TOKEN && env.PORTAAL_API_TOKEN.length >= 24) {
-    if (gelijk(auth.slice(7), env.PORTAAL_API_TOKEN))
-      return {
-        id: "script",
-        klant_id: null,
-        email: "script",
-        naam: "Script",
-        rol: "beheer",
-        meldingen: 0,
-      };
-    return null;
-  }
   const token = cookieToken(request);
   if (!token) return null;
   const gebruiker = await een<Gebruiker>(
@@ -424,6 +421,144 @@ export async function huidigeGebruiker(env: Env, request: Request): Promise<Gebr
   // Beheer enkel zolang het adres in ADMIN_EMAILS staat: eruit halen trekt de rechten meteen in.
   if (gebruiker?.rol === "beheer" && !isBeheerAdres(env, gebruiker.email)) return null;
   return gebruiker;
+}
+
+/* ───────────── Koppeling met het rapportscript ───────────── */
+/*
+ * Zoals "inloggen op een tv": het script vraagt een code, beheer keurt die goed in het portaal (met sessie en
+ * eventueel tweestaps), daarna haalt het script één keer een eigen sleutel op. Die sleutel staat gehasht in D1,
+ * mag enkel conceptrapporten klaarzetten en de klantenlijst lezen, en is in Beheer in te trekken.
+ */
+const KOPPEL_SECONDEN = 10 * 60;
+const KOPPEL_LETTERS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // geen I, O, 0 of 1: makkelijk over te lezen
+
+function koppelCode() {
+  // 256 is een veelvoud van 32: elke letter even waarschijnlijk.
+  const tekens = [...crypto.getRandomValues(new Uint8Array(8))].map((b) => KOPPEL_LETTERS[b % 32]);
+  return `${tekens.slice(0, 4).join("")}-${tekens.slice(4).join("")}`;
+}
+/** "abcd efgh" of "ABCD-EFGH" → "ABCD-EFGH"; iets anders → null. */
+export function schoonKoppelCode(value: unknown) {
+  const s = String(value ?? "")
+    .toUpperCase()
+    .replace(/[^A-Z0-9]/g, "");
+  if (s.length !== 8 || [...s].some((c) => !KOPPEL_LETTERS.includes(c))) return null;
+  return `${s.slice(0, 4)}-${s.slice(4)}`;
+}
+
+export async function startKoppeling(env: Env, naam: string) {
+  const nu_ = Math.floor(Date.now() / 1000);
+  await voer(
+    env,
+    "DELETE FROM koppelingen WHERE status IN ('wacht', 'goedgekeurd') AND verloopt < ?",
+    nu_ - 3600,
+  );
+  const code = koppelCode();
+  const apparaat = willekeurig();
+  await voer(
+    env,
+    "INSERT INTO koppelingen (id, naam, code_hash, apparaat_hash, status, verloopt, aangemaakt) VALUES (?, ?, ?, ?, 'wacht', ?, ?)",
+    crypto.randomUUID(),
+    naam,
+    await sha256(code),
+    await sha256(apparaat),
+    nu_ + KOPPEL_SECONDEN,
+    new Date().toISOString(),
+  );
+  return { code, apparaat, verloopt: nu_ + KOPPEL_SECONDEN };
+}
+
+/** Wat beheer ziet voor het goedkeurt (naam van de computer), of null als de code niet (meer) geldt. */
+export async function wachtendeKoppeling(env: Env, code: string) {
+  return een<{ id: string; naam: string; aangemaakt: string }>(
+    env,
+    "SELECT id, naam, aangemaakt FROM koppelingen WHERE code_hash = ? AND status = 'wacht' AND verloopt > ?",
+    await sha256(code),
+    Math.floor(Date.now() / 1000),
+  );
+}
+
+export async function keurKoppelingGoed(env: Env, code: string, door: string) {
+  const k = await wachtendeKoppeling(env, code);
+  if (!k) throw fout(404, "Deze code is onbekend of verlopen. Start de koppeling opnieuw.");
+  await voer(
+    env,
+    "UPDATE koppelingen SET status = 'goedgekeurd', goedgekeurd_door = ? WHERE id = ? AND status = 'wacht'",
+    door,
+    k.id,
+  );
+  return k;
+}
+
+/** Voor het script: wacht nog, of de sleutel (precies één keer). */
+export async function haalKoppelingOp(
+  env: Env,
+  apparaat: string,
+): Promise<{ wacht: true } | { sleutel: string; naam: string }> {
+  const nu_ = Math.floor(Date.now() / 1000);
+  const k = await een<{ id: string; naam: string; status: string; verloopt: number }>(
+    env,
+    "SELECT id, naam, status, verloopt FROM koppelingen WHERE apparaat_hash = ?",
+    await sha256(apparaat),
+  );
+  if (!k || k.verloopt < nu_ || !["wacht", "goedgekeurd"].includes(k.status))
+    throw fout(410, "Deze koppeling is verlopen. Start ze opnieuw.");
+  if (k.status === "wacht") return { wacht: true };
+  const sleutel = willekeurig();
+  const uit = await voer(
+    env,
+    "UPDATE koppelingen SET status = 'actief', sleutel_hash = ?, apparaat_hash = NULL, code_hash = '' WHERE id = ? AND status = 'goedgekeurd'",
+    await sha256(sleutel),
+    k.id,
+  );
+  if (!uit.meta?.changes) throw fout(410, "Deze koppeling is al opgehaald.");
+  return { sleutel, naam: k.naam };
+}
+
+/** De koppeling achter "Authorization: Bearer <sleutel>", of null. */
+export async function scriptVanVerzoek(env: Env, request: Request) {
+  const auth = request.headers.get("authorization");
+  if (!auth?.startsWith("Bearer ")) return null;
+  const sleutel = auth.slice(7).trim();
+  if (sleutel.length < 32) return null;
+  const k = await een<{ id: string; naam: string }>(
+    env,
+    "SELECT id, naam FROM koppelingen WHERE sleutel_hash = ? AND status = 'actief'",
+    await sha256(sleutel),
+  );
+  if (k)
+    await voer(
+      env,
+      "UPDATE koppelingen SET laatst_gebruikt = ? WHERE id = ?",
+      new Date().toISOString(),
+      k.id,
+    );
+  return k;
+}
+
+/** Gekoppeld, of goedgekeurd terwijl het script zijn sleutel nog ophaalt. */
+export const actieveKoppelingen = (env: Env) =>
+  alle<{
+    id: string;
+    naam: string;
+    status: "goedgekeurd" | "actief";
+    aangemaakt: string;
+    laatst_gebruikt: string | null;
+    goedgekeurd_door: string | null;
+  }>(
+    env,
+    `SELECT id, naam, status, aangemaakt, laatst_gebruikt, goedgekeurd_door FROM koppelingen
+     WHERE status = 'actief' OR (status = 'goedgekeurd' AND verloopt > ?) ORDER BY aangemaakt DESC`,
+    Math.floor(Date.now() / 1000),
+  );
+
+export async function trekKoppelingIn(env: Env, id: string) {
+  const uit = await voer(
+    env,
+    "UPDATE koppelingen SET status = 'ingetrokken', sleutel_hash = NULL, apparaat_hash = NULL WHERE id = ? AND status IN ('goedgekeurd', 'actief')",
+    id,
+  );
+  if (!uit.meta?.changes) throw fout(404, "Koppeling niet gevonden.");
 }
 
 export async function sluitSessie(env: Env, request: Request) {

@@ -23,7 +23,6 @@ De tabellen maakt de API zelf aan bij het eerste verzoek: migraties draaien is n
      Zonder dit geheim weigert het portaal in te loggen. Wijzig het later niet zomaar: dan werkt tweestapsverificatie niet meer (zie hieronder).
    - Zet `PORTAAL_DEV` **nooit** in Cloudflare; dat is enkel voor lokaal testen.
    - Optioneel `PORTAAL_IBAN` en `PORTAAL_BEGUNSTIGDE`: dan toont de knop Betalen het rekeningnummer met kopieerknoppen.
-   - Optioneel `PORTAAL_API_TOKEN` (als Secret, minstens 24 tekens): voor scripts, als `Authorization: Bearer …`.
    - Mail gebruikt dezelfde `RESEND_API_KEY`, `MAIL_FROM` en `MAIL_TO` als het contactformulier.
 4. Publiceer opnieuw (een nieuwe commit op main), zodat de koppelingen actief worden.
 
@@ -62,6 +61,19 @@ Instellen:
 
 Kosten: enkele centen per klik. Per beheerder hoogstens 60 vragen per uur en voor het hele portaal 300 per dag.
 Weigert het model een vraag (veiligheidsfilter), dan probeert de API het meteen met een ander model (`fallbacks: "default"`).
+
+## Maandrapporten automatisch als concept
+
+Het rapportscript (`npm run rapport`, uitleg in `rapporten/LEESMIJ.md`) haalt de cijfers uit Google en zet ze
+als **concept** in het portaal. De klant ziet een concept niet, ook de pdf ervan niet. In Beheer staat het bij
+"Rapporten om na te lezen"; met Publiceren ziet de klant het en krijgt hij een mail.
+
+- Koppelen gaat één keer met `npm run rapport -- portaal-koppel`: het script toont een code en een link, jij klikt
+  in Beheer op Toestaan. Er is geen sleutel om over te typen of in Cloudflare te zetten.
+- De sleutel staat gehasht in D1 en mag enkel conceptrapporten klaarzetten en de namen en websites van de klanten
+  lezen. Publiceren, iets mailen of andere gegevens lezen kan hij niet. Ontkoppelen doe je in Beheer > Rapportscript.
+- Een gepubliceerd rapport overschrijft het script nooit; wat je in een concept aanpaste, blijft staan.
+- Met AI-hulp aan schrijft Claude bij het klaarzetten meteen een voorstel van samenvatting (telt mee voor de limieten).
 
 ## Lokaal testen
 

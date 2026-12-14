@@ -4,7 +4,8 @@
  *
  * Rechten: een klant (rol eigenaar of lid) ziet enkel de gegevens van zijn eigen bedrijf. Beheer (W3BVISION)
  * ziet alle klanten en kiest er één met ?klant=<id>. Wijzigingen met een sessiecookie moeten van de site zelf
- * komen (Origin); scripts gebruiken PORTAAL_API_TOKEN.
+ * komen (Origin). Het rapportscript koppel je in Beheer; zijn eigen sleutel mag enkel conceptrapporten
+ * klaarzetten en de klantenlijst lezen (zie "Rapportscript" hieronder).
  */
 import {
   AANVRAAG_SOORTEN,
@@ -19,6 +20,7 @@ import {
 } from "../../../lib/portaal/types";
 import {
   HttpError,
+  actieveKoppelingen,
   alle,
   beperk,
   bewaarBestand,
@@ -30,10 +32,12 @@ import {
   emailAdres,
   fout,
   haalBestand,
+  haalKoppelingOp,
   heeftTweestaps,
   huidigeGebruiker,
   isBeheerAdres,
   json,
+  keurKoppelingGoed,
   keuze,
   klantAdressen,
   leesJson,
@@ -43,16 +47,21 @@ import {
   nu,
   portaalMail,
   ruimLogOp,
+  schoonKoppelCode,
   schrijfLog,
+  scriptVanVerzoek,
   sluitAlleSessies,
   sluitSessie,
+  startKoppeling,
   startTweestaps,
   telPoging,
   teamAdres,
   tekst,
+  trekKoppelingIn,
   verbruikCode,
   verstuur,
   voer,
+  wachtendeKoppeling,
   webadres,
   wisBestand,
   wisCookie,
@@ -83,10 +92,13 @@ interface Req {
   url: URL;
   params: Record<string, string>;
   user: Gebruiker;
+  /** Enkel bij routes van het rapportscript: welke koppeling. */
+  script?: { id: string; naam: string };
   later(promise: Promise<unknown>): void;
 }
 type Handler = (r: Req) => Promise<Response>;
-type Toegang = "publiek" | "ingelogd" | "beheer";
+/** apparaat: koppelen zonder sessie of sleutel; script: met de sleutel van een koppeling. */
+type Toegang = "publiek" | "ingelogd" | "beheer" | "apparaat" | "script";
 
 /* ───────────── Hulpjes ───────────── */
 const isBeheer = (r: Req) => r.user.rol === "beheer";
@@ -265,11 +277,24 @@ function cijfers(value: unknown): Cijfer[] {
     return [];
   }
 }
+/** Een lijst regels (JSON) uit de database. */
+function regels(value: unknown): string[] {
+  try {
+    const lijst = JSON.parse(String(value ?? "[]"));
+    return Array.isArray(lijst) ? lijst.filter((x) => typeof x === "string") : [];
+  } catch {
+    return [];
+  }
+}
 const rapport = (x: Row) => ({
   id: x.id,
   maand: x.maand,
+  status: x.status === "concept" ? "concept" : "gepubliceerd",
   samenvatting: x.samenvatting ?? null,
   cijfers: cijfers(x.cijfers),
+  gedaan: regels(x.gedaan),
+  volgende: regels(x.volgende),
+  bron: x.bron ?? null,
   bestandId: x.bestand_id ?? null,
   aangemaakt: x.aangemaakt,
 });
@@ -554,7 +579,7 @@ async function overzicht(r: Req) {
   );
   const laatste = await een(
     r.env,
-    "SELECT * FROM rapporten WHERE klant_id = ? ORDER BY maand DESC LIMIT 1",
+    "SELECT * FROM rapporten WHERE klant_id = ? AND status = 'gepubliceerd' ORDER BY maand DESC LIMIT 1",
     klantId,
   );
   const facturen = await alle<{ bedrag: number; vervaldag: string | null }>(
@@ -793,12 +818,29 @@ const maandNaam = (maand: string) =>
 
 async function rapporten(r: Req) {
   const klantId = await klantVan(r);
+  // Een concept ziet enkel beheer; de klant pas na Publiceren.
   const rijen = await alle(
     r.env,
-    "SELECT * FROM rapporten WHERE klant_id = ? ORDER BY maand DESC",
+    `SELECT * FROM rapporten WHERE klant_id = ?${isBeheer(r) ? "" : " AND status = 'gepubliceerd'"} ORDER BY maand DESC`,
     klantId,
   );
   return json({ rapporten: rijen.map(rapport) });
+}
+
+/** Regels als "wat we deden": een lijst of JSON-tekst, hoogstens 12 regels van 200 tekens. */
+function leesRegels(value: unknown): string[] {
+  let lijst: unknown = value;
+  if (typeof value === "string") {
+    if (!value.trim()) return [];
+    try {
+      lijst = JSON.parse(value);
+    } catch {
+      throw fout(400, "De lijst is ongeldig.");
+    }
+  }
+  if (lijst === undefined || lijst === null) return [];
+  if (!Array.isArray(lijst) || lijst.length > 12) throw fout(400, "Hoogstens 12 regels per lijst.");
+  return lijst.map((x) => tekst(x, 200).replace(/\s+/g, " ")).filter(Boolean);
 }
 
 function leesCijfers(value: FormDataEntryValue | null): Cijfer[] {
@@ -830,38 +872,53 @@ async function nieuwRapport(r: Req) {
   if (!MAAND.test(maand)) throw fout(400, "Kies een maand.");
   const samenvatting = tekst(form.get("samenvatting"), 3000);
   const lijst = leesCijfers(form.get("cijfers"));
+  const gedaan = leesRegels(form.get("gedaan"));
+  const volgende = leesRegels(form.get("volgende"));
+  const status = form.get("status") === "concept" ? "concept" : "gepubliceerd";
   const pdf = bestandenUit(form, "pdf", 1);
-  const bestaand = await een<{ id: string; bestand_id: string | null }>(
+  const bestaand = await een<{ id: string; bestand_id: string | null; status: string }>(
     r.env,
-    "SELECT id, bestand_id FROM rapporten WHERE klant_id = ? AND maand = ?",
+    "SELECT id, bestand_id, status FROM rapporten WHERE klant_id = ? AND maand = ?",
     klantId,
     maand,
   );
+  if (bestaand?.status === "gepubliceerd" && status === "concept")
+    throw fout(400, "Dit rapport is al gepubliceerd en kan niet terug naar concept.");
+  if (status === "gepubliceerd" && !samenvatting && !lijst.length && !pdf.length && !bestaand?.bestand_id)
+    throw fout(400, "Vul minstens een samenvatting of één cijfer in voor je publiceert.");
   const [bestandId] = pdf.length ? await slaOp(r, klantId, pdf, { soort: "rapport" }) : [];
   if (bestaand) {
     if (bestandId) await wisBestandRij(r, bestaand.bestand_id);
     await voer(
       r.env,
-      "UPDATE rapporten SET samenvatting = ?, cijfers = ?, bestand_id = ? WHERE id = ?",
+      "UPDATE rapporten SET samenvatting = ?, cijfers = ?, gedaan = ?, volgende = ?, bestand_id = ?, status = ? WHERE id = ?",
       samenvatting || null,
       JSON.stringify(lijst),
+      JSON.stringify(gedaan),
+      JSON.stringify(volgende),
       bestandId ?? bestaand.bestand_id,
+      status,
       bestaand.id,
     );
   } else {
     await voer(
       r.env,
-      "INSERT INTO rapporten (id, klant_id, maand, samenvatting, cijfers, bestand_id, aangemaakt) VALUES (?, ?, ?, ?, ?, ?, ?)",
+      "INSERT INTO rapporten (id, klant_id, maand, samenvatting, cijfers, gedaan, volgende, bestand_id, status, aangemaakt) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
       nieuwId(),
       klantId,
       maand,
       samenvatting || null,
       JSON.stringify(lijst),
+      JSON.stringify(gedaan),
+      JSON.stringify(volgende),
       bestandId ?? null,
+      status,
       nu(),
     );
   }
-  if (form.get("melden") !== "0" && !bestaand)
+  // De klant krijgt pas een mail op het moment dat het rapport voor hem zichtbaar wordt.
+  const nuGepubliceerd = status === "gepubliceerd" && bestaand?.status !== "gepubliceerd";
+  if (nuGepubliceerd && form.get("melden") !== "0")
     meldKlant(
       r,
       klantId,
@@ -869,7 +926,10 @@ async function nieuwRapport(r: Req) {
       [samenvatting || "Je nieuwe maandrapport staat in je klantenportaal."],
       "/portaal/rapporten",
     );
-  return json({ ok: true, bijgewerkt: !!bestaand }, bestaand ? 200 : 201);
+  return json(
+    { ok: true, bijgewerkt: !!bestaand, gepubliceerd: nuGepubliceerd },
+    bestaand ? 200 : 201,
+  );
 }
 
 async function wisRapport(r: Req) {
@@ -1176,11 +1236,15 @@ async function wisFactuur(r: Req) {
 }
 
 /* ───────────── Bestanden ───────────── */
+/** De pdf van een conceptrapport blijft voor de klant onzichtbaar tot beheer publiceert. */
+const GEEN_CONCEPT =
+  "NOT EXISTS (SELECT 1 FROM rapporten rp WHERE rp.bestand_id = b.id AND rp.status = 'concept')";
+
 async function bestanden(r: Req) {
   const klantId = await klantVan(r);
   const rijen = await alle(
     r.env,
-    `${BESTAND_SQL} WHERE b.klant_id = ? ORDER BY b.aangemaakt DESC LIMIT 500`,
+    `${BESTAND_SQL} WHERE b.klant_id = ?${isBeheer(r) ? "" : ` AND ${GEEN_CONCEPT}`} ORDER BY b.aangemaakt DESC LIMIT 500`,
     klantId,
   );
   return json({ bestanden: rijen.map((b) => bestand(r, b)) });
@@ -1213,7 +1277,11 @@ async function uploadBestanden(r: Req) {
 }
 
 async function downloadBestand(r: Req) {
-  const b = await rijVan(r, "SELECT * FROM bestanden WHERE id = ?", r.params.id);
+  const b = await rijVan(
+    r,
+    `SELECT * FROM bestanden b WHERE b.id = ?${isBeheer(r) ? "" : ` AND ${GEEN_CONCEPT}`}`,
+    r.params.id,
+  );
   const body = await haalBestand(r.env, String(b.sleutel));
   if (!body) throw fout(404, "Bestand niet gevonden.");
   const type = String(b.type);
@@ -1427,7 +1495,198 @@ async function inbox(r: Req) {
     r.env,
     `${AANVRAAG_LIJST_SQL} WHERE a.status != 'klaar' ORDER BY a.prioriteit = 'dringend' DESC, a.bijgewerkt DESC LIMIT 200`,
   );
-  return json({ aanvragen: rijen.map(aanvraag) });
+  const concepten = await alle<{ id: string; klant_id: string; klant_naam: string; maand: string; samenvatting: string | null; aangemaakt: string }>(
+    r.env,
+    `SELECT rp.id, rp.klant_id, k.naam AS klant_naam, rp.maand, rp.samenvatting, rp.aangemaakt
+     FROM rapporten rp JOIN klanten k ON k.id = rp.klant_id
+     WHERE rp.status = 'concept' AND k.actief = 1 ORDER BY rp.maand DESC, k.naam LIMIT 100`,
+  );
+  return json({
+    aanvragen: rijen.map(aanvraag),
+    concepten: concepten.map((c) => ({
+      id: c.id,
+      klantId: c.klant_id,
+      klant: c.klant_naam,
+      maand: c.maand,
+      metSamenvatting: !!c.samenvatting,
+      aangemaakt: c.aangemaakt,
+    })),
+  });
+}
+
+/* ───────────── Rapportscript: koppelen en concepten klaarzetten ───────────── */
+const ipVan = (r: Req) => r.request.headers.get("cf-connecting-ip") ?? "lokaal";
+
+/** Het script vraagt een koppelcode; beheer keurt die goed in Beheer. */
+async function koppelStart(r: Req) {
+  await beperk(r.env, `koppel:${ipVan(r)}`, 10, 3600);
+  const body = await leesJson(r.request, 2_000);
+  const naam = tekst(body.naam, 60).replace(/[^\p{L}\p{N} ._-]/gu, "") || "Onbekende computer";
+  const { code, apparaat, verloopt } = await startKoppeling(r.env, naam);
+  return json(
+    { code, apparaat, verloopt, url: `${r.url.origin}/portaal/beheer?koppel=${code}` },
+    201,
+  );
+}
+
+/** Het script vraagt om de paar seconden of beheer al goedkeurde; dan krijgt het één keer zijn sleutel. */
+async function koppelOphalen(r: Req) {
+  await beperk(r.env, `koppel-ophalen:${ipVan(r)}`, 400, 3600);
+  const body = await leesJson(r.request, 2_000);
+  const apparaat = String(body.apparaat ?? "");
+  if (!/^[\w-]{32,64}$/.test(apparaat)) throw fout(400, "Ongeldige koppeling.");
+  const uit = await haalKoppelingOp(r.env, apparaat);
+  return json(uit, "wacht" in uit ? 202 : 200);
+}
+
+async function koppelingen(r: Req) {
+  const lijst = await actieveKoppelingen(r.env);
+  return json({
+    koppelingen: lijst.map((k) => ({
+      id: k.id,
+      naam: k.naam,
+      wacht: k.status === "goedgekeurd",
+      aangemaakt: k.aangemaakt,
+      laatstGebruikt: k.laatst_gebruikt,
+      door: k.goedgekeurd_door,
+    })),
+  });
+}
+
+/** Voor het goedkeuren: van welke computer komt deze code? */
+async function koppelingVanCode(r: Req) {
+  const code = schoonKoppelCode(r.params.code);
+  const k = code ? await wachtendeKoppeling(r.env, code) : null;
+  if (!k) throw fout(404, "Deze code is onbekend of verlopen. Start de koppeling opnieuw.");
+  return json({ code, naam: k.naam, aangemaakt: k.aangemaakt });
+}
+
+async function keurKoppelingGoedRoute(r: Req) {
+  const body = await leesJson(r.request, 2_000);
+  const code = schoonKoppelCode(body.code);
+  if (!code) throw fout(400, "Typ de code van acht tekens, bv. ABCD-EFGH.");
+  const k = await keurKoppelingGoed(r.env, code, r.user.email);
+  return json({ ok: true, naam: k.naam });
+}
+
+async function trekKoppelingInRoute(r: Req) {
+  await trekKoppelingIn(r.env, r.params.id);
+  return json({ ok: true });
+}
+
+/** Voor het script: welke klanten er zijn, om ze aan rapporten/klanten/ te koppelen (geen gebruikers of mails). */
+async function scriptKlanten(r: Req) {
+  const rijen = await alle<{ id: string; naam: string; website: string | null }>(
+    r.env,
+    "SELECT id, naam, website FROM klanten WHERE actief = 1 ORDER BY naam",
+  );
+  return json({ klanten: rijen });
+}
+
+/**
+ * Het script zet de cijfers van een maand klaar als concept. De klant ziet niets tot beheer publiceert.
+ * Wat beheer al nalas (samenvatting, wat we deden, volgende maand) blijft staan; de cijfers worden ververst.
+ */
+async function scriptRapport(r: Req) {
+  const script = r.script!;
+  await beperk(r.env, `script:${script.id}`, 300, 3600);
+  const body = await leesJson(r.request, 60_000);
+  const k = await een<{ id: string; naam: string; pakket: string | null; pakket_keuze: string | null }>(
+    r.env,
+    "SELECT id, naam, pakket, pakket_keuze FROM klanten WHERE id = ? AND actief = 1",
+    String(body.klant ?? ""),
+  );
+  if (!k) throw fout(404, "Klant niet gevonden in het portaal.");
+  const maand = String(body.maand ?? "");
+  if (!MAAND.test(maand)) throw fout(400, "Ongeldige maand.");
+  const lijst = leesCijfers(JSON.stringify(body.cijfers ?? []));
+  if (!lijst.length) throw fout(400, "Er zijn geen cijfers om klaar te zetten.");
+  const gedaan = leesRegels(body.gedaan);
+  const volgende = leesRegels(body.volgende);
+  const aantekeningen = tekst(body.aantekeningen, 3000);
+  const bestaand = await een<{
+    id: string;
+    status: string;
+    samenvatting: string | null;
+    gedaan: string | null;
+    volgende: string | null;
+  }>(
+    r.env,
+    "SELECT id, status, samenvatting, gedaan, volgende FROM rapporten WHERE klant_id = ? AND maand = ?",
+    k.id,
+    maand,
+  );
+  if (bestaand?.status === "gepubliceerd")
+    throw fout(
+      409,
+      `Het rapport van ${maandNaam(maand)} is al gepubliceerd; pas het aan in het portaal.`,
+    );
+  const gedaanNu = regels(bestaand?.gedaan).length ? regels(bestaand?.gedaan) : gedaan;
+  const volgendeNu = regels(bestaand?.volgende).length ? regels(bestaand?.volgende) : volgende;
+  let samenvatting = bestaand?.samenvatting ?? "";
+  let aiFout: string | null = null;
+  if (!samenvatting && aiAan(r.env)) {
+    try {
+      await aiLimiet(r);
+      samenvatting = await rapportSamenvatting(
+        r.env,
+        {
+          klant: k.naam,
+          pakket: pakketVolledig(k.pakket, k.pakket_keuze),
+          maand: maandNaam(maand),
+          cijfers: lijst,
+          aantekeningen: [
+            aantekeningen,
+            gedaanNu.length ? `Wat we deze maand deden: ${gedaanNu.join("; ")}` : "",
+            volgendeNu.length ? `Volgende maand: ${volgendeNu.join("; ")}` : "",
+          ]
+            .filter(Boolean)
+            .join("\n"),
+        },
+        aiBasis(r),
+      );
+    } catch (e) {
+      // Geen ramp: beheer schrijft de samenvatting dan zelf of met "Schrijf met AI".
+      aiFout = e instanceof Error ? e.message : "De AI-hulp lukte niet.";
+    }
+  }
+  if (bestaand) {
+    await voer(
+      r.env,
+      "UPDATE rapporten SET cijfers = ?, samenvatting = ?, gedaan = ?, volgende = ?, bron = 'script' WHERE id = ?",
+      JSON.stringify(lijst),
+      samenvatting || null,
+      JSON.stringify(gedaanNu),
+      JSON.stringify(volgendeNu),
+      bestaand.id,
+    );
+  } else {
+    await voer(
+      r.env,
+      "INSERT INTO rapporten (id, klant_id, maand, samenvatting, cijfers, gedaan, volgende, bestand_id, status, bron, aangemaakt) VALUES (?, ?, ?, ?, ?, ?, ?, NULL, 'concept', 'script', ?)",
+      nieuwId(),
+      k.id,
+      maand,
+      samenvatting || null,
+      JSON.stringify(lijst),
+      JSON.stringify(gedaanNu),
+      JSON.stringify(volgendeNu),
+      nu(),
+    );
+  }
+  r.later(
+    schrijfLog(r.env, {
+      wie: `Rapportscript (${script.naam})`,
+      klantId: k.id,
+      actie: "Rapportscript: concept klaargezet",
+      details: maand,
+      request: r.request,
+    }),
+  );
+  return json(
+    { ok: true, nieuw: !bestaand, klant: k.naam, samenvatting: !!samenvatting, aiFout },
+    bestaand ? 200 : 201,
+  );
 }
 
 /* ───────────── Router ───────────── */
@@ -1575,6 +1834,14 @@ const ROUTES: [string, string, Handler, Toegang][] = [
   ["GET", "beheer/inbox", inbox, "beheer"],
   ["POST", "ai/rapport", aiRapport, "beheer"],
   ["POST", "ai/aanvragen/:id", aiAanvraag, "beheer"],
+  ["GET", "beheer/koppelingen", koppelingen, "beheer"],
+  ["POST", "beheer/koppelingen", keurKoppelingGoedRoute, "beheer"],
+  ["GET", "beheer/koppelingen/:code", koppelingVanCode, "beheer"],
+  ["DELETE", "beheer/koppelingen/:id", trekKoppelingInRoute, "beheer"],
+  ["POST", "script/koppel", koppelStart, "apparaat"],
+  ["POST", "script/koppel/ophalen", koppelOphalen, "apparaat"],
+  ["GET", "script/klanten", scriptKlanten, "script"],
+  ["POST", "script/rapporten", scriptRapport, "script"],
 ];
 
 const LOG_ACTIES: Record<string, string> = {
@@ -1608,6 +1875,8 @@ const LOG_ACTIES: Record<string, string> = {
   "PATCH beheer/klanten/:id": "Klant gewijzigd",
   "POST ai/rapport": "AI: rapportsamenvatting",
   "POST ai/aanvragen/:id": "AI: aanvraag geanalyseerd",
+  "POST beheer/koppelingen": "Rapportscript gekoppeld",
+  "DELETE beheer/koppelingen/:id": "Rapportscript ontkoppeld",
 };
 
 /** Het patroon van de route die past (voor het logboek). */
@@ -1650,21 +1919,46 @@ export async function onRequest(context: Context): Promise<Response> {
     const segmenten = (Array.isArray(pad) ? pad : pad ? [pad] : []).filter(Boolean);
     const { handler, toegang, params } = zoek(request.method, segmenten);
 
-    // Wijzigingen met een cookie moeten van deze site komen.
-    const metToken = request.headers.get("authorization")?.startsWith("Bearer ");
-    if (request.method !== "GET" && !metToken) {
+    // Wijzigingen met een cookie moeten van deze site komen. Het rapportscript gebruikt geen cookie.
+    const zonderCookie = toegang === "apparaat" || toegang === "script";
+    if (request.method !== "GET" && !zonderCookie) {
       const origin = request.headers.get("origin");
       if (origin !== url.origin) throw fout(403, "Verzoek geweigerd.");
     }
 
     await zorgVoorSchema(env);
-    const user = toegang === "publiek" ? null : await huidigeGebruiker(env, request);
-    if (toegang !== "publiek" && !user) throw fout(401, "Log opnieuw in.");
+    let script: { id: string; naam: string } | undefined;
+    let user: Gebruiker | null = null;
+    if (toegang === "script") {
+      // Enkel de sleutel van een actieve koppeling; die geeft geen toegang tot de andere routes.
+      script = (await scriptVanVerzoek(env, request)) ?? undefined;
+      if (!script)
+        throw fout(401, "Deze sleutel is ongeldig of ingetrokken. Koppel het script opnieuw.");
+      user = {
+        id: `script:${script.id}`,
+        klant_id: null,
+        email: "rapportscript",
+        naam: `Rapportscript (${script.naam})`,
+        rol: "lid",
+        meldingen: 0,
+      };
+    } else if (toegang !== "publiek" && toegang !== "apparaat") {
+      user = await huidigeGebruiker(env, request);
+      if (!user) throw fout(401, "Log opnieuw in.");
+    }
     if (toegang === "beheer" && user!.rol !== "beheer") throw fout(403, "Dat kan enkel W3BVISION.");
 
     const later = (p: Promise<unknown>) =>
       context.waitUntil(p.catch((e) => console.error("portaal:", e)));
-    const antwoord = await handler({ request, env, url, params, user: user as Gebruiker, later });
+    const antwoord = await handler({
+      request,
+      env,
+      url,
+      params,
+      user: user as Gebruiker,
+      script,
+      later,
+    });
 
     // Logboek: elke geslaagde wijziging en elke download, met wie, welke klant en welk item.
     const route = routeVan(request.method, segmenten);
