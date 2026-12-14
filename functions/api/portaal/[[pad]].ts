@@ -5,7 +5,8 @@
  * Rechten: een klant (rol eigenaar of lid) ziet enkel de gegevens van zijn eigen bedrijf. Beheer (W3BVISION)
  * ziet alle klanten en kiest er één met ?klant=<id>. Wijzigingen met een sessiecookie moeten van de site zelf
  * komen (Origin). Het rapportscript koppel je in Beheer; zijn eigen sleutel mag enkel conceptrapporten
- * klaarzetten en de klantenlijst lezen (zie "Rapportscript" hieronder).
+ * klaarzetten en de klantenlijst lezen (zie "Rapportscript" hieronder). Facturen kunnen uit Billit komen
+ * (lib/portaal/billit.ts); Billit meldt wijzigingen op billit/melding met een handtekening.
  */
 import {
   AANVRAAG_SOORTEN,
@@ -72,6 +73,16 @@ import {
 } from "../../../lib/portaal/server";
 import { aiAan, analyseerAanvraag, rapportSamenvatting } from "../../../lib/portaal/ai";
 import {
+  billitAan,
+  billitOverzicht,
+  echteMelding,
+  haalFacturenOp,
+  koppelPartij,
+  verwerkMelding,
+  werkBijIndienOud,
+  zetAutomatisch,
+} from "../../../lib/portaal/billit";
+import {
   extraNamen,
   leesKeuze,
   pakketTekst,
@@ -97,8 +108,11 @@ interface Req {
   later(promise: Promise<unknown>): void;
 }
 type Handler = (r: Req) => Promise<Response>;
-/** apparaat: koppelen zonder sessie of sleutel; script: met de sleutel van een koppeling. */
-type Toegang = "publiek" | "ingelogd" | "beheer" | "apparaat" | "script";
+/**
+ * apparaat: koppelen zonder sessie of sleutel; script: met de sleutel van een koppeling;
+ * webhook: meldingen van Billit, gecontroleerd met hun handtekening.
+ */
+type Toegang = "publiek" | "ingelogd" | "beheer" | "apparaat" | "script" | "webhook";
 
 /* ───────────── Hulpjes ───────────── */
 const isBeheer = (r: Req) => r.user.rol === "beheer";
@@ -199,7 +213,7 @@ async function slaOp(
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       id,
       klantId,
-      r.user.id === "script" ? null : r.user.id,
+      r.user.id.startsWith("script") ? null : r.user.id,
       naam,
       f.size,
       type,
@@ -322,6 +336,7 @@ const factuur = (f: Row) => ({
   betaaldOp: f.betaald_op ?? null,
   mededeling: f.mededeling ?? null,
   bestandId: f.bestand_id ?? null,
+  uitBillit: f.bron === "billit",
 });
 const klant = (k: Row, metNotities: boolean) => {
   const keuze = leesKeuze(k.pakket_keuze);
@@ -1172,8 +1187,15 @@ async function facturen(r: Req) {
     "SELECT * FROM facturen WHERE klant_id = ? ORDER BY datum DESC, nummer DESC",
     klantId,
   );
-  return json({ facturen: rijen.map(factuur) });
+  // Billit achter de schermen bijwerken als dat een half uur geleden is (zonder melding van Billit).
+  if (billitAan(r.env)) r.later(werkBijIndienOud(r.env, 30));
+  return json({
+    facturen: rijen.map(factuur),
+    ...(isBeheer(r) ? { billit: billitAan(r.env) } : {}),
+  });
 }
+
+const UIT_BILLIT = "Deze factuur komt uit Billit. Pas ze daar aan; het portaal volgt vanzelf.";
 
 async function nieuweFactuur(r: Req) {
   const klantId = await klantVan(r);
@@ -1216,6 +1238,7 @@ async function nieuweFactuur(r: Req) {
 
 async function wijzigFactuur(r: Req) {
   const f = await rijVan(r, "SELECT * FROM facturen WHERE id = ?", r.params.id);
+  if (f.bron === "billit") throw fout(409, UIT_BILLIT);
   const body = await leesJson(r.request, 2000);
   const status = keuze(body.status, FACTUUR_STATUSSEN);
   await voer(
@@ -1230,6 +1253,7 @@ async function wijzigFactuur(r: Req) {
 
 async function wisFactuur(r: Req) {
   const f = await rijVan(r, "SELECT * FROM facturen WHERE id = ?", r.params.id);
+  if (f.bron === "billit") throw fout(409, UIT_BILLIT);
   await wisBestandRij(r, f.bestand_id as string | null);
   await voer(r.env, "DELETE FROM facturen WHERE id = ?", f.id);
   return json({ ok: true });
@@ -1787,6 +1811,66 @@ async function aiAanvraag(r: Req) {
   return json(analyse);
 }
 
+/* ───────────── Billit ───────────── */
+async function billitStatus(r: Req) {
+  if (!billitAan(r.env)) return json({ aan: false });
+  r.later(werkBijIndienOud(r.env, 15));
+  return json(await billitOverzicht(r.env));
+}
+
+async function billitOphalen(r: Req) {
+  if (!billitAan(r.env)) throw fout(503, "Billit is nog niet gekoppeld.");
+  await beperk(r.env, `billit-ophalen:${r.user.id}`, 30, 3600);
+  const body = await leesJson(r.request, 500);
+  return json(await haalFacturenOp(r.env, body.volledig === true));
+}
+
+async function billitPartij(r: Req) {
+  if (!billitAan(r.env)) throw fout(503, "Billit is nog niet gekoppeld.");
+  const body = await leesJson(r.request, 1000);
+  const id = tekst(r.params.id, 40, true, "De Billit-klant");
+  if (typeof body.klantId === "string" && body.klantId) {
+    await koppelPartij(r.env, id, { klantId: body.klantId });
+    // Meteen alles van deze Billit-klant binnenhalen.
+    return json({ gekoppeld: true, sync: await haalFacturenOp(r.env, true) });
+  }
+  const uit = await koppelPartij(
+    r.env,
+    id,
+    body.negeer === true ? { negeer: true } : body.negeer === false ? { negeer: false } : { ontkoppel: true },
+  );
+  return json({ gekoppeld: false, ...uit });
+}
+
+async function billitAutomatisch(r: Req) {
+  if (!billitAan(r.env)) throw fout(503, "Billit is nog niet gekoppeld.");
+  const body = await leesJson(r.request, 500);
+  const aan = body.aan === true;
+  if (aan && r.url.protocol !== "https:" && !devModus(r))
+    throw fout(400, "Billit stuurt meldingen enkel naar een https-adres.");
+  const hooks = await zetAutomatisch(r.env, aan, `${r.url.origin}/api/portaal/billit/melding`);
+  return json({ automatisch: hooks.length > 0 });
+}
+
+/** Billit meldt een nieuwe, gewijzigde of verwijderde factuur. We vragen ze daarna zelf opnieuw op. */
+async function billitMelding(r: Req) {
+  await beperk(r.env, `billit-melding:${ipVan(r)}`, 600, 3600);
+  if (!billitAan(r.env)) throw fout(404, "Onbekend adres.");
+  const body = await r.request.text();
+  if (body.length > 20_000) throw fout(413, "Te groot.");
+  if (!(await echteMelding(r.env, r.request.headers.get("billit-signature"), body)))
+    throw fout(401, "Ongeldige handtekening.");
+  let orderId: unknown;
+  try {
+    orderId = (JSON.parse(body) as Row).OrderID;
+  } catch {
+    throw fout(400, "Ongeldige melding.");
+  }
+  if (typeof orderId === "number" || (typeof orderId === "string" && /^\d{1,12}$/.test(orderId)))
+    r.later(verwerkMelding(r.env, String(orderId)));
+  return json({ ok: true });
+}
+
 const ROUTES: [string, string, Handler, Toegang][] = [
   ["POST", "login/code", loginCode, "publiek"],
   ["POST", "login/verifieer", loginVerifieer, "publiek"],
@@ -1838,6 +1922,11 @@ const ROUTES: [string, string, Handler, Toegang][] = [
   ["POST", "beheer/koppelingen", keurKoppelingGoedRoute, "beheer"],
   ["GET", "beheer/koppelingen/:code", koppelingVanCode, "beheer"],
   ["DELETE", "beheer/koppelingen/:id", trekKoppelingInRoute, "beheer"],
+  ["GET", "beheer/billit", billitStatus, "beheer"],
+  ["POST", "beheer/billit/ophalen", billitOphalen, "beheer"],
+  ["POST", "beheer/billit/automatisch", billitAutomatisch, "beheer"],
+  ["POST", "beheer/billit/partijen/:id", billitPartij, "beheer"],
+  ["POST", "billit/melding", billitMelding, "webhook"],
   ["POST", "script/koppel", koppelStart, "apparaat"],
   ["POST", "script/koppel/ophalen", koppelOphalen, "apparaat"],
   ["GET", "script/klanten", scriptKlanten, "script"],
@@ -1877,6 +1966,9 @@ const LOG_ACTIES: Record<string, string> = {
   "POST ai/aanvragen/:id": "AI: aanvraag geanalyseerd",
   "POST beheer/koppelingen": "Rapportscript gekoppeld",
   "DELETE beheer/koppelingen/:id": "Rapportscript ontkoppeld",
+  "POST beheer/billit/ophalen": "Billit: facturen opgehaald",
+  "POST beheer/billit/automatisch": "Billit: automatisch bijwerken gewijzigd",
+  "POST beheer/billit/partijen/:id": "Billit-klant gekoppeld of ontkoppeld",
 };
 
 /** Het patroon van de route die past (voor het logboek). */
@@ -1920,7 +2012,7 @@ export async function onRequest(context: Context): Promise<Response> {
     const { handler, toegang, params } = zoek(request.method, segmenten);
 
     // Wijzigingen met een cookie moeten van deze site komen. Het rapportscript gebruikt geen cookie.
-    const zonderCookie = toegang === "apparaat" || toegang === "script";
+    const zonderCookie = toegang === "apparaat" || toegang === "script" || toegang === "webhook";
     if (request.method !== "GET" && !zonderCookie) {
       const origin = request.headers.get("origin");
       if (origin !== url.origin) throw fout(403, "Verzoek geweigerd.");
@@ -1942,7 +2034,7 @@ export async function onRequest(context: Context): Promise<Response> {
         rol: "lid",
         meldingen: 0,
       };
-    } else if (toegang !== "publiek" && toegang !== "apparaat") {
+    } else if (toegang !== "publiek" && toegang !== "apparaat" && toegang !== "webhook") {
       user = await huidigeGebruiker(env, request);
       if (!user) throw fout(401, "Log opnieuw in.");
     }
