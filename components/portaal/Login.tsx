@@ -9,13 +9,15 @@ import { Icoon, Melding } from "./ui";
 export function Login() {
   const router = useRouter();
   const zoek = useSearchParams();
-  const [stap, setStap] = useState<"mail" | "code">("mail");
+  const [stap, setStap] = useState<"mail" | "code" | "app">("mail");
   const [email, setEmail] = useState("");
   const [code, setCode] = useState("");
+  const [appCode, setAppCode] = useState("");
   const [bezig, setBezig] = useState(false);
   const [fout, setFout] = useState<string | null>(null);
   const [devCode, setDevCode] = useState<string | null>(null);
   const codeVeld = useRef<HTMLInputElement>(null);
+  const appVeld = useRef<HTMLInputElement>(null);
 
   const terug = (() => {
     const t = zoek.get("terug");
@@ -31,6 +33,7 @@ export function Login() {
   }, [router, terug]);
   useEffect(() => {
     if (stap === "code") codeVeld.current?.focus();
+    if (stap === "app") appVeld.current?.focus();
   }, [stap]);
 
   async function vraagCode(e?: FormEvent) {
@@ -41,6 +44,7 @@ export function Login() {
       const out = await api.post<{ ok: true; devCode?: string }>("login/code", { email });
       setDevCode(out.devCode ?? null);
       setCode("");
+      setAppCode("");
       setStap("code");
     } catch (err) {
       setFout(err instanceof Error ? err.message : "Er ging iets mis.");
@@ -54,9 +58,19 @@ export function Login() {
     setBezig(true);
     setFout(null);
     try {
-      await api.post("login/verifieer", { email, code });
+      const out = await api.post<{ ok?: true; tweedeStap?: true }>("login/verifieer", {
+        email,
+        code,
+        ...(stap === "app" ? { app: appCode } : {}),
+      });
+      if (out.tweedeStap) {
+        setStap("app");
+        setBezig(false);
+        return;
+      }
       router.replace(terug);
     } catch (err) {
+      if (stap === "app") setAppCode("");
       setFout(err instanceof Error ? err.message : "Er ging iets mis.");
       setBezig(false);
     }
@@ -93,6 +107,49 @@ export function Login() {
               <span>{bezig ? "Even geduld…" : "Stuur me een code"}</span>
               <Icoon naam="pijl" />
             </button>
+          </form>
+        ) : stap === "app" ? (
+          <form onSubmit={logIn}>
+            <h1 className="pt-login-titel">Nog één stap</h1>
+            <p className="pt-login-tekst">
+              Open je app voor inlogcodes (bv. Google Authenticator of Microsoft Authenticator) en
+              vul de code van W3BVISION in.
+            </p>
+            <label className="pt-veld">
+              <span className="pt-veld-label">Code uit je app</span>
+              <input
+                ref={appVeld}
+                className="pt-code"
+                inputMode="numeric"
+                autoComplete="one-time-code"
+                pattern="[0-9 ]*"
+                maxLength={7}
+                required
+                value={appCode}
+                onChange={(e) => setAppCode(e.target.value.replace(/[^\d ]/g, ""))}
+                placeholder="000 000"
+              />
+            </label>
+            {fout && <Melding>{fout}</Melding>}
+            <button
+              className="pt-knop primair breed"
+              disabled={bezig || appCode.replace(/\D/g, "").length !== 6}
+            >
+              <span>{bezig ? "Even geduld…" : "Inloggen"}</span>
+              <Icoon naam="pijl" />
+            </button>
+            <div className="pt-login-opnieuw">
+              <button
+                type="button"
+                className="pt-link"
+                onClick={() => {
+                  setStap("mail");
+                  setFout(null);
+                }}
+              >
+                Opnieuw beginnen
+              </button>
+            </div>
           </form>
         ) : (
           <form onSubmit={logIn}>

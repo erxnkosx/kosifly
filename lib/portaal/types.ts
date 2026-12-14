@@ -23,6 +23,8 @@ export interface Ik {
   betaling: { iban: string; begunstigde: string } | null;
   /** AI-hulp staat aan (enkel voor beheer, met ANTHROPIC_API_KEY). */
   ai?: boolean;
+  /** Beheer: staat tweestapsverificatie met een app aan? */
+  tweestaps?: boolean;
 }
 
 export interface Klant {

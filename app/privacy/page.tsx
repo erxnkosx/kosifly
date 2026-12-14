@@ -116,9 +116,15 @@ const sections: LegalSection[] = [
           Je logt in met een code van zes cijfers die we naar je e-mailadres sturen. Die code is
           tien minuten geldig en wordt enkel als hash bewaard. Na het inloggen zet het portaal één
           functionele cookie (w3b_portaal) die je ingelogd houdt, hoogstens 30 dagen, en die niets
-          bijhoudt over je surfgedrag. Om misbruik te voorkomen tellen we per uur het aantal
-          inlogpogingen per IP-adres en e-mailadres; die tellers bewaren we gehasht en ruimen we na
-          twee dagen op.
+          bijhoudt over je surfgedrag. Om misbruik te voorkomen tellen we per uur en per dag het
+          aantal inlogpogingen per IP-adres en e-mailadres; die tellers bewaren we gehasht en ruimen
+          we na twee dagen op.
+        </p>
+        <p>
+          Voor de veiligheid houdt het portaal een logboek bij: wie wanneer een inlogcode vroeg,
+          inlogde, iets toevoegde, wijzigde of verwijderde en een bestand opende, met een verkorte,
+          onleesbaar gemaakte versie van het IP-adres. Enkel W3BVISION ziet dat logboek. We
+          gebruiken het om misbruik op te sporen en bewaren elke regel een jaar.
         </p>
         <p>
           Het portaal draait op dezelfde hosting als deze website; meldingen per mail gaan via

@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import type { Aanvraag, BeheerKlant } from "@/lib/portaal/types";
 import { api, useData } from "./api";
+import { Beveiliging } from "./Beveiliging";
 import { usePortaal } from "./Shell";
 import {
   Badge,
@@ -15,6 +16,7 @@ import {
   Melding,
   PaginaKop,
   Veld,
+  datumTijd,
   euro,
   relatief,
   statusTekst,
@@ -22,7 +24,7 @@ import {
 
 /** Alleen voor W3BVISION: klanten beheren en alle open aanvragen in één inbox. */
 export function Beheer() {
-  const { isBeheer, kiesKlant, herlaadIk } = usePortaal();
+  const { ik, isBeheer, kiesKlant, herlaadIk } = usePortaal();
   const router = useRouter();
   const klanten = useData<{ klanten: BeheerKlant[] }>(isBeheer ? "beheer/klanten" : null);
   const inbox = useData<{ aanvragen: Aanvraag[] }>(isBeheer ? "beheer/inbox" : null);
@@ -49,6 +51,17 @@ export function Beheer() {
           </Knop>
         }
       />
+      {isBeheer && ik.gebruiker.id !== "script" && !ik.tweestaps && (
+        <div className="pt-melding-balk" role="status">
+          <span>
+            <strong>Beveilig je beheeraccount.</strong> Zet tweestapsverificatie aan: dan is je
+            mailbox alleen niet genoeg om bij je klanten te komen.
+          </span>
+          <a href="#beveiliging" className="pt-knop secundair">
+            Instellen
+          </a>
+        </div>
+      )}
       {nieuw && (
         <NieuweKlant
           klaar={async (id) => {
@@ -202,8 +215,105 @@ export function Beheer() {
               />
             ))}
         </Kaart>
+        {isBeheer && <Logboek klanten={lijst} />}
+        {isBeheer && (
+          <div id="beveiliging" className="pt-stapel">
+            <Beveiliging />
+          </div>
+        )}
       </div>
     </>
+  );
+}
+
+interface LogRegel {
+  moment: string;
+  wie: string;
+  actie: string;
+  details: string | null;
+  bron: string | null;
+  klant: string | null;
+}
+
+/** Wie deed wat, wanneer: inloggen, wijzigingen en downloads (laatste 200, een jaar bewaard). */
+function Logboek({ klanten }: { klanten: BeheerKlant[] }) {
+  const [klant, setKlant] = useState("");
+  const [open, setOpen] = useState(false);
+  const log = useData<{ regels: LogRegel[] }>(
+    open ? `beheer/logboek${klant ? `?klant=${encodeURIComponent(klant)}` : ""}` : null,
+  );
+  return (
+    <Kaart
+      titel="Logboek"
+      className="pt-breed pt-tabelkaart pt-logboek"
+      actie={
+        open ? (
+          <select
+            aria-label="Filter op klant"
+            value={klant}
+            onChange={(e) => setKlant(e.target.value)}
+            style={{ width: "auto" }}
+          >
+            <option value="">Alle klanten</option>
+            {klanten.map((k) => (
+              <option key={k.id} value={k.id}>
+                {k.naam}
+              </option>
+            ))}
+          </select>
+        ) : (
+          <button type="button" className="pt-link" onClick={() => setOpen(true)}>
+            Tonen
+          </button>
+        )
+      }
+    >
+      {!open ? (
+        <p className="pt-zacht" style={{ padding: "14px 20px 18px" }}>
+          Wie wanneer inlogde, iets wijzigde of een bestand opende. Regels blijven een jaar bewaard.
+        </p>
+      ) : (
+        <>
+          {log.fout && <Melding>{log.fout}</Melding>}
+          {log.laden && !log.data && <Laden regels={4} />}
+          {log.data &&
+            (log.data.regels.length ? (
+              <div className="pt-tabel-scroll">
+                <table className="pt-tabel">
+                  <thead>
+                    <tr>
+                      <th scope="col">Wanneer</th>
+                      <th scope="col">Wie</th>
+                      <th scope="col">Klant</th>
+                      <th scope="col">Wat</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {log.data.regels.map((l, i) => (
+                      <tr key={`${l.moment}-${i}`}>
+                        <td>{datumTijd(l.moment)}</td>
+                        <td>
+                          {l.wie}
+                          {l.bron && <span className="pt-zacht pt-blok">bron {l.bron}</span>}
+                        </td>
+                        <td>{l.klant ?? "–"}</td>
+                        <td>
+                          {l.actie}
+                          {l.details && (
+                            <span className="pt-zacht pt-blok">item {l.details.slice(0, 8)}</span>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              <Leeg icoon="schild" titel="Nog niets gelogd" />
+            ))}
+        </>
+      )}
+    </Kaart>
   );
 }
 

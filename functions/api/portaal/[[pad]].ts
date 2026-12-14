@@ -24,11 +24,13 @@ import {
   bewaarBestand,
   controleerBestand,
   controleerCode,
+  controleerTweestaps,
   datum,
   een,
   emailAdres,
   fout,
   haalBestand,
+  heeftTweestaps,
   huidigeGebruiker,
   isBeheerAdres,
   json,
@@ -40,11 +42,18 @@ import {
   nieuwId,
   nu,
   portaalMail,
+  ruimLogOp,
+  schrijfLog,
+  sluitAlleSessies,
   sluitSessie,
+  startTweestaps,
+  telPoging,
   teamAdres,
   tekst,
+  verbruikCode,
   verstuur,
   voer,
+  webadres,
   wisBestand,
   wisCookie,
   zorgVoorSchema,
@@ -300,7 +309,9 @@ async function loginCode(r: Req) {
   const email = emailAdres(body.email);
   const ip = r.request.headers.get("cf-connecting-ip") ?? "lokaal";
   await beperk(r.env, `code:ip:${ip}`, 20, 3600);
+  await beperk(r.env, `code:ip:dag:${ip}`, 60, 86400);
   await beperk(r.env, `code:mail:${email}`, 5, 3600);
+  await beperk(r.env, `code:mail:dag:${email}`, 10, 86400);
 
   let gebruiker = await een<Gebruiker>(r.env, GEBRUIKER_SQL, email);
   if (!gebruiker && isBeheerAdres(r.env, email)) {
@@ -320,11 +331,23 @@ async function loginCode(r: Req) {
     titel: "Je inlogcode voor het klantenportaal",
     alineas: [
       "Vul deze code in op de inlogpagina. Hij is 10 minuten geldig en werkt één keer.",
+      "Geef deze code aan niemand door. W3BVISION vraagt je er nooit naar, ook niet per telefoon of mail.",
       "Heb je niet geprobeerd in te loggen? Dan mag je deze mail gewoon negeren.",
     ],
     groot: `${code.slice(0, 3)} ${code.slice(3)}`,
   });
-  r.later(verstuur(r.env, { aan: [email], onderwerp: `Je inlogcode: ${code}`, ...mail }));
+  // Geen code in het onderwerp: dat staat vaak leesbaar op een vergrendeld scherm.
+  r.later(
+    verstuur(r.env, { aan: [email], onderwerp: "Je inlogcode voor het klantenportaal", ...mail }),
+  );
+  r.later(
+    schrijfLog(r.env, {
+      gebruiker,
+      klantId: gebruiker.klant_id,
+      actie: "Inlogcode gevraagd",
+      request: r.request,
+    }),
+  );
   return json({ ok: true, ...(devModus(r) ? { devCode: code } : {}) });
 }
 
@@ -333,13 +356,37 @@ async function loginVerifieer(r: Req) {
   const email = emailAdres(body.email);
   const code = String(body.code ?? "").replace(/\D/g, "");
   if (code.length !== 6) throw fout(400, "De code heeft zes cijfers.");
+  const app = String(body.app ?? "").replace(/\D/g, "");
   const ip = r.request.headers.get("cf-connecting-ip") ?? "lokaal";
   await beperk(r.env, `verifieer:ip:${ip}`, 40, 3600);
-  await controleerCode(r.env, email, code);
   const gebruiker = await een<Gebruiker>(r.env, GEBRUIKER_SQL, email);
+  const log = (actie: string) =>
+    gebruiker &&
+    r.later(
+      schrijfLog(r.env, { gebruiker, klantId: gebruiker.klant_id, actie, request: r.request }),
+    );
+  try {
+    // Nog niet verbruiken: met tweestapsverificatie volgt eerst de code uit de app.
+    await controleerCode(r.env, email, code, false);
+  } catch (e) {
+    log("Foute inlogcode");
+    throw e;
+  }
   if (!gebruiker)
     throw fout(400, "Deze code klopt niet of is verlopen. Vraag een nieuwe code aan.");
-  const cookie = await maakSessie(r.env, gebruiker.id, r.url.protocol === "https:");
+  if (await heeftTweestaps(r.env, gebruiker.id)) {
+    if (!app) return json({ tweedeStap: true });
+    if (!(await controleerTweestaps(r.env, gebruiker.id, app, true))) {
+      // Telt mee voor de mailcode: na drie fouten moet er een nieuwe code komen.
+      await telPoging(r.env, email);
+      log("Foute code uit de app");
+      throw fout(400, "De code uit je app klopt niet. Wacht op de volgende code en probeer opnieuw.");
+    }
+  }
+  await verbruikCode(r.env, email);
+  const cookie = await maakSessie(r.env, gebruiker.id, r.url.protocol === "https:", gebruiker.rol);
+  log("Ingelogd");
+  r.later(ruimLogOp(r.env));
   return json({ ok: true }, 200, { "Set-Cookie": cookie });
 }
 
@@ -351,6 +398,68 @@ async function sessie(r: Req) {
 async function uitloggen(r: Req) {
   await sluitSessie(r.env, r.request);
   return json({ ok: true }, 200, { "Set-Cookie": wisCookie(r.url.protocol === "https:") });
+}
+
+/** Sluit alle sessies van deze gebruiker, op elk toestel (ook deze). */
+async function uitloggenOveral(r: Req) {
+  if (r.user.id === "script") throw fout(400, "Niet voor scripts.");
+  await sluitAlleSessies(r.env, r.user.id);
+  return json({ ok: true }, 200, { "Set-Cookie": wisCookie(r.url.protocol === "https:") });
+}
+
+/* ───────────── Tweestapsverificatie (beheer) ───────────── */
+async function tweestapsStart(r: Req) {
+  if (r.user.id === "script") throw fout(400, "Niet voor scripts.");
+  if (await heeftTweestaps(r.env, r.user.id))
+    throw fout(409, "Tweestapsverificatie staat al aan. Zet ze eerst uit om opnieuw te beginnen.");
+  const geheim = await startTweestaps(r.env, r.user.id);
+  const label = encodeURIComponent(`W3BVISION portaal:${r.user.email}`);
+  return json({
+    geheim,
+    uri: `otpauth://totp/${label}?secret=${geheim}&issuer=W3BVISION&algorithm=SHA1&digits=6&period=30`,
+  });
+}
+async function tweestapsBevestig(r: Req) {
+  const body = await leesJson(r.request, 500);
+  await beperk(r.env, `tweestaps:${r.user.id}`, 10, 3600);
+  const code = String(body.code ?? "").replace(/\D/g, "");
+  if (!(await controleerTweestaps(r.env, r.user.id, code, false)))
+    throw fout(400, "Die code klopt niet. Kijk of de tijd op je gsm juist staat en probeer de volgende code.");
+  await voer(r.env, "UPDATE tweestaps SET actief = 1 WHERE gebruiker_id = ?", r.user.id);
+  // Andere toestellen moeten opnieuw inloggen, nu met de app.
+  await sluitAlleSessies(r.env, r.user.id, r.request);
+  return json({ ok: true });
+}
+async function tweestapsUit(r: Req) {
+  const body = await leesJson(r.request, 500);
+  await beperk(r.env, `tweestaps:${r.user.id}`, 10, 3600);
+  const code = String(body.code ?? "").replace(/\D/g, "");
+  if (!(await controleerTweestaps(r.env, r.user.id, code, true)))
+    throw fout(400, "Die code klopt niet of werd al gebruikt. Wacht op de volgende code in je app.");
+  await voer(r.env, "DELETE FROM tweestaps WHERE gebruiker_id = ?", r.user.id);
+  return json({ ok: true });
+}
+
+/* ───────────── Logboek (beheer) ───────────── */
+async function logboek(r: Req) {
+  const klant = r.url.searchParams.get("klant");
+  const rijen = await alle(
+    r.env,
+    `SELECT l.moment, l.wie, l.actie, l.details, l.bron, l.klant_id, k.naam AS klant_naam
+     FROM logboek l LEFT JOIN klanten k ON k.id = l.klant_id
+     ${klant ? "WHERE l.klant_id = ?" : ""} ORDER BY l.moment DESC LIMIT 200`,
+    ...(klant ? [klant] : []),
+  );
+  return json({
+    regels: rijen.map((l) => ({
+      moment: l.moment,
+      wie: l.wie ?? "onbekend",
+      actie: l.actie,
+      details: l.details ?? null,
+      bron: l.bron ?? null,
+      klant: l.klant_naam ?? null,
+    })),
+  });
 }
 
 /* ───────────── Ik en overzicht ───────────── */
@@ -378,6 +487,7 @@ async function ik(r: Req) {
       ? { iban: r.env.PORTAAL_IBAN, begunstigde: r.env.PORTAAL_BEGUNSTIGDE || "W3BVISION" }
       : null,
     ai: isBeheer(r) && aiAan(r.env),
+    tweestaps: isBeheer(r) && r.user.id !== "script" ? await heeftTweestaps(r.env, r.user.id) : false,
   });
 }
 
@@ -1225,7 +1335,7 @@ async function nieuweKlant(r: Req) {
     "INSERT INTO klanten (id, naam, website, pakket, notities, actief, aangemaakt) VALUES (?, ?, ?, ?, ?, 1, ?)",
     id,
     naam,
-    tekst(body.website, 200) || null,
+    webadres(body.website),
     tekst(body.pakket, 80) || null,
     tekst(body.notities, 3000) || null,
     nu(),
@@ -1270,7 +1380,7 @@ async function wijzigKlant(r: Req) {
     r.env,
     "UPDATE klanten SET naam = ?, website = ?, pakket = ?, notities = ?, actief = ? WHERE id = ?",
     "naam" in body ? tekst(body.naam, 120, true, "De naam") : k.naam,
-    "website" in body ? tekst(body.website, 200) || null : k.website,
+    "website" in body ? webadres(body.website) : k.website,
     "pakket" in body ? tekst(body.pakket, 80) || null : k.pakket,
     "notities" in body ? tekst(body.notities, 3000) || null : k.notities,
     "actief" in body ? (body.actief ? 1 : 0) : k.actief,
@@ -1390,6 +1500,11 @@ const ROUTES: [string, string, Handler, Toegang][] = [
   ["POST", "login/code", loginCode, "publiek"],
   ["POST", "login/verifieer", loginVerifieer, "publiek"],
   ["POST", "uitloggen", uitloggen, "publiek"],
+  ["POST", "uitloggen/overal", uitloggenOveral, "ingelogd"],
+  ["POST", "tweestaps/start", tweestapsStart, "beheer"],
+  ["POST", "tweestaps/bevestig", tweestapsBevestig, "beheer"],
+  ["POST", "tweestaps/uit", tweestapsUit, "beheer"],
+  ["GET", "beheer/logboek", logboek, "beheer"],
   ["GET", "sessie", sessie, "publiek"],
   ["GET", "ik", ik, "ingelogd"],
   ["PATCH", "ik", wijzigIk, "ingelogd"],
@@ -1429,6 +1544,51 @@ const ROUTES: [string, string, Handler, Toegang][] = [
   ["POST", "ai/rapport", aiRapport, "beheer"],
   ["POST", "ai/aanvragen/:id", aiAanvraag, "beheer"],
 ];
+
+const LOG_ACTIES: Record<string, string> = {
+  "POST uitloggen/overal": "Overal uitgelogd",
+  "POST tweestaps/start": "Tweestapsverificatie: instellen gestart",
+  "POST tweestaps/bevestig": "Tweestapsverificatie aangezet",
+  "POST tweestaps/uit": "Tweestapsverificatie uitgezet",
+  "PATCH ik": "Eigen gegevens gewijzigd",
+  "POST projecten": "Project aangemaakt",
+  "PATCH projecten/:id": "Project gewijzigd",
+  "DELETE projecten/:id": "Project verwijderd",
+  "POST projecten/:id/mijlpalen": "Stap toegevoegd",
+  "PATCH mijlpalen/:id": "Stap gewijzigd",
+  "DELETE mijlpalen/:id": "Stap verwijderd",
+  "POST updates": "Update geplaatst",
+  "DELETE updates/:id": "Update verwijderd",
+  "POST rapporten": "Maandrapport bewaard",
+  "DELETE rapporten/:id": "Maandrapport verwijderd",
+  "POST aanvragen": "Aanvraag ingediend",
+  "PATCH aanvragen/:id": "Aanvraag gewijzigd",
+  "POST aanvragen/:id/berichten": "Bericht bij aanvraag",
+  "POST facturen": "Factuur toegevoegd",
+  "PATCH facturen/:id": "Factuur gewijzigd",
+  "DELETE facturen/:id": "Factuur verwijderd",
+  "POST bestanden": "Bestand gedeeld",
+  "GET bestanden/:id": "Bestand geopend",
+  "DELETE bestanden/:id": "Bestand verwijderd",
+  "POST team": "Collega uitgenodigd",
+  "DELETE team/:id": "Collega verwijderd",
+  "POST beheer/klanten": "Klant aangemaakt",
+  "PATCH beheer/klanten/:id": "Klant gewijzigd",
+  "POST ai/rapport": "AI: rapportsamenvatting",
+  "POST ai/aanvragen/:id": "AI: aanvraag geanalyseerd",
+};
+
+/** Het patroon van de route die past (voor het logboek). */
+function routeVan(method: string, segmenten: string[]) {
+  return (
+    ROUTES.find(
+      ([m, patroon]) =>
+        m === method &&
+        patroon.split("/").length === segmenten.length &&
+        patroon.split("/").every((deel, i) => deel.startsWith(":") || deel === segmenten[i]),
+    )?.[1] ?? ""
+  );
+}
 
 function zoek(method: string, segmenten: string[]) {
   let padBestaat = false;
@@ -1470,14 +1630,29 @@ export async function onRequest(context: Context): Promise<Response> {
     if (toegang !== "publiek" && !user) throw fout(401, "Log opnieuw in.");
     if (toegang === "beheer" && user!.rol !== "beheer") throw fout(403, "Dat kan enkel W3BVISION.");
 
-    return await handler({
-      request,
-      env,
-      url,
-      params,
-      user: user as Gebruiker,
-      later: (p) => context.waitUntil(p.catch((e) => console.error("portaal:", e))),
-    });
+    const later = (p: Promise<unknown>) =>
+      context.waitUntil(p.catch((e) => console.error("portaal:", e)));
+    const antwoord = await handler({ request, env, url, params, user: user as Gebruiker, later });
+
+    // Logboek: elke geslaagde wijziging en elke download, met wie, welke klant en welk item.
+    const route = routeVan(request.method, segmenten);
+    const actie = LOG_ACTIES[`${request.method} ${route}`];
+    if (actie && user && antwoord.status < 400)
+      later(
+        schrijfLog(env, {
+          gebruiker: user,
+          klantId:
+            user.rol !== "beheer"
+              ? user.klant_id
+              : route.startsWith("beheer/klanten/")
+                ? params.id
+                : url.searchParams.get("klant"),
+          actie,
+          details: params.id ?? null,
+          request,
+        }),
+      );
+    return antwoord;
   } catch (e) {
     if (e instanceof HttpError) return json({ fout: e.message }, e.status);
     console.error("portaal: onverwachte fout", e);
