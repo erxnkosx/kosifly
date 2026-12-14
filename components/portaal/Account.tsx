@@ -5,7 +5,19 @@ import type { Lid } from "@/lib/portaal/types";
 import { api, useData } from "./api";
 import { Beveiliging } from "./Beveiliging";
 import { usePortaal } from "./Shell";
-import { Badge, Icoon, Kaart, Knop, Laden, Melding, PaginaKop, Veld, relatief } from "./ui";
+import {
+  Badge,
+  Icoon,
+  Kaart,
+  Knop,
+  Laden,
+  Melding,
+  PaginaKop,
+  Veld,
+  meldBewaard,
+  meldFout,
+  relatief,
+} from "./ui";
 
 export function Account() {
   const { ik, pad, isBeheer, herlaadIk } = usePortaal();
@@ -16,6 +28,7 @@ export function Account() {
   const [nieuw, setNieuw] = useState({ naam: "", email: "", rol: "lid" });
   const [bezig, setBezig] = useState(false);
   const [fout, setFout] = useState<string | null>(null);
+  const [uitnodigen, setUitnodigen] = useState<string | null>(null);
 
   useEffect(() => {
     setNaam(ik.gebruiker.naam ?? "");
@@ -42,6 +55,18 @@ export function Account() {
       setFout(err instanceof Error ? err.message : "Er ging iets mis.");
     } finally {
       setBezig(false);
+    }
+  }
+
+  async function nodigOpnieuwUit(lid: Lid) {
+    setUitnodigen(lid.id);
+    try {
+      await api.post(pad(`team/${lid.id}/uitnodiging`), {});
+      meldBewaard(`Uitnodiging gestuurd naar ${lid.email}`);
+    } catch (err) {
+      meldFout(err instanceof Error ? err.message : "De uitnodiging is niet verstuurd.");
+    } finally {
+      setUitnodigen(null);
     }
   }
 
@@ -74,6 +99,18 @@ export function Account() {
                           ? `laatst ingelogd ${relatief(l.laatstIngelogd)}`
                           : "nog niet ingelogd"}
                       </span>
+                      {team.data!.magBeheren &&
+                        l.id !== ik.gebruiker.id &&
+                        !l.laatstIngelogd && (
+                          <button
+                            type="button"
+                            className="pt-link pt-team-uitnodig"
+                            disabled={uitnodigen === l.id}
+                            onClick={() => nodigOpnieuwUit(l)}
+                          >
+                            {uitnodigen === l.id ? "Bezig met sturen…" : "Uitnodiging opnieuw sturen"}
+                          </button>
+                        )}
                     </span>
                     <Badge waarde={l.rol} />
                     {team.data!.magBeheren && l.id !== ik.gebruiker.id && (

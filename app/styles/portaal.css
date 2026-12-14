@@ -1631,6 +1631,15 @@ li.bezig > .pt-fase-punt {
   gap: 12px;
   padding: 12px 0;
 }
+.pt-team-uitnodig {
+  justify-self: start;
+  margin-top: 3px;
+  font-size: 13px;
+}
+.pt-team-uitnodig:disabled {
+  color: var(--pt-grijs);
+  cursor: default;
+}
 .pt-team > li + li {
   border-top: 1px solid var(--pt-lijn-zacht);
 }
