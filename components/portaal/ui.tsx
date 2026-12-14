@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 /* ───────────── Opmaak van waarden ───────────── */
 export const euro = (centen: number) =>
@@ -96,6 +96,48 @@ export function Icoon({ naam, className }: { naam: IcoonNaam; className?: string
 }
 
 /* ───────────── Bouwstenen ───────────── */
+/* ───────────── Melding "Bewaard" ───────────── */
+const BEWAARD = "pt-bewaard";
+
+/** Toont kort "Bewaard ✓" na een wijziging die meteen wordt opgeslagen (geen knop). */
+export function meldBewaard(tekst = "Bewaard") {
+  window.dispatchEvent(new CustomEvent(BEWAARD, { detail: { tekst, fout: false } }));
+}
+export function meldFout(tekst = "Niet bewaard. Probeer het opnieuw.") {
+  window.dispatchEvent(new CustomEvent(BEWAARD, { detail: { tekst, fout: true } }));
+}
+
+/** Eén plek voor die meldingen, onderaan het scherm; schermlezers lezen ze voor. */
+export function BewaardMelding() {
+  const [melding, setMelding] = useState<{ tekst: string; fout: boolean; n: number } | null>(
+    null,
+  );
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const luister = (e: Event) => {
+      const { tekst, fout } = (e as CustomEvent<{ tekst: string; fout: boolean }>).detail;
+      setMelding((m) => ({ tekst, fout, n: (m?.n ?? 0) + 1 }));
+      clearTimeout(timer);
+      timer = setTimeout(() => setMelding(null), fout ? 6000 : 2200);
+    };
+    window.addEventListener(BEWAARD, luister);
+    return () => {
+      window.removeEventListener(BEWAARD, luister);
+      clearTimeout(timer);
+    };
+  }, []);
+  return (
+    <div className="pt-bewaard-plek" role="status" aria-live="polite">
+      {melding && (
+        <span key={melding.n} className={`pt-bewaard${melding.fout ? " fout" : ""}`}>
+          <Icoon naam={melding.fout ? "sluit" : "check"} />
+          {melding.tekst}
+        </span>
+      )}
+    </div>
+  );
+}
+
 /** Ronde avatar met de profielfoto van W3BVISION, voor beheer en antwoorden van het team. */
 export function TeamAvatar({ klein }: { klein?: boolean }) {
   const maat = klein ? 28 : 34;

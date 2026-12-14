@@ -2033,3 +2033,59 @@ li.bezig > .pt-fase-punt {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Melding "Bewaard" na een wijziging zonder knop, onderaan in het midden. */
+.pt-bewaard-plek {
+  position: fixed;
+  /* Midden van de inhoud, naast de menukolom van 264px. */
+  left: calc(50% + 132px);
+  bottom: 24px;
+  z-index: 60;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.pt-bewaard {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px 10px 12px;
+  border-radius: 999px;
+  background: var(--pt-nacht);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 10px 30px rgba(18, 20, 27, 0.22);
+  animation: pt-bewaard-in 0.18s ease-out;
+}
+.pt-bewaard svg {
+  width: 16px;
+  height: 16px;
+  color: #8fe0b0;
+}
+.pt-bewaard.fout {
+  white-space: normal;
+  width: max-content;
+  max-width: min(420px, calc(100vw - 32px));
+}
+.pt-bewaard.fout svg {
+  flex: none;
+  color: #f2b75b;
+}
+@keyframes pt-bewaard-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@media (max-width: 900px) {
+  .pt-bewaard-plek {
+    left: 50%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pt-bewaard {
+    animation: none;
+  }
+}
+

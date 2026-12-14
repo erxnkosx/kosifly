@@ -31,6 +31,7 @@ import {
   grootte,
   relatief,
   statusTekst,
+  meldBewaard,
 } from "./ui";
 
 const SOORT_UITLEG: Record<AanvraagSoort, { titel: string; tekst: string }> = {
@@ -271,6 +272,7 @@ function Detail({ id }: { id: string }) {
     try {
       await api.patch(pad(`aanvragen/${id}`), { status });
       await herlaad();
+      meldBewaard();
     } catch (err) {
       setActieFout(err instanceof Error ? err.message : "Er ging iets mis.");
     }
@@ -475,6 +477,7 @@ function AiHulp({
         prioriteit: a.prioriteit,
       });
       await herlaad();
+      meldBewaard("Soort en prioriteit overgenomen");
     } catch (err) {
       setFout(err instanceof Error ? err.message : "Er ging iets mis.");
     }
