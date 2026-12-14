@@ -102,8 +102,34 @@ const sections: LegalSection[] = [
     ),
   },
   {
+    id: "klantenportaal",
+    title: "7. Klantenportaal",
+    content: (
+      <>
+        <p>
+          Klanten kunnen inloggen in het klantenportaal. Daar bewaren we je naam, e-mailadres en
+          rol, de gegevens van je bedrijf en je project, je aanvragen en berichten, de bestanden die
+          jij of wij delen, je maandrapporten en je facturen. Je collega&apos;s met toegang tot
+          hetzelfde account zien dezelfde gegevens.
+        </p>
+        <p>
+          Je logt in met een code van zes cijfers die we naar je e-mailadres sturen. Die code is
+          tien minuten geldig en wordt enkel als hash bewaard. Na het inloggen zet het portaal één
+          functionele cookie (w3b_portaal) die je ingelogd houdt, hoogstens 30 dagen, en die niets
+          bijhoudt over je surfgedrag. Om misbruik te voorkomen tellen we per uur het aantal
+          inlogpogingen per IP-adres en e-mailadres; die tellers bewaren we gehasht en ruimen we na
+          twee dagen op.
+        </p>
+        <p>
+          Het portaal draait op dezelfde hosting als deze website; meldingen per mail gaan via
+          dezelfde maildienst als het contactformulier. Voor de bewaartermijn geldt punt 5.
+        </p>
+      </>
+    ),
+  },
+  {
     id: "rechten",
-    title: "7. Je privacyrechten",
+    title: "8. Je privacyrechten",
     content: (
       <>
         <p>

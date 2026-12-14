@@ -1,0 +1,158 @@
+/** Gegevens die de portaal-API (functions/api/portaal) teruggeeft, gedeeld met de schermen. */
+
+export type Rol = "beheer" | "eigenaar" | "lid";
+export type ProjectStatus = "gepland" | "bezig" | "opgeleverd" | "gepauzeerd";
+export type MijlpaalStatus = "gepland" | "bezig" | "klaar";
+export type AanvraagStatus = "nieuw" | "bezig" | "wacht" | "klaar";
+export type AanvraagSoort = "wijziging" | "probleem" | "vraag" | "idee";
+export type Prioriteit = "laag" | "normaal" | "dringend";
+export type FactuurStatus = "open" | "betaald" | "geannuleerd";
+export type BestandSoort = "gedeeld" | "rapport" | "factuur" | "aanvraag";
+
+export const PROJECT_STATUSSEN: ProjectStatus[] = ["gepland", "bezig", "opgeleverd", "gepauzeerd"];
+export const MIJLPAAL_STATUSSEN: MijlpaalStatus[] = ["gepland", "bezig", "klaar"];
+export const AANVRAAG_STATUSSEN: AanvraagStatus[] = ["nieuw", "bezig", "wacht", "klaar"];
+export const AANVRAAG_SOORTEN: AanvraagSoort[] = ["wijziging", "probleem", "vraag", "idee"];
+export const PRIORITEITEN: Prioriteit[] = ["laag", "normaal", "dringend"];
+export const FACTUUR_STATUSSEN: FactuurStatus[] = ["open", "betaald", "geannuleerd"];
+
+export interface Ik {
+  gebruiker: { id: string; email: string; naam: string | null; rol: Rol; meldingen: boolean };
+  klant: Klant | null;
+  klanten: { id: string; naam: string }[];
+  betaling: { iban: string; begunstigde: string } | null;
+}
+
+export interface Klant {
+  id: string;
+  naam: string;
+  website: string | null;
+  pakket: string | null;
+  notities?: string | null;
+  actief: boolean;
+}
+
+export interface BeheerKlant extends Klant {
+  gebruikers: number;
+  openAanvragen: number;
+  openFacturen: number;
+  openBedrag: number;
+  laatsteActiviteit: string | null;
+}
+
+export interface Mijlpaal {
+  id: string;
+  titel: string;
+  status: MijlpaalStatus;
+  deadline: string | null;
+  klaarOp: string | null;
+  volgorde: number;
+}
+
+export interface Project {
+  id: string;
+  titel: string;
+  omschrijving: string | null;
+  status: ProjectStatus;
+  start: string | null;
+  deadline: string | null;
+  mijlpalen: Mijlpaal[];
+}
+
+export interface Update {
+  id: string;
+  projectId: string | null;
+  titel: string;
+  tekst: string | null;
+  auteur: string | null;
+  aangemaakt: string;
+}
+
+export interface Cijfer {
+  label: string;
+  waarde: string;
+  vorige?: string;
+  uitleg?: string;
+}
+
+export interface Rapport {
+  id: string;
+  maand: string;
+  samenvatting: string | null;
+  cijfers: Cijfer[];
+  bestandId: string | null;
+  aangemaakt: string;
+}
+
+export interface Aanvraag {
+  id: string;
+  nummer: number;
+  titel: string;
+  soort: AanvraagSoort;
+  prioriteit: Prioriteit;
+  status: AanvraagStatus;
+  aangemaakt: string;
+  bijgewerkt: string;
+  berichten: number;
+  klant?: string;
+  klantId?: string;
+}
+
+export interface Bericht {
+  id: string;
+  tekst: string;
+  auteur: string | null;
+  vanTeam: boolean;
+  aangemaakt: string;
+  bestanden: Bestand[];
+}
+
+export interface AanvraagDetail extends Aanvraag {
+  auteur: string | null;
+  draad: Bericht[];
+}
+
+export interface Factuur {
+  id: string;
+  nummer: string;
+  omschrijving: string | null;
+  datum: string;
+  vervaldag: string | null;
+  bedrag: number;
+  status: FactuurStatus;
+  vervallen: boolean;
+  betaaldOp: string | null;
+  mededeling: string | null;
+  bestandId: string | null;
+}
+
+export interface Bestand {
+  id: string;
+  naam: string;
+  grootte: number;
+  type: string;
+  soort: BestandSoort;
+  auteur: string | null;
+  vanTeam: boolean;
+  aanvraagId: string | null;
+  aangemaakt: string;
+  magWissen: boolean;
+}
+
+export interface Lid {
+  id: string;
+  naam: string | null;
+  email: string;
+  rol: Rol;
+  laatstIngelogd: string | null;
+}
+
+export interface Overzicht {
+  klant: Klant;
+  projecten: (Project & { klaar: number; totaal: number; volgende: Mijlpaal | null })[];
+  aanvragen: { open: number; recent: Aanvraag[] };
+  rapport: Rapport | null;
+  facturen: { open: number; bedrag: number; vervallen: number };
+  updates: Update[];
+  bestanden: Bestand[];
+}

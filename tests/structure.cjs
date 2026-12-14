@@ -41,6 +41,13 @@ const routes = [
 ];
 const pages = [];
 const knownMissingRoutes = new Set();
+// Het klantenportaal heeft een eigen kader (geen navbar of main): enkel controleren dat de pagina bestaat.
+const appRoutes = ["/portaal/login"];
+for (const route of appRoutes)
+  assert(
+    fs.existsSync(path.join(root, ".next/server/app", route.slice(1) + ".html")),
+    route + " bestaat",
+  );
 for (const route of routes) {
   const file = path.join(
     root,
@@ -76,7 +83,11 @@ for (const route of routes) {
   const broken = [];
   for (const anchor of document.querySelectorAll('a[href^="/"]')) {
     const target = new URL(anchor.href, "http://localhost");
-    if (!routes.includes(target.pathname) && !knownMissingRoutes.has(target.pathname))
+    if (
+      !routes.includes(target.pathname) &&
+      !appRoutes.includes(target.pathname) &&
+      !knownMissingRoutes.has(target.pathname)
+    )
       broken.push(target.pathname);
     if (
       target.pathname === route &&
