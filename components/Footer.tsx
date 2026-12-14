@@ -2,6 +2,7 @@ import Link from "next/link";
 import { services } from "@/lib/services";
 import { SITE } from "@/lib/site";
 import { BtnArrow } from "@/components/ui/BtnArrow";
+import { CookieSettingsLink } from "@/components/CookieConsent";
 import { HeroBackdrop } from "@/components/ui/HeroBackdrop";
 
 type FooterAction = { label: string; href: string };
@@ -132,6 +133,7 @@ export function Footer({ cta = DEFAULT_FOOTER_CTA }: { cta?: FooterCta | null })
             <p className="footer-col-title">Juridisch</p>
             <Link href="/algemene-voorwaarden">Algemene voorwaarden</Link>
             <Link href="/privacy">Privacyverklaring</Link>
+            <CookieSettingsLink />
           </div>
           <div className="footer-follow">
             <p className="footer-col-title">Volg ons</p>
