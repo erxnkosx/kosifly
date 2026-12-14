@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { GIDSEN } from "@/lib/gidsen";
 import { caseHref, projects } from "@/lib/projects";
 import { GEMEENTEN } from "@/lib/regio";
 import { services } from "@/lib/services";
@@ -17,6 +18,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...projects.flatMap((p) => (p.feature ? [caseHref(p.slug, p.feature)] : [])),
     "/regio",
     ...GEMEENTEN.map((g) => `/regio/${g.slug}`),
+    "/gidsen",
+    ...GIDSEN.map((g) => `/gidsen/${g.slug}`),
     "/over-ons",
     "/website-audit",
     "/contact",
