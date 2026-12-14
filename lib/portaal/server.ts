@@ -59,6 +59,11 @@ export interface Env {
   PORTAAL_IBAN?: string;
   PORTAAL_BEGUNSTIGDE?: string;
   PORTAAL_DEV?: string;
+  /** AI-hulp voor beheer (lib/portaal/ai.ts); zonder sleutel staat ze uit. */
+  ANTHROPIC_API_KEY?: string;
+  PORTAAL_AI_MODEL?: string;
+  /** Enkel lokaal met PORTAAL_DEV: een nagebootste Claude-API om zonder kosten te testen. */
+  PORTAAL_AI_BASE_URL?: string;
 }
 
 /* ───────────── HTTP ───────────── */

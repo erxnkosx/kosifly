@@ -1848,3 +1848,38 @@ li.bezig > .pt-fase-punt {
     transition: none;
   }
 }
+
+/* ───────────── AI-hulp (enkel beheer) ───────────── */
+.pt-ai-rij {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+.pt-ai-rij .pt-zacht {
+  font-size: 13px;
+}
+.pt-ai-samenvatting {
+  color: var(--pt-inkt);
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+.pt-ai-antwoord {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: var(--pt-vlak-blauw);
+}
+.pt-ai-antwoord p {
+  max-height: 260px;
+  overflow-y: auto;
+  color: var(--pt-tekst);
+  font-size: 14px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+.pt-kaart-kop .pt-link:disabled {
+  color: var(--pt-grijs);
+  cursor: default;
+}

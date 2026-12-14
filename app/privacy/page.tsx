@@ -124,6 +124,17 @@ const sections: LegalSection[] = [
           Het portaal draait op dezelfde hosting als deze website; meldingen per mail gaan via
           dezelfde maildienst als het contactformulier. Voor de bewaartermijn geldt punt 5.
         </p>
+        <p>
+          Om sneller te antwoorden kan ons team een AI-assistent gebruiken: Claude, van Anthropic.
+          Dat gebeurt enkel als wij daarvoor op een knop drukken, en dan sturen we alleen wat nodig
+          is: de naam van je bedrijf, je pakket en onze notities over je account, met de tekst van
+          die aanvraag, de berichten en de namen van de schrijvers en van de bijlagen, of met de
+          cijfers van dat maandrapport. Geen e-mailadressen en geen bestanden. Claude
+          schrijft een voorstel; een medewerker leest het na en beslist wat er naar jou gaat. Volgens
+          zijn commerciële voorwaarden mag Anthropic die gegevens niet gebruiken om zijn modellen te
+          trainen. Anthropic is een Amerikaans bedrijf, dus de verwerking kan buiten de Europese
+          Unie gebeuren.
+        </p>
       </>
     ),
   },

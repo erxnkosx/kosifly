@@ -27,6 +27,28 @@ De tabellen maakt de API zelf aan bij het eerste verzoek: migraties draaien is n
 
 Daarna: log in op `/portaal/login` met een adres uit `ADMIN_EMAILS`, ga naar Beheer en voeg je eerste klant toe.
 
+## AI-hulp (optioneel, enkel voor beheer)
+
+Met een sleutel van Anthropic krijgt beheer twee knoppen die Claude gebruiken (`lib/portaal/ai.ts`):
+
+- **Maandrapport > Schrijf met AI**: Claude schrijft de samenvatting van twee of drie zinnen uit de ingevulde cijfers.
+  Wat al in het vak staat (bv. steekwoorden over wat we deden), neemt hij mee. De verschillen in procent rekent de code zelf uit.
+- **Aanvraag > Analyseer met AI**: Claude leest de hele draad en stelt een samenvatting, soort, prioriteit en een antwoord voor.
+  "Soort en prioriteit overnemen" past de aanvraag aan; "In het antwoordvak zetten" zet het antwoord klaar om na te lezen.
+
+Er gaat nooit iets vanzelf naar een klant: jij leest het voorstel en drukt zelf op Bewaren of Versturen.
+Naar Claude gaan de naam, het pakket en de notities van de klant en de tekst van de aanvraag of de cijfers, geen e-mailadressen of bestanden.
+
+Instellen:
+
+1. Maak een API-sleutel in de Claude Console (platform.claude.com > API keys). Zet daar ook een maandlimiet op de kosten.
+2. Zet hem in Cloudflare bij Settings > Variables and Secrets (Production) als **Secret** `ANTHROPIC_API_KEY`. Plak hem nergens anders.
+3. Optioneel `PORTAAL_AI_MODEL`; standaard `claude-opus-5-5`.
+4. Publiceer opnieuw. Zonder sleutel tonen de knoppen alleen dat AI-hulp uit staat.
+
+Kosten: enkele centen per klik. Per beheerder hoogstens 60 vragen per uur en voor het hele portaal 300 per dag.
+Weigert het model een vraag (veiligheidsfilter), dan probeert de API het meteen met een ander model (`fallbacks: "default"`).
+
 ## Lokaal testen
 
 ```
@@ -36,6 +58,8 @@ npx --yes wrangler@4 pages dev out --d1 DB --kv BESTANDEN_KV --binding ADMIN_EMA
 
 Met `PORTAAL_DEV=1` op localhost toont de inlogpagina de code zelf en komen mails in de terminal in plaats van in een mailbox.
 Gebruik enkel testadressen (bv. `…@klant.test`).
+Voor de AI-hulp zonder kosten: geef `--binding ANTHROPIC_API_KEY=test --binding PORTAAL_AI_BASE_URL=http://127.0.0.1:8799` mee
+en laat daar een nagebootste Claude-API draaien. `PORTAAL_AI_BASE_URL` werkt enkel met `PORTAAL_DEV=1` op localhost.
 
 ## Veiligheid in het kort
 
@@ -47,3 +71,4 @@ Gebruik enkel testadressen (bv. `…@klant.test`).
 - Bestanden: max. 20 MB, enkel gekende extensies (geen html of svg), altijd als download met `nosniff`;
   pdf en foto's kunnen ook bekeken worden, in een sandbox.
 - Een klant op niet-actief zetten sluit meteen alle sessies van die klant af; de gegevens blijven bewaard.
+- AI-hulp kan enkel beheer gebruiken; wat de klant schreef, krijgt Claude als gegevens, niet als opdracht, en het antwoord heeft een vast formaat.

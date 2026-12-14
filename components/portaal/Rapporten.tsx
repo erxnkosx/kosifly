@@ -125,7 +125,7 @@ const vorigeMaand = () => {
 };
 
 function NieuwRapport({ klaar }: { klaar: () => void }) {
-  const { pad } = usePortaal();
+  const { pad, ik } = usePortaal();
   const [maand, setMaand] = useState(vorigeMaand);
   const [samenvatting, setSamenvatting] = useState("");
   const [cijfers, setCijfers] = useState<Cijfer[]>([
@@ -136,7 +136,29 @@ function NieuwRapport({ klaar }: { klaar: () => void }) {
   const [pdf, setPdf] = useState<File | null>(null);
   const [melden, setMelden] = useState(true);
   const [bezig, setBezig] = useState(false);
+  const [aiBezig, setAiBezig] = useState(false);
+  const [aiVoorstel, setAiVoorstel] = useState(false);
   const [fout, setFout] = useState<string | null>(null);
+  const ingevuld = () => cijfers.filter((c) => c.label.trim() && c.waarde.trim());
+
+  /** Claude schrijft de samenvatting uit de cijfers; wat al in het vak staat, telt als aantekeningen. */
+  async function schrijfMetAi() {
+    setAiBezig(true);
+    setFout(null);
+    try {
+      const uit = await api.post<{ samenvatting: string }>(pad("ai/rapport"), {
+        maand,
+        cijfers: ingevuld(),
+        aantekeningen: samenvatting,
+      });
+      setSamenvatting(uit.samenvatting);
+      setAiVoorstel(true);
+    } catch (err) {
+      setFout(err instanceof Error ? err.message : "Er ging iets mis.");
+    } finally {
+      setAiBezig(false);
+    }
+  }
 
   async function bewaar(e: FormEvent) {
     e.preventDefault();
@@ -145,7 +167,7 @@ function NieuwRapport({ klaar }: { klaar: () => void }) {
     const form = new FormData();
     form.set("maand", maand);
     form.set("samenvatting", samenvatting);
-    form.set("cijfers", JSON.stringify(cijfers.filter((c) => c.label.trim() && c.waarde.trim())));
+    form.set("cijfers", JSON.stringify(ingevuld()));
     form.set("melden", melden ? "1" : "0");
     if (pdf) form.set("pdf", pdf);
     try {
@@ -165,13 +187,6 @@ function NieuwRapport({ klaar }: { klaar: () => void }) {
       <form className="pt-form" onSubmit={bewaar}>
         <Veld label="Maand">
           <input type="month" required value={maand} onChange={(e) => setMaand(e.target.value)} />
-        </Veld>
-        <Veld label="Samenvatting" hint="Twee of drie zinnen in gewone taal, zoals in de mail.">
-          <textarea
-            rows={3}
-            value={samenvatting}
-            onChange={(e) => setSamenvatting(e.target.value)}
-          />
         </Veld>
         <div className="pt-veld">
           <span className="pt-veld-label">Cijfers</span>
@@ -216,6 +231,44 @@ function NieuwRapport({ klaar }: { klaar: () => void }) {
             + Cijfer toevoegen
           </button>
         </div>
+        <Veld
+          label="Samenvatting"
+          hint={
+            ik.ai
+              ? "Twee of drie zinnen in gewone taal, zoals in de mail. Typ eventueel eerst steekwoorden: AI maakt er zinnen van."
+              : "Twee of drie zinnen in gewone taal, zoals in de mail."
+          }
+        >
+          <textarea
+            rows={3}
+            value={samenvatting}
+            onChange={(e) => {
+              setSamenvatting(e.target.value);
+              setAiVoorstel(false);
+            }}
+          />
+        </Veld>
+        {ik.ai && (
+          <div className="pt-ai-rij">
+            <Knop
+              type="button"
+              soort="secundair"
+              icoon="ai"
+              bezig={aiBezig}
+              disabled={!ingevuld().length}
+              onClick={() => void schrijfMetAi()}
+            >
+              {samenvatting.trim() ? "Herschrijf met AI" : "Schrijf met AI"}
+            </Knop>
+            <span className="pt-zacht">
+              {aiVoorstel
+                ? "Voorstel van Claude. Lees het na voor je bewaart."
+                : ingevuld().length
+                  ? "Claude gebruikt de cijfers hierboven."
+                  : "Vul eerst de cijfers in."}
+            </span>
+          </div>
+        )}
         <Veld label="Pdf van het rapport">
           <input
             type="file"
