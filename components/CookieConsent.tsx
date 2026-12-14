@@ -45,14 +45,10 @@ export function CookieConsent() {
   };
 
   return (
-    <section className="cookie-banner" role="region" aria-labelledby="cookie-title">
-      <p id="cookie-title" className="cookie-title">
-        Mogen we meten hoe je de site gebruikt?
-      </p>
+    <section className="cookie-banner" aria-label="Cookies">
       <p className="cookie-text">
-        Met Google Analytics zien we welke pagina’s bezocht worden, zodat we de site kunnen
-        verbeteren. Dat gebeurt met cookies, en enkel als je het toestaat. Geen advertenties.{" "}
-        <Link href="/privacy#cookies">Meer in de privacyverklaring</Link>.
+        Mogen we met Google Analytics meten hoe je de site gebruikt?{" "}
+        <Link href="/privacy#cookies">Meer info</Link>
       </p>
       <div className="cookie-actions">
         <button type="button" onClick={() => choose("nee")}>
