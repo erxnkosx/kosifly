@@ -11,6 +11,7 @@
  * - Het rapportscript (scripts/maandrapport.mjs) koppel je in Beheer; het krijgt een eigen sleutel die enkel
  *   conceptrapporten mag klaarzetten (tabel koppelingen), geen algemene beheersleutel.
  * - PORTAAL_IBAN en PORTAAL_BEGUNSTIGDE: betaalgegevens bij de facturen, optioneel.
+ * - BILLIT_API_KEY (geheim), optioneel BILLIT_OMGEVING=sandbox en BILLIT_PARTY_ID: facturen uit Billit.
  * - PORTAAL_DEV=1: enkel lokaal (wrangler pages dev): toont de inlogcode zonder mail.
  */
 import { escapeHtml } from "../email/render";
@@ -64,6 +65,12 @@ export interface Env {
   PORTAAL_AI_MODEL?: string;
   /** Enkel lokaal met PORTAAL_DEV: een nagebootste Claude-API om zonder kosten te testen. */
   PORTAAL_AI_BASE_URL?: string;
+  /** Billit (lib/portaal/billit.ts): de API-sleutel, eventueel sandbox en het bedrijf. */
+  BILLIT_API_KEY?: string;
+  BILLIT_OMGEVING?: string;
+  BILLIT_PARTY_ID?: string;
+  /** Enkel lokaal met PORTAAL_DEV: een nagebootste Billit. */
+  BILLIT_API_URL?: string;
 }
 
 /* ───────────── HTTP ───────────── */
@@ -182,6 +189,11 @@ export const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS koppelingen (id TEXT PRIMARY KEY, naam TEXT NOT NULL, code_hash TEXT NOT NULL,
     apparaat_hash TEXT, sleutel_hash TEXT, status TEXT NOT NULL, verloopt INTEGER NOT NULL,
     goedgekeurd_door TEXT, aangemaakt TEXT NOT NULL, laatst_gebruikt TEXT)`,
+  // Billit (lib/portaal/billit.ts): toestand, de klanten in Billit en facturen die op een koppeling wachten.
+  `CREATE TABLE IF NOT EXISTS billit_staat (sleutel TEXT PRIMARY KEY, waarde TEXT NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS billit_partijen (party_id TEXT PRIMARY KEY, naam TEXT NOT NULL, btw TEXT, email TEXT,
+    klant_id TEXT, genegeerd INTEGER NOT NULL DEFAULT 0, gezien TEXT NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS billit_wachtend (order_id TEXT PRIMARY KEY, party_id TEXT NOT NULL)`,
   `CREATE INDEX IF NOT EXISTS logboek_moment ON logboek (moment)`,
   `CREATE INDEX IF NOT EXISTS logboek_klant ON logboek (klant_id, moment)`,
   `CREATE INDEX IF NOT EXISTS gebruikers_klant ON gebruikers (klant_id)`,
@@ -210,6 +222,11 @@ const NIEUWE_KOLOMMEN = [
   "ALTER TABLE rapporten ADD COLUMN gedaan TEXT",
   "ALTER TABLE rapporten ADD COLUMN volgende TEXT",
   "ALTER TABLE rapporten ADD COLUMN bron TEXT",
+  // Facturen uit Billit: herkomst, het nummer in Billit, de Billit-klant en de laatste wijziging daar.
+  "ALTER TABLE facturen ADD COLUMN bron TEXT",
+  "ALTER TABLE facturen ADD COLUMN extern_id TEXT",
+  "ALTER TABLE facturen ADD COLUMN extern_partij TEXT",
+  "ALTER TABLE facturen ADD COLUMN extern_gewijzigd TEXT",
 ];
 
 export async function zorgVoorSchema(env: Env) {

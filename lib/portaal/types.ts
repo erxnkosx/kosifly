@@ -162,6 +162,41 @@ export interface Factuur {
   betaaldOp: string | null;
   mededeling: string | null;
   bestandId: string | null;
+  /** Komt uit Billit: aanpassen gebeurt daar. */
+  uitBillit: boolean;
+}
+
+/** Een klant in Billit en aan welke portaalklant hij hangt. */
+export interface BillitPartij {
+  partyId: string;
+  naam: string;
+  btw: string | null;
+  email: string | null;
+  klantId: string | null;
+  klant: string | null;
+  genegeerd: boolean;
+  /** Verstuurde facturen die op een koppeling wachten. */
+  wachtend: number;
+  facturen: number;
+  /** Portaalklant die wellicht past (zelfde e-mail, naam of domein). */
+  voorstel: string | null;
+}
+
+export interface BillitStatus {
+  aan: boolean;
+  omgeving?: "productie" | "sandbox" | "test";
+  bedrijf?: string | null;
+  verbindingsfout?: string | null;
+  sync?: {
+    wanneer: string;
+    volledig: boolean;
+    nieuw: number;
+    bijgewerkt: number;
+    wachtend: number;
+    fout: string | null;
+  } | null;
+  automatisch?: boolean;
+  partijen?: BillitPartij[];
 }
 
 export interface Bestand {

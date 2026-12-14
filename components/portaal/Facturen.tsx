@@ -24,7 +24,9 @@ import {
 
 export function Facturen() {
   const { pad, isBeheer, klantId, ik } = usePortaal();
-  const { data, fout, laden, herlaad } = useData<{ facturen: Factuur[] }>(pad("facturen"));
+  const { data, fout, laden, herlaad } = useData<{ facturen: Factuur[]; billit?: boolean }>(
+    pad("facturen"),
+  );
   const [nieuw, setNieuw] = useState(false);
   const [betaal, setBetaal] = useState<Factuur | null>(null);
   const lijst = data?.facturen ?? [];
@@ -49,6 +51,12 @@ export function Facturen() {
           )
         }
       />
+      {isBeheer && data?.billit && (
+        <p className="pt-zacht pt-billit-uitleg">
+          Facturen die je in Billit verstuurt, komen hier vanzelf bij, met de pdf en de
+          betaalstatus. Een nieuwe Billit-klant koppel je één keer in Beheer.
+        </p>
+      )}
       {isBeheer && nieuw && <NieuweFactuur klaar={() => (setNieuw(false), void herlaad())} />}
       {fout && <Melding>{fout}</Melding>}
       {laden && !data && <Laden regels={4} />}
@@ -193,7 +201,7 @@ export function Facturen() {
                         <td>{f.status === "open" ? datumKort(f.vervaldag) : "–"}</td>
                         <td className="rechts pt-mono">{euro(f.bedrag)}</td>
                         <td>
-                          {isBeheer ? (
+                          {isBeheer && !f.uitBillit ? (
                             <select
                               className="pt-select-klein"
                               value={f.status}
@@ -219,7 +227,15 @@ export function Facturen() {
                           ) : (
                             <Badge waarde={f.vervallen ? "vervallen" : f.status} />
                           )}
-                          {isBeheer && f.vervallen && <Badge waarde="vervallen" />}
+                          {isBeheer && !f.uitBillit && f.vervallen && <Badge waarde="vervallen" />}
+                          {isBeheer && f.uitBillit && (
+                            <span
+                              className="pt-billit-label"
+                              title="Pas deze factuur aan in Billit"
+                            >
+                              Billit
+                            </span>
+                          )}
                         </td>
                         <td>
                           <div className="pt-rij-acties">
@@ -242,7 +258,7 @@ export function Facturen() {
                                 <Icoon naam="download" />
                               </a>
                             )}
-                            {isBeheer && (
+                            {isBeheer && !f.uitBillit && (
                               <button
                                 type="button"
                                 className="pt-ikoonknop"

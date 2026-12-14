@@ -23,6 +23,7 @@ De tabellen maakt de API zelf aan bij het eerste verzoek: migraties draaien is n
      Zonder dit geheim weigert het portaal in te loggen. Wijzig het later niet zomaar: dan werkt tweestapsverificatie niet meer (zie hieronder).
    - Zet `PORTAAL_DEV` **nooit** in Cloudflare; dat is enkel voor lokaal testen.
    - Optioneel `PORTAAL_IBAN` en `PORTAAL_BEGUNSTIGDE`: dan toont de knop Betalen het rekeningnummer met kopieerknoppen.
+   - Optioneel `BILLIT_API_KEY` (Secret): facturen uit Billit, zie "Facturen uit Billit" hieronder.
    - Mail gebruikt dezelfde `RESEND_API_KEY`, `MAIL_FROM` en `MAIL_TO` als het contactformulier.
 4. Publiceer opnieuw (een nieuwe commit op main), zodat de koppelingen actief worden.
 
@@ -74,6 +75,32 @@ als **concept** in het portaal. De klant ziet een concept niet, ook de pdf ervan
   lezen. Publiceren, iets mailen of andere gegevens lezen kan hij niet. Ontkoppelen doe je in Beheer > Rapportscript.
 - Een gepubliceerd rapport overschrijft het script nooit; wat je in een concept aanpaste, blijft staan.
 - Met AI-hulp aan schrijft Claude bij het klaarzetten meteen een voorstel van samenvatting (telt mee voor de limieten).
+
+## Facturen uit Billit (optioneel)
+
+Je maakt en verstuurt facturen in Billit (via Peppol naar bedrijven, per mail naar particulieren). Het portaal haalt de
+verstuurde verkoopfacturen op en zet ze bij de juiste klant: nummer, bedrag, vervaldag, gestructureerde mededeling en de
+pdf. Zodra Billit de betaling ziet, staat de factuur op Betaald. Het portaal stuurt de klant zelf niets; concepten in
+Billit blijven weg. Creditnota's en aankoopfacturen komen niet in het portaal.
+
+1. Maak in Billit een API-sleutel (bij je instellingen, API). Wil je eerst testen: maak een gratis testaccount op
+   `my.sandbox.billit.be` en gebruik daar een sleutel.
+2. Zet in Cloudflare bij Settings > Variables and Secrets (Production) het **Secret** `BILLIT_API_KEY`.
+   Voor de testomgeving ook de variabele `BILLIT_OMGEVING` = `sandbox`. Heeft je Billit-account meerdere bedrijven,
+   zet dan ook `BILLIT_PARTY_ID`.
+3. Publiceer opnieuw (een commit op main, of GitHub > Actions > Deploy w3bvision > Run workflow).
+4. In **Beheer > Billit**: klik **Nu ophalen**. Elke Billit-klant met een verstuurde factuur komt in de lijst; koppel
+   hem één keer aan een portaalklant (het portaal stelt er een voor op e-mail, naam of domein). Een klant die niet in
+   het portaal hoort, zet je op **Niet in het portaal**.
+5. Klik bij **Automatisch bijwerken** op **Aanzetten**: dan meldt Billit nieuwe facturen en betalingen meteen
+   (gecontroleerd met een handtekening). Zonder dat kijkt het portaal hoogstens om het half uur, als iemand Facturen of
+   Beheer opent.
+
+Facturen uit Billit pas je aan in Billit, niet in het portaal. **Ontkoppelen** haalt de facturen van die Billit-klant uit
+het portaal (in Billit blijven ze). Overschakelen van de testomgeving naar je echte Billit (sleutel vervangen en
+`BILLIT_OMGEVING` weghalen) wist de Billit-facturen en -klanten in het portaal; je koppelt de klanten dan opnieuw. Zet
+**Automatisch bijwerken** uit vóór je overschakelt, anders blijven de meldingen in de testomgeving staan (ze worden
+geweigerd, maar ruim ze daar gerust op).
 
 ## Lokaal testen
 

@@ -6,6 +6,7 @@ import type { Aanvraag, BeheerKlant, RapportConcept } from "@/lib/portaal/types"
 import { api, useData } from "./api";
 import { LEGE_KEUZE } from "@/lib/portaal/pakket";
 import { Beveiliging } from "./Beveiliging";
+import { Billit } from "./Billit";
 import { PakketKiezer } from "./PakketKiezer";
 import { KoppelVerzoek, Rapportscript } from "./Rapportscript";
 import { usePortaal } from "./Shell";
@@ -257,6 +258,7 @@ export function Beheer() {
               />
             ))}
         </Kaart>
+        {isBeheer && klanten.data && <Billit klanten={lijst} />}
         {isBeheer && <Logboek klanten={lijst} />}
         {isBeheer && <Rapportscript key={koppelVersie} />}
         {isBeheer && (
