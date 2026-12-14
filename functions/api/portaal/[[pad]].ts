@@ -1382,26 +1382,49 @@ async function nieuwLid(r: Req) {
     rol,
     nu(),
   );
-  if (body.uitnodigen !== false) {
-    const naam = await klantNaam(r, klantId);
-    const mail = portaalMail(r.env, {
-      titel: "Je hebt toegang tot het klantenportaal",
-      alineas: [
-        `${isBeheer(r) ? "W3BVISION" : naamVan(r.user)} gaf je toegang tot het klantenportaal van ${naam} bij W3BVISION.`,
-        "Daar volg je je project, je aanvragen, maandrapporten, facturen en gedeelde bestanden.",
-        "Inloggen doe je met je e-mailadres: je krijgt telkens een code per mail, een wachtwoord heb je niet nodig.",
-      ],
-      pad: "/portaal/login",
-    });
-    r.later(
-      verstuur(r.env, {
-        aan: [email],
-        onderwerp: `Welkom in het klantenportaal van W3BVISION`,
-        ...mail,
-      }),
-    );
-  }
+  if (body.uitnodigen !== false) r.later(stuurUitnodiging(r, email, klantId));
   return json({ ok: true }, 201);
+}
+
+/** De welkomstmail met de link naar het portaal: bij een nieuwe collega en bij opnieuw uitnodigen. */
+async function stuurUitnodiging(r: Req, email: string, klantId: string) {
+  const naam = await klantNaam(r, klantId);
+  const mail = portaalMail(r.env, {
+    titel: "Je hebt toegang tot het klantenportaal",
+    alineas: [
+      `${isBeheer(r) ? "W3BVISION" : naamVan(r.user)} gaf je toegang tot het klantenportaal van ${naam} bij W3BVISION.`,
+      "Daar volg je je project, je aanvragen, maandrapporten, facturen en gedeelde bestanden.",
+      "Inloggen doe je met je e-mailadres: je krijgt telkens een code per mail, een wachtwoord heb je niet nodig.",
+    ],
+    pad: "/portaal/login",
+  });
+  return verstuur(r.env, {
+    aan: [email],
+    onderwerp: `Welkom in het klantenportaal van W3BVISION`,
+    ...mail,
+  });
+}
+
+/** De uitnodiging nog eens mailen, bv. als ze niet meteen verstuurd werd of zoekraakte. */
+async function nodigOpnieuwUit(r: Req) {
+  if (!magTeamBeheren(r))
+    throw fout(403, "Enkel de eigenaar van het account kan uitnodigingen sturen.");
+  const klantId = await klantVan(r);
+  const lid = await een<{ id: string; email: string }>(
+    r.env,
+    "SELECT id, email FROM gebruikers WHERE id = ? AND klant_id = ?",
+    r.params.id,
+    klantId,
+  );
+  if (!lid) throw fout(404, "Niet gevonden.");
+  if (lid.id === r.user.id) throw fout(400, "Je bent zelf al ingelogd.");
+  await beperk(r.env, `uitnodiging:${lid.id}`, 3, 3600);
+  // Lokaal zonder mailsleutel staat de mail in de console; dat telt als verstuurd.
+  const verstuurd =
+    (await stuurUitnodiging(r, lid.email, klantId)) ||
+    (r.env.PORTAAL_DEV === "1" && !r.env.RESEND_API_KEY);
+  if (!verstuurd) throw fout(502, "De mail kon niet verstuurd worden. Probeer het straks opnieuw.");
+  return json({ ok: true, email: lid.email });
 }
 
 async function wisLid(r: Req) {
@@ -1912,6 +1935,7 @@ const ROUTES: [string, string, Handler, Toegang][] = [
   ["GET", "team", team, "ingelogd"],
   ["POST", "team", nieuwLid, "ingelogd"],
   ["DELETE", "team/:id", wisLid, "ingelogd"],
+  ["POST", "team/:id/uitnodiging", nodigOpnieuwUit, "ingelogd"],
   ["GET", "beheer/klanten", beheerKlanten, "beheer"],
   ["POST", "beheer/klanten", nieuweKlant, "beheer"],
   ["PATCH", "beheer/klanten/:id", wijzigKlant, "beheer"],
@@ -1960,6 +1984,7 @@ const LOG_ACTIES: Record<string, string> = {
   "DELETE bestanden/:id": "Bestand verwijderd",
   "POST team": "Collega uitgenodigd",
   "DELETE team/:id": "Collega verwijderd",
+  "POST team/:id/uitnodiging": "Uitnodiging opnieuw gestuurd",
   "POST beheer/klanten": "Klant aangemaakt",
   "PATCH beheer/klanten/:id": "Klant gewijzigd",
   "POST ai/rapport": "AI: rapportsamenvatting",
