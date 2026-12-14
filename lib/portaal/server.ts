@@ -395,7 +395,7 @@ export async function huidigeGebruiker(env: Env, request: Request): Promise<Gebr
   }
   const token = cookieToken(request);
   if (!token) return null;
-  return een<Gebruiker>(
+  const gebruiker = await een<Gebruiker>(
     env,
     `SELECT g.id, g.klant_id, g.email, g.naam, g.rol, g.meldingen FROM sessies s
      JOIN gebruikers g ON g.id = s.gebruiker_id
@@ -404,6 +404,9 @@ export async function huidigeGebruiker(env: Env, request: Request): Promise<Gebr
     await sha256(token),
     Math.floor(Date.now() / 1000),
   );
+  // Beheer enkel zolang het adres in ADMIN_EMAILS staat: eruit halen trekt de rechten meteen in.
+  if (gebruiker?.rol === "beheer" && !isBeheerAdres(env, gebruiker.email)) return null;
+  return gebruiker;
 }
 
 export async function sluitSessie(env: Env, request: Request) {

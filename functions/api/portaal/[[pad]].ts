@@ -314,6 +314,8 @@ async function loginCode(r: Req) {
   await beperk(r.env, `code:mail:dag:${email}`, 10, 86400);
 
   let gebruiker = await een<Gebruiker>(r.env, GEBRUIKER_SQL, email);
+  // Een oud beheeradres dat niet meer in ADMIN_EMAILS staat, krijgt geen code meer.
+  if (gebruiker?.rol === "beheer" && !isBeheerAdres(r.env, email)) gebruiker = null;
   if (!gebruiker && isBeheerAdres(r.env, email)) {
     await voer(
       r.env,
@@ -359,7 +361,8 @@ async function loginVerifieer(r: Req) {
   const app = String(body.app ?? "").replace(/\D/g, "");
   const ip = r.request.headers.get("cf-connecting-ip") ?? "lokaal";
   await beperk(r.env, `verifieer:ip:${ip}`, 40, 3600);
-  const gebruiker = await een<Gebruiker>(r.env, GEBRUIKER_SQL, email);
+  const rij = await een<Gebruiker>(r.env, GEBRUIKER_SQL, email);
+  const gebruiker = rij?.rol === "beheer" && !isBeheerAdres(r.env, email) ? null : rij;
   const log = (actie: string) =>
     gebruiker &&
     r.later(
