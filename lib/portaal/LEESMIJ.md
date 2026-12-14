@@ -19,13 +19,27 @@ De tabellen maakt de API zelf aan bij het eerste verzoek: migraties draaien is n
    - KV-namespace als binding `BESTANDEN_KV` (geen betaalmethode nodig; gratis tot 1 GB).
 3. **Variabelen** bij Settings > Variables and Secrets (Production):
    - `ADMIN_EMAILS`: je eigen adres(sen), komma-gescheiden. Wie hierin staat, logt in als beheer.
-   - `PORTAAL_GEHEIM` (als Secret): een lange willekeurige tekst, bv. uit een wachtwoordmanager.
+   - `PORTAAL_GEHEIM` (als Secret, **verplicht**, minstens 24 tekens): een lange willekeurige tekst, bv. uit een wachtwoordmanager.
+     Zonder dit geheim weigert het portaal in te loggen. Wijzig het later niet zomaar: dan werkt tweestapsverificatie niet meer (zie hieronder).
+   - Zet `PORTAAL_DEV` **nooit** in Cloudflare; dat is enkel voor lokaal testen.
    - Optioneel `PORTAAL_IBAN` en `PORTAAL_BEGUNSTIGDE`: dan toont de knop Betalen het rekeningnummer met kopieerknoppen.
    - Optioneel `PORTAAL_API_TOKEN` (als Secret, minstens 24 tekens): voor scripts, als `Authorization: Bearer …`.
    - Mail gebruikt dezelfde `RESEND_API_KEY`, `MAIL_FROM` en `MAIL_TO` als het contactformulier.
 4. Publiceer opnieuw (een nieuwe commit op main), zodat de koppelingen actief worden.
 
-Daarna: log in op `/portaal/login` met een adres uit `ADMIN_EMAILS`, ga naar Beheer en voeg je eerste klant toe.
+Daarna: log in op `/portaal/login` met een adres uit `ADMIN_EMAILS`, zet bij Team en account > Beveiliging
+**tweestapsverificatie** aan (een app zoals Google Authenticator of Microsoft Authenticator), ga naar Beheer en voeg je eerste klant toe.
+
+### Gsm met de app kwijt?
+
+Zet de tweede stap voor je adres uit in Cloudflare: Workers & Pages > D1 > `w3bvision-portaal` > Console, en voer uit
+(met je eigen adres):
+
+```
+DELETE FROM tweestaps WHERE gebruiker_id = (SELECT id FROM gebruikers WHERE email = 'jij@w3bvision.be');
+```
+
+Log daarna in met enkel de code per mail en stel de app opnieuw in. Hetzelfde als `PORTAAL_GEHEIM` gewijzigd is.
 
 ## AI-hulp (optioneel, enkel voor beheer)
 
@@ -64,10 +78,18 @@ en laat daar een nagebootste Claude-API draaien. `PORTAAL_AI_BASE_URL` werkt enk
 ## Veiligheid in het kort
 
 - Een klant ziet enkel de gegevens van zijn eigen bedrijf; een ander id geeft 404.
-- Inlogcodes zijn 10 minuten geldig, worden gehasht bewaard en na 5 foute pogingen ongeldig.
-  Per uur hoogstens 5 codes per adres en 20 per IP-adres (tellers gehasht, na twee dagen gewist).
-- Sessiecookie `w3b_portaal`: HttpOnly, SameSite=Lax, enkel voor `/api/portaal`, 30 dagen.
+- Inlogcodes zijn 10 minuten geldig, worden gehasht bewaard (met `PORTAAL_GEHEIM`) en na 3 foute pogingen ongeldig.
+  Hoogstens 5 codes per adres per uur en 10 per dag, 20 per IP-adres per uur en 60 per dag (tellers gehasht, na twee dagen gewist).
+  De code staat niet in het onderwerp van de mail, zodat hij niet op een vergrendeld scherm verschijnt.
+- Beheer kan tweestapsverificatie aanzetten (TOTP, RFC 6238): na de mailcode volgt een code uit een app.
+  Het geheim van de app staat versleuteld in D1 (AES-GCM, sleutel afgeleid van `PORTAAL_GEHEIM`), een code werkt maar één keer,
+  en een foute app-code telt mee voor de drie pogingen. Zolang het uit staat, toont Beheer een herinnering.
+- Sessiecookie `w3b_portaal`: HttpOnly, SameSite=Lax, enkel voor `/api/portaal`; 30 dagen voor klanten, 12 uur voor beheer.
   Wijzigingen met een cookie moeten van de site zelf komen (Origin-controle).
+  Iedereen kan bij Team en account op alle toestellen tegelijk uitloggen.
+- Logboek (enkel voor beheer, in Beheer): inlogcodes, inloggen, foute codes, elke wijziging en elke download,
+  met wie, welke klant, welk item en een korte hash van het IP-adres. Regels ouder dan een jaar worden gewist.
+- Webadressen van klanten moeten met http(s) beginnen; andere soorten links weigert het portaal.
 - Bestanden: max. 20 MB, enkel gekende extensies (geen html of svg), altijd als download met `nosniff`;
   pdf en foto's kunnen ook bekeken worden, in een sandbox.
 - Een klant op niet-actief zetten sluit meteen alle sessies van die klant af; de gegevens blijven bewaard.

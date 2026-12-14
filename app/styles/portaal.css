@@ -1883,3 +1883,84 @@ li.bezig > .pt-fase-punt {
   color: var(--pt-grijs);
   cursor: default;
 }
+
+/* ───────────── Beveiliging en logboek ───────────── */
+.pt-beveiliging-blok {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+.pt-beveiliging-blok + .pt-beveiliging-blok {
+  padding-top: 16px;
+  border-top: 1px solid var(--pt-lijn-zacht);
+}
+.pt-beveiliging-blok .pt-form {
+  width: 100%;
+}
+.pt-app input.pt-code-klein {
+  width: 9.5em;
+  font-family: var(--font-kop);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-align: center;
+}
+.pt-qr {
+  display: block;
+  width: 168px;
+  height: 168px;
+  border: 1px solid var(--pt-lijn);
+  border-radius: 8px;
+}
+.pt-sleutel {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--pt-vlak);
+  color: var(--pt-inkt);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  overflow-wrap: anywhere;
+}
+.pt-stappenlijst {
+  margin: 0;
+  padding-left: 1.2em;
+  list-style: decimal;
+  color: var(--pt-inkt);
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+.pt-melding-balk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 14px 18px;
+  border: 1px solid #f0d9b5;
+  border-radius: 10px;
+  background: #fdf7ec;
+  color: var(--pt-inkt);
+  font-size: 14.5px;
+}
+.pt-beveiliging-blok .pt-form > .pt-link {
+  justify-self: start;
+}
+.pt-logboek .pt-tabel-scroll {
+  max-height: 560px;
+  overflow-y: auto;
+}
+.pt-logboek .pt-tabel th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.pt-logboek td {
+  font-size: 14px;
+}
+.pt-logboek .pt-zacht {
+  font-size: 13px;
+}
+.pt-logboek td:first-child {
+  white-space: nowrap;
+}

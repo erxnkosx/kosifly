@@ -3,6 +3,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import type { Lid } from "@/lib/portaal/types";
 import { api, useData } from "./api";
+import { Beveiliging } from "./Beveiliging";
 import { usePortaal } from "./Shell";
 import { Badge, Icoon, Kaart, Knop, Laden, Melding, PaginaKop, Veld, relatief } from "./ui";
 
@@ -170,6 +171,8 @@ export function Account() {
               </Knop>
             </form>
           </Kaart>
+          {/* Beheer vindt zijn eigen beveiliging bij Beheer. */}
+          {!isBeheer && <Beveiliging />}
           <Kaart titel="Hulp nodig?">
             <p className="pt-zacht">Liever even bellen of mailen? Dat kan altijd.</p>
             <a className="pt-link" href="mailto:info@w3bvision.be">

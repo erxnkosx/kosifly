@@ -125,6 +125,22 @@ export function emailAdres(value: unknown): string {
   return email;
 }
 
+/** Een webadres: enkel http(s), "bedrijf.be" wordt "https://bedrijf.be". Leeg mag. */
+export function webadres(value: unknown): string | null {
+  const ruw = tekst(value, 200);
+  if (!ruw) return null;
+  const metSchema = /^[a-z][a-z0-9+.-]*:/i.test(ruw) ? ruw : `https://${ruw}`;
+  let url: URL;
+  try {
+    url = new URL(metSchema);
+  } catch {
+    throw fout(400, "Vul een geldig webadres in, bv. https://bedrijf.be.");
+  }
+  if (!["http:", "https:"].includes(url.protocol) || !url.hostname.includes("."))
+    throw fout(400, "Vul een geldig webadres in, bv. https://bedrijf.be.");
+  return url.toString();
+}
+
 export const nu = () => new Date().toISOString();
 export const nieuwId = () => crypto.randomUUID();
 
@@ -159,6 +175,12 @@ export const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS bestanden (id TEXT PRIMARY KEY, klant_id TEXT NOT NULL, auteur_id TEXT,
     naam TEXT NOT NULL, grootte INTEGER NOT NULL, type TEXT NOT NULL, sleutel TEXT NOT NULL,
     soort TEXT NOT NULL DEFAULT 'gedeeld', aanvraag_id TEXT, bericht_id TEXT, aangemaakt TEXT NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS tweestaps (gebruiker_id TEXT PRIMARY KEY, geheim TEXT NOT NULL,
+    actief INTEGER NOT NULL DEFAULT 0, laatste_stap INTEGER NOT NULL DEFAULT 0, aangemaakt TEXT NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS logboek (id TEXT PRIMARY KEY, moment TEXT NOT NULL, gebruiker_id TEXT, wie TEXT,
+    klant_id TEXT, actie TEXT NOT NULL, details TEXT, bron TEXT)`,
+  `CREATE INDEX IF NOT EXISTS logboek_moment ON logboek (moment)`,
+  `CREATE INDEX IF NOT EXISTS logboek_klant ON logboek (klant_id, moment)`,
   `CREATE INDEX IF NOT EXISTS gebruikers_klant ON gebruikers (klant_id)`,
   `CREATE INDEX IF NOT EXISTS projecten_klant ON projecten (klant_id)`,
   `CREATE INDEX IF NOT EXISTS mijlpalen_project ON mijlpalen (project_id)`,
@@ -219,8 +241,10 @@ export interface Gebruiker {
 
 const COOKIE = "w3b_portaal";
 const SESSIE_DAGEN = 30;
+/** Beheer ziet alle klanten: een kortere sessie, één werkdag. */
+const BEHEER_SESSIE_UREN = 12;
 const CODE_MINUTEN = 10;
-const MAX_POGINGEN = 5;
+const MAX_POGINGEN = 3;
 
 const enc = new TextEncoder();
 async function sha256(value: string) {
@@ -272,8 +296,15 @@ export async function beperk(env: Env, ruweSleutel: string, max: number, venster
   await voer(env, "UPDATE limieten SET aantal = aantal + 1 WHERE sleutel = ?", sleutel);
 }
 
+/** PORTAAL_GEHEIM is verplicht; enkel lokaal (PORTAAL_DEV) mag een vaste testwaarde. */
+function geheim(env: Env) {
+  if (env.PORTAAL_GEHEIM && env.PORTAAL_GEHEIM.length >= 24) return env.PORTAAL_GEHEIM;
+  if (env.PORTAAL_DEV === "1") return "lokaal-testgeheim-niet-voor-productie";
+  throw fout(503, "Het klantenportaal is nog niet volledig ingesteld (PORTAAL_GEHEIM ontbreekt).");
+}
+
 const codeHash = (env: Env, email: string, code: string) =>
-  sha256(`${env.PORTAAL_GEHEIM ?? "w3b-portaal"}:${email}:${code}`);
+  sha256(`${geheim(env)}:${email}:${code}`);
 
 /** Maakt een inlogcode van zes cijfers aan (de vorige vervalt) en geeft hem terug. */
 export async function maakCode(env: Env, email: string) {
@@ -290,8 +321,9 @@ export async function maakCode(env: Env, email: string) {
   return code;
 }
 
-/** Controleert de code; na vijf foute pogingen of tien minuten vervalt hij. */
-export async function controleerCode(env: Env, email: string, code: string) {
+/** Controleert de code; na drie foute pogingen of tien minuten vervalt hij.
+ *  Met verbruik=false blijft hij geldig (voor de tweede stap met de app). */
+export async function controleerCode(env: Env, email: string, code: string, verbruik = true) {
   const rij = await een<{ hash: string; verloopt: number; pogingen: number }>(
     env,
     "SELECT hash, verloopt, pogingen FROM logincodes WHERE email = ?",
@@ -300,15 +332,26 @@ export async function controleerCode(env: Env, email: string, code: string) {
   const ongeldig = fout(400, "Deze code klopt niet of is verlopen. Vraag een nieuwe code aan.");
   if (!rij || rij.verloopt < Date.now() / 1000 || rij.pogingen >= MAX_POGINGEN) throw ongeldig;
   if (!gelijk(rij.hash, await codeHash(env, email, code))) {
-    await voer(env, "UPDATE logincodes SET pogingen = pogingen + 1 WHERE email = ?", email);
+    await telPoging(env, email);
     throw ongeldig;
   }
-  await voer(env, "DELETE FROM logincodes WHERE email = ?", email);
+  if (verbruik) await verbruikCode(env, email);
 }
+/** Een foute poging telt mee voor de code van dit adres (ook een foute code uit de app). */
+export const telPoging = (env: Env, email: string) =>
+  voer(env, "UPDATE logincodes SET pogingen = pogingen + 1 WHERE email = ?", email);
+export const verbruikCode = (env: Env, email: string) =>
+  voer(env, "DELETE FROM logincodes WHERE email = ?", email);
 
-export async function maakSessie(env: Env, gebruikerId: string, secure: boolean) {
+export async function maakSessie(
+  env: Env,
+  gebruikerId: string,
+  secure: boolean,
+  rol: Gebruiker["rol"],
+) {
   const token = willekeurig();
-  const verloopt = Math.floor(Date.now() / 1000) + SESSIE_DAGEN * 86400;
+  const duur = rol === "beheer" ? BEHEER_SESSIE_UREN * 3600 : SESSIE_DAGEN * 86400;
+  const verloopt = Math.floor(Date.now() / 1000) + duur;
   await voer(
     env,
     "INSERT INTO sessies (hash, gebruiker_id, verloopt, aangemaakt) VALUES (?, ?, ?, ?)",
@@ -320,7 +363,7 @@ export async function maakSessie(env: Env, gebruikerId: string, secure: boolean)
   await voer(env, "UPDATE gebruikers SET laatst_ingelogd = ? WHERE id = ?", nu(), gebruikerId);
   // Opruimen: verlopen sessies en codes.
   await voer(env, "DELETE FROM sessies WHERE verloopt < ?", Math.floor(Date.now() / 1000));
-  return `${COOKIE}=${token}; Path=/api/portaal; HttpOnly; SameSite=Lax; Max-Age=${SESSIE_DAGEN * 86400}${secure ? "; Secure" : ""}`;
+  return `${COOKIE}=${token}; Path=/api/portaal; HttpOnly; SameSite=Lax; Max-Age=${duur}${secure ? "; Secure" : ""}`;
 }
 
 export const wisCookie = (secure: boolean) =>
@@ -367,6 +410,191 @@ export async function sluitSessie(env: Env, request: Request) {
   const token = cookieToken(request);
   if (token) await voer(env, "DELETE FROM sessies WHERE hash = ?", await sha256(token));
 }
+
+/** Sluit alle sessies van een gebruiker, behalve eventueel de huidige. */
+export async function sluitAlleSessies(env: Env, gebruikerId: string, behalve?: Request) {
+  const token = behalve ? cookieToken(behalve) : null;
+  await voer(
+    env,
+    "DELETE FROM sessies WHERE gebruiker_id = ? AND hash <> ?",
+    gebruikerId,
+    token ? await sha256(token) : "",
+  );
+}
+
+/* ───────────── Tweestapsverificatie (app met codes, RFC 6238) ───────────── */
+const B32 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+function naarBase32(bytes: Uint8Array) {
+  let bits = 0;
+  let waarde = 0;
+  let uit = "";
+  for (const b of bytes) {
+    waarde = (waarde << 8) | b;
+    bits += 8;
+    while (bits >= 5) {
+      uit += B32[(waarde >>> (bits - 5)) & 31];
+      bits -= 5;
+    }
+  }
+  if (bits > 0) uit += B32[(waarde << (5 - bits)) & 31];
+  return uit;
+}
+function vanBase32(tekst: string) {
+  let bits = 0;
+  let waarde = 0;
+  const uit: number[] = [];
+  for (const teken of tekst.toUpperCase().replace(/[\s=]/g, "")) {
+    const i = B32.indexOf(teken);
+    if (i < 0) throw new Error("Ongeldige base32");
+    waarde = (waarde << 5) | i;
+    bits += 5;
+    if (bits >= 8) {
+      uit.push((waarde >>> (bits - 8)) & 255);
+      bits -= 8;
+    }
+  }
+  return new Uint8Array(uit);
+}
+async function hotp(sleutel: Uint8Array<ArrayBuffer>, teller: number) {
+  const bericht = new DataView(new ArrayBuffer(8));
+  bericht.setUint32(0, Math.floor(teller / 2 ** 32));
+  bericht.setUint32(4, teller >>> 0);
+  const key = await crypto.subtle.importKey(
+    "raw",
+    sleutel,
+    { name: "HMAC", hash: "SHA-1" },
+    false,
+    ["sign"],
+  );
+  const h = new Uint8Array(await crypto.subtle.sign("HMAC", key, bericht.buffer));
+  const o = h[h.length - 1] & 15;
+  const getal =
+    (((h[o] & 127) << 24) | (h[o + 1] << 16) | (h[o + 2] << 8) | h[o + 3]) % 1_000_000;
+  return String(getal).padStart(6, "0");
+}
+
+// Het geheim van de app staat versleuteld in de database (AES-GCM, sleutel afgeleid van PORTAAL_GEHEIM).
+const b64 = (bytes: Uint8Array) => btoa(String.fromCharCode(...bytes));
+const vanB64 = (tekst: string) => Uint8Array.from(atob(tekst), (c) => c.charCodeAt(0));
+async function aesSleutel(env: Env) {
+  const basis = await crypto.subtle.importKey("raw", enc.encode(geheim(env)), "HKDF", false, [
+    "deriveKey",
+  ]);
+  return crypto.subtle.deriveKey(
+    { name: "HKDF", hash: "SHA-256", salt: enc.encode("w3b-portaal-tweestaps"), info: new Uint8Array() },
+    basis,
+    { name: "AES-GCM", length: 256 },
+    false,
+    ["encrypt", "decrypt"],
+  );
+}
+async function versleutel(env: Env, tekst: string) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const data = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await aesSleutel(env), enc.encode(tekst));
+  return `${b64(iv)}.${b64(new Uint8Array(data))}`;
+}
+async function ontsleutel(env: Env, waarde: string) {
+  const [iv, data] = waarde.split(".");
+  try {
+    const uit = await crypto.subtle.decrypt(
+      { name: "AES-GCM", iv: vanB64(iv) },
+      await aesSleutel(env),
+      vanB64(data),
+    );
+    return new TextDecoder().decode(uit);
+  } catch {
+    throw fout(
+      500,
+      "Tweestapsverificatie kan niet gecontroleerd worden. Werd PORTAAL_GEHEIM gewijzigd? Zie LEESMIJ.",
+    );
+  }
+}
+
+export async function heeftTweestaps(env: Env, gebruikerId: string) {
+  return !!(await een(
+    env,
+    "SELECT 1 AS x FROM tweestaps WHERE gebruiker_id = ? AND actief = 1",
+    gebruikerId,
+  ));
+}
+
+/** Maakt een nieuw geheim aan (nog niet actief) en geeft het terug in base32. */
+export async function startTweestaps(env: Env, gebruikerId: string) {
+  const nieuw = naarBase32(crypto.getRandomValues(new Uint8Array(20)));
+  await voer(
+    env,
+    "INSERT INTO tweestaps (gebruiker_id, geheim, actief, laatste_stap, aangemaakt) VALUES (?, ?, 0, 0, ?) ON CONFLICT (gebruiker_id) DO UPDATE SET geheim = excluded.geheim, actief = 0, laatste_stap = 0, aangemaakt = excluded.aangemaakt",
+    gebruikerId,
+    await versleutel(env, nieuw),
+    nu(),
+  );
+  return nieuw;
+}
+
+/** Controleert een code uit de app (30 seconden, één stap speling) en weigert hergebruik. */
+export async function controleerTweestaps(
+  env: Env,
+  gebruikerId: string,
+  code: string,
+  actief: boolean,
+) {
+  const rij = await een<{ geheim: string; laatste_stap: number }>(
+    env,
+    "SELECT geheim, laatste_stap FROM tweestaps WHERE gebruiker_id = ? AND actief = ?",
+    gebruikerId,
+    actief ? 1 : 0,
+  );
+  if (!rij || !/^\d{6}$/.test(code)) return false;
+  const sleutel = vanBase32(await ontsleutel(env, rij.geheim));
+  const stap = Math.floor(Date.now() / 30_000);
+  for (const d of [0, -1, 1]) {
+    if (stap + d <= rij.laatste_stap) continue;
+    if (gelijk(await hotp(sleutel, stap + d), code)) {
+      await voer(
+        env,
+        "UPDATE tweestaps SET laatste_stap = ? WHERE gebruiker_id = ?",
+        stap + d,
+        gebruikerId,
+      );
+      return true;
+    }
+  }
+  return false;
+}
+
+/* ───────────── Logboek ───────────── */
+/** Wie deed wat, wanneer. Het IP-adres staat er enkel als korte hash in (bron), na een jaar gewist. */
+export async function schrijfLog(
+  env: Env,
+  regel: {
+    gebruiker?: Pick<Gebruiker, "id" | "email"> | null;
+    wie?: string;
+    klantId?: string | null;
+    actie: string;
+    details?: string | null;
+    request?: Request;
+  },
+) {
+  const ip = regel.request?.headers.get("cf-connecting-ip");
+  await voer(
+    env,
+    "INSERT INTO logboek (id, moment, gebruiker_id, wie, klant_id, actie, details, bron) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+    nieuwId(),
+    nu(),
+    regel.gebruiker?.id ?? null,
+    regel.wie ?? regel.gebruiker?.email ?? null,
+    regel.klantId ?? null,
+    regel.actie,
+    regel.details ?? null,
+    ip ? (await sha256(`${env.PORTAAL_GEHEIM ?? ""}:ip:${ip}`)).slice(0, 10) : null,
+  );
+}
+export const ruimLogOp = (env: Env) =>
+  voer(
+    env,
+    "DELETE FROM logboek WHERE moment < ?",
+    new Date(Date.now() - 365 * 86400_000).toISOString(),
+  );
 
 /* ───────────── Bestanden ───────────── */
 export const MAX_BESTAND = 20 * 1024 * 1024;
