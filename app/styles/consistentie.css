@@ -170,9 +170,12 @@ html:not(#w3bvision-eenheid) {
   }
 
   /* ───────────── Knoppen ───────────── */
-  /* Menubalk: dezelfde 6px-knop als overal, ook binnen de ronde balk. */
-  .site-header .nav-cta {
-    border-radius: 6px !important;
+  /* Menubalk: de knop is een pil, zodat zijn ronding evenwijdig loopt met de ronde balk.
+   * De enige knop die geen 6px heeft; overal elders blijft 6px. */
+  .site-header .nav-cta,
+  .site-header .nav-cta::before,
+  .site-header .nav-cta::after {
+    border-radius: 999px !important;
   }
   /* Rekenblok (AI & automatisaties): de gewone antracietknop. */
   .rb-button {
