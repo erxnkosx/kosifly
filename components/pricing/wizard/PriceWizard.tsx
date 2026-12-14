@@ -881,7 +881,7 @@ export function PriceWizard() {
   );
 }
 
-/** Link die de prijsberekenaar opent; zonder JavaScript springt hij naar de calculator op de pagina. */
+/** Link die de prijsberekenaar opent; zonder JavaScript springt hij naar de pakketten met hun prijzen. */
 export function PriceWizardLink({
   className,
   children,
@@ -891,7 +891,7 @@ export function PriceWizardLink({
 }) {
   return (
     <a
-      href="#bereken-je-prijs"
+      href="#websites"
       className={className}
       onClick={(e) => {
         e.preventDefault();

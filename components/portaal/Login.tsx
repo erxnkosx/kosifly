@@ -81,7 +81,7 @@ export function Login() {
       <a href="/" className="pt-login-merk" aria-label="W3BVISION, naar de site">
         <img src="/brand/w3bvision-logo-wit.svg" alt="W3BVISION" width={168} height={34} />
       </a>
-      <div className="pt-login-kaart">
+      <div className="pt-login-kaart" role="main" id="main-content">
         <p className="pt-login-label">Klantenportaal</p>
 
         {stap === "mail" ? (
