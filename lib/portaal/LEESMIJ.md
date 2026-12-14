@@ -93,4 +93,5 @@ en laat daar een nagebootste Claude-API draaien. `PORTAAL_AI_BASE_URL` werkt enk
 - Bestanden: max. 20 MB, enkel gekende extensies (geen html of svg), altijd als download met `nosniff`;
   pdf en foto's kunnen ook bekeken worden, in een sandbox.
 - Een klant op niet-actief zetten sluit meteen alle sessies van die klant af; de gegevens blijven bewaard.
+- Beheer is enkel wie in `ADMIN_EMAILS` staat: een adres eruit halen trekt de beheerrechten meteen in, ook lopende sessies.
 - AI-hulp kan enkel beheer gebruiken; wat de klant schreef, krijgt Claude als gegevens, niet als opdracht, en het antwoord heeft een vast formaat.
