@@ -199,12 +199,29 @@ export function db(env: Env): D1Database {
     throw fout(503, "Het klantenportaal is nog niet ingesteld (de database ontbreekt).");
   return database;
 }
+/** Kolommen die later bijkwamen: bestaat de kolom al, dan negeren we de fout. */
+const NIEUWE_KOLOMMEN = ["ALTER TABLE klanten ADD COLUMN pakket_keuze TEXT"];
+
 export async function zorgVoorSchema(env: Env) {
   const database = db(env);
-  schemaKlaar ??= database.batch(SCHEMA.map((sql) => database.prepare(sql))).catch((e) => {
-    schemaKlaar = null;
-    throw e;
-  });
+  schemaKlaar ??= database
+    .batch(SCHEMA.map((sql) => database.prepare(sql)))
+    .then(() =>
+      Promise.all(
+        NIEUWE_KOLOMMEN.map((sql) =>
+          database
+            .prepare(sql)
+            .run()
+            .catch((e: unknown) => {
+              if (!/duplicate column/i.test(String(e))) throw e;
+            }),
+        ),
+      ),
+    )
+    .catch((e) => {
+      schemaKlaar = null;
+      throw e;
+    });
   await schemaKlaar;
 }
 

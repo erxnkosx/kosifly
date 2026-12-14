@@ -62,6 +62,13 @@ import {
   type Row,
 } from "../../../lib/portaal/server";
 import { aiAan, analyseerAanvraag, rapportSamenvatting } from "../../../lib/portaal/ai";
+import {
+  extraNamen,
+  leesKeuze,
+  pakketTekst,
+  pakketVolledig,
+  schoonKeuze,
+} from "../../../lib/portaal/pakket";
 
 interface Context {
   request: Request;
@@ -291,14 +298,27 @@ const factuur = (f: Row) => ({
   mededeling: f.mededeling ?? null,
   bestandId: f.bestand_id ?? null,
 });
-const klant = (k: Row, metNotities: boolean) => ({
-  id: k.id,
-  naam: k.naam,
-  website: k.website ?? null,
-  pakket: k.pakket ?? null,
-  ...(metNotities ? { notities: k.notities ?? null } : {}),
-  actief: k.actief === 1,
-});
+const klant = (k: Row, metNotities: boolean) => {
+  const keuze = leesKeuze(k.pakket_keuze);
+  return {
+    id: k.id,
+    naam: k.naam,
+    website: k.website ?? null,
+    pakket: k.pakket ?? null,
+    extras: extraNamen(keuze),
+    ...(metNotities ? { notities: k.notities ?? null, keuze } : {}),
+    actief: k.actief === 1,
+  };
+};
+
+/** Pakket uit de keuzelijsten (de server maakt de tekst zelf) of, bij oudere aanroepen, als vrije tekst. */
+function pakketUit(body: Record<string, unknown>) {
+  if (body.keuze !== undefined) {
+    const keuze = schoonKeuze(body.keuze);
+    return { pakket: pakketTekst(keuze), keuze: JSON.stringify(keuze) };
+  }
+  return { pakket: tekst(body.pakket, 80) || null, keuze: null };
+}
 
 /* ───────────── Inloggen ───────────── */
 const GEBRUIKER_SQL = `SELECT g.id, g.klant_id, g.email, g.naam, g.rol, g.meldingen FROM gebruikers g
@@ -1333,13 +1353,15 @@ async function nieuweKlant(r: Req) {
   const contact = body.contactEmail ? emailAdres(body.contactEmail) : null;
   if (contact && (await een(r.env, "SELECT id FROM gebruikers WHERE email = ?", contact)))
     throw fout(409, "Dit e-mailadres heeft al toegang tot een klantenportaal.");
+  const pakket = pakketUit(body);
   await voer(
     r.env,
-    "INSERT INTO klanten (id, naam, website, pakket, notities, actief, aangemaakt) VALUES (?, ?, ?, ?, ?, 1, ?)",
+    "INSERT INTO klanten (id, naam, website, pakket, pakket_keuze, notities, actief, aangemaakt) VALUES (?, ?, ?, ?, ?, ?, 1, ?)",
     id,
     naam,
     webadres(body.website),
-    tekst(body.pakket, 80) || null,
+    pakket.pakket,
+    pakket.keuze,
     tekst(body.notities, 3000) || null,
     nu(),
   );
@@ -1379,12 +1401,14 @@ async function wijzigKlant(r: Req) {
   const k = await een<Row>(r.env, "SELECT * FROM klanten WHERE id = ?", r.params.id);
   if (!k) throw fout(404, "Klant niet gevonden.");
   const body = await leesJson(r.request, 5000);
+  const pakket = "keuze" in body || "pakket" in body ? pakketUit(body) : null;
   await voer(
     r.env,
-    "UPDATE klanten SET naam = ?, website = ?, pakket = ?, notities = ?, actief = ? WHERE id = ?",
+    "UPDATE klanten SET naam = ?, website = ?, pakket = ?, pakket_keuze = ?, notities = ?, actief = ? WHERE id = ?",
     "naam" in body ? tekst(body.naam, 120, true, "De naam") : k.naam,
     "website" in body ? webadres(body.website) : k.website,
-    "pakket" in body ? tekst(body.pakket, 80) || null : k.pakket,
+    pakket ? pakket.pakket : k.pakket,
+    pakket ? pakket.keuze : k.pakket_keuze,
     "notities" in body ? tekst(body.notities, 3000) || null : k.notities,
     "actief" in body ? (body.actief ? 1 : 0) : k.actief,
     k.id,
@@ -1431,9 +1455,9 @@ async function aiRapport(r: Req) {
   if (!MAAND.test(maand)) throw fout(400, "Kies een maand.");
   const lijst = leesCijfers(JSON.stringify(body.cijfers ?? []));
   if (!lijst.length) throw fout(400, "Vul eerst minstens één cijfer in.");
-  const k = await een<{ naam: string; pakket: string | null }>(
+  const k = await een<{ naam: string; pakket: string | null; pakket_keuze: string | null }>(
     r.env,
-    "SELECT naam, pakket FROM klanten WHERE id = ?",
+    "SELECT naam, pakket, pakket_keuze FROM klanten WHERE id = ?",
     klantId,
   );
   await aiLimiet(r);
@@ -1441,7 +1465,7 @@ async function aiRapport(r: Req) {
     r.env,
     {
       klant: k?.naam ?? "",
-      pakket: k?.pakket ?? null,
+      pakket: pakketVolledig(k?.pakket, k?.pakket_keuze),
       maand: maandNaam(maand),
       cijfers: lijst,
       aantekeningen: tekst(body.aantekeningen, 3000),
@@ -1453,9 +1477,14 @@ async function aiRapport(r: Req) {
 
 async function aiAanvraag(r: Req) {
   const a = await rijVan(r, "SELECT * FROM aanvragen WHERE id = ?", r.params.id);
-  const k = await een<{ naam: string; pakket: string | null; notities: string | null }>(
+  const k = await een<{
+    naam: string;
+    pakket: string | null;
+    pakket_keuze: string | null;
+    notities: string | null;
+  }>(
     r.env,
-    "SELECT naam, pakket, notities FROM klanten WHERE id = ?",
+    "SELECT naam, pakket, pakket_keuze, notities FROM klanten WHERE id = ?",
     a.klant_id,
   );
   // Enkel namen, geen e-mailadressen; van bijlagen gaat alleen de bestandsnaam mee.
@@ -1479,7 +1508,7 @@ async function aiAanvraag(r: Req) {
     r.env,
     {
       klant: k?.naam ?? "",
-      pakket: k?.pakket ?? null,
+      pakket: pakketVolledig(k?.pakket, k?.pakket_keuze),
       notities: k?.notities ?? null,
       nummer: Number(a.nummer),
       titel: String(a.titel),

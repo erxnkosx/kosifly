@@ -4,7 +4,9 @@ import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import type { Aanvraag, BeheerKlant } from "@/lib/portaal/types";
 import { api, useData } from "./api";
+import { LEGE_KEUZE } from "@/lib/portaal/pakket";
 import { Beveiliging } from "./Beveiliging";
+import { PakketKiezer } from "./PakketKiezer";
 import { usePortaal } from "./Shell";
 import {
   Badge,
@@ -177,7 +179,14 @@ export function Beheer() {
                             </span>
                           )}
                         </td>
-                        <td>{k.pakket ?? "–"}</td>
+                        <td>
+                          {k.pakket ?? "–"}
+                          {!!k.extras?.length && (
+                            <span className="pt-zacht pt-blok">
+                              + {k.extras.join(", ")}
+                            </span>
+                          )}
+                        </td>
                         <td>{k.gebruikers}</td>
                         <td>
                           {k.openAanvragen ? (
@@ -321,7 +330,7 @@ function NieuweKlant({ klaar }: { klaar: (id: string | null) => void }) {
   const [v, setV] = useState({
     naam: "",
     website: "",
-    pakket: "",
+    keuze: LEGE_KEUZE,
     contactNaam: "",
     contactEmail: "",
     notities: "",
@@ -356,9 +365,7 @@ function NieuweKlant({ klaar }: { klaar: (id: string | null) => void }) {
             />
           </Veld>
         </div>
-        <Veld label="Pakket" hint="Zoals de klant het ziet, bv. Website Pro + onderhoud.">
-          <input value={v.pakket} onChange={(e) => setV({ ...v, pakket: e.target.value })} />
-        </Veld>
+        <PakketKiezer waarde={v.keuze} onChange={(keuze) => setV({ ...v, keuze })} />
         <div className="pt-form-rij">
           <Veld label="Contactpersoon">
             <input
@@ -402,7 +409,7 @@ function BewerkKlant({ k, klaar }: { k: BeheerKlant; klaar: () => void }) {
   const [v, setV] = useState({
     naam: k.naam,
     website: k.website ?? "",
-    pakket: k.pakket ?? "",
+    keuze: k.keuze ?? { ...LEGE_KEUZE, eigen: k.pakket ?? "" },
     notities: k.notities ?? "",
     actief: k.actief,
   });
@@ -431,9 +438,7 @@ function BewerkKlant({ k, klaar }: { k: BeheerKlant; klaar: () => void }) {
             <input value={v.website} onChange={(e) => setV({ ...v, website: e.target.value })} />
           </Veld>
         </div>
-        <Veld label="Pakket">
-          <input value={v.pakket} onChange={(e) => setV({ ...v, pakket: e.target.value })} />
-        </Veld>
+        <PakketKiezer waarde={v.keuze} onChange={(keuze) => setV({ ...v, keuze })} />
         <Veld label="Interne notities">
           <textarea
             rows={3}

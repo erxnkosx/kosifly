@@ -98,6 +98,7 @@ export function Overzicht() {
           <h1 className="pt-welkom-titel">{data.klant.naam}</h1>
           <p className="pt-welkom-meta">
             {data.klant.pakket && <Badge waarde="pakket" label={data.klant.pakket} />}
+            {data.klant.extras?.map((e) => <Badge key={e} waarde="extra" label={e} />)}
             {data.klant.website && /^https?:\/\//i.test(data.klant.website) && (
               <a
                 href={data.klant.website}
