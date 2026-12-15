@@ -47,46 +47,14 @@ export const WEBSHOP_PRICE = 1950;
 /** Lokale SEO-opstart; gratis als de website ook door W3BVISION gebouwd wordt. */
 export const SEO_SETUP_PRICE = 350;
 /**
- * Diensten onder software op maat en AI & automatisaties, elk met een eigen vanaf-prijs (eenmalig, excl. btw).
- * Namen, uitleg en levertijd staan in components/pricing/custom/Services.data.ts. De koppeling en de chatbot
- * kosten hetzelfde als de extra’s bij een website.
+ * Software op maat en AI & automatisaties krijgen een offerte op maat na een gratis kennismaking; op de site staat
+ * geen bedrag. Wel hoe elk project start en hoelang dat duurt: analyse en klikbaar prototype (web app) of een
+ * procesanalyse (AI). De diensten zelf staan in components/pricing/custom/Services.data.ts.
  */
-const extraUnit = (id: (typeof EXTRAS)[number]["id"]) => EXTRAS.find((e) => e.id === id)!.unit;
-export const SOFTWARE_DIENSTEN = {
-  dashboard: 2400,
-  portaal: 4800,
-  planning: 4800,
-  klantenbeheer: 5500,
-  bestellingen: 6500,
-  koppeling: INTEGRATION_FROM,
-} as const;
-export const AI_DIENSTEN = {
-  chatbot: extraUnit("chatbot"),
-  koppelen: INTEGRATION_FROM,
-  leads: 790,
-  rapportage: 890,
-  offertes: 1200,
-} as const;
-export type SoftwareDienst = keyof typeof SOFTWARE_DIENSTEN;
-export type AiDienst = keyof typeof AI_DIENSTEN;
-/** Draaien en opvolgen van een automatisatie (hosting, monitoring en bijsturen), per maand en per automatisatie. */
-export const AI_OPVOLGING_FROM = 29;
-/** Laagste vanaf-prijs per soort maatwerk: software zonder de losse koppeling, AI over alle diensten. */
-export const MAATWERK_FROM = {
-  "Web app": Math.min(
-    ...Object.entries(SOFTWARE_DIENSTEN)
-      .filter(([id]) => id !== "koppeling")
-      .map(([, price]) => price),
-  ),
-  Automatisatie: Math.min(...Object.values(AI_DIENSTEN)),
-} as const;
-/** Instap met een vaste prijs: analyse en klikbaar prototype (web app) of procesanalyse (AI). */
 export const MAATWERK_START = {
-  "Web app": { from: 1000, to: 1550, weeks: 2 },
-  Automatisatie: { from: 520, to: 520, weeks: 1 },
+  "Web app": { weeks: 2 },
+  Automatisatie: { weeks: 1 },
 } as const;
-/** Typische bouwprijs van een web app na de analyse. */
-export const WEB_APP_RANGE = { from: 4800, to: 14400 } as const;
 /**
  * Hosting & onderhoud voor software op maat, per app en per maand. Eigen namen, zodat ze niet verward worden met
  * het websiteonderhoud (Basis, Plus, Partner). Hosting in de EU tot SOFTWARE_DATA_GB, daarboven aan kostprijs.
@@ -133,7 +101,7 @@ export type QuoteInput = {
 };
 
 export type QuoteLine = {
-  kind: "pakket" | "extra" | "maatwerk" | "opstart" | "maandelijks";
+  kind: "pakket" | "extra" | "opstart" | "maandelijks";
   label: string;
   price: number;
   /** Prijs is € 0 omdat de website door W3BVISION gebouwd wordt. */
@@ -178,9 +146,6 @@ export function calcQuote(q: QuoteInput) {
           : e.name;
     lines.push({ kind: "extra", label, price: e.unit * count });
   }
-  for (const service of ["Web app", "Automatisatie"] as const)
-    if (has(service))
-      lines.push({ kind: "maatwerk", label: service, price: MAATWERK_FROM[service] });
   if (seoPlan && seoPlan.price > 0)
     lines.push({
       kind: "opstart",
@@ -203,7 +168,7 @@ export function calcQuote(q: QuoteInput) {
       price: seoPlan.price,
     });
 
-  const once = total(lines.filter((line) => line.kind !== "maatwerk"));
+  const once = total(lines);
   // Bovengrens = +10%, afgerond op € 10; zonder website zijn alle bedragen vast (bv. de SEO-opstart).
   const high = hasSite ? Math.ceil((once * 11) / 100) * 10 : once;
   const extraWeek = chosen.some((e) => e.id === "taal" || e.id === "boeking") ? 1 : 0;

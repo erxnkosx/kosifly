@@ -1,113 +1,80 @@
-import {
-  AI_DIENSTEN,
-  AI_OPVOLGING_FROM,
-  fmt,
-  MAATWERK_START,
-  SOFTWARE_DIENSTEN,
-  SOFTWARE_ONDERHOUD,
-  type AiDienst,
-  type SoftwareDienst,
-} from "@/lib/pricing";
+import { fmt, MAATWERK_START, SOFTWARE_ONDERHOUD } from "@/lib/pricing";
 import type { ExtraIconName } from "../extras/ExtraIcon";
 
 /**
- * Diensten onder software op maat en AI & automatisaties (/prijzen#maatwerk, de dienstpagina’s en de
- * prijsberekenaar). Prijzen komen uit lib/pricing.ts; namen en uitleg volgen de dienstpagina’s.
+ * Diensten onder software op maat en AI & automatisaties (/prijzen#maatwerk en de dienstpagina’s). Zonder bedrag:
+ * de prijs komt in een offerte op maat. Namen en uitleg volgen de dienstpagina’s.
  */
 export type MaatwerkService = {
-  id: string;
   icon: ExtraIconName;
   title: string;
   description: string;
-  /** Vanaf-prijs, eenmalig, excl. btw. */
-  price: number;
-  /** Levertijd, bv. "3–4 weken". */
-  delivery: string;
 };
 
-type Content = Omit<MaatwerkService, "id" | "price">;
-
-const SOFTWARE_CONTENT: Record<SoftwareDienst, Content> = {
+const SOFTWARE_CONTENT = {
   dashboard: {
     icon: "dashboard",
     title: "Dashboard & rapportering",
     description: "Je cijfers live op één scherm, rechtstreeks uit je bestaande tools.",
-    delivery: "3–4 weken",
   },
   portaal: {
     icon: "portaal",
     title: "Klantenportaal",
     description: "Klanten volgen hun dossier, laden documenten op en vinden hun facturen.",
-    delivery: "8–10 weken",
   },
   planning: {
     icon: "boeking",
     title: "Boeking & planning",
     description: "Afspraken, ritten of opdrachten inplannen, gekoppeld aan je agenda en je team.",
-    delivery: "8–10 weken",
   },
   klantenbeheer: {
     icon: "klanten",
     title: "Klanten- of ledenbeheer",
     description: "Al je contacten, dossiers en gegevens op één plek, met rechten per gebruiker.",
-    delivery: "8–12 weken",
   },
   bestellingen: {
     icon: "bestelling",
     title: "Bestellingen & offertes",
     description: "Bestellingen, offertes, betalingen en opvolging in één systeem.",
-    delivery: "10–12 weken",
   },
   koppeling: {
     icon: "koppeling",
     title: "Koppeling met je tools",
     description: "Je software praat met je boekhouding, CRM of webshop.",
-    delivery: "1–2 weken",
   },
-};
+} satisfies Record<string, MaatwerkService>;
 
-const AI_CONTENT: Record<AiDienst, Content> = {
+const AI_CONTENT = {
   chatbot: {
     icon: "chatbot",
     title: "AI-chatbot op je site",
     description: "Kent je diensten en prijzen, beantwoordt vragen en verwijst door naar jou.",
-    delivery: "1–2 weken",
   },
   koppelen: {
     icon: "koppeling",
     title: "Tools die samenwerken",
     description: "Formulieren, agenda, boekhouding en CRM wisselen zelf gegevens uit.",
-    delivery: "1–2 weken",
   },
   leads: {
     icon: "lead",
     title: "Leadopvolging",
     description:
       "Elke aanvraag in je CRM, met een bevestiging en een herinnering als niemand reageert.",
-    delivery: "2 weken",
   },
   rapportage: {
     icon: "dashboard",
     title: "Live rapportage",
     description: "Aanvragen, opvolging en omzet in een overzicht dat zichzelf bijwerkt.",
-    delivery: "2 weken",
   },
   offertes: {
     icon: "offerte",
     title: "Offertes & facturen op autopilot",
     description: "Opgemaakt uit een formulier of je planning. Jij keurt enkel nog goed.",
-    delivery: "2–3 weken",
   },
-};
+} satisfies Record<string, MaatwerkService>;
 
-const list = <K extends string>(prices: Record<K, number>, content: Record<K, Content>) =>
-  (Object.keys(prices) as K[]).map((id) => ({ id, ...content[id], price: prices[id] }));
-
-export const SOFTWARE_SERVICES: readonly MaatwerkService[] = list(
-  SOFTWARE_DIENSTEN,
-  SOFTWARE_CONTENT,
-);
-export const AI_SERVICES: readonly MaatwerkService[] = list(AI_DIENSTEN, AI_CONTENT);
+export const SOFTWARE_SERVICES: readonly MaatwerkService[] = Object.values(SOFTWARE_CONTENT);
+export const AI_SERVICES: readonly MaatwerkService[] = Object.values(AI_CONTENT);
 
 const euro = (n: number) => `€ ${fmt(n)}`;
 const app = MAATWERK_START["Web app"];
@@ -125,7 +92,6 @@ export const MAATWERK_GROUPS = [
     start: {
       kicker: "Zo start elk project",
       title: "Analyse & klikbaar prototype",
-      price: `${euro(app.from)} – ${euro(app.to)}`,
       note: `${app.weeks} weken · volledig verrekend als je verder bouwt`,
     },
     monthly: {
@@ -143,11 +109,7 @@ export const MAATWERK_GROUPS = [
     start: {
       kicker: "Niet zeker waar te beginnen?",
       title: "Procesanalyse",
-      price: euro(ai.from),
       note: `${ai.weeks} week · we zoeken waar de meeste tijd te winnen is`,
-    },
-    monthly: {
-      text: `Draaien en opvolgen vanaf ${euro(AI_OPVOLGING_FROM)} / maand per automatisatie`,
     },
     more: { label: "Meer over AI & automatisaties", href: "/diensten/ai-automatisaties" },
   },

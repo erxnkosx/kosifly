@@ -6,7 +6,6 @@
 import {
   EXTRAS,
   INCLUDED_EXTRAS,
-  MAATWERK_FROM,
   ONDERHOUD,
   PACKAGES,
   SEO,
@@ -34,12 +33,9 @@ export interface Optie {
 export const BASIS_OPTIES: Optie[] = [
   ...PACKAGES.map((p) => ({ id: p.id, naam: `Website ${p.name}`, prijs: `€ ${fmt(p.price)}` })),
   { id: "webshop", naam: "Webshop", prijs: `€ ${fmt(WEBSHOP_PRICE)}` },
-  { id: "webapp", naam: "Web app op maat", prijs: `vanaf € ${fmt(MAATWERK_FROM["Web app"])}` },
-  {
-    id: "automatisatie",
-    naam: "Automatisatie op maat",
-    prijs: `vanaf € ${fmt(MAATWERK_FROM.Automatisatie)}`,
-  },
+  // Maatwerk heeft geen vaste prijs: die staat in de offerte.
+  { id: "webapp", naam: "Web app op maat" },
+  { id: "automatisatie", naam: "Automatisatie op maat" },
 ];
 
 export const ONDERHOUD_OPTIES: Optie[] = [
@@ -121,7 +117,10 @@ export function leesKeuze(json: unknown): PakketKeuze | null {
 /** Pakket met extra's in één regel, voor de AI-hulp. */
 export function pakketVolledig(pakket: unknown, keuzeJson: unknown): string | null {
   const extras = extraNamen(leesKeuze(keuzeJson));
-  const tekst = [typeof pakket === "string" ? pakket : "", extras.length ? `extra's: ${extras.join(", ")}` : ""]
+  const tekst = [
+    typeof pakket === "string" ? pakket : "",
+    extras.length ? `extra's: ${extras.join(", ")}` : "",
+  ]
     .filter(Boolean)
     .join("; ");
   return tekst || null;

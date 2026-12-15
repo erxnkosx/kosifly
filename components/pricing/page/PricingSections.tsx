@@ -3,15 +3,7 @@ import type { ReactNode } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { BtnArrow } from "@/components/ui/BtnArrow";
 import { HeroBackdrop } from "@/components/ui/HeroBackdrop";
-import {
-  fmt,
-  MAATWERK_FROM,
-  ONDERHOUD,
-  PACKAGES,
-  SEO,
-  SOFTWARE_DATA_GB,
-  WEBSHOP_PRICE,
-} from "@/lib/pricing";
+import { fmt, ONDERHOUD, PACKAGES, SEO, SOFTWARE_DATA_GB, WEBSHOP_PRICE } from "@/lib/pricing";
 import { COMPARISON_ROWS, type Cell } from "../comparison/Comparison.data";
 import { MAATWERK_GROUPS } from "../custom/Services.data";
 import { EXTRAS, INCLUDED } from "../extras/Extras.data";
@@ -77,9 +69,10 @@ const OVERVIEW = [
   {
     href: "#maatwerk",
     title: "Software & AI",
-    price: euro(Math.min(MAATWERK_FROM.Automatisatie, MAATWERK_FROM["Web app"])),
-    unit: "eenmalig",
-    text: "Elke dienst met een eigen vaste prijs",
+    // Geen bedrag: maatwerk krijgt een offerte op maat.
+    price: null,
+    unit: "",
+    text: "Een vaste prijs na een gratis kennismaking",
   },
 ];
 
@@ -97,9 +90,9 @@ export function PrijsHero() {
           Een vaste prijs, vooraf en zonder <span>verrassingen</span>.
         </h1>
         <p>
-          Wat een website, onderhoud, lokale SEO of software op maat kost, op één pagina. Alle
-          prijzen zijn exclusief btw. Je definitieve prijs krijg je na een gratis gesprek, en die
-          verandert niet meer.
+          Wat een website, onderhoud of lokale SEO kost, op één pagina. Voor software en AI op maat
+          krijg je een offerte op maat. Alle prijzen zijn exclusief btw. Je definitieve prijs krijg
+          je na een gratis gesprek, en die verandert niet meer.
         </p>
         <div className="sbtn-row prijs-hero-actions">
           <PriceWizardLink className="sbtn sbtn-light sbtn-lg">
@@ -115,7 +108,13 @@ export function PrijsHero() {
               <a href={item.href}>
                 <span className="prijs-overview-title">{item.title}</span>
                 <span className="prijs-overview-price">
-                  <small>vanaf</small> {item.price} <small>{item.unit}</small>
+                  {item.price ? (
+                    <>
+                      <small>vanaf</small> {item.price} <small>{item.unit}</small>
+                    </>
+                  ) : (
+                    "Op offerte"
+                  )}
                 </span>
                 <span className="prijs-overview-text">{item.text}</span>
                 <span className="prijs-overview-arrow" aria-hidden="true">
@@ -305,8 +304,8 @@ export function MonthlySection() {
 /* ───────────────────────── Maatwerk ───────────────────────── */
 
 /**
- * Software en AI als menukaart: per dienst wat het is en wat het kost (Services.data.ts, prijzen uit
- * lib/pricing.ts), met eronder hoe je start en wat het per maand kost.
+ * Software en AI als menukaart: per dienst wat het is (Services.data.ts) en hoe je start, zonder bedrag. De prijs
+ * komt in een offerte op maat na een gratis kennismaking (blok onder de kaarten).
  */
 export function CustomSection() {
   return (
@@ -324,7 +323,8 @@ export function CustomSection() {
           </>
         }
       >
-        Kies wat je nodig hebt. Elke dienst heeft een vaste vanaf-prijs, exclusief btw.
+        Dit bouwen we voor je. Elk project is anders, daarom krijg je een offerte op maat met een
+        vaste prijs.
       </Heading>
       <div className="prijs-menu">
         {MAATWERK_GROUPS.map((group) => (
@@ -336,14 +336,11 @@ export function CustomSection() {
             </div>
             <ul className="prijs-menu-list">
               {group.services.map((service) => (
-                <li key={service.id}>
+                <li key={service.title}>
                   <ExtraIcon name={service.icon} />
                   <span className="prijs-menu-body">
                     <strong>{service.title}</strong>
                     <span>{service.description}</span>
-                  </span>
-                  <span className="prijs-menu-price">
-                    <small>vanaf</small> {euro(service.price)}
                   </span>
                 </li>
               ))}
@@ -354,30 +351,33 @@ export function CustomSection() {
                 <strong>{group.start.title}</strong>
                 <em>{group.start.note}</em>
               </span>
-              <b>{group.start.price}</b>
             </div>
-            <p className="prijs-menu-monthly">
-              {"href" in group.monthly ? (
+            {"monthly" in group && (
+              <p className="prijs-menu-monthly">
                 <a href={group.monthly.href} className="prijs-textlink">
                   {group.monthly.text}
                 </a>
-              ) : (
-                group.monthly.text
-              )}
-            </p>
+              </p>
+            )}
             <Link href={group.more.href} className="prijs-textlink prijs-menu-more">
               {group.more.label} <BtnArrow />
             </Link>
           </article>
         ))}
       </div>
-      <div className="prijs-menu-actions">
-        <Link href="/contact" className="sbtn sbtn-primary">
-          Plan een kennismaking <BtnArrow />
-        </Link>
-        <PriceWizardLink className="prijs-textlink">
-          Bereken je prijs <BtnArrow />
-        </PriceWizardLink>
+      <div className="prijs-cta prijs-menu-cta">
+        <div>
+          <h3>Een offerte op maat, met een vaste prijs.</h3>
+          <p>
+            Na een gratis kennismaking van 30 minuten krijg je binnen twee werkdagen een voorstel
+            met een vaste prijs, exclusief btw.
+          </p>
+        </div>
+        <div className="sbtn-row">
+          <Link href="/contact" className="sbtn sbtn-primary sbtn-lg">
+            Plan een kennismaking <BtnArrow />
+          </Link>
+        </div>
       </div>
     </section>
   );

@@ -1729,11 +1729,6 @@
     font: 500 11.5px/1.2 var(--font-inter);
     color: #5e6166;
   }
-  /* Prijs per dienst (software en AI): "vanaf" staat voor het bedrag. */
-  .price-menu li small {
-    display: inline;
-    margin: 0 2px 0 0;
-  }
 
   .price-footnote {
     margin-top: 18px;

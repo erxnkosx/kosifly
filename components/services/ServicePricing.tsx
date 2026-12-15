@@ -15,13 +15,7 @@ import {
 import { WebsitePriceCards } from "@/components/home/HomePricing";
 import { PlanGrid, planCards, SeoStartCard } from "@/components/pricing/page/PlanCards";
 import { BtnArrow } from "@/components/ui/BtnArrow";
-import {
-  AI_OPVOLGING_FROM,
-  fmt,
-  ONDERHOUD,
-  SOFTWARE_DATA_GB,
-  SOFTWARE_ONDERHOUD,
-} from "@/lib/pricing";
+import { fmt, ONDERHOUD, SOFTWARE_DATA_GB, SOFTWARE_ONDERHOUD } from "@/lib/pricing";
 import { services, serviceCtaHref, type ServiceSlug } from "@/lib/services";
 
 /*
@@ -63,7 +57,7 @@ type Model = {
   groups?: PlanGroup[];
   compare?: Compare;
   addons?: Addon[];
-  /** Prijs per dienst (software of AI), zoals de menukaart op /prijzen#maatwerk. */
+  /** Wat we bouwen (software of AI), zoals de menukaart op /prijzen#maatwerk; zonder bedrag. */
   menu?: { label: string; items: readonly MaatwerkService[] };
   footnote: string;
   primary: Action;
@@ -74,8 +68,6 @@ const offer = (title: string) => {
   if (!found) throw new Error(`Aanbod "${title}" ontbreekt in CustomWork.data.ts`);
   return found;
 };
-/** "€ 750 – € 1.050 · 2 weken" → ["€ 750 – € 1.050", "2 weken"] */
-const split = (value: string) => value.split(" · ");
 const sentence = (value: string) => value.charAt(0).toUpperCase() + value.slice(1);
 const dienst = (name: string) => "/contact?dienst=" + encodeURIComponent(name);
 /** Primaire knop van de dienst (zelfde label en doel als in de hero en de actiebalk). */
@@ -136,27 +128,26 @@ function model(slug: ServiceSlug): Model {
     }
     case "web-apps": {
       const o = offer("Web apps & maatwerksoftware");
-      const [entryPrice, entryTime] = split(o.entry.price);
       return {
         heading: (
           <>
-            Zo is je prijs <span>opgebouwd</span>.
+            Een offerte <span>op maat</span>.
           </>
         ),
         intro:
-          "Elk project is anders. Daarom start je met een korte analyse aan een vaste prijs. Daarna weet je precies wat je software kost.",
+          "Elk project is anders. Na een gratis kennismaking krijg je een offerte met een vaste prijs, zonder verrassingen achteraf.",
         steps: [
           {
-            kicker: "Stap 1 · Vaste prijs",
+            kicker: "Stap 1 · Analyse",
             title: o.entry.title,
-            price: entryPrice,
-            meta: [entryTime, sentence(o.entry.note.replace(/\.$/, ""))],
+            price: sentence(o.entry.duration),
+            meta: [sentence(o.entry.note.replace(/\.$/, ""))],
             includes: o.included.slice(0, 2),
           },
           {
             kicker: `Stap 2 · ${o.priceLabel}`,
             title: "Bouw van je software",
-            price: o.price.replace(/^vanaf/, "Vanaf"),
+            price: o.price,
             meta: [sentence(o.priceNote.replace(/^excl\. btw · /, ""))],
             includes: o.included.slice(2).map((line) => sentence(line.replace(/^Daarna /, ""))),
             featured: true,
@@ -173,43 +164,42 @@ function model(slug: ServiceSlug): Model {
             },
           },
         ],
-        menu: { label: "Prijs per dienst", items: SOFTWARE_SERVICES },
+        menu: { label: "Wat we bouwen", items: SOFTWARE_SERVICES },
         footnote:
-          "Alle prijzen excl. btw. De bouw krijgt een vaste prijs in het functioneel plan, het onderhoud betaal je per maand.",
+          "De bouw krijgt een vaste prijs in het functioneel plan. Onderhoud betaal je per maand. Alle prijzen excl. btw.",
         primary: primaryAction("web-apps"),
         secondary: { label: "Alle prijzen", href: "/prijzen#maatwerk" },
       };
     }
     case "ai-automatisaties": {
       const o = offer("AI & automatisaties");
-      const [entryPrice, entryTime] = split(o.entry.price);
       return {
         heading: (
           <>
-            Zo is je prijs <span>opgebouwd</span>.
+            Een offerte <span>op maat</span>.
           </>
         ),
         intro:
-          "Je start met een procesanalyse aan een vaste prijs. Zo zie je eerst waar de meeste winst zit, en wat het je oplevert.",
+          "Na een gratis kennismaking krijg je een vaste prijs per automatisatie. Twijfel je waar te beginnen? Dan zoekt een procesanalyse eerst waar de meeste winst zit.",
         steps: [
           {
-            kicker: "Stap 1 · Vaste prijs",
+            kicker: "Stap 1 · Analyse",
             title: o.entry.title,
-            price: entryPrice,
-            meta: [entryTime, o.entry.note.replace(/\.$/, "")],
+            price: sentence(o.entry.duration),
+            meta: [o.entry.note.replace(/\.$/, "")],
             includes: o.entry.points,
           },
           {
             kicker: `Stap 2 · ${o.priceLabel}`,
             title: "Je automatisatie, gebouwd en getest",
-            price: o.price.replace(/^vanaf/, "Vanaf"),
+            price: o.price,
             meta: [sentence(o.priceNote.replace(/^excl\. btw · /, ""))],
             includes: o.included,
             featured: true,
           },
         ],
-        menu: { label: "Prijs per automatisatie", items: AI_SERVICES },
-        footnote: `Alle prijzen excl. btw. Je krijgt vooraf een vaste prijs per automatisatie. Draaien en opvolgen kost vanaf € ${fmt(AI_OPVOLGING_FROM)} per maand per automatisatie.`,
+        menu: { label: "Wat we automatiseren", items: AI_SERVICES },
+        footnote: "Je krijgt vooraf een vaste prijs per automatisatie, exclusief btw.",
         primary: primaryAction("ai-automatisaties"),
         secondary: { label: "Alle prijzen", href: "/prijzen#maatwerk" },
       };
@@ -285,11 +275,8 @@ function PricingBody({ m }: { m: Model }) {
           <span>{m.menu.label}</span>
           <ul>
             {m.menu.items.map((item) => (
-              <li key={item.id}>
-                <strong>{item.title}</strong>{" "}
-                <b>
-                  <small>vanaf</small> € {fmt(item.price)}
-                </b>
+              <li key={item.title}>
+                <strong>{item.title}</strong>
               </li>
             ))}
           </ul>

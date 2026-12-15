@@ -4,12 +4,10 @@ import {
   EXTRAS,
   EXTRA_PAGE_PRICE,
   INTEGRATION_FROM,
-  MAATWERK_FROM,
   MAATWERK_START,
   ONDERHOUD,
   PACKAGES,
   WEBSHOP_PRICE,
-  WEB_APP_RANGE,
   fmt,
 } from "@/lib/pricing";
 import { srcSet } from "@/lib/responsive";
@@ -55,7 +53,6 @@ export type Post = {
 
 const eur = (n: number) => `€ ${fmt(n)}`;
 const [starter, pro, groei] = PACKAGES;
-const app = MAATWERK_START["Web app"];
 const ai = MAATWERK_START.Automatisatie;
 const [, basis, plus, partner] = ONDERHOUD;
 const extra = (id: (typeof EXTRAS)[number]["id"]) => EXTRAS.find((e) => e.id === id)!.unit;
@@ -762,10 +759,9 @@ export const POSTS: Post[] = [
               door de belangrijkste schermen, nog voor er code geschreven is.
             </p>
             <p>
-              Bij W3BVISION kost die start {eur(app.from)} tot {eur(app.to)}, en na week vier heb je
-              een klikbaar prototype. Bouw je verder, dan wordt dat bedrag volledig verrekend. Een
-              typisch project kost daarna tussen {eur(WEB_APP_RANGE.from)} en{" "}
-              {eur(WEB_APP_RANGE.to)}, met een vaste prijs vooraf en de broncode op jouw naam.
+              Bij W3BVISION heb je na week vier een klikbaar prototype. Bouw je verder, dan wordt de
+              analyse volledig verrekend. Na een gratis kennismaking krijg je een offerte op maat,
+              met een vaste prijs vooraf en de broncode op jouw naam.
             </p>
           </>
         ),
@@ -921,11 +917,11 @@ export const POSTS: Post[] = [
         title: "Wat kost het?",
         content: (
           <p>
-            Bij W3BVISION start je met een procesanalyse van {eur(ai.from)}: daarin zoeken we waar
-            de meeste tijd zit en berekenen we wat automatiseren oplevert. Een automatisatie kost
-            daarna vanaf {eur(MAATWERK_FROM.Automatisatie)}, exclusief btw, met een vaste prijs
-            vooraf. In een <Link href="/contact">kennismaking van 30 minuten</Link> weet je of het
-            voor jouw zaak de moeite loont.
+            Bij W3BVISION krijg je een offerte op maat, met een vaste prijs per automatisatie,
+            exclusief btw. Twijfel je waar te beginnen? Dan zoeken we in een procesanalyse van{" "}
+            {ai.weeks} week waar de meeste tijd zit en wat automatiseren oplevert. In een{" "}
+            <Link href="/contact">kennismaking van 30 minuten</Link> weet je of het voor jouw zaak
+            de moeite loont.
           </p>
         ),
       },
