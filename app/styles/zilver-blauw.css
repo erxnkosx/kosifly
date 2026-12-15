@@ -230,13 +230,13 @@ html:not(#w3bvision-bg) .home-page #projecten.etalage-licht {
   color: #15171b;
 
   & .etalage-head > .section-eyebrow,
-  & .etalage-mobile > .section-eyebrow {
+  & .etalage-vast > .section-eyebrow {
     border-color: #15171b1c;
     background: #ffffff99;
     color: rgb(21 23 27 / 0.9);
   }
   & .etalage-head > .section-eyebrow::before,
-  & .etalage-mobile > .section-eyebrow::before {
+  & .etalage-vast > .section-eyebrow::before {
     background: #2a3f96;
   }
   /* De toestellen krijgen op licht een zachte schaduw; de zware schaduw voor donker gaf een grijs vlak. */
@@ -403,16 +403,20 @@ html:not(#w3bvision-bg) .home-page {
     & .etalage-tabs {
       top: calc(var(--sheet-overlap, 28px) + 99px);
     }
+    /* De labels staan vast: "De etalage" boven de tabs, het soort eronder. De etalage begint daaronder. */
+    & .etalage-vast {
+      top: calc(var(--sheet-overlap, 28px) + 44px);
+    }
     & .etalage-mobile {
-      padding-top: calc(var(--sheet-overlap, 28px) + 44px) !important;
+      padding-top: calc(var(--sheet-overlap, 28px) + 213.8px) !important;
     }
     /* Punten: licht vlak met fijne rand (Figma 67:1723). */
     & .etalage-mobile > ol > li {
       border-color: #15171b1c;
       background: #15171b14;
     }
-    & .etalage-mobile > .section-eyebrow {
-      margin-bottom: 69px !important;
+    & .etalage-vast > .section-eyebrow {
+      margin-bottom: 85px !important;
     }
   }
 }

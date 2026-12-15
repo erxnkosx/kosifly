@@ -7,7 +7,7 @@ import {
 } from "@/components/cases/CaseVisuals";
 import { DataMobileSlide } from "./MobileSlide";
 import type { FigNode } from "../Fig";
-import { Shell, type EtalageKind, type SlotAction } from "./Shell";
+import { Shell, type SlotAction } from "./Shell";
 
 export type EtalageData = {
   kop: FigNode;
@@ -63,13 +63,10 @@ const text = (node: FigNode): string =>
     : (node.k2 ?? []).map(text).join("").trim();
 
 /**
- * Soort etalage en een eventueel resultaat. Enkel echte, op de site gekende resultaten; geen verzonnen cijfers.
+ * Een eventueel resultaat per etalage. Enkel echte, op de site gekende resultaten; geen verzonnen cijfers.
  */
-const META: Record<string, { kind: EtalageKind; result?: string }> = {
-  "project-2": { kind: "Klantcase", result: "Eerste resultaat op “taxi bornem”" },
-  "project-3": { kind: "Voorbeeld" },
-  "project-4": { kind: "Voorbeeld" },
-  "project-5": { kind: "Voorbeeld" },
+const RESULTS: Record<string, string> = {
+  "project-2": "Eerste resultaat op “taxi bornem”",
 };
 
 /** Etalage 2 t/m 5: tekst en punten uit de Figma-lagen (data/etalage-N.json), beeld uit VISUALS. */
@@ -79,7 +76,6 @@ export function DataSlide({ data: source, id }: { data: EtalageData; id: string 
   const Visual = visual?.Visual;
   // Slot = [label, primaire knop, tekstlink] in Figma.
   const [, primaryNode] = data.slot.k2 ?? [];
-  const { kind, result } = META[id] ?? { kind: "Voorbeeld" };
   const primary: SlotAction = {
     label: primaryNode ? text(primaryNode) : "",
     href: LINKS[id] ?? "/projecten",
@@ -90,8 +86,7 @@ export function DataSlide({ data: source, id }: { data: EtalageData; id: string 
         data={data}
         visual={Visual && <Visual />}
         primary={primary}
-        kind={kind}
-        result={result}
+        result={RESULTS[id]}
       />
     </Shell>
   );

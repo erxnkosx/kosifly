@@ -243,16 +243,16 @@
   }
 
   /* Op donker: transparant pilletje, lichte rand, tekst in de grijze gradient. */
-  .etalage-mobile > .section-eyebrow,
+  .etalage-vast > .section-eyebrow,
   .site-footer .tiny-label {
     border-color: #ffffff26;
     background: #ffffff0d;
   }
-  .etalage-mobile > .section-eyebrow > *,
-  .etalage-mobile > .section-eyebrow {
+  .etalage-vast > .section-eyebrow > *,
+  .etalage-vast > .section-eyebrow {
     color: #e6e6e6;
   }
-  .etalage-mobile > .section-eyebrow::before,
+  .etalage-vast > .section-eyebrow::before,
   .site-footer .tiny-label::before {
     background: linear-gradient(90deg, #a5a5a5, #fff);
   }

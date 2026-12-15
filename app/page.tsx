@@ -28,14 +28,20 @@ export default function Home() {
         <Hero />
         <WatWeDoen />
         <div id="projecten" className="home-visual legacy-home etalage-licht">
-          {/* Sectiekop vanaf tablet; op de gsm heeft elke etalage haar eigen label erboven. */}
+          {/* Sectiekop vanaf tablet; op de gsm staat het label in de carrousel zelf. */}
           <div className="etalage-head">
             <span className="section-eyebrow">DE ETALAGE</span>
             <h2>Werk dat voor zich spreekt.</h2>
           </div>
           <div className="legacy-canvas">
             <EtalageCarousel
-              tabs={["Website", "Lokale SEO", "Software", "AI-offertes", "Maandrapport"]}
+              tabs={[
+                { label: "Website", kind: "Klantcase" },
+                { label: "Lokale SEO", kind: "Klantcase" },
+                { label: "Software", kind: "Voorbeeld" },
+                { label: "AI-offertes", kind: "Voorbeeld" },
+                { label: "Maandrapport", kind: "Voorbeeld" },
+              ]}
               slides={[
                 <Slide1 key={1} />,
                 <DataSlide id="project-2" key={2} data={e2 as unknown as EtalageData} />,
