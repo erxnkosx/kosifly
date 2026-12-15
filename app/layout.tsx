@@ -44,7 +44,9 @@ import "./styles/hero-kaarten.css";
 import "./styles/zilver-blauw.css";
 import "./styles/consistentie.css";
 import "./styles/blog.css";
+import "./styles/cookies.css";
 import { AccentReveal } from "@/components/motion/AccentReveal";
+import { CookieConsent } from "@/components/CookieConsent";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { ORGANIZATION_ID, SITE } from "@/lib/site";
 
@@ -97,6 +99,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <MotionProvider>{children}</MotionProvider>
         <AccentReveal />
+        <CookieConsent />
       </body>
     </html>
   );

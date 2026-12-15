@@ -1,0 +1,151 @@
+/* ═══════════════ Cookiebanner (components/CookieConsent.tsx) ═══════════════
+   Lichte balk onderaan met een blauwe rand bovenaan, klein logo met "W3BVISION / Privacy", titel en één zin;
+   rechts twee gelijke donkere knoppen. Accepteren en Weigeren zien er bewust hetzelfde uit: weigeren moet
+   even makkelijk zijn als accepteren. Op de gsm een kaart met de knoppen naast elkaar. */
+.cookie-banner {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 950;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px 40px;
+  width: min(1000px, calc(100vw - 48px));
+  margin-inline: auto;
+  padding: 20px 24px 22px 28px;
+  border: 1px solid #dfe3ee;
+  border-top: 3px solid #2a3f96;
+  border-radius: 16px;
+  background: #fbfcfe;
+  box-shadow:
+    0 30px 70px -28px #12141b73,
+    0 2px 6px #12141b14;
+  color: #15171b;
+  animation: cookie-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes cookie-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cookie-banner {
+    animation: none;
+  }
+}
+.cookie-banner .cookie-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font: 700 11px/1 var(--font-inter);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #15171b;
+}
+.cookie-banner .cookie-eyebrow img {
+  width: 18px;
+  height: 18px;
+}
+.cookie-banner .cookie-eyebrow span {
+  font-weight: 500;
+  color: #8a8f9b;
+}
+.cookie-banner .cookie-title {
+  margin: 0 0 6px;
+  font: 800 19px/1.25 var(--font-manrope);
+  letter-spacing: -0.015em;
+  color: #15171b;
+}
+.cookie-banner .cookie-text {
+  margin: 0;
+  font: 400 14px/1.5 var(--font-inter);
+  color: #4a4e57;
+}
+.cookie-banner .cookie-text a {
+  color: #15171b;
+  text-decoration: underline;
+  text-decoration-color: #2a3f96;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.cookie-banner .cookie-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.cookie-banner .cookie-actions button {
+  min-width: 140px;
+  height: 46px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 6px;
+  background: #15171b;
+  font: 600 15px/1 var(--font-inter);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.cookie-banner .cookie-actions button:hover {
+  background: #2a3f96;
+}
+.cookie-banner :is(button, a):focus-visible {
+  outline: 2px solid #2a3f96;
+  outline-offset: 2px;
+}
+
+/* Link Cookie-instellingen in de footer: ziet eruit als de links erboven. */
+.cookie-settings-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+@media (max-width: 760px) {
+  .cookie-banner {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    width: calc(100vw - 24px);
+    bottom: max(12px, env(safe-area-inset-bottom));
+    padding: 16px 16px 16px;
+    border-radius: 14px;
+  }
+  .cookie-banner .cookie-eyebrow {
+    margin-bottom: 8px;
+  }
+  .cookie-banner .cookie-title {
+    font-size: 17px;
+  }
+  .cookie-banner .cookie-text {
+    font-size: 13.5px;
+  }
+  .cookie-banner .cookie-actions button {
+    min-width: 0;
+    height: 44px;
+    padding: 0 12px;
+  }
+}
+.site-footer .footer-columns .cookie-settings-link {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+@media (min-width: 761px) {
+  .site-footer .footer-columns > :not(.footer-brand) .cookie-settings-link {
+    min-height: 34px;
+    line-height: 34px;
+  }
+}
+@media (max-width: 760px) {
+  .site-footer .footer-columns .cookie-settings-link {
+    min-height: 44px;
+  }
+}

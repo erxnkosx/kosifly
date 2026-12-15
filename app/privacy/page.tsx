@@ -90,9 +90,22 @@ const sections: LegalSection[] = [
     content: (
       <>
         <p>
-          In de huidige websitecode zijn geen advertentie- of analysetrackers opgenomen. De fonts en
-          ontwerpafbeeldingen worden lokaal geladen. De uiteindelijke hostinginstellingen worden
-          vóór publicatie gecontroleerd.
+          We gebruiken Google Analytics 4 van Google Ireland Limited om te zien hoe bezoekers de
+          site gebruiken: welke pagina’s bezocht worden, hoe lang en via welke weg ze binnenkomen.
+          Analytics laadt pas nadat je in de cookiebanner op Accepteren klikt. Weiger je, dan laden
+          we niets van Google en worden er geen cookies gezet.
+        </p>
+        <p>
+          Met je toestemming zet Analytics de cookies <code>_ga</code> en <code>_ga_…</code>, die
+          standaard twee jaar bewaard worden. Advertentiefuncties en Google Signals staan uit, en
+          Google Analytics 4 bewaart geen IP-adressen. Google kan gegevens ook buiten de Europese
+          Economische Ruimte verwerken, onder meer in de Verenigde Staten; Google is daarvoor
+          aangesloten bij het EU-US Data Privacy Framework.
+        </p>
+        <p>
+          Je keuze onthouden we in de lokale opslag van je browser, zonder cookie. Je kan ze altijd
+          wijzigen via Cookie-instellingen onderaan elke pagina. Verder gebruikt de site geen
+          advertentie- of andere trackers: lettertypes en afbeeldingen komen van onze eigen server.
         </p>
         <p>
           Links naar websites van klanten openen een andere website. Daar geldt de privacyverklaring
