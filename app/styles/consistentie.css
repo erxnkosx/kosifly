@@ -70,7 +70,7 @@ html:not(#w3bvision-eenheid) {
     line-height: 1.25 !important;
     letter-spacing: -0.01em !important;
   }
-  :is(.prijs-card, .prijs-custom-card, .prijs-cta, .price-group-head, .cf-body) h3,
+  :is(.prijs-card, .prijs-menu-card, .prijs-cta, .price-group-head, .cf-body) h3,
   .prijs-subtitle {
     font-size: 24px !important;
     font-weight: 800 !important;
@@ -132,7 +132,6 @@ html:not(#w3bvision-eenheid) {
   /* Labels zonder pil (kickers en meta): zelfde letter, eigen kleur. */
   :is(
     .next-case-kicker,
-    .prijs-step-kicker,
     .case-result-label,
     .home-clients-label,
     .mp-eyebrow,
@@ -157,8 +156,7 @@ html:not(#w3bvision-eenheid) {
     .case-result-label,
     .home-clients-label,
     .mp-eyebrow,
-    .xvp-label:not(.is-brand),
-    .prijs-step-kicker
+    .xvp-label:not(.is-brand)
   ) {
     color: #5e6166 !important;
   }

@@ -5,7 +5,7 @@ import { BtnArrow } from "@/components/ui/BtnArrow";
 import { HeroBackdrop } from "@/components/ui/HeroBackdrop";
 import {
   fmt,
-  MAATWERK_START,
+  MAATWERK_FROM,
   ONDERHOUD,
   PACKAGES,
   SEO,
@@ -13,7 +13,7 @@ import {
   WEBSHOP_PRICE,
 } from "@/lib/pricing";
 import { COMPARISON_ROWS, type Cell } from "../comparison/Comparison.data";
-import { OFFERS } from "../custom/CustomWork.data";
+import { MAATWERK_GROUPS } from "../custom/Services.data";
 import { EXTRAS, INCLUDED } from "../extras/Extras.data";
 import { ExtraIcon } from "../extras/ExtraIcon";
 import { faqItems } from "../faq/PricingFaq.data";
@@ -77,9 +77,9 @@ const OVERVIEW = [
   {
     href: "#maatwerk",
     title: "Software & AI",
-    price: euro(MAATWERK_START.Automatisatie.from),
-    unit: "eerste stap",
-    text: "Start met een analyse aan een vaste prijs",
+    price: euro(Math.min(MAATWERK_FROM.Automatisatie, MAATWERK_FROM["Web app"])),
+    unit: "eenmalig",
+    text: "Elke dienst met een eigen vaste prijs",
   },
 ];
 
@@ -304,11 +304,10 @@ export function MonthlySection() {
 
 /* ───────────────────────── Maatwerk ───────────────────────── */
 
-const MAATWERK_LINKS = [
-  { href: "/diensten/web-apps", label: "Meer over web apps" },
-  { href: "/diensten/ai-automatisaties", label: "Meer over AI & automatisaties" },
-];
-
+/**
+ * Software en AI als menukaart: per dienst wat het is en wat het kost (Services.data.ts, prijzen uit
+ * lib/pricing.ts), met eronder hoe je start en wat het per maand kost.
+ */
 export function CustomSection() {
   return (
     <section
@@ -325,60 +324,61 @@ export function CustomSection() {
           </>
         }
       >
-        Elk project is anders. Daarom start je met een korte analyse aan een vaste prijs. Daarna
-        weet je precies wat je project kost, nog voor je verder beslist.
+        Kies wat je nodig hebt. Elke dienst heeft een vaste vanaf-prijs, exclusief btw.
       </Heading>
-      <div className="prijs-custom">
-        {OFFERS.map((offer, i) => {
-          const [startPrice, startTime] = offer.entry.price.split(" · ");
-          return (
-            <article key={offer.title} className="prijs-custom-card">
-              <h3>{offer.title}</h3>
-              <p className="prijs-custom-lead">{offer.description}</p>
-              <ol className="prijs-steps">
-                <li>
-                  <span className="prijs-step-kicker">Stap 1 · vaste prijs · {startTime}</span>
-                  <span className="prijs-step-title">{offer.entry.title}</span>
-                  <b className="prijs-step-price">{startPrice}</b>
-                  <span className="prijs-step-note">{offer.entry.note}</span>
-                </li>
-                <li className="is-build">
-                  <span className="prijs-step-kicker">
-                    Stap 2 · {offer.priceLabel.toLowerCase()}
+      <div className="prijs-menu">
+        {MAATWERK_GROUPS.map((group) => (
+          <article key={group.id} className="prijs-menu-card" aria-labelledby={`menu-${group.id}`}>
+            <div className="prijs-menu-head">
+              <span className="prijs-menu-kind">{group.kind}</span>
+              <h3 id={`menu-${group.id}`}>{group.title}</h3>
+              <p>{group.lead}</p>
+            </div>
+            <ul className="prijs-menu-list">
+              {group.services.map((service) => (
+                <li key={service.id}>
+                  <ExtraIcon name={service.icon} />
+                  <span className="prijs-menu-body">
+                    <strong>{service.title}</strong>
+                    <span>{service.description}</span>
                   </span>
-                  <span className="prijs-step-title">
-                    {i === 0 ? "Bouw van je software" : "Je automatisatie, gebouwd en getest"}
-                  </span>
-                  <b className="prijs-step-price">{offer.price.replace(/^vanaf/, "Vanaf")}</b>
-                  <span className="prijs-step-note">
-                    {offer.priceNote.replace(/^excl\. btw · /, "Excl. btw, ")}
+                  <span className="prijs-menu-price">
+                    <small>vanaf</small> {euro(service.price)}
                   </span>
                 </li>
-              </ol>
-              <ul className="prijs-check">
-                {offer.included.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-              <div className="prijs-custom-actions">
-                <Link href={offer.cta.href} className="sbtn sbtn-primary">
-                  {offer.cta.label} <BtnArrow />
-                </Link>
-                <Link href={MAATWERK_LINKS[i].href} className="prijs-textlink">
-                  {MAATWERK_LINKS[i].label} <BtnArrow />
-                </Link>
-              </div>
-            </article>
-          );
-        })}
+              ))}
+            </ul>
+            <div className="prijs-menu-start">
+              <span>
+                <small>{group.start.kicker}</small>
+                <strong>{group.start.title}</strong>
+                <em>{group.start.note}</em>
+              </span>
+              <b>{group.start.price}</b>
+            </div>
+            <p className="prijs-menu-monthly">
+              {"href" in group.monthly ? (
+                <a href={group.monthly.href} className="prijs-textlink">
+                  {group.monthly.text}
+                </a>
+              ) : (
+                group.monthly.text
+              )}
+            </p>
+            <Link href={group.more.href} className="prijs-textlink prijs-menu-more">
+              {group.more.label} <BtnArrow />
+            </Link>
+          </article>
+        ))}
       </div>
-      <p className="prijs-footnote">
-        Hosting en onderhoud van je software betaal je per maand:{" "}
-        <a href="#software-hosting" className="prijs-textlink">
-          bekijk het software-onderhoud
-        </a>
-        .
-      </p>
+      <div className="prijs-menu-actions">
+        <Link href="/contact" className="sbtn sbtn-primary">
+          Plan een kennismaking <BtnArrow />
+        </Link>
+        <PriceWizardLink className="prijs-textlink">
+          Bereken je prijs <BtnArrow />
+        </PriceWizardLink>
+      </div>
     </section>
   );
 }

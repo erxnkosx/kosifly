@@ -1,7 +1,11 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { OFFERS } from "@/components/pricing/custom/CustomWork.data";
-import { EXTRAS } from "@/components/pricing/extras/Extras.data";
+import {
+  AI_SERVICES,
+  SOFTWARE_SERVICES,
+  type MaatwerkService,
+} from "@/components/pricing/custom/Services.data";
 import {
   MAINTENANCE_PLANS,
   SEO_PLANS,
@@ -11,7 +15,13 @@ import {
 import { WebsitePriceCards } from "@/components/home/HomePricing";
 import { PlanGrid, planCards, SeoStartCard } from "@/components/pricing/page/PlanCards";
 import { BtnArrow } from "@/components/ui/BtnArrow";
-import { fmt, ONDERHOUD, SOFTWARE_DATA_GB, SOFTWARE_ONDERHOUD } from "@/lib/pricing";
+import {
+  AI_OPVOLGING_FROM,
+  fmt,
+  ONDERHOUD,
+  SOFTWARE_DATA_GB,
+  SOFTWARE_ONDERHOUD,
+} from "@/lib/pricing";
 import { services, serviceCtaHref, type ServiceSlug } from "@/lib/services";
 
 /*
@@ -53,15 +63,11 @@ type Model = {
   groups?: PlanGroup[];
   compare?: Compare;
   addons?: Addon[];
+  /** Prijs per dienst (software of AI), zoals de menukaart op /prijzen#maatwerk. */
+  menu?: { label: string; items: readonly MaatwerkService[] };
   footnote: string;
   primary: Action;
   secondary: Action;
-};
-
-const extra = (title: string): Addon => {
-  const found = EXTRAS.find((e) => e.title.replace(/­/g, "") === title);
-  if (!found) throw new Error(`Extra "${title}" ontbreekt in Extras.data.ts`);
-  return { title: found.title, price: found.price, unit: found.unit };
 };
 const offer = (title: string) => {
   const found = OFFERS.find((o) => o.title === title);
@@ -150,7 +156,7 @@ function model(slug: ServiceSlug): Model {
           {
             kicker: `Stap 2 · ${o.priceLabel}`,
             title: "Bouw van je software",
-            price: o.price,
+            price: o.price.replace(/^vanaf/, "Vanaf"),
             meta: [sentence(o.priceNote.replace(/^excl\. btw · /, ""))],
             includes: o.included.slice(2).map((line) => sentence(line.replace(/^Daarna /, ""))),
             featured: true,
@@ -167,7 +173,7 @@ function model(slug: ServiceSlug): Model {
             },
           },
         ],
-        addons: [extra("API- of CRM-koppeling op maat")],
+        menu: { label: "Prijs per dienst", items: SOFTWARE_SERVICES },
         footnote:
           "Alle prijzen excl. btw. De bouw krijgt een vaste prijs in het functioneel plan, het onderhoud betaal je per maand.",
         primary: primaryAction("web-apps"),
@@ -202,8 +208,8 @@ function model(slug: ServiceSlug): Model {
             featured: true,
           },
         ],
-        addons: [extra("AI-chatbot op je site"), extra("API- of CRM-koppeling op maat")],
-        footnote: "Alle prijzen excl. btw. Je krijgt vooraf een vaste prijs per automatisatie.",
+        menu: { label: "Prijs per automatisatie", items: AI_SERVICES },
+        footnote: `Alle prijzen excl. btw. Je krijgt vooraf een vaste prijs per automatisatie. Draaien en opvolgen kost vanaf € ${fmt(AI_OPVOLGING_FROM)} per maand per automatisatie.`,
         primary: primaryAction("ai-automatisaties"),
         secondary: { label: "Alle prijzen", href: "/prijzen#maatwerk" },
       };
@@ -273,6 +279,21 @@ function PricingBody({ m }: { m: Model }) {
             </li>
           ))}
         </ol>
+      )}
+      {m.menu && (
+        <div className="price-addons price-menu">
+          <span>{m.menu.label}</span>
+          <ul>
+            {m.menu.items.map((item) => (
+              <li key={item.id}>
+                <strong>{item.title}</strong>{" "}
+                <b>
+                  <small>vanaf</small> € {fmt(item.price)}
+                </b>
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
       {m.groups?.map((g) => (
         <div key={g.title} className="price-group">

@@ -20,7 +20,7 @@ const CONTENT: Record<PackageId, PackageContent> = {
     features: [
       "Tot 5 pagina’s",
       "Design op maat, mobiel eerst",
-      "Contactformulier",
+      "Contactformulier met automatische bevestiging",
       "SEO-basis en snelle hosting klaar",
       "1 feedbackronde",
       "30 dagen nazorg",

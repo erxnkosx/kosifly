@@ -3,9 +3,22 @@
  * Eén symbool per extra, in dezelfde lijnstijl als de rest van de site.
  */
 export type ExtraIconName =
-  "tekst" | "pagina" | "huisstijl" | "taal" | "boeking" | "koppeling" | "chatbot" | "nieuwsbrief";
+  | "tekst"
+  | "pagina"
+  | "huisstijl"
+  | "taal"
+  | "boeking"
+  | "koppeling"
+  | "chatbot"
+  | "nieuwsbrief"
+  | "dashboard"
+  | "portaal"
+  | "klanten"
+  | "bestelling"
+  | "lead"
+  | "offerte";
 
-const PATHS: Record<ExtraIconName, React.ReactNode> = {
+const PATHS: Record<Exclude<ExtraIconName, keyof typeof SERVICE_PATHS>, React.ReactNode> = {
   // Pen die een regel schrijft.
   tekst: (
     <>
@@ -70,6 +83,60 @@ const PATHS: Record<ExtraIconName, React.ReactNode> = {
   ),
 };
 
+// Ook gebruikt voor de diensten onder software en AI.
+const SERVICE_PATHS = {
+  // Scherm met staafjes.
+  dashboard: (
+    <>
+      <rect x="3" y="4" width="18" height="13" rx="2" />
+      <path d="M8 21h8M12 17v4" />
+      <path d="M8 13v-2M12 13V8M16 13v-4" />
+    </>
+  ),
+  // Venster met een persoon.
+  portaal: (
+    <>
+      <rect x="3" y="4" width="18" height="16" rx="2" />
+      <path d="M3 8.5h18" />
+      <circle cx="12" cy="12.6" r="1.9" />
+      <path d="M8.6 17.6c.6-1.6 1.9-2.4 3.4-2.4s2.8.8 3.4 2.4" />
+    </>
+  ),
+  // Twee personen.
+  klanten: (
+    <>
+      <circle cx="9" cy="8.5" r="3" />
+      <path d="M3.5 19c.7-3 2.8-4.6 5.5-4.6s4.8 1.6 5.5 4.6" />
+      <path d="M15.5 5.7a3 3 0 0 1 0 5.6M17.5 14.6c1.6.6 2.6 2 3 4.4" />
+    </>
+  ),
+  // Winkelmandje.
+  bestelling: (
+    <>
+      <path d="M3 4h2.2l2.1 10.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.2L20.5 8H6.1" />
+      <circle cx="9.5" cy="19.5" r="1.2" />
+      <circle cx="17" cy="19.5" r="1.2" />
+    </>
+  ),
+  // Inbox met een pijl erin.
+  lead: (
+    <>
+      <path d="M3.5 13.5 6 5.5h12l2.5 8V18a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2Z" />
+      <path d="M3.5 13.5h4.6l1.4 2.5h5l1.4-2.5h4.6" />
+      <path d="M12 3v7.5M9.3 8l2.7 2.7L14.7 8" />
+    </>
+  ),
+  // Document met regels en een vinkje.
+  offerte: (
+    <>
+      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z" />
+      <path d="M14 3v5h5" />
+      <path d="M8.5 12h4M8.5 15.5h2.5" />
+      <path d="m13 16.5 1.6 1.6 3-3" />
+    </>
+  ),
+} satisfies Partial<Record<ExtraIconName, React.ReactNode>>;
+
 export function ExtraIcon({ name }: { name: ExtraIconName }) {
   return (
     <span className="prijs-extras-icon" aria-hidden="true">
@@ -83,7 +150,9 @@ export function ExtraIcon({ name }: { name: ExtraIconName }) {
         strokeLinecap="round"
         strokeLinejoin="round"
       >
-        {PATHS[name]}
+        {name in SERVICE_PATHS
+          ? SERVICE_PATHS[name as keyof typeof SERVICE_PATHS]
+          : PATHS[name as keyof typeof PATHS]}
       </svg>
     </span>
   );

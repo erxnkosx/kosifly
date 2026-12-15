@@ -540,96 +540,138 @@
   color: #fff;
 }
 
-/* ───────── Maatwerk ───────── */
-.prijs-page .prijs-custom {
+/* ───────── Maatwerk: menukaart met software en AI ───────── */
+.prijs-page .prijs-menu {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 20px;
   max-width: 1180px;
   margin: 0 auto;
 }
-.prijs-page .prijs-custom-card {
+.prijs-page .prijs-menu-card {
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  padding: 28px 24px;
+  gap: 16px;
+  padding: 28px 22px;
   border: 1px solid var(--p-border);
   border-radius: 24px;
   background: #fff;
   box-shadow: var(--p-shadow);
 }
-.prijs-page .prijs-custom-card h3 {
-  margin: 0;
-  font: 800 24px/1.2 var(--font-manrope);
-  letter-spacing: -0.02em;
-  color: var(--p-ink);
-}
-.prijs-page .prijs-custom-lead {
-  margin: -8px 0 0;
-  font: 400 15px/1.5 var(--font-inter);
-  color: var(--p-body);
-}
-.prijs-page .prijs-steps {
+.prijs-page .prijs-menu-head {
   display: grid;
-  gap: 12px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  gap: 6px;
 }
-.prijs-page .prijs-steps li {
-  position: relative;
-  display: grid;
-  gap: 4px;
-  padding: 18px;
-  border: 1px solid var(--p-border);
-  border-radius: 16px;
-  background: var(--p-light);
-}
-.prijs-page .prijs-steps li.is-build {
-  border-color: transparent;
-  background: linear-gradient(160deg, #293e94 0%, var(--p-brand) 45%, var(--p-deep) 100%);
-  color: #fff;
-}
-/* Pijltje tussen stap 1 en stap 2. */
-.prijs-page .prijs-steps li.is-build::before {
-  content: "";
-  position: absolute;
-  top: -12px;
-  left: 28px;
-  width: 2px;
-  height: 12px;
-  background: #2a3f9666;
-}
-.prijs-page .prijs-step-kicker {
+.prijs-page .prijs-menu-kind {
   font: 700 12px/1.3 var(--font-inter);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--p-brand);
 }
-.prijs-page .is-build .prijs-step-kicker {
-  color: #ffffffb3;
+.prijs-page .prijs-menu-card h3 {
+  margin: 0;
+  font: 800 24px/1.2 var(--font-manrope);
+  letter-spacing: -0.02em;
+  color: var(--p-ink);
 }
-.prijs-page .prijs-step-title {
-  font: 700 17px/1.3 var(--font-inter);
-}
-.prijs-page .prijs-step-price {
-  font: 800 30px/1.15 var(--font-manrope);
-  letter-spacing: -0.03em;
-}
-.prijs-page .prijs-step-note {
-  font: 400 14px/1.45 var(--font-inter);
+.prijs-page .prijs-menu-head p {
+  margin: 0;
+  font: 400 15px/1.5 var(--font-inter);
   color: var(--p-body);
 }
-.prijs-page .is-build .prijs-step-note {
-  color: #ffffffcc;
+/* Per dienst: pictogram, naam en uitleg, prijs. Tot 1099px staat de prijs onder de uitleg, vanaf 1100px
+ * rechts ernaast, net als bij de extra’s. */
+.prijs-page .prijs-menu-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
-.prijs-page .prijs-custom-actions {
+.prijs-page .prijs-menu-list li {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  grid-template-areas: "icon body" "icon price";
+  column-gap: 14px;
+  row-gap: 4px;
+  padding: 14px 0;
+  border-top: 1px solid #f1ece8;
+}
+.prijs-page .prijs-menu-list .prijs-extras-icon {
+  grid-area: icon;
+}
+.prijs-page .prijs-menu-body {
+  grid-area: body;
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.prijs-page .prijs-menu-body strong {
+  font: 600 15px/1.4 var(--font-inter);
+  color: var(--p-ink);
+}
+.prijs-page .prijs-menu-body span {
+  font: 400 13.5px/1.45 var(--font-inter);
+  color: var(--p-body);
+}
+.prijs-page .prijs-menu-price {
+  grid-area: price;
+  font: 800 16px/1.3 var(--font-manrope);
+  white-space: nowrap;
+  color: var(--p-brand);
+}
+.prijs-page .prijs-menu-price small {
+  margin-right: 2px;
+  font: 500 12px/1 var(--font-inter);
+  color: var(--p-body);
+}
+.prijs-page .prijs-menu-start {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 14px 22px;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: var(--p-light);
+}
+.prijs-page .prijs-menu-start span {
+  display: grid;
+  gap: 2px;
+}
+.prijs-page .prijs-menu-start small {
+  font: 700 12px/1.3 var(--font-inter);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--p-brand);
+}
+.prijs-page .prijs-menu-start strong {
+  font: 700 16px/1.35 var(--font-inter);
+  color: var(--p-ink);
+}
+.prijs-page .prijs-menu-start em {
+  font: 400 13.5px/1.4 var(--font-inter);
+  font-style: normal;
+  color: var(--p-body);
+}
+.prijs-page .prijs-menu-start b {
+  font: 800 20px/1.2 var(--font-manrope);
+  white-space: nowrap;
+  color: var(--p-ink);
+}
+.prijs-page .prijs-menu-monthly {
+  margin: 0;
+  font: 500 14px/1.45 var(--font-inter);
+  color: var(--p-body);
+}
+.prijs-page .prijs-menu-more {
   margin-top: auto;
-  padding-top: 4px;
+}
+.prijs-page .prijs-menu-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 14px 24px;
+  margin-top: 28px;
 }
 
 /* ───────── Extra's ───────── */
@@ -842,7 +884,7 @@
 }
 
 /* Knoppen in smalle kaarten mogen over twee regels lopen. */
-.prijs-page :is(.prijs-card-cta, .prijs-custom-actions .sbtn) {
+.prijs-page .prijs-card-cta {
   max-width: 100%;
   white-space: normal;
   text-align: center;
@@ -858,7 +900,7 @@
 
 /* Gestapelde kaarten blijven leesbaar smal op tablet. */
 @media (max-width: 899px) {
-  .prijs-page :is(.prijs-grid, .prijs-custom) {
+  .prijs-page :is(.prijs-grid, .prijs-menu) {
     max-width: 600px;
   }
 }
@@ -933,7 +975,7 @@
   .prijs-page .prijs-card-price b {
     font-size: 34px;
   }
-  .prijs-page .prijs-custom {
+  .prijs-page .prijs-menu {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -957,8 +999,13 @@
   .prijs-page .prijs-card-price b {
     font-size: 40px;
   }
-  .prijs-page .prijs-custom-card {
+  .prijs-page .prijs-menu-card {
     padding: 34px 32px;
+  }
+  .prijs-page .prijs-menu-list li {
+    grid-template-columns: 40px minmax(0, 1fr) auto;
+    grid-template-areas: "icon body price";
+    align-items: center;
   }
   .prijs-page .prijs-extras-body {
     flex-direction: row;

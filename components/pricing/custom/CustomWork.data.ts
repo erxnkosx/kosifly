@@ -1,4 +1,4 @@
-import { fmt, MAATWERK_FROM, MAATWERK_START, WEB_APP_RANGE } from "@/lib/pricing";
+import { fmt, MAATWERK_FROM, MAATWERK_START } from "@/lib/pricing";
 import { calculatorHref } from "../wizard/calculatorHref";
 
 const euro = (n: number) => `€ ${fmt(n)}`;
@@ -34,9 +34,9 @@ export const OFFERS: readonly Offer[] = [
     title: "Web apps & maatwerksoftware",
     description: "Klantenportalen, dashboards en boekingssystemen op maat.",
     glyph: { src: `${ICON_DIR}/fe132.svg`, width: 20, height: 20, left: 2, top: 2 },
-    priceLabel: "Typisch project",
-    price: range(WEB_APP_RANGE.from, WEB_APP_RANGE.to),
-    priceNote: "excl. btw · afhankelijk van wat de software moet kunnen",
+    priceLabel: "Per dienst",
+    price: `vanaf ${euro(MAATWERK_FROM["Web app"])}`,
+    priceNote: "excl. btw · dashboard, klantenportaal, planning of klantenbeheer",
     entry: {
       label: "Instappen met een vaste prijs",
       title: "Analyse & klikbaar prototype",

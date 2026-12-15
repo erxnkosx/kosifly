@@ -46,8 +46,40 @@ export const SERVICES = [
 export const WEBSHOP_PRICE = 1950;
 /** Lokale SEO-opstart; gratis als de website ook door W3BVISION gebouwd wordt. */
 export const SEO_SETUP_PRICE = 350;
-/** Vanaf-prijzen van maatwerk; een exact bedrag volgt pas na analyse. */
-export const MAATWERK_FROM = { "Web app": 4800, Automatisatie: 1200 } as const;
+/**
+ * Diensten onder software op maat en AI & automatisaties, elk met een eigen vanaf-prijs (eenmalig, excl. btw).
+ * Namen, uitleg en levertijd staan in components/pricing/custom/Services.data.ts. De koppeling en de chatbot
+ * kosten hetzelfde als de extra’s bij een website.
+ */
+const extraUnit = (id: (typeof EXTRAS)[number]["id"]) => EXTRAS.find((e) => e.id === id)!.unit;
+export const SOFTWARE_DIENSTEN = {
+  dashboard: 2400,
+  portaal: 4800,
+  planning: 4800,
+  klantenbeheer: 5500,
+  bestellingen: 6500,
+  koppeling: INTEGRATION_FROM,
+} as const;
+export const AI_DIENSTEN = {
+  chatbot: extraUnit("chatbot"),
+  koppelen: INTEGRATION_FROM,
+  leads: 790,
+  rapportage: 890,
+  offertes: 1200,
+} as const;
+export type SoftwareDienst = keyof typeof SOFTWARE_DIENSTEN;
+export type AiDienst = keyof typeof AI_DIENSTEN;
+/** Draaien en opvolgen van een automatisatie (hosting, monitoring en bijsturen), per maand en per automatisatie. */
+export const AI_OPVOLGING_FROM = 29;
+/** Laagste vanaf-prijs per soort maatwerk: software zonder de losse koppeling, AI over alle diensten. */
+export const MAATWERK_FROM = {
+  "Web app": Math.min(
+    ...Object.entries(SOFTWARE_DIENSTEN)
+      .filter(([id]) => id !== "koppeling")
+      .map(([, price]) => price),
+  ),
+  Automatisatie: Math.min(...Object.values(AI_DIENSTEN)),
+} as const;
 /** Instap met een vaste prijs: analyse en klikbaar prototype (web app) of procesanalyse (AI). */
 export const MAATWERK_START = {
   "Web app": { from: 1000, to: 1550, weeks: 2 },
