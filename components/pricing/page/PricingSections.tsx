@@ -15,6 +15,7 @@ import {
 import { COMPARISON_ROWS, type Cell } from "../comparison/Comparison.data";
 import { OFFERS } from "../custom/CustomWork.data";
 import { EXTRAS, INCLUDED } from "../extras/Extras.data";
+import { ExtraIcon } from "../extras/ExtraIcon";
 import { faqItems } from "../faq/PricingFaq.data";
 import { PAYMENT_TERMS, STEPS } from "../how-it-works/HowItWorks.data";
 import { MAINTENANCE_PLANS, SEO_PLANS, SOFTWARE_PLANS } from "../monthly/MonthlyPlans.data";
@@ -406,9 +407,12 @@ export function ExtrasSection() {
         <ul className="prijs-extras-list">
           {EXTRAS.map((extra) => (
             <li key={extra.title}>
-              <span className="prijs-extras-name">{extra.title}</span>
-              <span className="prijs-extras-price">
-                {extra.price} <small>{extra.unit}</small>
+              <ExtraIcon name={extra.icon} />
+              <span className="prijs-extras-body">
+                <span className="prijs-extras-name">{extra.title}</span>
+                <span className="prijs-extras-price">
+                  {extra.price} <small>{extra.unit}</small>
+                </span>
               </span>
             </li>
           ))}

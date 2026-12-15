@@ -649,14 +649,32 @@
   background: #fff;
   box-shadow: var(--p-shadow);
 }
+/* Per extra: pictogram links, daarnaast naam en prijs (de prijs zakt onder de naam als het niet past). */
 .prijs-page .prijs-extras-list li {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid #f1ece8;
+}
+.prijs-page .prijs-extras-body {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: 4px 16px;
-  padding: 14px 0;
-  border-bottom: 1px solid #f1ece8;
+  min-width: 0;
+}
+/* Tegel in mist met een inkt-teken, zoals de vinkjes en icoontegels elders op de site. */
+.prijs-page .prijs-extras-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: #c9cfe2;
+  color: #15171b;
 }
 .prijs-page .prijs-extras-list li:last-child {
   border-bottom: 0;
