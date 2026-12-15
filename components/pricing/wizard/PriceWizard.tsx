@@ -12,6 +12,8 @@ import {
 import { BtnArrow } from "@/components/ui/BtnArrow";
 import { ChoiceGroup, ChoiceOption, StepProgress } from "@/components/ui/Choice";
 import {
+  AI_DIENSTEN,
+  AI_OPVOLGING_FROM,
   EXTRAS,
   INCLUDED_EXTRAS,
   MAATWERK_FROM,
@@ -20,13 +22,16 @@ import {
   QUANTITY_LIMITS,
   SEO,
   SOFTWARE_DATA_GB,
+  SOFTWARE_DIENSTEN,
   SOFTWARE_ONDERHOUD,
   WEBSHOP_PRICE,
   applyQuoteParams,
   calcQuote,
   fmt,
   quoteToSearchParams,
+  type AiDienst,
   type QuoteInput,
+  type SoftwareDienst,
 } from "@/lib/pricing";
 import { normalizeQuote, stepQuantity, toggleExtra, toggleService } from "./QuoteState";
 import { WEBSITE_PACKAGES } from "../websites/Websites.data";
@@ -144,6 +149,20 @@ const AI_TASKS = [
   ["Chatbot op je website", "Beantwoordt vragen van bezoekers"],
   ["Iets anders", "Vertel het ons in het gesprek"],
 ] as const;
+/** Keuzes in de berekenaar die overeenkomen met een dienst op /prijzen#maatwerk (met een eigen vanaf-prijs). */
+const SOFTWARE_TYPE_DIENST: Partial<Record<string, SoftwareDienst>> = {
+  Klantenportaal: "portaal",
+  "Planning & agenda": "planning",
+  "Leden- of klantenbeheer": "klantenbeheer",
+  "Bestellingen & offertes": "bestellingen",
+  "Dashboard & rapportering": "dashboard",
+};
+const AI_TASK_DIENST: Partial<Record<string, AiDienst>> = {
+  "Leads opvolgen": "leads",
+  "Offertes opmaken": "offertes",
+  "Facturatie & administratie": "offertes",
+  "Chatbot op je website": "chatbot",
+};
 const AI_TOOLS = [
   "Gmail of Outlook",
   "Een CRM",
@@ -385,6 +404,17 @@ export function PriceWizard() {
   const hosting = hostingPlan(software.hosting);
   // Betaalde instap van maatwerk, zoals op /prijzen: analyse en prototype, of een procesanalyse.
   const entry = OFFERS[track === "ai" ? 1 : 0].entry;
+  // Vanaf-prijs volgens de keuzes: software kost minstens de duurste gekozen dienst, automatisaties tellen op.
+  const softwareDiensten = software.types.flatMap((t) => SOFTWARE_TYPE_DIENST[t] ?? []);
+  const aiDiensten = [...new Set(ai.tasks.flatMap((t) => AI_TASK_DIENST[t] ?? []))];
+  const buildFrom =
+    track === "ai"
+      ? aiDiensten.length > 0
+        ? aiDiensten.reduce((sum, id) => sum + AI_DIENSTEN[id], 0)
+        : MAATWERK_FROM.Automatisatie
+      : softwareDiensten.length > 0
+        ? Math.max(...softwareDiensten.map((id) => SOFTWARE_DIENSTEN[id]))
+        : MAATWERK_FROM["Web app"];
   const hostingLabel = !hosting
     ? ""
     : hosting.price
@@ -798,10 +828,7 @@ export function PriceWizard() {
                 <span>Eenmalig</span>
                 <strong>
                   Prijs na analyse
-                  <small>
-                    vanaf €{" "}
-                    {fmt(track === "ai" ? MAATWERK_FROM.Automatisatie : MAATWERK_FROM["Web app"])}
-                  </small>
+                  <small>vanaf € {fmt(buildFrom)}</small>
                 </strong>
               </div>
               {track === "software" && hosting && hosting.price > 0 && (
@@ -810,6 +837,15 @@ export function PriceWizard() {
                   <strong>
                     € {fmt(hosting.price)}
                     <small>Software-onderhoud {hosting.name}</small>
+                  </strong>
+                </div>
+              )}
+              {track === "ai" && (
+                <div className="pw-total">
+                  <span>Per maand</span>
+                  <strong>
+                    vanaf € {fmt(AI_OPVOLGING_FROM)}
+                    <small>Draaien en opvolgen, per automatisatie</small>
                   </strong>
                 </div>
               )}

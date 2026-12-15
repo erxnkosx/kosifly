@@ -561,21 +561,6 @@ html:not(#w3bvision-bg) .prijs-page {
     }
   }
 
-  /* Software en AI op maat: de bouwstap is zilverglas (Figma 67:3834). */
-  & .prijs-steps li.is-build {
-    border-color: #ffffffcc;
-    background: var(--prijs-glas);
-    box-shadow: var(--prijs-glas-schaduw);
-    color: #15171b;
-
-    & .prijs-step-kicker {
-      color: rgb(21 23 27 / 0.72);
-    }
-    & .prijs-step-note {
-      color: rgb(21 23 27 / 0.72);
-    }
-  }
-
   /* Van vraag tot vaste prijs: nummers in mist (Figma 67:3993). */
   & .prijs-process-n {
     background: #c9cfe2;
@@ -2847,7 +2832,7 @@ html:not(#w3bvision-bg) .audit-report-checklist {
       .home-faq-list,
       .faq-items,
       .prijs-compare-wrap,
-      .prijs-custom,
+      .prijs-menu,
       .prijs-extras,
       .prijs-process,
       .prijs-cta,
