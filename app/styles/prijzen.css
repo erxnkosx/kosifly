@@ -649,7 +649,8 @@
   background: #fff;
   box-shadow: var(--p-shadow);
 }
-/* Per extra: pictogram links, daarnaast naam en prijs (de prijs zakt onder de naam als het niet past). */
+/* Per extra: pictogram links, daarnaast naam en prijs. Gsm en tablet: de prijs altijd onder de naam;
+ * vanaf 1100px altijd ernaast (een lange naam loopt dan over twee regels, de prijs blijft rechts). */
 .prijs-page .prijs-extras-list li {
   display: grid;
   grid-template-columns: 40px minmax(0, 1fr);
@@ -660,10 +661,9 @@
 }
 .prijs-page .prijs-extras-body {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 4px 16px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
   min-width: 0;
 }
 /* Tegel in mist met een inkt-teken, zoals de vinkjes en icoontegels elders op de site. */
@@ -959,6 +959,15 @@
   }
   .prijs-page .prijs-custom-card {
     padding: 34px 32px;
+  }
+  .prijs-page .prijs-extras-body {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .prijs-page .prijs-extras-price {
+    flex: none;
   }
   .prijs-page .prijs-included {
     display: flex;
