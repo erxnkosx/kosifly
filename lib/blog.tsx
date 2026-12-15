@@ -76,11 +76,11 @@ export const POSTS: Post[] = [
     faq: [
       {
         q: "Wat kost een eenvoudige website bij W3BVISION?",
-        a: "Een compacte site (Starter) kost vanaf € 1.450 exclusief btw, met vijf pagina’s en live in 3 tot 4 weken.",
+        a: `Een compacte site (Starter) kost vanaf ${eur(starter.price)} exclusief btw, met vijf pagina’s en live in 3 tot 4 weken.`,
       },
       {
         q: "Zijn er ook kosten per maand?",
-        a: "Ja: hosting en onderhoud. Bij W3BVISION is dat € 49, € 99 of € 199 per maand, afhankelijk van wat erin zit. Het is maandelijks opzegbaar.",
+        a: `Ja: hosting en onderhoud. Bij W3BVISION is dat ${eur(basis.price)}, ${eur(plus.price)} of ${eur(partner.price)} per maand, afhankelijk van wat erin zit. Het is maandelijks opzegbaar.`,
       },
       {
         q: "Hoe weet ik vooraf wat mijn site kost?",
@@ -946,7 +946,7 @@ export const POSTS: Post[] = [
     faq: [
       {
         q: "Wat kost website-onderhoud bij W3BVISION?",
-        a: "Eén vast bedrag per maand: € 49 (Basis), € 99 (Plus) of € 199 (Partner), exclusief btw. Het is maandelijks opzegbaar.",
+        a: `Eén vast bedrag per maand: ${eur(basis.price)} (Basis), ${eur(plus.price)} (Plus) of ${eur(partner.price)} (Partner), exclusief btw. Het is maandelijks opzegbaar.`,
       },
       {
         q: "Kan ik overstappen met een site die niet door jullie gebouwd is?",

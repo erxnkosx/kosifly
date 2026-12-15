@@ -22,7 +22,7 @@ export const COMPARISON_ROWS: readonly ComparisonRow[] = [
   { label: "Formulieren", cells: ["contact", "+ bevestiging", "+ koppeling CRM"] },
   { label: "Google Bedrijfsprofiel", cells: [null, true, true] },
   { label: "Analytics", cells: [null, true, { check: "+ doelen" }] },
-  { label: "Meertalig", cells: [null, "als extra", "NL, FR, EN"] },
+  { label: "Meertalig", cells: ["als extra", "als extra", "NL, FR, EN"] },
   { label: "Boekings- of offertemodule", cells: ["als extra", "als extra", true] },
   { label: "Lokale landingspagina’s", cells: [null, null, true] },
   { label: "Feedbackrondes", cells: ["1", "2", "3"] },

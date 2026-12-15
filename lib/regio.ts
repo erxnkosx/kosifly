@@ -28,6 +28,12 @@ export type Gemeente = {
   vraag: { q: string; a: string };
 };
 
+/** Prijs van een extra uit lib/pricing.ts, bv. "€ 480", zodat de antwoorden altijd de prijslijst volgen. */
+import { EXTRAS, fmt } from "@/lib/pricing";
+
+const extraPrijs = (id: (typeof EXTRAS)[number]["id"]) =>
+  `€ ${fmt(EXTRAS.find((e) => e.id === id)!.unit)}`;
+
 export const GROEPEN = [
   { id: "klein-brabant", naam: "Klein-Brabant" },
   { id: "rupelstreek", naam: "Rupelstreek" },
@@ -291,7 +297,7 @@ export const GEMEENTEN: readonly Gemeente[] = [
     buren: ["mechelen", "antwerpen", "rumst"],
     vraag: {
       q: "Kan ik klanten online een afspraak laten maken?",
-      a: "Ja. We bouwen een boekings- of offertemodule in je site, als extra vanaf € 600. Zo boekt een klant meteen, ook buiten je openingsuren.",
+      a: `Ja. We bouwen een boekings- of offertemodule in je site, als extra vanaf ${extraPrijs("boeking")}. Zo boekt een klant meteen, ook buiten je openingsuren.`,
     },
   },
   {
@@ -393,7 +399,7 @@ export const GEMEENTEN: readonly Gemeente[] = [
     buren: ["aalst", "mechelen", "willebroek"],
     vraag: {
       q: "Kunnen jullie mijn website ook in het Frans en Engels maken?",
-      a: "Ja. Een extra taal kost € 350 per taal. Elke taal krijgt eigen pagina’s, zodat Google ze apart kan tonen aan wie in die taal zoekt.",
+      a: `Ja. Een extra taal kost ${extraPrijs("taal")} per taal. Elke taal krijgt eigen pagina’s, zodat Google ze apart kan tonen aan wie in die taal zoekt.`,
     },
   },
 ];
