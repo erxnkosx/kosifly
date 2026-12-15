@@ -39,10 +39,11 @@
 .prijs-page .prijs-section-flat {
   z-index: 3;
 }
-/* Op gsm dezelfde ruimte tussen scheidingslijn en label als op de andere pagina's. */
+/* Op gsm dezelfde ruimtes als op de andere pagina's: 72px boven, 64px onder en 20px opzij, net als de
+ * hero en de swipekaarten (die lopen 20px over de rand). */
 @media (max-width: 760px) {
-  .prijs-page .prijs-section {
-    padding-top: 72px;
+  .prijs-page .service-section {
+    padding: 72px 20px 64px;
   }
 }
 .prijs-page .prijs-heading {
@@ -635,7 +636,8 @@
   font: 500 14px/1.45 var(--font-inter);
   color: var(--p-body);
 }
-.prijs-page .prijs-menu-more {
+/* Kaarten naast elkaar zijn even hoog: de instap en de link staan in beide onderaan op dezelfde hoogte. */
+.prijs-page .prijs-menu-start {
   margin-top: auto;
 }
 /* Offerte op maat: zelfde blok als "Twijfel je tussen twee pakketten?", dichter bij de kaarten. */
@@ -784,6 +786,13 @@
   border-radius: 50%;
   background: var(--p-brand);
 }
+/* Op gsm onder elkaar, links uitgelijnd in een gecentreerd blok, zodat de bolletjes op één lijn staan. */
+@media (max-width: 760px) {
+  .prijs-page .prijs-terms {
+    flex-direction: column;
+    width: fit-content;
+  }
+}
 .prijs-page .prijs-cta {
   display: flex;
   flex-direction: column;
@@ -929,6 +938,37 @@
     align-items: center;
     justify-content: space-between;
     padding: 32px 36px;
+  }
+}
+
+/* ───────── Tablet (761–899px): pakketkaarten liggend ─────────
+ * Drie kaarten naast elkaar passen hier niet, en een staande kaart over de volle breedte laat rechts een
+ * grote lege vlakte. Daarom ligt elke kaart: naam, prijs en knop links, wat erin zit rechts. */
+@media (min-width: 761px) and (max-width: 899px) {
+  .prijs-page .prijs-grid > .prijs-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-content: start;
+    column-gap: 36px;
+    padding: 32px 32px 30px;
+  }
+  .prijs-page .prijs-grid > .prijs-card > * {
+    grid-column: 1;
+  }
+  .prijs-page .prijs-grid > .prijs-card > .prijs-check {
+    grid-column: 2;
+    grid-row: 1 / span 12;
+    align-self: center;
+    margin: 0;
+    padding: 0 0 0 32px;
+    border-top: 0;
+    border-left: 1px solid #e5e7ed;
+  }
+  .prijs-page .prijs-grid > .prijs-card.is-featured > .prijs-check {
+    border-left-color: #15171b1c;
+  }
+  .prijs-page .prijs-grid > .prijs-card > .prijs-card-cta {
+    margin-bottom: 0;
   }
 }
 
