@@ -1,14 +1,8 @@
 import Link from "next/link";
 import { Reveal } from "@/components/motion/Reveal";
 import { BtnArrow } from "@/components/ui/BtnArrow";
-import { OFFERS } from "@/components/pricing/custom/CustomWork.data";
 import { calculatorHref } from "@/components/pricing/wizard/calculatorHref";
 import { PlanGrid, websiteCards } from "@/components/pricing/page/PlanCards";
-
-/** Instap voor software op maat (analyse en klikbaar prototype), uit dezelfde bron als /prijzen. */
-const software = OFFERS[0].entry;
-// Bedrag zonder levertijd; vaste spaties zodat "€ 750" niet over twee regels breekt.
-const softwarePrice = software.price.split("·")[0].trim().replace(/€ /g, "€ ").replace(/ –/, " –");
 
 /** De drie websitepakketten, met dezelfde kaart als op /prijzen (homepage en dienstpagina webdesign). */
 export function WebsitePriceCards() {
@@ -17,7 +11,7 @@ export function WebsitePriceCards() {
 
 /**
  * Prijzen op de homepage: de drie websitepakketten van /prijzen (zelfde bron: Websites.data.ts en
- * lib/pricing.ts) met dezelfde kaarten, en één regel over software op maat.
+ * lib/pricing.ts) met dezelfde kaarten, en één regel over software en AI op maat (offerte op maat).
  */
 export function HomePricing() {
   return (
@@ -32,8 +26,8 @@ export function HomePricing() {
       <WebsitePriceCards />
       <Reveal className="home-pricing-more">
         <p>
-          <strong>Software op maat?</strong> Je start met een analyse en een klikbaar prototype met
-          een vaste prijs ({softwarePrice}). {software.note}
+          <strong>Software of AI op maat?</strong> Na een gratis kennismaking krijg je een offerte
+          op maat, met een vaste prijs vooraf.
         </p>
         <div className="home-pricing-links">
           <Link href={calculatorHref()} className="sbtn sbtn-primary">

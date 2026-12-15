@@ -2,10 +2,10 @@
 
 import { useRef, useState, type KeyboardEvent } from "react";
 import { BtnArrow } from "@/components/ui/BtnArrow";
-import { MAATWERK_FROM, MAATWERK_START, PACKAGES, deliveryLabel, fmt } from "@/lib/pricing";
+import { PACKAGES, deliveryLabel, fmt } from "@/lib/pricing";
 
 /**
- * Hero-CTA van de homepage: kies wat je wil laten maken en zie meteen de instapprijs. De knop opent de
+ * Hero-CTA van de homepage: kies wat je wil laten maken en zie meteen de instapprijs (software en AI: offerte op maat). De knop opent de
  * prijsberekenaar op /prijzen met die keuze al ingevuld (?dienst=…#prijsberekenaar).
  */
 const OPTIONS = [
@@ -18,14 +18,14 @@ const OPTIONS = [
   {
     id: "software",
     label: "Software",
-    price: `Vanaf €\u00a0${fmt(MAATWERK_FROM["Web app"])}`,
-    note: `excl. btw · start met een prototype van €\u00a0${fmt(MAATWERK_START["Web app"].from)}\u00a0–\u00a0€\u00a0${fmt(MAATWERK_START["Web app"].to)}`,
+    price: "Offerte op maat",
+    note: "vaste prijs na een gratis kennismaking",
   },
   {
     id: "ai",
     label: "AI",
-    price: `Vanaf €\u00a0${fmt(MAATWERK_FROM.Automatisatie)}`,
-    note: `excl. btw · start met een procesanalyse van €\u00a0${fmt(MAATWERK_START.Automatisatie.from)}`,
+    price: "Offerte op maat",
+    note: "vaste prijs per automatisatie, vooraf",
   },
 ] as const;
 
@@ -49,7 +49,12 @@ export function HeroConfigurator() {
       <p className="hg-conf-q" id="hg-conf-q">
         Wat wil je laten maken?
       </p>
-      <div className="hg-conf-seg" role="radiogroup" aria-labelledby="hg-conf-q" onKeyDown={onKeyDown}>
+      <div
+        className="hg-conf-seg"
+        role="radiogroup"
+        aria-labelledby="hg-conf-q"
+        onKeyDown={onKeyDown}
+      >
         {OPTIONS.map((o, i) => (
           <button
             key={o.id}

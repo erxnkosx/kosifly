@@ -15,7 +15,7 @@ import { PriceWizard } from "@/components/pricing/wizard/PriceWizard";
 export const metadata: Metadata = {
   title: "Prijzen: websites, SEO, onderhoud en maatwerk | W3BVISION",
   description:
-    "Vaste prijzen voor websites, lokale SEO, onderhoud en software op maat voor KMO’s. Bereken in één minuut je eigen prijsindicatie.",
+    "Vaste prijzen voor websites, lokale SEO en onderhoud voor KMO’s, en een offerte op maat voor software en AI. Bereken in één minuut je eigen prijsindicatie.",
   alternates: { canonical: "/prijzen" },
 };
 

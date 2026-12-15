@@ -1,16 +1,11 @@
-import { OFFERS } from "@/components/pricing/custom/CustomWork.data";
 import { ONDERHOUD, PACKAGES, SEO } from "@/lib/pricing";
 import type { services, ServiceSlug } from "@/lib/services";
 import { ORGANIZATION_ID, SITE } from "@/lib/site";
 
 const lowest = (plans: readonly { price: number }[]) =>
   Math.min(...plans.map((p) => p.price).filter((price) => price > 0));
-/** "€ 2.500 – € 6.000" of "vanaf € 1.200" → [2500, 6000] of [1200] */
-const amounts = (text: string) =>
-  [...text.matchAll(/€\s?([\d.]+)/g)].map((m) => Number(m[1].replace(/\./g, "")));
-const offer = (title: string) => OFFERS.find((o) => o.title === title)!;
 
-/** Vanaf-prijs per dienst, uit dezelfde data als /prijzen. */
+/** Vanaf-prijs per dienst, uit dezelfde data als /prijzen. Maatwerk (web apps, AI) krijgt een offerte: geen prijs. */
 function priceSpecification(slug: ServiceSlug) {
   const monthly = (price: number) => ({
     "@type": "UnitPriceSpecification",
@@ -19,10 +14,9 @@ function priceSpecification(slug: ServiceSlug) {
     unitText: "per maand",
     referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "MON" },
   });
-  const once = (min: number, max?: number) => ({
+  const once = (min: number) => ({
     "@type": "PriceSpecification",
     minPrice: min,
-    ...(max ? { maxPrice: max } : {}),
     priceCurrency: "EUR",
   });
   switch (slug) {
@@ -30,12 +24,9 @@ function priceSpecification(slug: ServiceSlug) {
       return once(lowest(PACKAGES));
     case "lokale-seo":
       return monthly(lowest(SEO));
-    case "web-apps": {
-      const [min, max] = amounts(offer("Web apps & maatwerksoftware").price);
-      return once(min, max);
-    }
+    case "web-apps":
     case "ai-automatisaties":
-      return once(amounts(offer("AI & automatisaties").price)[0]);
+      return null;
     case "onderhoud-hosting":
       return monthly(lowest(ONDERHOUD));
   }
@@ -45,6 +36,13 @@ function priceSpecification(slug: ServiceSlug) {
 export function serviceSchema(service: (typeof services)[number]) {
   const url = `${SITE.url}/diensten/${service.slug}`;
   const spec = priceSpecification(service.slug);
+  const offers = spec && {
+    "@type": "Offer",
+    url: `${url}#prijs`,
+    price: spec.minPrice,
+    priceCurrency: "EUR",
+    priceSpecification: spec,
+  };
   return [
     {
       "@type": "Service",
@@ -55,13 +53,7 @@ export function serviceSchema(service: (typeof services)[number]) {
       url,
       provider: { "@id": ORGANIZATION_ID },
       areaServed: "BE",
-      offers: {
-        "@type": "Offer",
-        url: `${url}#prijs`,
-        price: spec.minPrice,
-        priceCurrency: "EUR",
-        priceSpecification: spec,
-      },
+      ...(offers ? { offers } : {}),
     },
     {
       "@type": "BreadcrumbList",
