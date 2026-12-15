@@ -56,14 +56,14 @@ const OVERVIEW = [
     href: "#onderhoud",
     title: "Onderhoud & hosting",
     price: euro(lowest(ONDERHOUD)),
-    unit: "/ maand",
+    unit: "/\u00a0maand",
     text: "Veilig, snel en up-to-date, maandelijks opzegbaar",
   },
   {
     href: "#seo",
     title: "Lokale SEO",
     price: euro(lowest(SEO)),
-    unit: "/ maand",
+    unit: "/\u00a0maand",
     text: "Gevonden worden in je eigen regio",
   },
   {
@@ -345,13 +345,6 @@ export function CustomSection() {
                 </li>
               ))}
             </ul>
-            <div className="prijs-menu-start">
-              <span>
-                <small>{group.start.kicker}</small>
-                <strong>{group.start.title}</strong>
-                <em>{group.start.note}</em>
-              </span>
-            </div>
             {"monthly" in group && (
               <p className="prijs-menu-monthly">
                 <a href={group.monthly.href} className="prijs-textlink">
@@ -359,6 +352,13 @@ export function CustomSection() {
                 </a>
               </p>
             )}
+            <div className="prijs-menu-start">
+              <span>
+                <small>{group.start.kicker}</small>
+                <strong>{group.start.title}</strong>
+                <em>{group.start.note}</em>
+              </span>
+            </div>
             <Link href={group.more.href} className="prijs-textlink prijs-menu-more">
               {group.more.label} <BtnArrow />
             </Link>

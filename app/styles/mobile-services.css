@@ -1744,6 +1744,7 @@
 
   /* Website- en software-onderhoud: elk een eigen groep pakketten met een kop */
   .price-ladder + .price-group,
+  .price-menu + .price-group,
   .price-group + .price-group {
     margin-top: 44px;
   }

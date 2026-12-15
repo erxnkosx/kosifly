@@ -2791,6 +2791,10 @@ html:not(#w3bvision-bg) {
   html:not(#w3bvision-bg) .prijs-compare-details > summary {
     padding: 14px 0;
   }
+  /* De bolletjes onder de swipekaarten nemen al ruimte in: de vergelijking volgt dichter. */
+  html:not(#w3bvision-bg) .prijs-page .prijs-row + .prijs-compare-wrap {
+    margin-top: 28px;
+  }
 }
 
 /* ───────────── Website-audit: wat we nakijken in plaats van een nagemaakt rapport ─────────────
