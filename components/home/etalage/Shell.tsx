@@ -5,7 +5,7 @@ export type SlotAction = { label: string; href: string };
 /** Soort etalage: een echte klantcase of een voorbeeld van wat kan. */
 export type EtalageKind = "Klantcase" | "Voorbeeld";
 
-/** Label klantcase (gevuld) of voorbeeld (omlijnd), boven de titel. */
+/** Label klantcase (gevuld) of voorbeeld (omlijnd), boven de titel (staat vast in EtalageCarousel). */
 export function EtalageLabel({ kind }: { kind: EtalageKind }) {
   return (
     <span className={"etalage-kind " + (kind === "Klantcase" ? "is-case" : "is-example")}>

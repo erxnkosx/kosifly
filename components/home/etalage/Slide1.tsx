@@ -14,7 +14,6 @@ export function Slide1() {
   return (
     <Shell>
       <MobileSlide
-        kind="Klantcase"
         title={
           <>
             Zo ziet een site eruit die <span className="etalage-accent">verkoopt</span>.

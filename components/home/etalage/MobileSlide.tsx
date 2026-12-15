@@ -4,7 +4,7 @@ import { Artwork } from "@/components/ui/Artwork";
 import { CASE_H, CASE_W } from "@/components/cases/CaseVisuals";
 import { Fig, type FigNode } from "../Fig";
 import type { EtalageData } from "./DataSlide";
-import { EtalageLabel, type EtalageKind, type SlotAction } from "./Shell";
+import type { SlotAction } from "./Shell";
 import { BtnArrow } from "@/components/ui/BtnArrow";
 
 function textLayers(node: FigNode): string[] {
@@ -19,11 +19,8 @@ export function MobileSlide({
   visual,
   points,
   primary,
-  kind,
   result,
 }: {
-  /** Klantcase of voorbeeld: staat boven de titel. */
-  kind: EtalageKind;
   /** Echt resultaat, als opvallende regel onder de intro. */
   result?: string;
   title: ReactNode;
@@ -35,9 +32,7 @@ export function MobileSlide({
 }) {
   return (
     <div className="etalage-mobile">
-      <span className="section-eyebrow">DE ETALAGE</span>
-      <EtalageLabel kind={kind} />
-      {/* Kop van de etalage; de sectiekop (h2) staat boven de carrousel. */}
+      {/* Kop van de etalage; de sectiekop (h2) staat boven de carrousel, de labels staan in EtalageCarousel. */}
       <div className="etalage-mobile-title" role="heading" aria-level={3}>
         {title}
       </div>
@@ -79,10 +74,8 @@ export function DataMobileSlide({
   data,
   visual,
   primary,
-  kind,
   result,
 }: {
-  kind: EtalageKind;
   result?: string;
   data: EtalageData;
   /** Eigen beeld (CaseVisuals, 920 × 560) in plaats van de Figma-lagen van data.beeld. */
@@ -112,7 +105,6 @@ export function DataMobileSlide({
         return { title, text };
       })}
       primary={primary}
-      kind={kind}
       result={result}
     />
   );
