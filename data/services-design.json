@@ -38,7 +38,7 @@
     ],
     "process": {
       "heading": "Je ziet vooraf wanneer je live gaat.",
-      "description": "Vier fases over vijf weken voor een Professioneel-site. Dit gebeurt er in welke week, en dit hebben we op dat moment van jou nodig.",
+      "description": "Vier fases van kennismaking tot livegang. De planning leggen we per project samen vast. Dit gebeurt er in elke fase, en dit hebben we op dat moment van jou nodig.",
       "note": "De SEO-basis zit standaard in elk webpakket: een snelle site, een duidelijke structuur en alles wat Google nodig heeft om je te begrijpen.",
       "steps": [
         {
@@ -73,7 +73,7 @@
           "duur": "WEEK 5",
           "jij": "krijgt de sleutels van je site",
           "nummer": "5",
-          "tekst": "We zetten je site live, geven een korte training en volgen 30 dagen mee op.",
+          "tekst": "We zetten je site live en testen of alles werkt, van je formulieren tot analytics.",
           "titel": "Livegang"
         }
       ]
@@ -81,15 +81,15 @@
     "faq": [
       {
         "q": "Wat kost een website bij W3BVISION?",
-        "a": "Een website kost vanaf € 1.150 (Starter), € 2.200 (Professioneel) of € 3.950 (Groei), exclusief btw. Na een gratis kennismakingsgesprek krijg je een vaste prijs, zonder verrassingen achteraf."
+        "a": "Een website kost € 1.250 (Essential Website, een one-page), € 2.490 (Business Website, tot 7 pagina’s) of € 3.990 (Premium Website, tot 12 pagina’s), exclusief btw. Extra’s zoals een extra pagina of copywriting hebben ook een vaste prijs. Na een gratis kennismakingsgesprek leggen we alles vast, zonder verrassingen achteraf."
       },
       {
         "q": "Schrijven jullie ook de teksten?",
-        "a": "In Professioneel schrijven we mee aan je teksten, in Groei schrijven we ze volledig. Bij Starter lever je ze zelf aan, of kies je copywriting als extra voor € 70 per pagina."
+        "a": "Ja, als extra: copywriting kost € 125 per pagina, exclusief btw. Je kan de teksten ook zelf aanleveren, want niemand kent je zaak beter."
       },
       {
         "q": "Hoelang duurt het voordat mijn site live gaat?",
-        "a": "Van kennismaking tot livegang: 3 tot 4 weken voor Starter, 4 tot 6 weken voor Professioneel en 6 tot 8 weken voor Groei. Dat lukt als je feedback binnen twee werkdagen terugkomt. De exacte planning leggen we samen vast."
+        "a": "Dat hangt af van de omvang van je site en hoe snel je feedback terugkomt. De planning en de opleverdatum leggen we per project samen vast, nog voor we beginnen. Moet het sneller? Dan kan het met een spoedoplevering, voor 25 % bovenop de projectprijs."
       },
       {
         "q": "Is de website daarna volledig van mij?",
@@ -97,15 +97,15 @@
       },
       {
         "q": "Kan ik de website nadien zelf aanpassen?",
-        "a": "Zeker. Teksten, foto's en projecten pas je zelf aan, we tonen je hoe. Liever dat wij het doen? Dat kan met een onderhoudspakket."
+        "a": "Met een CMS wel: dat zit in Premium Website, en in Business Website als het nodig is. Daarmee wijzig je zelf teksten en foto’s. Liever dat wij het doen? Met onderhoud Maintenance zit er 1 uur kleine aanpassingen per maand in, met Growth 3 uur."
       },
       {
         "q": "Is mijn site meteen vindbaar in Google?",
-        "a": "De SEO-basis zit standaard in elk webpakket: snelheid, structuur en alles wat Google nodig heeft. Wil je beter gevonden worden in je eigen regio, dan is lokale SEO de volgende stap."
+        "a": "De SEO-basis zit standaard in elk webpakket: snelheid, structuur en alles wat Google nodig heeft. Wil je ook in andere gemeenten gevonden worden, dan kies je SEO setup (€ 350) of uitgebreide SEO (vanaf € 750)."
       },
       {
         "q": "Doen jullie ook hosting en onderhoud?",
-        "a": "Ja. Met een onderhoudspakket zorgen we voor snelle hosting, updates, back-ups en kleine aanpassingen, voor één vast bedrag per maand."
+        "a": "Ja. Met een onderhoudspakket vanaf € 49 per maand zorgen we voor hosting, SSL en back-ups. Vanaf Maintenance (€ 99 per maand) komen daar updates en kleine aanpassingen bij."
       },
       {
         "q": "Wat als het ontwerp me niet overtuigt?",
@@ -152,35 +152,35 @@
     ],
     "process": {
       "heading": "Je ziet vooraf wat er wanneer gebeurt.",
-      "description": "Opgestart in twee weken. Daarna werken we elke maand verder aan je vindbaarheid.",
-      "note": "Is je site door ons gebouwd? Dan zit de SEO-basis al in je webpakket en starten we meteen met je Google-profiel en je lokale pagina's.",
+      "description": "De SEO-basis zit in je website. Met SEO setup en uitgebreide SEO werken we verder aan je vindbaarheid, en met onderhoud Growth zie je elke maand hoe je site het doet.",
+      "note": "De SEO-basis zit in elke website die we bouwen. Wil je in meer gemeenten gevonden worden, dan kies je SEO setup (€ 350) of uitgebreide SEO (vanaf € 750).",
       "steps": [
         {
           "duur": "WEEK 1",
           "jij": "vertelt welke diensten en regio's tellen en bevestigt je profiel bij Google",
           "nummer": "1",
-          "tekst": "We bekijken je site, je Google Bedrijfsprofiel en je concurrenten. Daarna optimaliseren we je profiel en zetten we een vaste flow voor reviews klaar.",
+          "tekst": "We bekijken je zoekwoorden en je concurrenten, en richten je Google Bedrijfsprofiel volledig in.",
           "titel": "SEO-analyse en Google-profiel"
         },
         {
-          "duur": "WEEK 2",
+          "duur": "BIJ DE BOUW",
           "jij": "keurt de teksten goed",
           "nummer": "2",
-          "tekst": "We maken een pagina per dienst en per gemeente waar je gevonden wil worden.",
-          "titel": "Je eerste lokale pagina's"
+          "tekst": "We maken een pagina per gemeente waar je gevonden wil worden, met een eigen tekst.",
+          "titel": "Je regiopagina's"
         },
         {
-          "duur": "DOORLOPEND",
+          "duur": "DAARNA",
           "jij": "stuurt na elke klus de reviewlink door",
           "nummer": "3",
-          "tekst": "Nieuwe reviews, vermeldingen en content, en bijsturen waar het nodig is.",
-          "titel": "Elke maand verder"
+          "tekst": "Wil je in meer gemeenten of voor meer diensten gevonden worden? Dan bouwen we verder met uitgebreide SEO.",
+          "titel": "Verder bouwen"
         },
         {
           "duur": "ELKE MAAND",
           "jij": "leest je rapport in vijf minuten",
           "nummer": "4",
-          "tekst": "Je ziet in gewone taal hoe je scoort, hoeveel mensen belden en wat we volgende maand doen.",
+          "tekst": "Met onderhoud Growth zie je elke maand in gewone taal hoe je site scoort en hoeveel mensen belden.",
           "titel": "Maandrapport"
         }
       ]
@@ -188,35 +188,35 @@
     "faq": [
       {
         "q": "Wat kost lokale SEO bij W3BVISION?",
-        "a": "Je betaalt een vast bedrag per maand: € 199 (Lokaal) of € 359 (Regio), exclusief btw. De opstart kost eenmalig € 350, of niets als je site door W3BVISION gebouwd is. Na een gratis website-audit weet je precies wat het kost."
+        "a": "De SEO-basis zit in elke website, vanaf € 1.250. Wil je meer, zoals gevonden worden in meer gemeenten, dan kies je SEO setup (€ 350) of uitgebreide SEO (vanaf € 750), telkens eenmalig. Alle prijzen exclusief btw."
       },
       {
         "q": "Hoe snel zie ik resultaat in Google?",
-        "a": "De opstart duurt twee weken. De eerste resultaten zie je meestal na zes tot twaalf weken, en daarna bouwt het verder op zolang je profiel actief blijft."
+        "a": "De eerste resultaten zie je meestal zes tot twaalf weken na de livegang, en daarna bouwt het verder op zolang je profiel actief blijft."
       },
       {
         "q": "Garanderen jullie een plek in de top drie?",
-        "a": "Nee, en wantrouw wie dat wel doet: niemand bepaalt de volgorde in Google. Wat we wel beloven: een aanpak die werkt en elke maand cijfers die tonen waar je staat."
+        "a": "Nee, en wantrouw wie dat wel doet: niemand bepaalt de volgorde in Google. Wat we wel beloven: een aanpak die werkt, en met onderhoud Growth elke maand een rapport dat toont hoe je site het doet."
       },
       {
         "q": "Moet mijn site door jullie gebouwd zijn?",
-        "a": "Nee. We starten dan met een gratis check van je huidige site. Is je site door ons gebouwd, dan zit de SEO-basis er al in en gaan we meteen verder."
+        "a": "Niet per se. We starten met een gratis check van je huidige site en zeggen eerlijk wat er nodig is: soms volstaat SEO setup of uitgebreide SEO, soms is een nieuwe site de beste stap."
       },
       {
         "q": "Wat is het verschil met Google Ads?",
         "a": "Met Google Ads betaal je per klik, en stopt het zodra je stopt met betalen. Lokale SEO bouwt vindbaarheid op die blijft. Beide kunnen elkaar ook perfect aanvullen."
       },
       {
-        "q": "Wat doen jullie elke maand concreet?",
-        "a": "We verzamelen reviews, houden je Google-profiel actief, werken je lokale pagina's bij en sturen bij op basis van de cijfers. Elke maand krijg je daarover een helder rapport."
+        "q": "Is er een maandabonnement voor lokale SEO?",
+        "a": "Nee. SEO setup en uitgebreide SEO betaal je één keer. Wil je daarna elke maand zien hoe je site het doet, dan krijg je met onderhoud Growth (€ 199 per maand) een maandelijks rapport."
       },
       {
         "q": "Hoe zorgen jullie voor meer reviews?",
-        "a": "Na elke klus krijgt je klant automatisch een vriendelijke vraag om een review, met een directe link. Zo groeit je aantal reviews zonder dat jij eraan moet denken."
+        "a": "Met een automatisatie krijgt je klant na elke klus een vriendelijke vraag om een review, met een directe link. Dat is één workflow, zoals in Automation Starter (€ 990). Zo groeit je aantal reviews zonder dat jij eraan moet denken."
       },
       {
         "q": "Zit ik vast aan een lang contract?",
-        "a": "Lokale SEO heeft een minimale looptijd van zes maanden, omdat resultaten in Google tijd vragen. Dat weet je vooraf, zonder kleine lettertjes."
+        "a": "Nee. SEO setup en uitgebreide SEO betaal je één keer. Kies je onderhoud, dan heeft dat een eerste looptijd van 3 maanden, tenzij we iets anders afspreken. Resultaten in Google vragen wel tijd: reken op enkele maanden."
       }
     ]
   },
@@ -259,7 +259,7 @@
     ],
     "process": {
       "heading": "Je ziet vooraf wanneer alles draait.",
-      "description": "Vijf fases over zes weken. De eerste automatisatie draait meestal al vanaf week drie.",
+      "description": "Vijf fases, van analyse tot livegang. Hoelang het duurt, hangt af van het aantal workflows: de planning leggen we vooraf samen vast.",
       "note": "Waarom we eerst parallel testen: zo loopt er niets mis met echte klanten, en zie je zwart op wit wat het oplevert voor je volledig overschakelt.",
       "steps": [
         {
@@ -306,7 +306,7 @@
       },
       {
         "q": "Wat kost een automatisatie?",
-        "a": "Je krijgt een offerte op maat, met een vaste prijs per automatisatie, exclusief btw. Twijfel je waar te beginnen? Dan zoeken we in een procesanalyse van één week waar de meeste tijd te winnen is. Met de rekentool op deze pagina zie je al wat handwerk je vandaag kost."
+        "a": "Een automatisatie kost € 990 (Automation Starter, 1 workflow), € 1.990 (Automation Business, tot 3 workflows) of € 3.990 (Automation Premium, tot 5 workflows). Een AI-chatbot start bij € 1.290. Alle prijzen exclusief btw. Het verbruik van de AI zelf zit er niet in: je hebt een eigen account bij de AI-provider, die het verbruik rechtstreeks aan jou factureert. Op vraag beheren wij het gebruik, met een afgesproken budget en limieten. Met de rekentool op deze pagina zie je al wat handwerk je vandaag kost."
       },
       {
         "q": "Met welke tools kunnen jullie koppelen?",
@@ -314,7 +314,7 @@
       },
       {
         "q": "Heb ik technische kennis nodig?",
-        "a": "Nee. Wij bouwen en onderhouden alles. Jij krijgt een korte training en ziet in één overzicht wat er automatisch gebeurt."
+        "a": "Nee. Wij bouwen alles, en met AI-onderhoud (vanaf € 99 per maand) houden we het ook in het oog. Jij krijgt een korte training en ziet in één overzicht wat er automatisch gebeurt."
       },
       {
         "q": "Is een AI-chatbot wel betrouwbaar?",
@@ -330,7 +330,7 @@
       },
       {
         "q": "Wat als een automatisatie hapert?",
-        "a": "Dan krijgen wij een melding en lossen we het op. We bouwen elke automatisatie met een terugvaloptie, zodat er geen aanvraag verloren gaat."
+        "a": "Met AI-onderhoud volgen wij de foutmeldingen op en lossen we het op. We bouwen elke automatisatie met een terugvaloptie, zodat er geen aanvraag verloren gaat."
       }
     ]
   },
@@ -345,7 +345,7 @@
         "Een website zonder onderhoud veroudert.",
         "De jouwe blijft  scherp."
       ],
-      "description": "Dit doen we elke maand voor je site, zonder dat je erom moet vragen. Op het einde krijg je een kort rapport.",
+      "description": "Dit doen we elke maand voor je site, zonder dat je erom moet vragen. Met Growth krijg je op het einde een kort rapport.",
       "width": 1240,
       "height": 500
     },
@@ -355,7 +355,7 @@
     },
     "showcase": {
       "heading": "Zo ziet je maandrapport eruit.",
-      "description": "Een voorbeeld van het rapport dat je elke maand krijgt."
+      "description": "Een voorbeeld van het rapport dat je elke maand krijgt met Growth."
     },
     "related": [
       {
@@ -406,9 +406,9 @@
         },
         {
           "duur": "DOORLOPEND",
-          "jij": "leest je rapport",
+          "jij": "laat weten wat er moet veranderen",
           "nummer": "5",
-          "tekst": "Updates, back-ups, kleine aanpassingen en je maandrapport.",
+          "tekst": "Back-ups en monitoring, vanaf Maintenance ook updates en kleine aanpassingen, met Growth je maandrapport.",
           "titel": "Elke maand"
         }
       ]
@@ -416,11 +416,11 @@
     "faq": [
       {
         "q": "Wat kost onderhoud en hosting?",
-        "a": "Voor een website betaal je één vast bedrag per maand: € 39 (Basis), € 79 (Plus) of € 159 (Partner). Voor software op maat zijn er aparte pakketten: Essentieel (€ 119), Actief (€ 239) of Kritisch (€ 439) per app per maand, omdat er een database, gebruikers en koppelingen mee draaien. Alle prijzen zijn exclusief btw."
+        "a": "Voor een website betaal je één vast bedrag per maand: € 49 (Care), € 99 (Maintenance) of € 199 (Growth). Voor AI-systemen zijn er AI Monitor (€ 99), AI Care (€ 199) en AI Managed (vanaf € 399). Voor software op maat zijn er aparte pakketten: Essentieel (€ 99), Actief (€ 179) of Kritisch (€ 299) per app per maand, omdat er een database, gebruikers en koppelingen mee draaien. Alle prijzen zijn exclusief btw en worden vooraf gefactureerd."
       },
       {
         "q": "Wat zit er precies in het onderhoud?",
-        "a": "Bij een website: snelle hosting met SSL, updates, dagelijkse back-ups en monitoring. Vanaf het pakket Plus komen daar kleine aanpassingen en een maandrapport bij. Bij software op maat komen daar beveiligingsupdates, bugfixes en het opvolgen van je koppelingen bij."
+        "a": "Bij een website zitten in Care hostingbeheer, SSL, back-ups en uptime monitoring. Maintenance voegt updates, beveiligingscontroles, 1 uur kleine aanpassingen per maand en technische ondersteuning toe. Growth geeft 3 uur aanpassingen per maand, prioritaire ondersteuning, performance monitoring en een maandelijks rapport. Bij software op maat komen daar beveiligingsupdates, bugfixes en het opvolgen van je koppelingen bij."
       },
       {
         "q": "Kan ik overstappen met een bestaande site?",
@@ -432,19 +432,19 @@
       },
       {
         "q": "Hoe snel helpen jullie bij problemen?",
-        "a": "Dankzij de monitoring weten we het vaak nog voor jij het merkt. Met het pakket Partner krijg je antwoord dezelfde werkdag."
+        "a": "Dankzij de monitoring weten we het vaak nog voor jij het merkt. Met Growth krijg je prioritaire ondersteuning."
       },
       {
         "q": "Zijn kleine aanpassingen inbegrepen?",
-        "a": "Vanaf het pakket Plus wel: 1 uur per maand bij Plus, 3 uur bij Partner. Een tekst wijzigen of een foto vervangen? Stuur een berichtje en wij regelen het. Grotere aanpassingen bespreken we vooraf."
+        "a": "Vanaf Maintenance wel: 1 uur per maand bij Maintenance, 3 uur bij Growth. Een tekst wijzigen of een foto vervangen? Stuur een berichtje en wij regelen het. Grotere aanpassingen bespreken we vooraf."
       },
       {
         "q": "Is er een minimale looptijd?",
-        "a": "Nee. Onderhoud en hosting zijn maandelijks opzegbaar. Stop je, dan krijg je een volledige kopie van je site."
+        "a": "Ja. Een abonnement heeft een eerste looptijd van 3 maanden, tenzij we iets anders afspreken, en wordt vooraf gefactureerd. Stop je, dan krijg je een volledige kopie van je site."
       },
       {
         "q": "Blijft mijn site van mij als ik stop?",
-        "a": "Ja. Stop je, dan krijg je een volledige kopie van je site en helpen we je bij de verhuis. Je zit nergens aan vast."
+        "a": "Ja. Stop je, dan krijg je een volledige kopie van je site en helpen we je bij de verhuis."
       }
     ]
   },
@@ -487,14 +487,14 @@
     ],
     "process": {
       "heading": "Je weet vooraf waar je aan toe bent.",
-      "description": "Vijf fases over twaalf weken. Na week vier heb je al een klikbaar prototype van je software.",
-      "note": "Kleine tools staan er vaak sneller. Grote platformen bouwen we in fases, zodat je snel kan starten en later uitbreidt.",
+      "description": "Vijf fases, van analyse tot livegang. Je klikt eerst door een prototype, nog voor er code geschreven is. De planning leggen we per project vast.",
+      "note": "Grote platformen bouwen we in fases, zodat je snel kan starten en later uitbreidt.",
       "steps": [
         {
           "duur": "WEEK 1–2",
           "jij": "toont hoe je vandaag werkt",
           "nummer": "1",
-          "tekst": "We brengen je werkproces in kaart en leveren een functioneel plan, een planning en een vaste prijs.",
+          "tekst": "We brengen je werkproces in kaart en leveren een functioneel plan, een planning en de definitieve prijs.",
           "titel": "Analyse & scope"
         },
         {
@@ -530,7 +530,7 @@
     "faq": [
       {
         "q": "Wat kost software op maat?",
-        "a": "Elk project is anders, daarom krijg je een offerte op maat. Je start met een analyse en een klikbaar prototype, dat volledig verrekend wordt als je verder bouwt. Daarna krijg je een functioneel plan met een vaste prijs, exclusief btw. In een gratis kennismaking van 30 minuten bekijken we wat je nodig hebt."
+        "a": "Software op maat kost vanaf € 2.990 voor een dashboard, vanaf € 4.990 voor een klantenportaal, vanaf € 6.990 voor een webapplicatie en vanaf € 8.990 voor een SaaS MVP. Een complex softwareplatform start bij € 15.000: voor complexe softwareprojecten werken we met offertes op maat. Alle prijzen exclusief btw. Na de analyse krijg je een functioneel plan met de definitieve prijs. In een gratis kennismaking van 30 minuten bekijken we wat je nodig hebt."
       },
       {
         "q": "Is maatwerk niet duurder dan een pakket?",
@@ -538,7 +538,7 @@
       },
       {
         "q": "Hoelang duurt het bouwen van een web app?",
-        "a": "Een gemiddeld traject duurt ongeveer twaalf weken. Na week vier heb je al een klikbaar prototype, en kleine tools staan er vaak sneller."
+        "a": "Dat hangt af van de omvang: een dashboard staat er sneller dan een volledig platform. De planning leggen we per project vast, en je klikt eerst door een prototype, nog voor er code geschreven is."
       },
       {
         "q": "Kunnen jullie koppelen met mijn tools?",
@@ -554,7 +554,7 @@
       },
       {
         "q": "Wat gebeurt er na de livegang?",
-        "a": "Je team krijgt een training en je krijgt 30 dagen nazorg. Daarna kies je een pakket voor software-onderhoud, met hosting, back-ups en bugfixes. Nieuwe functies plannen we in wanneer je software moet meegroeien."
+        "a": "Je team krijgt een training. Daarna kies je een pakket voor software-onderhoud, vanaf € 99 per maand, met hosting, back-ups en bugfixes. Nieuwe functies plannen we in wanneer je software moet meegroeien."
       },
       {
         "q": "Kunnen we klein starten en uitbreiden?",

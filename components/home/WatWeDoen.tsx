@@ -257,7 +257,7 @@ const items = [
     no: "05",
     label: "ONDERHOUD & HOSTING",
     title: "Altijd snel, veilig en online.",
-    body: "Updates, back-ups en een maandrapport, zonder zorgen.",
+    body: "Hosting, updates en back-ups, zonder zorgen.",
     link: "Bekijk onderhoud",
     slug: "onderhoud-hosting",
     perks: ["Updates", "Back-ups", "Maandrapport"],

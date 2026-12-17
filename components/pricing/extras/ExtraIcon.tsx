@@ -1,5 +1,5 @@
 /**
- * Lijnpictogrammen voor de extra's op /prijzen (24 × 24, lijn in currentColor).
+ * Lijnpictogrammen voor de bouwstenen op /prijzen (24 × 24, lijn in currentColor).
  * Eén symbool per extra, in dezelfde lijnstijl als de rest van de site.
  */
 export type ExtraIconName =
@@ -9,8 +9,19 @@ export type ExtraIconName =
   | "taal"
   | "boeking"
   | "koppeling"
+  | "spoed"
+  | "uurwerk"
+  | "feedback"
+  | "seo"
+  | "seo-plus"
+  | "workflow"
   | "chatbot"
   | "nieuwsbrief"
+  | "regio"
+  | "blog"
+  | "verhuis"
+  | "opvolgmail"
+  | "login"
   | "dashboard"
   | "portaal"
   | "klanten"
@@ -67,6 +78,51 @@ const PATHS: Record<Exclude<ExtraIconName, keyof typeof SERVICE_PATHS>, React.Re
       <path d="M12 18v3" />
     </>
   ),
+  // Tekstballon met twee pijltjes in een kring.
+  feedback: (
+    <>
+      <path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-6l-4 3.5V17H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" />
+      <path d="M14.6 9a2.9 2.9 0 0 0-5.1-.6M9.4 12a2.9 2.9 0 0 0 5.1.6" />
+      <path d="M9.3 6.9v1.6h1.6M14.7 14.1v-1.6h-1.6" />
+    </>
+  ),
+  // Vergrootglas.
+  seo: (
+    <>
+      <circle cx="10.5" cy="10.5" r="6" />
+      <path d="m15 15 5.5 5.5" />
+    </>
+  ),
+  // Vergrootglas met een stijgende lijn.
+  "seo-plus": (
+    <>
+      <circle cx="10.5" cy="10.5" r="6.5" />
+      <path d="m15.3 15.3 5.2 5.2" />
+      <path d="m7.4 12.6 2.2-2.2 1.6 1.6 2.6-2.8" />
+    </>
+  ),
+  // Drie blokjes verbonden met lijnen.
+  workflow: (
+    <>
+      <rect x="3" y="4" width="6" height="5" rx="1.2" />
+      <rect x="15" y="4" width="6" height="5" rx="1.2" />
+      <rect x="9" y="15" width="6" height="5" rx="1.2" />
+      <path d="M9 6.5h6M6 9v3.5h6V15M18 9v3.5h-6" />
+    </>
+  ),
+  // Bliksem.
+  spoed: (
+    <>
+      <path d="M13 3 5.5 13.5H12L11 21l7.5-10.5H12Z" />
+    </>
+  ),
+  // Codehaken met een schuine streep.
+  uurwerk: (
+    <>
+      <path d="m8 7-5 5 5 5M16 7l5 5-5 5" />
+      <path d="m13.5 5-3 14" />
+    </>
+  ),
   // Tekstballon met een ster.
   chatbot: (
     <>
@@ -79,6 +135,47 @@ const PATHS: Record<Exclude<ExtraIconName, keyof typeof SERVICE_PATHS>, React.Re
     <>
       <rect x="3" y="5" width="18" height="14" rx="2" />
       <path d="m3.6 6.6 8.4 6 8.4-6" />
+    </>
+  ),
+  // Speld op de kaart.
+  regio: (
+    <>
+      <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" />
+      <circle cx="12" cy="10" r="2.4" />
+    </>
+  ),
+  // Krant met een titel en regels.
+  blog: (
+    <>
+      <rect x="3.5" y="4" width="17" height="16" rx="2" />
+      <path d="M7.5 8.5h9" />
+      <path d="M7.5 12h4M7.5 15.5h4" />
+      <rect x="13.5" y="11.5" width="3" height="4.5" rx=".6" />
+    </>
+  ),
+  // Doos met een pijl naar rechts.
+  verhuis: (
+    <>
+      <path d="M3.5 8.5 9 5.5l5.5 3v7L9 18.5l-5.5-3Z" />
+      <path d="M3.5 8.5 9 11.5l5.5-3M9 11.5v7" />
+      <path d="M16.5 12h5M19 9.5l2.5 2.5-2.5 2.5" />
+    </>
+  ),
+  // Envelop met een klokje.
+  opvolgmail: (
+    <>
+      <path d="M13 18.5H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4" />
+      <path d="m3.6 6.6 8.4 6 8.4-6" />
+      <circle cx="18" cy="17" r="3.5" />
+      <path d="M18 15.4V17l1.1.8" />
+    </>
+  ),
+  // Slot.
+  login: (
+    <>
+      <rect x="4.5" y="10.5" width="15" height="10" rx="2" />
+      <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" />
+      <path d="M12 14.5v2.5" />
     </>
   ),
 };

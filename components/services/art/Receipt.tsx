@@ -1,9 +1,9 @@
 import { fmt, ONDERHOUD } from "@/lib/pricing";
 
-const plus = ONDERHOUD.find((p) => p.id === "plus")!;
+const growth = ONDERHOUD.find((p) => p.id === "growth")!;
 const lowest = Math.min(...ONDERHOUD.map((p) => p.price).filter((price) => price > 0));
 
-/** De bon toont het pakket Plus (wekelijkse updates, kleine aanpassingen en maandrapport zitten pas vanaf Plus). */
+/** De bon toont het pakket Growth: updates en kleine aanpassingen zitten pas vanaf Maintenance, het maandrapport in Growth. */
 const entries = [
   {
     title: "Snelle hosting",
@@ -40,7 +40,7 @@ const entries = [
   {
     title: "Kleine aanpassingen",
     description:
-      "Een tekst wijzigen, een foto vervangen of een pagina toevoegen? Stuur een berichtje, wij regelen het.",
+      "Een tekst wijzigen of een foto vervangen? Stuur een berichtje, wij regelen het, tot 3 uur per maand.",
     icon: "4c724",
     width: 16,
     height: 16,
@@ -86,7 +86,7 @@ export default function Receipt() {
           {/* Gespatieerd voor het oog; screenreaders lezen "W3BVISION" (zoals in de footer). */}
           <p aria-hidden="true">W 3 B V I S I O N</p>
           <span className="sr-only">W3BVISION</span>{" "}
-          <span>PAKKET {plus.name.toUpperCase()} · PER MAAND</span>
+          <span>PAKKET {growth.name.toUpperCase()} · PER MAAND</span>
         </div>
         <div className="receipt-divider" aria-hidden="true" />
         <ul className="receipt-lines">
@@ -114,7 +114,7 @@ export default function Receipt() {
         <div className="receipt-total">
           <span>TOTAAL</span>{" "}
           <div>
-            <strong>€ {fmt(plus.price)} per maand</strong>{" "}
+            <strong>€ {fmt(growth.price)} per maand</strong>{" "}
             <p>alles hierboven inbegrepen · pakketten vanaf € {fmt(lowest)} per maand</p>
           </div>
         </div>

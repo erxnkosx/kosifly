@@ -8,7 +8,15 @@ import { ChoiceGroup, ChoiceOption, StepProgress } from "@/components/ui/Choice"
 import { Honeypot } from "@/components/ui/Honeypot";
 import { CheckSmall, LockIcon } from "@/components/ui/icons";
 import { SITE } from "@/lib/site";
-import { applyQuoteParams, calcQuote, fmt, type QuoteInput } from "@/lib/pricing";
+import {
+  calcQuote,
+  findMonthly,
+  fmt,
+  QUOTE_PARAMS,
+  readSelection,
+  type Selection,
+  type Track,
+} from "@/lib/pricing";
 
 /**
  * Contactformulier in drie stappen, in de stijl van de prijsberekenaar: dienst kiezen, budget en timing
@@ -17,7 +25,7 @@ import { applyQuoteParams, calcQuote, fmt, type QuoteInput } from "@/lib/pricing
  */
 
 const TOPICS = [
-  { id: "Website", title: "Website", text: "Een nieuwe website, eventueel met webshop" },
+  { id: "Website", title: "Website", text: "Een nieuwe website of webshop" },
   {
     id: "Web app",
     title: "Software op maat",
@@ -32,7 +40,7 @@ const TOPICS = [
   { id: "Onderhoud", title: "Onderhoud & hosting", text: "Voor je website of software" },
   { id: "Weet ik nog niet", title: "Weet ik nog niet", text: "We denken graag met je mee" },
 ];
-/** Budgetbanden volgens de prijzen in lib/pricing.ts: Starter, Professioneel en Groei, maatwerk en grote projecten. */
+/** Budgetbanden volgens de prijzen in lib/pricing.ts: websites en AI, webshops en software, grote projecten. */
 const BUDGETS = [
   { id: "<2000", name: "< € 2.000" },
   { id: "2000-5000", name: "€ 2.000 – 5.000" },
@@ -64,23 +72,17 @@ const SERVICE_ALIASES: Record<string, string> = {
   "AI & automatisaties": "Automatisatie",
   "Onderhoud & hosting": "Onderhoud",
 };
-/** Diensten uit een websiteberekening, vertaald naar de keuzes van stap 1. */
-const QUOTE_TOPICS: Record<string, string> = {
-  Website: "Website",
-  Webshop: "Website",
-  "Lokale SEO": "Lokale SEO",
-  "Onderhoud & hosting": "Onderhoud",
+/** Onderwerp in het formulier per dienst uit de prijsberekenaar. */
+const TRACK_TOPICS: Record<Track, string> = {
+  website: "Website",
+  webshop: "Website",
+  automatisatie: "Automatisatie",
+  chatbot: "Automatisatie",
+  software: "Web app",
+  onderhoud: "Onderhoud",
 };
-const QUOTE_KEYS = ["diensten", "pakket", "extras", "onderhoud", "seo", "paginas", "talen"];
-const QUOTE_BASE: QuoteInput = {
-  services: ["Website"],
-  pkg: "bedrijfssite",
-  extras: [],
-  onderhoud: "geen",
-  seo: "geen",
-  pages: 0,
-  languages: 0,
-};
+/** Keuzes uit de vragenlijst "Bereken je prijs": een dienst met een pakket, of enkel onderhoud. */
+type QuoteChoice = { track: Track; sel: Selection };
 
 type Calculation = { aanvragen: number; minuten: number; uurtarief: number };
 
@@ -134,7 +136,7 @@ export function ContactForm() {
   const [planning, setPlanning] = useState("");
   // Vooraf ingevuld bericht, bv. de antwoorden uit de prijsberekenaar (?bericht=…).
   const [prefill, setPrefill] = useState("");
-  const [quote, setQuote] = useState<QuoteInput | null>(null);
+  const [quote, setQuote] = useState<QuoteChoice | null>(null);
   /** Querystring van de berekening, om ze in de prijsberekenaar aan te passen. */
   const [quoteQuery, setQuoteQuery] = useState("");
   const [calculation, setCalculation] = useState<Calculation | null>(null);
@@ -147,17 +149,18 @@ export function ContactForm() {
     const params = new URLSearchParams(window.location.search);
     const chosen = new Set<string>();
     const service = params.get("dienst");
-    if (service) chosen.add(SERVICE_ALIASES[service] ?? service);
     let fromCalculator = false;
-    if (QUOTE_KEYS.some((key) => params.has(key))) {
-      const q = applyQuoteParams(QUOTE_BASE, params);
-      for (const s of q.services) if (QUOTE_TOPICS[s]) chosen.add(QUOTE_TOPICS[s]);
+    const picked = QUOTE_PARAMS.some((key) => params.has(key)) ? readSelection(params) : null;
+    if (picked?.track && (picked.sel.pkg || picked.track === "onderhoud")) {
+      const { track, sel } = picked;
+      chosen.add(TRACK_TOPICS[track]);
+      if (track !== "onderhoud" && sel.onderhoud !== "geen") chosen.add("Onderhoud");
       const query = new URLSearchParams(params);
       query.delete("tab");
-      setQuote(q);
+      setQuote({ track, sel });
       setQuoteQuery(query.toString());
       fromCalculator = true;
-    }
+    } else if (service) chosen.add(SERVICE_ALIASES[service] ?? service);
     const message = (params.get("bericht") ?? "").slice(0, 2000);
     const calc = readCalculation(params);
     setPrefill(message);
@@ -174,7 +177,25 @@ export function ContactForm() {
 
   const step = STEPS[index];
   const last = index === STEPS.length - 1;
-  const result = quote ? calcQuote(quote) : null;
+  const result = quote && quote.track !== "onderhoud" ? calcQuote(quote.sel) : null;
+  const maintenance =
+    quote?.track === "onderhoud" ? findMonthly("website", quote.sel.onderhoud) : undefined;
+  // Wat er in de mail aan het team komt: de keuzes en de berekende prijs.
+  const quotePayload = quote
+    ? {
+        dienst: quote.track,
+        ...quote.sel,
+        ...(result
+          ? {
+              pakket: result.pkg.name,
+              eenmalig: result.once,
+              vanaf: result.hasFrom,
+              perMaand: result.monthly,
+              lijnen: [...result.lines, ...result.monthlyLines],
+            }
+          : { onderhoud: maintenance?.name ?? "", perMaand: maintenance?.price ?? 0 }),
+      }
+    : undefined;
   const go = (n: number) => {
     moved.current = true;
     setIndex(n);
@@ -201,7 +222,7 @@ export function ContactForm() {
           budget,
           planning,
           calculation,
-          quote: quote && result ? { ...quote, ...result } : undefined,
+          quote: quotePayload,
         }),
       });
       const answer = await response.json().catch(() => null);
@@ -250,16 +271,20 @@ export function ContactForm() {
       </div>
       <StepProgress steps={STEPS.length} current={index} />
 
-      {(calculation || result || prefill) && (
+      {(calculation || quote || prefill) && (
         <div className="contact-context">
-          {result ? (
+          {quote ? (
             <>
-              <strong>Je prijsindicatie is overgenomen</strong>
+              <strong>Je berekende prijs is overgenomen</strong>
               <br />
               {[
-                result.once > 0 &&
-                  `€ ${fmt(result.once)}${result.high > result.once ? ` – € ${fmt(result.high)}` : ""} eenmalig`,
-                result.monthly > 0 && `€ ${fmt(result.monthly)} per maand`,
+                result &&
+                  `${result.hasFrom ? "vanaf " : ""}€ ${fmt(result.once)} eenmalig (${result.pkg.name})`,
+                result
+                  ? result.monthly > 0 &&
+                    `${result.monthlyFrom ? "vanaf " : ""}€ ${fmt(result.monthly)} per maand`
+                  : maintenance &&
+                    `€ ${fmt(maintenance.price)} per maand (onderhoud ${maintenance.name})`,
               ]
                 .filter(Boolean)
                 .join(" · ")}

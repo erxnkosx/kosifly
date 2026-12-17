@@ -351,7 +351,7 @@ function MonthCalendar() {
         <div className="mo-head">
           <p>
             <strong>Een maand bij W3BVISION</strong>
-            <small>Voorbeeld · vanaf Plus</small>
+            <small>Voorbeeld · Growth</small>
           </p>
           <span className="mo-live">
             <img src="/figma/maand/live.svg" alt="" width={20} height={20} />
@@ -386,7 +386,7 @@ function MonthCalendar() {
         </div>
       </div>
       <div className="mo-inc">
-        <p className="mo-title">Elke maand inbegrepen vanaf Plus</p>
+        <p className="mo-title">Elke maand inbegrepen in Growth</p>
         <ul>
           {included.map((x) => (
             <li key={x.key} className={"is-" + x.key}>

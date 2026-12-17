@@ -28,11 +28,14 @@ export type Gemeente = {
   vraag: { q: string; a: string };
 };
 
-/** Prijs van een extra uit lib/pricing.ts, bv. "€ 480", zodat de antwoorden altijd de prijslijst volgen. */
-import { EXTRAS, fmt } from "@/lib/pricing";
+/** Prijzen uit lib/pricing.ts, bv. "€ 350" of "vanaf € 750", zodat de antwoorden altijd de prijslijst volgen. */
+import { AUTOMATIONS, extra, fmt, WEBSITES, type ExtraId } from "@/lib/pricing";
 
-const extraPrijs = (id: (typeof EXTRAS)[number]["id"]) =>
-  `€ ${fmt(EXTRAS.find((e) => e.id === id)!.unit)}`;
+const prijs = (p: { price: number; from?: boolean }) =>
+  `${p.from ? "vanaf " : ""}€ ${fmt(p.price)}`;
+const extraPrijs = (id: ExtraId) => prijs(extra(id));
+const essential = WEBSITES[0];
+const automatisatie = AUTOMATIONS[0];
 
 export const GROEPEN = [
   { id: "klein-brabant", naam: "Klein-Brabant" },
@@ -100,7 +103,7 @@ export const GEMEENTEN: readonly Gemeente[] = [
     buren: ["puurs-sint-amands", "boom", "mechelen", "bornem"],
     vraag: {
       q: "Ik werk in heel de regio. Kan ik dan ook in de omliggende gemeenten gevonden worden?",
-      a: "Ja. Met lokale SEO Regio werken we voor tot zes gemeenten en zes diensten tegelijk: je site krijgt lokale pagina’s per regio, en je Google-profiel toont het juiste werkgebied.",
+      a: `Ja. Daarvoor maken we een eigen pagina per gemeente met een unieke tekst, en zorgen we dat je Google-profiel het juiste werkgebied toont. Dat doen we met SEO setup (${extraPrijs("seo-setup")}) of, voor meer gemeenten, uitgebreide SEO (${extraPrijs("seo-plus")}).`,
     },
   },
   {
@@ -120,7 +123,7 @@ export const GEMEENTEN: readonly Gemeente[] = [
     buren: ["niel", "rumst", "willebroek", "hemiksem"],
     vraag: {
       q: "Helpen jullie ook met reviews en het Google-profiel?",
-      a: "Ja, dat zit in lokale SEO. We optimaliseren je Google-profiel, houden het actief en zetten een vaste reviewflow op: na elke klus krijgt je klant automatisch een vraag om een review, met een directe link.",
+      a: `Ja. Je Google-profiel richten we volledig in met SEO setup (${extraPrijs("seo-setup")}). Voor reviews kan een automatisatie helpen: na elke klus krijgt je klant vanzelf een vraag om een review, met een directe link. Dat is één workflow, zoals in ${automatisatie.name} (${prijs(automatisatie)}).`,
     },
   },
   {
@@ -160,7 +163,7 @@ export const GEMEENTEN: readonly Gemeente[] = [
     buren: ["boom", "hemiksem", "puurs-sint-amands", "rumst"],
     vraag: {
       q: "Is een website wel nodig voor een kleine zaak in Niel?",
-      a: "Een goed Google-profiel brengt al veel, maar een eigen website maakt het af: daar zien klanten wat je doet en wat het kost, en daar vragen ze een offerte aan. Starter is gemaakt voor kleine zaken die vooral dat nodig hebben.",
+      a: `Een goed Google-profiel brengt al veel, maar een eigen website maakt het af: daar zien klanten wat je doet en wat het kost, en daar vragen ze een offerte aan. ${essential.name} (${prijs(essential)}) is gemaakt voor kleine zaken die vooral dat nodig hebben.`,
     },
   },
   {
@@ -180,7 +183,7 @@ export const GEMEENTEN: readonly Gemeente[] = [
     buren: ["niel", "antwerpen", "boom", "rumst"],
     vraag: {
       q: "Kan ik tegen grote zaken uit Antwerpen op?",
-      a: "Voor wie in je buurt zoekt wel. Google weegt afstand mee, dus een lokale zaak met een goed profiel en goede reviews staat vaak boven een grotere zaak verderop. Garanties op een plaats geven we niet, wel elke maand cijfers.",
+      a: "Voor wie in je buurt zoekt wel. Google weegt afstand mee, dus een lokale zaak met een goed profiel en goede reviews staat vaak boven een grotere zaak verderop. Garanties op een plaats geven we niet.",
     },
   },
   {
@@ -200,7 +203,7 @@ export const GEMEENTEN: readonly Gemeente[] = [
     buren: ["willebroek", "rumst", "lier", "antwerpen"],
     vraag: {
       q: "Hoe kom ik in Mechelen in de top drie van Google Maps?",
-      a: "Niemand kan dat beloven, want niemand bepaalt de volgorde in Google. Wat wel werkt: een volledig profiel, de juiste categorie, regelmatig nieuwe reviews en een website die bevestigt wat je profiel zegt. Elke maand zie je in je rapport waar je staat.",
+      a: "Niemand kan dat beloven, want niemand bepaalt de volgorde in Google. Wat wel werkt: een volledig profiel, de juiste categorie, regelmatig nieuwe reviews en een website die bevestigt wat je profiel zegt.",
     },
   },
   {
@@ -249,7 +252,7 @@ export const GEMEENTEN: readonly Gemeente[] = [
     buren: ["bornem", "dendermonde", "antwerpen", "puurs-sint-amands"],
     vraag: {
       q: "Ik lever of werk in heel het Waasland. Hoe pak je dat aan?",
-      a: "Met lokale SEO Regio, voor tot zes gemeenten en zes diensten. Je site krijgt lokale pagina’s per regio, en je Google-profiel een werkgebied met de gemeenten waar je echt komt. Zo verschijn je ook in Temse, Beveren of Stekene.",
+      a: `Met een eigen pagina per gemeente, met een unieke tekst, en een Google-profiel met de gemeenten waar je echt komt. Zo verschijn je ook in Temse, Beveren of Stekene. Dat doen we met uitgebreide SEO, ${extraPrijs("seo-plus")}.`,
     },
   },
   {
@@ -297,7 +300,7 @@ export const GEMEENTEN: readonly Gemeente[] = [
     buren: ["mechelen", "antwerpen", "rumst"],
     vraag: {
       q: "Kan ik klanten online een afspraak laten maken?",
-      a: `Ja. We bouwen een boekings- of offertemodule in je site, als extra vanaf ${extraPrijs("boeking")}. Zo boekt een klant meteen, ook buiten je openingsuren.`,
+      a: `Ja. We koppelen je site aan een online agenda, als extra API-integratie (${extraPrijs("koppeling")}). Zo boekt een klant meteen, ook buiten je openingsuren.`,
     },
   },
   {
@@ -399,7 +402,7 @@ export const GEMEENTEN: readonly Gemeente[] = [
     buren: ["aalst", "mechelen", "willebroek"],
     vraag: {
       q: "Kunnen jullie mijn website ook in het Frans en Engels maken?",
-      a: `Ja. Een extra taal kost ${extraPrijs("taal")} per taal. Elke taal krijgt eigen pagina’s, zodat Google ze apart kan tonen aan wie in die taal zoekt.`,
+      a: "Dat kan. Elke taal krijgt eigen pagina’s, zodat Google ze apart kan tonen aan wie in die taal zoekt. Een meertalige site staat niet in onze vaste pakketten: wat het kost, bekijken we samen in de kennismaking.",
     },
   },
 ];

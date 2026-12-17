@@ -14,10 +14,10 @@ export function Werkwijze() {
       label="ZO WERKEN WE"
       heading={
         <>
-          Live in <span className="process-emphasis">vijf weken.</span>
+          Je weet vooraf <span className="process-emphasis">wanneer je live gaat.</span>
         </>
       }
-      description="Zo loopt een Professioneel-site: vier fases over vijf weken. Starter is sneller klaar, Groei duurt zes tot acht weken. Je ziet per week wat er gebeurt en wat we van jou nodig hebben."
+      description="Zo loopt een website: vier fases, van kennismaking tot livegang. De planning leggen we per project samen vast, en je ziet per fase wat er gebeurt en wat we van jou nodig hebben."
       steps={webdesignPhases}
       note={process.note}
       action={

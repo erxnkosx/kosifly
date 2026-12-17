@@ -1,11 +1,11 @@
-import { ONDERHOUD, PACKAGES, SEO } from "@/lib/pricing";
+import { ONDERHOUD, extra, lowestPrice } from "@/lib/pricing";
 import type { services, ServiceSlug } from "@/lib/services";
 import { ORGANIZATION_ID, SITE } from "@/lib/site";
 
 const lowest = (plans: readonly { price: number }[]) =>
   Math.min(...plans.map((p) => p.price).filter((price) => price > 0));
 
-/** Vanaf-prijs per dienst, uit dezelfde data als /prijzen. Maatwerk (web apps, AI) krijgt een offerte: geen prijs. */
+/** Vanaf-prijs per dienst, uit dezelfde data als /prijzen. */
 function priceSpecification(slug: ServiceSlug) {
   const monthly = (price: number) => ({
     "@type": "UnitPriceSpecification",
@@ -21,12 +21,15 @@ function priceSpecification(slug: ServiceSlug) {
   });
   switch (slug) {
     case "webdesign":
-      return once(lowest(PACKAGES));
+      return once(lowestPrice("website"));
+    // De SEO-basis zit in elke website; lokale SEO apart start bij SEO setup.
     case "lokale-seo":
-      return monthly(lowest(SEO));
+      return once(extra("seo-setup").price);
     case "web-apps":
+      return once(lowestPrice("software"));
+    // Automatisaties en chatbots: de goedkoopste van de twee.
     case "ai-automatisaties":
-      return null;
+      return once(Math.min(lowestPrice("automatisatie"), lowestPrice("chatbot")));
     case "onderhoud-hosting":
       return monthly(lowest(ONDERHOUD));
   }

@@ -91,7 +91,9 @@ export function Rapporten() {
                   klaar={async (gepubliceerd) => {
                     sluit();
                     await herlaad();
-                    meldBewaard(gepubliceerd ? "Gepubliceerd, de klant krijgt een mail" : "Bewaard");
+                    meldBewaard(
+                      gepubliceerd ? "Gepubliceerd, de klant krijgt een mail" : "Bewaard",
+                    );
                   }}
                 />
               ) : (
@@ -206,7 +208,7 @@ export function Rapporten() {
             <Leeg
               icoon="rapporten"
               titel="Nog geen maandrapporten"
-              tekst="Met Lokale SEO of een onderhoudspakket krijg je hier elke maand een rapport, rond de 5e."
+              tekst="Met onderhoud Growth krijg je hier elke maand een rapport, rond de 5e."
             />
           </Kaart>
         ))}
@@ -271,7 +273,9 @@ function RapportFormulier({
         cijfers: ingevuld(),
         aantekeningen: [
           samenvatting,
-          naarRegels(gedaan).length ? `Wat we deze maand deden: ${naarRegels(gedaan).join("; ")}` : "",
+          naarRegels(gedaan).length
+            ? `Wat we deze maand deden: ${naarRegels(gedaan).join("; ")}`
+            : "",
           naarRegels(volgende).length ? `Volgende maand: ${naarRegels(volgende).join("; ")}` : "",
         ]
           .filter(Boolean)
@@ -338,12 +342,7 @@ function RapportFormulier({
         )}
         {!bestaand && (
           <Veld label="Maand">
-            <input
-              type="month"
-              required
-              value={maand}
-              onChange={(e) => setMaand(e.target.value)}
-            />
+            <input type="month" required value={maand} onChange={(e) => setMaand(e.target.value)} />
           </Veld>
         )}
         <div className="pt-veld">
@@ -394,11 +393,7 @@ function RapportFormulier({
             <textarea rows={4} value={gedaan} onChange={(e) => setGedaan(e.target.value)} />
           </Veld>
           <Veld label="Volgende maand" hint="Eén punt per regel.">
-            <textarea
-              rows={4}
-              value={volgende}
-              onChange={(e) => setVolgende(e.target.value)}
-            />
+            <textarea rows={4} value={volgende} onChange={(e) => setVolgende(e.target.value)} />
           </Veld>
         </div>
         <Veld
@@ -448,11 +443,7 @@ function RapportFormulier({
         </Veld>
         {!alGepubliceerd && (
           <label className="pt-vink">
-            <input
-              type="checkbox"
-              checked={melden}
-              onChange={(e) => setMelden(e.target.checked)}
-            />
+            <input type="checkbox" checked={melden} onChange={(e) => setMelden(e.target.checked)} />
             Klant een mail sturen bij publiceren
           </label>
         )}

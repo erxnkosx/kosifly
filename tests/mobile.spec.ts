@@ -113,7 +113,8 @@ test("mobile price controls, comparison scroll and quote handoff", async ({ page
     expect(bounds!.x).toBeGreaterThanOrEqual(0);
     expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(320);
   }
-  // De vergelijking toont de drie pakketten naast elkaar en past zonder horizontaal scrollen.
+  // De vergelijking staat op gsm dicht; open toont ze de drie pakketten naast elkaar, zonder horizontaal scrollen.
+  await page.locator(".prijs-compare-details summary").tap();
   const table = page.getByRole("region", { name: "Pakketten vergelijken" });
   expect(await table.evaluate((el) => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
   expect((await table.boundingBox())!.x + (await table.boundingBox())!.width).toBeLessThanOrEqual(
@@ -122,18 +123,23 @@ test("mobile price controls, comparison scroll and quote handoff", async ({ page
   await page.locator(".prijs-hero-actions a", { hasText: "Bereken je prijs" }).tap();
   const wizard = page.locator("dialog.price-wizard");
   await wizard.locator('input[name="dienst"][value="website"]').locator("..").tap();
-  await wizard.locator(".pw-foot .sbtn-primary").tap();
-  // Professioneel: bij Groei zit copywriting al in het pakket en staat de kaart er niet.
-  await wizard.locator('input[name="pakket"][value="bedrijfssite"]').locator("..").tap();
-  await wizard.locator(".pw-foot .sbtn-primary").tap();
-  await wizard.locator(".choice label", { hasText: "Copywriting" }).tap();
+  const next = wizard.locator(".pw-foot .sbtn-primary");
+  await next.tap();
+  await wizard.locator('input[name="pakket"][value="essential"]').locator("..").tap();
+  await next.tap();
+  // Een extra pagina met een teller (tikvlakken van minstens 44px) en een spoedoplevering.
+  await wizard.locator(".choice label", { hasText: "Extra websitepagina" }).tap();
   const plus = wizard.getByRole("button", { name: "Meer pagina’s" });
   const box = await plus.boundingBox();
   expect(box!.width).toBeGreaterThanOrEqual(44);
-  const pages = Number((await wizard.locator(".pw-stepper output").innerText()).split(" ")[0]);
+  const output = wizard.locator(".pw-stepper output").first();
   await plus.tap();
-  await expect(wizard.locator(".pw-stepper output")).toHaveText(`${pages + 1} pagina’s`);
-  for (let step = 0; step < 2; step++) await wizard.locator(".pw-foot .sbtn-primary").tap();
+  await expect(output).toHaveText("2 pagina’s");
+  await wizard.locator(".choice label", { hasText: "Spoedoplevering" }).tap();
+  for (let step = 0; step < 2; step++) await next.tap();
+  // € 1.250 + 2 × € 125 = € 1.500, plus 25 % spoed (€ 375): € 1.875.
+  await expect(wizard.locator(".pw-lines")).toContainText(/Spoedoplevering \(\+25\s%\)/);
+  await expect(wizard.locator(".pw-total").first()).toContainText("€ 1.875");
   await wizard.getByRole("link", { name: /Vraag deze offerte aan/ }).tap();
   await expect(page).toHaveURL(/tab=offerte/);
   await expect(page.getByRole("heading", { name: "Hoe bereiken we je?" })).toBeVisible();

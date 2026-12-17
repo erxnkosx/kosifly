@@ -1,10 +1,8 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
 import { SwipeDots } from "@/components/services/SwipeDots";
-import { BtnArrow } from "@/components/ui/BtnArrow";
-import { fmt } from "@/lib/pricing";
-import { SEO_PLANS, type Plan } from "../monthly/MonthlyPlans.data";
-import { WEBSITE_PACKAGES } from "../websites/Websites.data";
+import { fmt, WEBSITES, type Package } from "@/lib/pricing";
+import type { Plan } from "../monthly/MonthlyPlans.data";
+import { FEATURED, RECOMMENDED } from "../websites/Websites.data";
 import { calculatorHref } from "../wizard/calculatorHref";
 import { PlanCard } from "./PlanCard";
 
@@ -34,64 +32,40 @@ export function PlanGrid(props: RowProps) {
   );
 }
 
-/** De drie websitepakketten. */
-export const websiteCards = () =>
-  WEBSITE_PACKAGES.map((pkg) => (
+/** Projectpakketten van één dienst (websites, webshops, AI, software), met hun inhoud uit de prijslijst. */
+export const packageCards = (packages: readonly Package[]) =>
+  packages.map((pkg) => (
     <PlanCard
       key={pkg.id}
-      name={pkg.title}
-      tagline={pkg.description}
+      name={pkg.name}
+      tagline={pkg.audience}
       price={`€ ${fmt(pkg.price)}`}
-      from
+      from={pkg.from}
       note="eenmalig · excl. btw"
-      delivery={pkg.delivery}
       features={pkg.features}
-      featured={pkg.featured}
-      chip={pkg.featured ? "Meest gekozen" : undefined}
-      cta={{ label: `Kies ${pkg.title}`, href: calculatorHref({ pakket: pkg.id }) }}
+      featured={FEATURED.has(pkg.id)}
+      chip={pkg.id === RECOMMENDED ? "Onze aanrader" : undefined}
+      cta={{ label: `Kies ${pkg.name}`, href: calculatorHref({ pakket: pkg.id }) }}
     />
   ));
 
-/** Maandpakketten (onderhoud, lokale SEO, software); het eenmalige opstartpakket staat apart. */
+/** De drie websitepakketten. */
+export const websiteCards = () => packageCards(WEBSITES);
+
+/** Maandpakketten (website-, AI- en software-onderhoud). */
 export const planCards = (plans: readonly Plan[], kind?: string) =>
-  plans
-    .filter((plan) => plan.tone !== "outline")
-    .map((plan) => (
-      <PlanCard
-        key={plan.id}
-        name={plan.name}
-        kind={kind}
-        tagline={plan.tagline}
-        price={plan.price}
-        unit={plan.unit}
-        note={plan.note}
-        features={plan.features}
-        featured={plan.tone === "featured"}
-        cta={plan.cta}
-      />
-    ));
-
-const seoStart = SEO_PLANS.find((plan) => plan.id === "opstart")!;
-
-/** Eenmalige opstart van lokale SEO, naast de maandpakketten. */
-export function SeoStartCard() {
-  return (
-    <article className="prijs-card prijs-card-start">
-      <p className="prijs-card-kind">Eenmalig, bij de start</p>
-      <h3>{seoStart.name}</h3>
-      <p className="prijs-card-tagline">{seoStart.tagline}</p>
-      <p className="prijs-card-price">
-        <b>{seoStart.price}</b>
-      </p>
-      <p className="prijs-card-note">{seoStart.note}</p>
-      <ul className="prijs-check">
-        {seoStart.features.map((feature) => (
-          <li key={feature}>{feature}</li>
-        ))}
-      </ul>
-      <Link href={seoStart.cta.href} className="sbtn sbtn-outline prijs-card-cta">
-        {seoStart.cta.label} <BtnArrow />
-      </Link>
-    </article>
-  );
-}
+  plans.map((plan) => (
+    <PlanCard
+      key={plan.id}
+      name={plan.name}
+      kind={kind}
+      tagline={plan.tagline}
+      price={plan.price}
+      from={plan.from}
+      unit={plan.unit}
+      note={plan.note}
+      features={plan.features}
+      featured={plan.tone === "featured"}
+      cta={plan.cta}
+    />
+  ));

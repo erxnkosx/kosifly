@@ -1,14 +1,14 @@
 import Link from "next/link";
 import { isValidElement, type ReactNode } from "react";
 import {
-  EXTRAS,
-  EXTRA_PAGE_PRICE,
-  INTEGRATION_FROM,
-  MAATWERK_START,
+  AUTOMATIONS,
   ONDERHOUD,
-  PACKAGES,
-  WEBSHOP_PRICE,
+  SOFTWARE,
+  SUBSCRIPTION_MONTHS,
+  WEBSITES,
+  extra,
   fmt,
+  lowestPrice,
 } from "@/lib/pricing";
 import { srcSet } from "@/lib/responsive";
 
@@ -52,10 +52,14 @@ export type Post = {
 };
 
 const eur = (n: number) => `€ ${fmt(n)}`;
-const [starter, pro, groei] = PACKAGES;
-const ai = MAATWERK_START.Automatisatie;
-const [, basis, plus, partner] = ONDERHOUD;
-const extra = (id: (typeof EXTRAS)[number]["id"]) => EXTRAS.find((e) => e.id === id)!.unit;
+/** "€ 750" of "vanaf € 750". */
+const vanaf = (p: { price: number; from?: boolean }) => `${p.from ? "vanaf " : ""}${eur(p.price)}`;
+const [essential, business, premium] = WEBSITES;
+const [, care, maintenance, growth] = ONDERHOUD;
+const [autoStarter, autoBusiness, autoPremium] = AUTOMATIONS;
+const [dashboard, portaal] = SOFTWARE;
+const spoed = extra("spoed").percent;
+const looptijd = `Een abonnement wordt vooraf gefactureerd en heeft een eerste looptijd van ${SUBSCRIPTION_MONTHS} maanden, tenzij we iets anders afspreken.`;
 
 export const POSTS: Post[] = [
   {
@@ -73,15 +77,15 @@ export const POSTS: Post[] = [
     faq: [
       {
         q: "Wat kost een eenvoudige website bij W3BVISION?",
-        a: `Een compacte site (Starter) kost vanaf ${eur(starter.price)} exclusief btw, met vijf pagina’s en live in 3 tot 4 weken.`,
+        a: `Een one-page site (${essential.name}) kost ${eur(essential.price)} exclusief btw, met tot 5 inhoudelijke secties, een contactformulier en ${essential.rounds} feedbackrondes.`,
       },
       {
         q: "Zijn er ook kosten per maand?",
-        a: `Ja: hosting en onderhoud. Bij W3BVISION is dat ${eur(basis.price)}, ${eur(plus.price)} of ${eur(partner.price)} per maand, afhankelijk van wat erin zit. Het is maandelijks opzegbaar.`,
+        a: `Ja: hosting en onderhoud. Bij W3BVISION is dat ${eur(care.price)}, ${eur(maintenance.price)} of ${eur(growth.price)} per maand, afhankelijk van wat erin zit. ${looptijd}`,
       },
       {
         q: "Hoe weet ik vooraf wat mijn site kost?",
-        a: "Met de prijsberekenaar op de prijzenpagina zie je meteen een richtprijs. Na een gratis kennismaking krijg je een vaste prijs, zonder verrassingen achteraf.",
+        a: "Met de prijsberekenaar op de prijzenpagina zie je meteen wat je keuzes kosten. Na een gratis kennismaking leggen we alles vast in een voorstel, zonder verrassingen achteraf.",
       },
     ],
     tags: ["prijs website", "website laten maken", "webdesign", "offerte"],
@@ -124,25 +128,34 @@ export const POSTS: Post[] = [
         title: "Wat een KMO-site kost bij W3BVISION",
         content: (
           <>
-            <p>Ter vergelijking, onze vaste vanafprijzen, exclusief btw:</p>
+            <p>Ter vergelijking, onze vaste prijzen, exclusief btw:</p>
             <ul>
               <li>
-                <strong>Starter, vanaf {eur(starter.price)}:</strong> tot {starter.pages} pagina’s,
-                live in {starter.weeks} tot {starter.weeksMax} weken. Je levert de teksten zelf aan.
+                <strong>
+                  {essential.name}, {eur(essential.price)}:
+                </strong>{" "}
+                een one-page site met tot 5 secties en een contactformulier.
               </li>
               <li>
-                <strong>Professioneel, vanaf {eur(pro.price)}:</strong> tot {pro.pages} pagina’s, en
-                we schrijven mee aan je teksten. Live in {pro.weeks} tot {pro.weeksMax} weken.
+                <strong>
+                  {business.name}, {eur(business.price)}:
+                </strong>{" "}
+                tot {business.pages} pagina’s, met contact- en offerteformulieren en
+                conversietracking.
               </li>
               <li>
-                <strong>Groei, vanaf {eur(groei.price)}:</strong> tot {groei.pages} pagina’s, met de
-                teksten volledig door ons geschreven. Live in {groei.weeks} tot {groei.weeksMax}{" "}
-                weken.
+                <strong>
+                  {premium.name}, {eur(premium.price)}:
+                </strong>{" "}
+                tot {premium.pages} pagina’s, met een CMS, geavanceerde formulieren, animaties en
+                basis API-integraties.
               </li>
             </ul>
             <p>
-              Een webshop komt erbij vanaf {eur(WEBSHOP_PRICE)}. In elk pakket zitten een ontwerp op
-              maat, een site die eerst voor de gsm gemaakt is en de SEO-basis.
+              Een webshop start bij {eur(lowestPrice("webshop"))}. In elk pakket zitten een ontwerp
+              op maat, een site die op elk scherm werkt, de SEO-basis, analytics en een snelle
+              laadtijd. De teksten lever je zelf aan, of je laat ze schrijven voor{" "}
+              {eur(extra("copywriting").price)} per pagina.
             </p>
           </>
         ),
@@ -152,13 +165,25 @@ export const POSTS: Post[] = [
         title: "Extra’s die de prijs bepalen",
         content: (
           <ul>
-            <li>Een extra pagina: {eur(EXTRA_PAGE_PRICE)}.</li>
-            <li>Copywriting: {eur(extra("copywriting"))} per pagina.</li>
-            <li>Een extra taal: {eur(extra("taal"))} per taal.</li>
-            <li>Een boekings- of offertemodule: vanaf {eur(extra("boeking"))}.</li>
-            <li>Een AI-chatbot op je site: vanaf {eur(extra("chatbot"))}.</li>
-            <li>Logo en huisstijl: vanaf {eur(extra("logo"))}.</li>
-            <li>Een koppeling met je CRM of een andere tool: vanaf {eur(INTEGRATION_FROM)}.</li>
+            <li>Een extra pagina: {eur(extra("pagina").price)}.</li>
+            <li>Een extra feedbackronde: {eur(extra("feedback").price)}.</li>
+            <li>Teksten laten schrijven: {eur(extra("copywriting").price)} per pagina.</li>
+            <li>
+              Gevonden worden in meer gemeenten: SEO setup voor {eur(extra("seo-setup").price)} of
+              uitgebreide SEO {vanaf(extra("seo-plus"))}.
+            </li>
+            <li>
+              Een koppeling met je CRM of een andere tool: {vanaf(extra("koppeling"))} per
+              integratie.
+            </li>
+            <li>Een migratie van je huidige website: {vanaf(extra("migratie"))}.</li>
+            <li>Extra development: {eur(extra("development").price)} per uur.</li>
+            <li>Een spoedoplevering: {spoed} % bovenop de projectprijs.</li>
+            <li>
+              Een AI-chatbot op je site is een apart project, dat start bij{" "}
+              {eur(lowestPrice("chatbot"))}. Het verbruik van de AI betaal je rechtstreeks aan de
+              AI-provider.
+            </li>
           </ul>
         ),
       },
@@ -170,8 +195,8 @@ export const POSTS: Post[] = [
             <p>
               Een website heeft hosting, updates en back-ups nodig. Sommige bureaus rekenen dat
               apart aan, andere stoppen het in een abonnement. Vraag het altijd na. Bij W3BVISION
-              kost onderhoud en hosting {eur(basis.price)}, {eur(plus.price)} of{" "}
-              {eur(partner.price)} per maand, maandelijks opzegbaar.
+              kost onderhoud en hosting {eur(care.price)} ({care.name}), {eur(maintenance.price)} (
+              {maintenance.name}) of {eur(growth.price)} ({growth.name}) per maand. {looptijd}
             </p>
             <p>
               Een domeinnaam komt er nog bij, maar die kost meestal maar enkele euro’s per jaar.
@@ -449,11 +474,11 @@ export const POSTS: Post[] = [
     faq: [
       {
         q: "Hoe lang duurt het om een website te laten maken?",
-        a: "Bij W3BVISION 3 tot 4 weken voor Starter, 4 tot 6 weken voor Professioneel en 6 tot 8 weken voor Groei, als je feedback binnen twee werkdagen terugkomt.",
+        a: `Dat hangt af van de omvang van je site en hoe snel je feedback en materiaal klaar zijn. Bij W3BVISION leggen we de planning en de opleverdatum per project vast, nog voor we beginnen. Moet het sneller, dan kan het met een spoedoplevering (+${spoed} %).`,
       },
       {
         q: "Moet ik zelf de teksten schrijven?",
-        a: "Dat hoeft niet. In Professioneel schrijven we mee aan je teksten, in Groei schrijven we ze volledig. Bij Starter lever je ze zelf aan of kies je copywriting als extra.",
+        a: `Dat hoeft niet. Je kan ze zelf aanleveren, want niemand kent je zaak beter, of ze laten schrijven: copywriting kost ${eur(extra("copywriting").price)} per pagina.`,
       },
       {
         q: "Is de website daarna van mij?",
@@ -494,8 +519,8 @@ export const POSTS: Post[] = [
               <li>een contactpagina met formulier, adres en openingsuren.</li>
             </ul>
             <p>
-              Heb je meer nodig, zoals een boekingsmodule, een offerteformulier, meerdere talen of
-              een webshop? Zet het nu al op de lijst: het bepaalt de prijs en de planning.
+              Heb je meer nodig, zoals een offerteformulier, een koppeling met je CRM of een
+              webshop? Zet het nu al op de lijst: het bepaalt de prijs en de planning.
             </p>
           </>
         ),
@@ -506,21 +531,21 @@ export const POSTS: Post[] = [
         content: (
           <>
             <p>
-              De prijs hangt af van het aantal pagina’s, wie de teksten schrijft en welke functies
-              je nodig hebt. Ter vergelijking, bij W3BVISION:
+              De prijs hangt af van het aantal pagina’s en welke functies je nodig hebt. Ter
+              vergelijking, bij W3BVISION:
             </p>
             <ul>
               <li>
-                <strong>Starter</strong> vanaf {eur(starter.price)}: een compacte site, live in{" "}
-                {starter.weeks} tot {starter.weeksMax} weken;
+                <strong>{essential.name}</strong> {eur(essential.price)}: een one-page site met tot
+                5 secties;
               </li>
               <li>
-                <strong>Professioneel</strong> vanaf {eur(pro.price)}: meer pagina’s, en we
-                schrijven mee aan je teksten;
+                <strong>{business.name}</strong> {eur(business.price)}: tot {business.pages}{" "}
+                pagina’s, met contact- en offerteformulieren;
               </li>
               <li>
-                <strong>Groei</strong> vanaf {eur(groei.price)}: de volledige site, met de teksten
-                door ons geschreven.
+                <strong>{premium.name}</strong> {eur(premium.price)}: tot {premium.pages} pagina’s,
+                met een CMS, animaties en geavanceerde formulieren.
               </li>
             </ul>
             <p>
@@ -671,7 +696,7 @@ export const POSTS: Post[] = [
       },
       {
         q: "Hoe lang duurt het bouwen van software op maat?",
-        a: "Een gemiddeld traject duurt ongeveer twaalf weken. Na week vier heb je al een klikbaar prototype, en kleine tools staan er vaak sneller.",
+        a: "Dat hangt af van de omvang: een dashboard staat er sneller dan een volledig platform. De planning leggen we per project vast, en je klikt eerst door een prototype, nog voor er code geschreven is.",
       },
       {
         q: "Wie is eigenaar van de software?",
@@ -759,9 +784,10 @@ export const POSTS: Post[] = [
               door de belangrijkste schermen, nog voor er code geschreven is.
             </p>
             <p>
-              Bij W3BVISION heb je na week vier een klikbaar prototype. Bouw je verder, dan wordt de
-              analyse volledig verrekend. Na een gratis kennismaking krijg je een offerte op maat,
-              met een vaste prijs vooraf en de broncode op jouw naam.
+              Bij W3BVISION kost software op maat vanaf {eur(dashboard.price)} voor een dashboard en
+              vanaf {eur(portaal.price)} voor een klantenportaal, exclusief btw. Na de analyse krijg
+              je de definitieve prijs, en de broncode staat op jouw naam. Voor complexe
+              softwareprojecten werken we met offertes op maat.
             </p>
           </>
         ),
@@ -798,7 +824,7 @@ export const POSTS: Post[] = [
     faq: [
       {
         q: "Heb ik technische kennis nodig om AI te gebruiken?",
-        a: "Nee. Wij bouwen en onderhouden de automatisaties. Jij krijgt een korte training en ziet in één overzicht wat er automatisch gebeurt.",
+        a: "Nee. Wij bouwen de automatisaties, en met AI-onderhoud houden we ze ook in het oog. Jij krijgt een korte training en ziet in één overzicht wat er automatisch gebeurt.",
       },
       {
         q: "Is een AI-chatbot betrouwbaar?",
@@ -916,13 +942,22 @@ export const POSTS: Post[] = [
         id: "kost",
         title: "Wat kost het?",
         content: (
-          <p>
-            Bij W3BVISION krijg je een offerte op maat, met een vaste prijs per automatisatie,
-            exclusief btw. Twijfel je waar te beginnen? Dan zoeken we in een procesanalyse van{" "}
-            {ai.weeks} week waar de meeste tijd zit en wat automatiseren oplevert. In een{" "}
-            <Link href="/contact">kennismaking van 30 minuten</Link> weet je of het voor jouw zaak
-            de moeite loont.
-          </p>
+          <>
+            <p>
+              Bij W3BVISION kost een automatisatie {eur(autoStarter.price)} ({autoStarter.name},{" "}
+              {autoStarter.workflows} workflow), {eur(autoBusiness.price)} ({autoBusiness.name}, tot{" "}
+              {autoBusiness.workflows} workflows) of {eur(autoPremium.price)} ({autoPremium.name},
+              tot {autoPremium.workflows} workflows), exclusief btw. Een AI-chatbot voor je website
+              start bij {eur(lowestPrice("chatbot"))}.
+            </p>
+            <p>
+              Het verbruik van de AI zelf zit niet in die prijzen. Je opent een eigen account bij de
+              AI-provider, die het verbruik rechtstreeks aan jou factureert. Zo zie je zelf wat het
+              kost. Regel je dat liever niet zelf? Dan beheren wij het gebruik, met een afgesproken
+              budget en limieten. In een <Link href="/contact">kennismaking van 30 minuten</Link>{" "}
+              weet je of het voor jouw zaak de moeite loont.
+            </p>
+          </>
         ),
       },
     ],
@@ -942,7 +977,7 @@ export const POSTS: Post[] = [
     faq: [
       {
         q: "Wat kost website-onderhoud bij W3BVISION?",
-        a: `Eén vast bedrag per maand: ${eur(basis.price)} (Basis), ${eur(plus.price)} (Plus) of ${eur(partner.price)} (Partner), exclusief btw. Het is maandelijks opzegbaar.`,
+        a: `Eén vast bedrag per maand: ${eur(care.price)} (${care.name}), ${eur(maintenance.price)} (${maintenance.name}) of ${eur(growth.price)} (${growth.name}), exclusief btw. ${looptijd}`,
       },
       {
         q: "Kan ik overstappen met een site die niet door jullie gebouwd is?",
@@ -950,7 +985,7 @@ export const POSTS: Post[] = [
       },
       {
         q: "Zijn kleine aanpassingen inbegrepen?",
-        a: "Vanaf het pakket Plus wel: 1 uur per maand bij Plus, 3 uur bij Partner. Grotere aanpassingen bespreken we vooraf.",
+        a: `Vanaf ${maintenance.name} wel: 1 uur per maand bij ${maintenance.name}, 3 uur bij ${growth.name}. Grotere aanpassingen bespreken we vooraf.`,
       },
     ],
     tags: ["website onderhoud", "hosting", "back-ups", "beveiliging"],
@@ -1040,7 +1075,7 @@ export const POSTS: Post[] = [
             <li>Hoe vaak worden er back-ups gemaakt, en waar worden ze bewaard?</li>
             <li>Wie houdt in het oog of je site online is, en hoe snel wordt er gereageerd?</li>
             <li>Zitten kleine aanpassingen erin, en hoeveel?</li>
-            <li>Is het maandelijks opzegbaar?</li>
+            <li>Hoe lang loopt het contract, en hoe zeg je het op?</li>
             <li>Krijg je een volledige kopie van je site als je stopt?</li>
           </ul>
         ),
@@ -1052,10 +1087,12 @@ export const POSTS: Post[] = [
           <>
             <p>
               Bij W3BVISION betaal je één vast bedrag per maand, exclusief btw:{" "}
-              <strong>Basis</strong> {eur(basis.price)}, <strong>Plus</strong> {eur(plus.price)} of{" "}
-              <strong>Partner</strong> {eur(partner.price)}. In elk pakket zitten snelle hosting met
-              SSL, updates, dagelijkse back-ups en monitoring. Vanaf Plus komen daar kleine
-              aanpassingen en een maandrapport bij.
+              <strong>{care.name}</strong> {eur(care.price)}, <strong>{maintenance.name}</strong>{" "}
+              {eur(maintenance.price)} of <strong>{growth.name}</strong> {eur(growth.price)}. In elk
+              pakket zitten hosting met SSL, back-ups en monitoring. Vanaf {maintenance.name} komen
+              daar updates, beveiligingscontroles en 1 uur kleine aanpassingen per maand bij.{" "}
+              {growth.name} geeft 3 uur aanpassingen, prioritaire ondersteuning en een maandrapport.{" "}
+              {looptijd}
             </p>
             <p>
               Twijfel je of je huidige site nog in orde is? In een{" "}

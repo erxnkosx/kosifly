@@ -180,16 +180,26 @@ for (const width of [320, 360, 430, 768]) {
     await page.locator(".prijs-hero-actions a", { hasText: "Bereken je prijs" }).click();
     const wizard = page.locator("dialog.price-wizard");
     await wizard.locator('input[name="dienst"][value="website"]').locator("..").click();
-    await wizard.locator(".pw-foot .sbtn-primary").click();
-    const packages = wizard.locator('input[name="pakket"]');
-    await packages.last().locator("..").click();
-    await expect(packages.last()).toBeChecked();
-    for (let step = 0; step < 3; step++) await wizard.locator(".pw-foot .sbtn-primary").click();
-    await expect(wizard.locator(".pw-total").first()).toBeVisible();
+    const next = wizard.locator(".pw-foot .sbtn-primary");
+    await next.click();
+    // Business Website met 3 extra pagina’s en onderhoud Maintenance: € 2.490 + 3 × € 125 = € 2.865.
+    const pakket = wizard.locator('input[name="pakket"][value="business"]');
+    await pakket.locator("..").click();
+    await expect(pakket).toBeChecked();
+    await next.click();
+    await wizard.locator(".choice label", { hasText: "Extra websitepagina" }).click();
+    for (let n = 0; n < 2; n++) await wizard.getByRole("button", { name: "Meer pagina’s" }).click();
+    await expect(wizard.locator(".pw-stepper output").first()).toHaveText("3 pagina’s");
+    await next.click();
+    await wizard.locator('input[name="onderhoud"][value="maintenance"]').locator("..").click();
+    await next.click();
+    await expect(wizard.locator(".pw-total").first()).toContainText("Business Website");
+    await expect(wizard.locator(".pw-total").first()).toContainText("€ 2.865");
+    await expect(wizard.locator(".pw-total").nth(1)).toContainText("€ 99");
     await wizard.getByRole("link", { name: /Vraag deze offerte aan/ }).click();
     await expect(page).toHaveURL(/tab=offerte/);
     await expect(page.locator(".contact-context")).toContainText(
-      "Je prijsindicatie is overgenomen",
+      "Je berekende prijs is overgenomen",
     );
     await expect(page.getByRole("heading", { name: "Hoe bereiken we je?" })).toBeVisible();
   });

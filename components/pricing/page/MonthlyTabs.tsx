@@ -5,8 +5,8 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 export type MonthlyTab = { id: string; label: string; short: string; content: ReactNode };
 
 /**
- * Tabs voor de maandpakketten (website-onderhoud, lokale SEO, software-onderhoud). Elke tab heeft het id van zijn
- * anker, zodat bestaande links zoals /prijzen#seo of /prijzen#software-hosting meteen de juiste tab tonen.
+ * Tabs voor de maandpakketten (website-onderhoud, software-onderhoud). Elke tab heeft het id van zijn anker, zodat
+ * bestaande links zoals /prijzen#onderhoud of /prijzen#software-hosting meteen de juiste tab tonen.
  */
 export function MonthlyTabs({ tabs }: { tabs: MonthlyTab[] }) {
   const [active, setActive] = useState(tabs[0].id);

@@ -1,6 +1,8 @@
-import { deliveryLabel, PACKAGES } from "@/lib/pricing";
+import { WEBSITES } from "@/lib/pricing";
 
-const pages = PACKAGES.map((p) => `tot ${p.pages}`) as unknown as readonly [string, string, string];
+type Three<T> = readonly [T, T, T];
+const each = <T>(get: (pkg: (typeof WEBSITES)[number]) => T) =>
+  WEBSITES.map(get) as unknown as Three<T>;
 
 /**
  * Waarde van één cel, in de volgorde van de pakketten:
@@ -10,29 +12,24 @@ export type Cell = string | true | null | { check: string };
 
 type ComparisonRow = {
   label: string;
-  cells: readonly [Cell, Cell, Cell];
+  cells: Three<Cell>;
 };
 
+/** Websitepakketten naast elkaar. Een hoger pakket bevat ook alles van het pakket eronder. */
 export const COMPARISON_ROWS: readonly ComparisonRow[] = [
-  { label: "Aantal pagina’s", cells: pages },
-  { label: "Design op maat", cells: [true, true, true] },
-  { label: "Mobiel eerst", cells: [true, true, true] },
-  { label: "SEO-basis", cells: [true, true, true] },
-  { label: "Teksten", cells: ["jij levert aan", "we schrijven mee", "door ons"] },
-  {
-    label: "Formulieren",
-    cells: ["contact, met bevestiging", "meerdere, met bevestiging", "+ koppeling CRM"],
-  },
-  { label: "Google Bedrijfsprofiel", cells: [null, true, true] },
-  { label: "Analytics", cells: [null, true, { check: "+ doelen" }] },
-  { label: "Meertalig", cells: ["als extra", "als extra", "NL, FR, EN"] },
-  { label: "Boekings- of offertemodule", cells: ["als extra", "als extra", true] },
-  { label: "Lokale landingspagina’s", cells: [null, null, true] },
-  { label: "Feedbackrondes", cells: ["1", "2", "3"] },
-  { label: "Training", cells: [null, true, true] },
-  { label: "Nazorg", cells: ["30 dagen", "30 dagen", "30 dagen"] },
-  {
-    label: "Levertijd",
-    cells: [deliveryLabel(PACKAGES[0]), deliveryLabel(PACKAGES[1]), deliveryLabel(PACKAGES[2])],
-  },
+  { label: "Pagina’s", cells: ["One-page, tot 5 secties", "tot 7", "tot 12"] },
+  { label: "Design", cells: ["Custom responsive", "Volledig custom", "Premium custom"] },
+  { label: "Custom code development", cells: [null, true, true] },
+  { label: "Contactformulier", cells: [true, true, true] },
+  { label: "Offerteformulieren", cells: [null, true, { check: "geavanceerd" }] },
+  { label: "CMS-integratie", cells: [null, "indien nodig", true] },
+  { label: "SEO", cells: ["Basis", "SEO-optimalisatie", "Geavanceerde SEO-structuur"] },
+  { label: "Google Analytics", cells: [true, true, true] },
+  { label: "Conversietracking", cells: [null, true, true] },
+  { label: "Performance-optimalisatie", cells: [true, true, true] },
+  { label: "Geavanceerde animaties", cells: [null, null, true] },
+  { label: "Dynamische content", cells: [null, null, true] },
+  { label: "Basis API-integraties", cells: [null, null, true] },
+  { label: "Performance- en securitytesting", cells: [null, null, true] },
+  { label: "Feedbackrondes", cells: each((p) => String(p.rounds)) },
 ];

@@ -14,9 +14,12 @@ import {
 } from "@/lib/portaal/pakket";
 import { Icoon, Veld } from "./ui";
 
-const label = (o: Optie) => (o.prijs ? `${o.naam} · ${o.prijs}` : o.naam);
+const label = (o: Optie) =>
+  o.oud ? `${o.naam} (oud pakket)` : o.prijs ? `${o.naam} · ${o.prijs}` : o.naam;
 
-function Opties({ lijst }: { lijst: Optie[] }) {
+/** Opties van een keuzelijst; een oude optie enkel als ze nu gekozen is. */
+function Opties({ lijst: alle, huidig }: { lijst: Optie[]; huidig: string }) {
+  const lijst = alle.filter((o) => !o.oud || o.id === huidig);
   const groepen = [...new Set(lijst.map((o) => o.groep))];
   return groepen.map((groep) =>
     groep ? (
@@ -41,7 +44,10 @@ function Opties({ lijst }: { lijst: Optie[] }) {
   );
 }
 
-/** Pakket, onderhoud en lokale SEO uit de prijslijst kiezen, extra's aanvinken en zien wat de klant te zien krijgt. */
+/**
+ * Pakket en onderhoud uit de prijslijst kiezen, extra diensten aanvinken en zien wat de klant te zien krijgt. Lokale
+ * SEO per maand bestaat niet meer: dat veld staat er enkel nog bij klanten die het al hebben.
+ */
 export function PakketKiezer({
   waarde,
   onChange,
@@ -58,30 +64,32 @@ export function PakketKiezer({
 
   return (
     <div className="pt-pakketkiezer">
-      <div className="pt-form-rij drie">
+      <div className={"pt-form-rij" + (waarde.seo ? " drie" : "")}>
         <Veld label="Pakket">
           <select value={waarde.basis} onChange={(e) => zet({ basis: e.target.value })}>
             <option value="">Geen vast pakket</option>
-            <Opties lijst={BASIS_OPTIES} />
+            <Opties lijst={BASIS_OPTIES} huidig={waarde.basis} />
           </select>
         </Veld>
         <Veld label="Onderhoud">
           <select value={waarde.onderhoud} onChange={(e) => zet({ onderhoud: e.target.value })}>
             <option value="">Geen onderhoud</option>
-            <Opties lijst={ONDERHOUD_OPTIES} />
+            <Opties lijst={ONDERHOUD_OPTIES} huidig={waarde.onderhoud} />
           </select>
         </Veld>
-        <Veld label="Lokale SEO">
-          <select value={waarde.seo} onChange={(e) => zet({ seo: e.target.value })}>
-            <option value="">Geen lokale SEO</option>
-            <Opties lijst={SEO_OPTIES} />
-          </select>
-        </Veld>
+        {waarde.seo && (
+          <Veld label="Lokale SEO">
+            <select value={waarde.seo} onChange={(e) => zet({ seo: e.target.value })}>
+              <option value="">Geen lokale SEO</option>
+              <Opties lijst={SEO_OPTIES} huidig={waarde.seo} />
+            </select>
+          </Veld>
+        )}
       </div>
 
       <fieldset className="pt-keuzes pt-extras">
-        <legend className="pt-veld-label">Extra&rsquo;s</legend>
-        {EXTRA_OPTIES.map((o) => {
+        <legend className="pt-veld-label">Extra diensten</legend>
+        {EXTRA_OPTIES.filter((o) => !o.oud || waarde.extras.includes(o.id)).map((o) => {
           const zit = inPakket.includes(o.id);
           const aan = zit || waarde.extras.includes(o.id);
           return (
@@ -104,14 +112,17 @@ export function PakketKiezer({
               <span className="pt-extra-vak" aria-hidden="true">
                 {aan && <Icoon naam="check" />}
               </span>
-              <span className="pt-keuze-titel">{o.naam}</span>
+              <span className="pt-keuze-titel">{o.oud ? `${o.naam} (oud)` : o.naam}</span>
               {zit && <span className="pt-keuze-tekst">Zit al in {basisNaam}</span>}
             </label>
           );
         })}
       </fieldset>
 
-      <Veld label="Iets anders" hint="Wat niet in de lijst staat, bv. 3D-visualiser. Komt achter het pakket.">
+      <Veld
+        label="Iets anders"
+        hint="Wat niet in de lijst staat, bv. 3D-visualiser. Komt achter het pakket."
+      >
         <input
           maxLength={80}
           value={waarde.eigen}

@@ -1,21 +1,30 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { OFFERS } from "@/components/pricing/custom/CustomWork.data";
 import {
-  AI_SERVICES,
-  SOFTWARE_SERVICES,
-  type MaatwerkService,
-} from "@/components/pricing/custom/Services.data";
-import {
+  AI_PLANS,
   MAINTENANCE_PLANS,
-  SEO_PLANS,
   SOFTWARE_PLANS,
   type Plan,
 } from "@/components/pricing/monthly/MonthlyPlans.data";
 import { WebsitePriceCards } from "@/components/home/HomePricing";
-import { PlanGrid, planCards, SeoStartCard } from "@/components/pricing/page/PlanCards";
+import { PlanGrid, packageCards, planCards } from "@/components/pricing/page/PlanCards";
 import { BtnArrow } from "@/components/ui/BtnArrow";
-import { fmt, ONDERHOUD, SOFTWARE_DATA_GB, SOFTWARE_ONDERHOUD } from "@/lib/pricing";
+import {
+  AUTOMATIONS,
+  CHATBOTS,
+  euro,
+  extra,
+  extraPriceLabel,
+  fmt,
+  AI_ONDERHOUD,
+  ONDERHOUD,
+  SOFTWARE,
+  SOFTWARE_DATA_GB,
+  SOFTWARE_ONDERHOUD,
+  SUBSCRIPTION_MONTHS,
+  WEBSITES,
+  type Package,
+} from "@/lib/pricing";
 import { services, serviceCtaHref, type ServiceSlug } from "@/lib/services";
 
 /*
@@ -31,9 +40,8 @@ type Step = {
   includes?: readonly string[];
   featured?: boolean;
 };
-type Addon = { title: string; price: string; unit: string };
 type Action = { label: string; href: string };
-/** Pakketten met een eigen kop, zodat website- en software-onderhoud apart staan. */
+/** Pakketten met een eigen kop, zodat website-, AI- en software-onderhoud apart staan. */
 type PlanGroup = {
   kicker: string;
   title: string;
@@ -41,6 +49,8 @@ type PlanGroup = {
   plans: readonly Plan[];
   more?: Action;
 };
+/** Projectpakketten van een dienst met een eigen kop (bv. automatisaties en chatbots). */
+type PackageGroup = { kicker: string; title: string; packages: readonly Package[] };
 type Compare = {
   title: string;
   intro: string;
@@ -51,25 +61,14 @@ type Model = {
   intro: string;
   /** De websitepakketten als kaarten, zoals op de homepage. */
   cards?: boolean;
-  /** Maandpakketten van lokale SEO, met de eenmalige opstart ernaast. */
-  seo?: boolean;
+  packageGroups?: PackageGroup[];
   steps?: Step[];
   groups?: PlanGroup[];
   compare?: Compare;
-  addons?: Addon[];
-  /** Wat we bouwen (software of AI), zoals de menukaart op /prijzen#maatwerk; zonder bedrag. */
-  menu?: { label: string; items: readonly MaatwerkService[] };
   footnote: string;
   primary: Action;
   secondary: Action;
 };
-const offer = (title: string) => {
-  const found = OFFERS.find((o) => o.title === title);
-  if (!found) throw new Error(`Aanbod "${title}" ontbreekt in CustomWork.data.ts`);
-  return found;
-};
-const sentence = (value: string) => value.charAt(0).toUpperCase() + value.slice(1);
-const dienst = (name: string) => "/contact?dienst=" + encodeURIComponent(name);
 /** Primaire knop van de dienst (zelfde label en doel als in de hero en de actiebalk). */
 const primaryAction = (slug: ServiceSlug): Action => {
   const service = services.find((s) => s.slug === slug)!;
@@ -78,13 +77,21 @@ const primaryAction = (slug: ServiceSlug): Action => {
 /** Laagste maandprijs van een reeks onderhoudspakketten ("geen" telt niet mee). */
 const lowest = (plans: readonly { price: number }[]) =>
   `€ ${fmt(Math.min(...plans.map((p) => p.price).filter((price) => price > 0)))}`;
+const subscription = `Abonnementen worden vooraf gefactureerd, met een eerste looptijd van ${SUBSCRIPTION_MONTHS} maanden.`;
 
 const WEBSITE_GROUP: PlanGroup = {
   kicker: "Voor websites",
-  title: "Website-onderhoud",
-  note: "Hosting, updates, back-ups en monitoring voor je site. Per website, per maand.",
+  title: "Website hosting & onderhoud",
+  note: "Hosting, SSL, back-ups en monitoring voor je site. Per website, per maand.",
   plans: MAINTENANCE_PLANS,
-  more: { label: "Alle details", href: "/prijzen#maandpakketten" },
+  more: { label: "Alle details", href: "/prijzen#onderhoud" },
+};
+const AI_GROUP: PlanGroup = {
+  kicker: "Voor AI-systemen",
+  title: "AI-beheer & onderhoud",
+  note: "Monitoring en onderhoud van je automatisaties, chatbots en AI-agents. Per maand.",
+  plans: AI_PLANS,
+  more: { label: "Alle details", href: "/prijzen#ai-onderhoud" },
 };
 const SOFTWARE_GROUP: PlanGroup = {
   kicker: "Voor software op maat",
@@ -104,55 +111,65 @@ function model(slug: ServiceSlug): Model {
           </>
         ),
         intro:
-          "Alle prijzen zijn vanaf-prijzen, exclusief btw. Je vaste prijs krijg je na een gratis gesprek.",
+          "Vaste prijzen, exclusief btw. Elk hoger pakket bevat ook alles van het pakket eronder.",
         cards: true,
-        footnote:
-          "Extra’s zoals copywriting, een extra taal of een boekingsmodule vind je op de prijzenpagina.",
+        footnote: "Extra pagina’s, copywriting, SEO of een webshop vind je op de prijzenpagina.",
         primary: primaryAction("webdesign"),
         secondary: { label: "Bekijk alle pakketten", href: "/prijzen#websites" },
       };
     case "lokale-seo": {
+      const [essential, business, premium] = WEBSITES;
+      const setup = extra("seo-setup");
+      const plus = extra("seo-plus");
       return {
         heading: (
           <>
-            Een vast bedrag <span>per maand</span>.
+            SEO zit <span>in je website</span>.
           </>
         ),
         intro:
-          "Je kiest hoeveel gemeenten en diensten je wil laten groeien. Na een gratis website-audit weet je precies wat het kost.",
-        seo: true,
-        footnote: "Alle prijzen excl. btw. Maandpakketten betaal je per maand.",
-        primary: primaryAction("lokale-seo"),
-        secondary: { label: "Alle prijzen", href: "/prijzen#maandpakketten" },
-      };
-    }
-    case "web-apps": {
-      const o = offer("Web apps & maatwerksoftware");
-      return {
-        heading: (
-          <>
-            Een offerte <span>op maat</span>.
-          </>
-        ),
-        intro:
-          "Elk project is anders. Na een gratis kennismaking krijg je een offerte met een vaste prijs, zonder verrassingen achteraf.",
+          "Elke website krijgt SEO mee. Wil je meer, dan neem je een SEO setup of uitgebreide SEO erbij.",
         steps: [
           {
-            kicker: "Stap 1 · Analyse",
-            title: o.entry.title,
-            price: sentence(o.entry.duration),
-            meta: [sentence(o.entry.note.replace(/\.$/, ""))],
-            includes: o.included.slice(0, 2),
+            kicker: "In elke website",
+            title: "SEO-optimalisatie",
+            price: "Inbegrepen",
+            meta: [`Vanaf ${essential.name}, ${euro(essential.price)}`],
+            includes: [
+              `Basis SEO-optimalisatie bij ${essential.name}`,
+              `SEO-optimalisatie bij ${business.name}`,
+              `Geavanceerde SEO-structuur bij ${premium.name}`,
+            ],
           },
           {
-            kicker: `Stap 2 · ${o.priceLabel}`,
-            title: "Bouw van je software",
-            price: o.price,
-            meta: [sentence(o.priceNote.replace(/^excl\. btw · /, ""))],
-            includes: o.included.slice(2).map((line) => sentence(line.replace(/^Daarna /, ""))),
+            kicker: "Eenmalig · extra dienst",
+            title: setup.name,
+            price: extraPriceLabel(setup),
+            meta: ["Bij elke website of webshop"],
+          },
+          {
+            kicker: "Eenmalig · extra dienst",
+            title: plus.name,
+            price: extraPriceLabel(plus),
+            meta: ["De omvang bepaalt de prijs"],
             featured: true,
           },
         ],
+        footnote: "Alle prijzen excl. btw.",
+        primary: primaryAction("lokale-seo"),
+        secondary: { label: "Alle prijzen", href: "/prijzen#extra-diensten" },
+      };
+    }
+    case "web-apps":
+      return {
+        heading: (
+          <>
+            Software <span>op maat</span>.
+          </>
+        ),
+        intro:
+          "Voor complexe softwareprojecten werken we met offertes op maat. Dit zijn de vanaf-prijzen, exclusief btw.",
+        packageGroups: [{ kicker: "Eenmalig · vanaf", title: "Wat we bouwen", packages: SOFTWARE }],
         groups: [
           {
             ...SOFTWARE_GROUP,
@@ -164,46 +181,30 @@ function model(slug: ServiceSlug): Model {
             },
           },
         ],
-        menu: { label: "Wat we bouwen", items: SOFTWARE_SERVICES },
         footnote:
-          "De bouw krijgt een vaste prijs in het functioneel plan. Onderhoud betaal je per maand. Alle prijzen excl. btw.",
+          "Na een gratis kennismaking krijg je een voorstel met de projectscope en de prijs. Onderhoud betaal je per maand. Alle prijzen excl. btw.",
         primary: primaryAction("web-apps"),
         secondary: { label: "Alle prijzen", href: "/prijzen#maatwerk" },
       };
-    }
-    case "ai-automatisaties": {
-      const o = offer("AI & automatisaties");
+    case "ai-automatisaties":
       return {
         heading: (
           <>
-            Een offerte <span>op maat</span>.
+            AI met <span>een vaste prijs</span>.
           </>
         ),
         intro:
-          "Na een gratis kennismaking krijg je een vaste prijs per automatisatie. Twijfel je waar te beginnen? Dan zoekt een procesanalyse eerst waar de meeste winst zit.",
-        steps: [
-          {
-            kicker: "Stap 1 · Analyse",
-            title: o.entry.title,
-            price: sentence(o.entry.duration),
-            meta: [o.entry.note.replace(/\.$/, "")],
-            includes: o.entry.points,
-          },
-          {
-            kicker: `Stap 2 · ${o.priceLabel}`,
-            title: "Je automatisatie, gebouwd en getest",
-            price: o.price,
-            meta: [sentence(o.priceNote.replace(/^excl\. btw · /, ""))],
-            includes: o.included,
-            featured: true,
-          },
+          "Automatisaties en AI-chatbots als pakket, eenmalig en exclusief btw. AI-gebruikskosten zijn niet inbegrepen.",
+        packageGroups: [
+          { kicker: "Eenmalig", title: "AI-automatisatie", packages: AUTOMATIONS },
+          { kicker: "Eenmalig", title: "AI-chatbots & agents", packages: CHATBOTS },
         ],
-        menu: { label: "Wat we automatiseren", items: AI_SERVICES },
-        footnote: "Je krijgt vooraf een vaste prijs per automatisatie, exclusief btw.",
+        groups: [{ ...AI_GROUP, kicker: "Na de oplevering · per maand" }],
+        footnote:
+          "AI-gebruikskosten betaal je rechtstreeks aan de AI-provider. Alle prijzen excl. btw.",
         primary: primaryAction("ai-automatisaties"),
-        secondary: { label: "Alle prijzen", href: "/prijzen#maatwerk" },
+        secondary: { label: "Alle prijzen", href: "/prijzen#ai-automatisatie" },
       };
-    }
     case "onderhoud-hosting":
       return {
         heading: (
@@ -212,17 +213,17 @@ function model(slug: ServiceSlug): Model {
           </>
         ),
         intro:
-          "Een website onderhouden is iets anders dan software op maat. Daarom zijn er twee soorten pakketten, elk met een vaste prijs per maand.",
-        groups: [WEBSITE_GROUP, SOFTWARE_GROUP],
+          "Een website onderhouden is iets anders dan AI-systemen of software op maat. Daarom zijn er drie soorten pakketten, elk met een vaste prijs per maand.",
+        groups: [WEBSITE_GROUP, AI_GROUP, SOFTWARE_GROUP],
         compare: {
           title: "Welk onderhoud heb je nodig?",
           intro:
             "Software heeft een database, gebruikers en koppelingen die elke dag moeten werken. Daar is meer opvolging voor nodig dan voor een website.",
           rows: [
             ["Voor", "Je website", "Je web app of platform"],
-            ["Hosting", "Snelle hosting met SSL", `In de EU, tot ${SOFTWARE_DATA_GB} GB data`],
-            ["Back-ups", "Dagelijks", "Dagelijks, extern bewaard"],
-            ["Opvolging", "Updates en uptime", "Beveiliging, bugfixes en koppelingen"],
+            ["Hosting", "Hostingbeheer met SSL", `In de EU, tot ${SOFTWARE_DATA_GB} GB data`],
+            ["Back-ups", "Inbegrepen", "Dagelijks, extern bewaard"],
+            ["Opvolging", "Uptime en updates", "Beveiliging, bugfixes en koppelingen"],
             [
               "Prijs",
               `Vanaf ${lowest(ONDERHOUD)} per maand`,
@@ -230,7 +231,7 @@ function model(slug: ServiceSlug): Model {
             ],
           ],
         },
-        footnote: "Alle prijzen excl. btw. Je betaalt per maand.",
+        footnote: `Alle prijzen excl. btw. ${subscription} AI-beheer vanaf ${lowest(AI_ONDERHOUD)} per maand.`,
         primary: primaryAction("onderhoud-hosting"),
         secondary: { label: "Alle prijzen", href: "/prijzen#maandpakketten" },
       };
@@ -242,12 +243,14 @@ function PricingBody({ m }: { m: Model }) {
   return (
     <>
       {m.cards && <WebsitePriceCards />}
-      {m.seo && (
-        <PlanGrid className="prijs-grid-seo">
-          {planCards(SEO_PLANS)}
-          <SeoStartCard />
-        </PlanGrid>
-      )}
+      {m.packageGroups?.map((g) => (
+        <div key={g.title} className="price-group">
+          <div className="price-group-head">
+            <span className="price-group-kicker">{g.kicker}</span> <h3>{g.title}</h3>
+          </div>
+          <PlanGrid>{packageCards(g.packages)}</PlanGrid>
+        </div>
+      ))}
       {m.steps && (
         <ol className="price-ladder">
           {m.steps.map((s) => (
@@ -269,18 +272,6 @@ function PricingBody({ m }: { m: Model }) {
             </li>
           ))}
         </ol>
-      )}
-      {m.menu && (
-        <div className="price-addons price-menu">
-          <span>{m.menu.label}</span>
-          <ul>
-            {m.menu.items.map((item) => (
-              <li key={item.title}>
-                <strong>{item.title}</strong>
-              </li>
-            ))}
-          </ul>
-        </div>
       )}
       {m.groups?.map((g) => (
         <div key={g.title} className="price-group">
@@ -319,21 +310,6 @@ function PricingBody({ m }: { m: Model }) {
           </table>
         </div>
       )}
-      {m.addons && (
-        <div className="price-addons">
-          <span>Optioneel</span>
-          <ul>
-            {m.addons.map((a) => (
-              <li key={a.title}>
-                <strong>{a.title}</strong>{" "}
-                <b>
-                  {a.price} <small>{a.unit}</small>
-                </b>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
       <p className="price-footnote">{m.footnote}</p>{" "}
       <div className="price-actions">
         <Link href={m.primary.href} className="button primary">
@@ -358,23 +334,4 @@ export function ServicePricing({ slug }: { slug: ServiceSlug }) {
       <PricingBody m={m} />
     </section>
   );
-}
-
-/**
- * Dezelfde prijsladder zonder sectiekop, voor de maatwerksectie op /prijzen. Zonder de onderhoudspakketten:
- * die staan op /prijzen al onder de ladders (#software-hosting).
- */
-export function PriceLadder({ slug }: { slug: "web-apps" | "ai-automatisaties" }) {
-  const m = model(slug);
-  const o = offer(slug === "web-apps" ? "Web apps & maatwerksoftware" : "AI & automatisaties");
-  // Op /prijzen blijven de knoppen van de prijzenpagina staan.
-  const primary =
-    slug === "web-apps"
-      ? { label: o.cta.label, href: dienst("Web apps & maatwerk") }
-      : { label: "Plan je procesanalyse", href: dienst("AI & automatisaties") };
-  const secondary =
-    slug === "web-apps"
-      ? { label: "Meer over web apps", href: "/diensten/web-apps" }
-      : { label: "Meer over AI & automatisaties", href: "/diensten/ai-automatisaties" };
-  return <PricingBody m={{ ...m, groups: undefined, primary, secondary }} />;
 }

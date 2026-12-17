@@ -1,260 +1,181 @@
 "use client";
 
 import Link from "next/link";
-import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  type CSSProperties,
-  type ReactNode,
-} from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { BtnArrow } from "@/components/ui/BtnArrow";
-import { ChoiceGroup, ChoiceOption, StepProgress } from "@/components/ui/Choice";
+import { ChoiceOption, StepProgress } from "@/components/ui/Choice";
 import {
+  EMPTY_SELECTION,
   EXTRAS,
-  INCLUDED_EXTRAS,
-  PACKAGES,
+  LIMITS,
+  MONTHLY_FEATURES,
   ONDERHOUD,
-  QUANTITY_LIMITS,
-  SEO,
   SOFTWARE_DATA_GB,
-  SOFTWARE_ONDERHOUD,
-  WEBSHOP_PRICE,
-  applyQuoteParams,
+  SUBSCRIPTION_MONTHS,
   calcQuote,
-  fmt,
-  quoteToSearchParams,
-  type QuoteInput,
+  euro,
+  extraPriceLabel,
+  findMonthly,
+  findPackage,
+  lowestPrice,
+  monthlyPlansFor,
+  packagesOf,
+  priceLabel,
+  readSelection,
+  selectionToSearchParams,
+  type Extra,
+  type ExtraId,
+  type Selection,
+  type ServiceId,
+  type Track,
 } from "@/lib/pricing";
-import { normalizeQuote, stepQuantity, toggleExtra, toggleService } from "./QuoteState";
-import { WEBSITE_PACKAGES } from "../websites/Websites.data";
-import { OFFERS } from "../custom/CustomWork.data";
+import { RECOMMENDED } from "../websites/Websites.data";
 
 /**
- * Prijsberekenaar als venster in stappen (opent via "Bereken je prijs" op /prijzen of via #prijsberekenaar).
- * Stap 1 kiest de dienst; daarna volgen de vragen die bij die dienst horen:
- * - website: pakket, extra’s en opvolging, met een berekende prijs (zelfde logica als lib/pricing.ts);
- * - software op maat en AI & automatisatie: vragen die de offerte voorbereiden, zonder bedrag (offerte op maat).
- *   De antwoorden gaan als bericht mee naar het contactformulier; prijsopslagen per antwoord bestaan niet.
+ * Vragenlijst "Bereken je prijs" als venster in stappen (opent via "Bereken je prijs" op /prijzen of via
+ * #prijsberekenaar). Stap 1 kiest de dienst; daarna het pakket, de extra diensten en het maandpakket.
+ * calcQuote (lib/pricing.ts) rekent de prijs; de keuzes gaan als parameters mee naar het offerteformulier.
+ * Enkel onderhoud voor een bestaande site kiest alleen het maandpakket.
  */
 export const OPEN_PRICE_WIZARD = "w3bvision:prijsberekenaar";
 
-export type Track = "website" | "software" | "ai";
-
 /**
  * Waar de berekenaar begint: bij een dienst (`track`), of met keuzes uit een link zoals
- * /prijzen?pakket=groei#prijsberekenaar (`params`: pakket, onderhoud, seo, diensten, extras, paginas, talen, dienst).
+ * /prijzen?pakket=business#prijsberekenaar (`params`: zie readSelection in lib/pricing.ts).
  */
 type WizardStart = { track?: Track; params?: URLSearchParams };
 
 export const openPriceWizard = (start: WizardStart = {}) =>
   window.dispatchEvent(new CustomEvent<WizardStart>(OPEN_PRICE_WIZARD, { detail: start }));
 
-const QUOTE_PARAMS = ["pakket", "onderhoud", "seo", "diensten", "extras", "paginas", "talen"];
-const WEBSITE_SERVICES = ["Website", "Webshop", "Lokale SEO", "Onderhoud & hosting"];
+const lowestMonthly = Math.min(...ONDERHOUD.map((p) => p.price).filter((price) => price > 0));
 
-const TRACKS = [
+const TRACKS: readonly { id: Track; title: string; text: string; price: string }[] = [
   {
     id: "website",
     title: "Website",
-    text: "Een nieuwe website, eventueel met webshop",
-    price: `vanaf € ${fmt(PACKAGES[0].price)}`,
+    text: "Van een one-page tot een uitgebreide bedrijfssite",
+    price: `vanaf ${euro(lowestPrice("website"))}`,
+  },
+  {
+    id: "webshop",
+    title: "Webshop",
+    text: "Online verkopen, met betalingen en orderbeheer",
+    price: `vanaf ${euro(lowestPrice("webshop"))}`,
+  },
+  {
+    id: "automatisatie",
+    title: "AI-automatisatie",
+    text: "Workflows die je handwerk overnemen",
+    price: `vanaf ${euro(lowestPrice("automatisatie"))}`,
+  },
+  {
+    id: "chatbot",
+    title: "AI-chatbot of AI-agent",
+    text: "Een AI-assistent voor je klanten of je team",
+    price: `vanaf ${euro(lowestPrice("chatbot"))}`,
   },
   {
     id: "software",
     title: "Software op maat",
-    text: "Een web app, klantenportaal of planningstool",
-    price: "offerte op maat",
+    text: "Een dashboard, klantenportaal of webapplicatie",
+    price: `vanaf ${euro(lowestPrice("software"))}`,
   },
   {
-    id: "ai",
-    title: "AI & automatisatie",
-    text: "Minder handwerk met AI en slimme koppelingen",
-    price: "offerte op maat",
+    id: "onderhoud",
+    title: "Onderhoud voor je huidige site",
+    text: "Hosting, updates en ondersteuning, ook voor een site die we niet bouwden",
+    price: `vanaf ${euro(lowestMonthly)} / maand`,
   },
-] as const satisfies readonly { id: Track; title: string; text: string; price: string }[];
+];
 
-const STEPS = {
-  website: ["dienst", "pakket", "extras", "opvolging", "resultaat"],
-  /** Enkel onderhoud of lokale SEO voor een bestaande site ("Kies Basis" of "Kies Lokaal" op /prijzen). */
-  opvolging: ["dienst", "opvolging", "resultaat"],
-  software: ["dienst", "soort", "gebruik", "koppelingen", "hosting", "resultaat"],
-  ai: ["dienst", "taken", "handwerk", "tools", "resultaat"],
-} as const;
-type StepId = (typeof STEPS)[Track][number];
-
-const STEP_TITLES: Record<StepId, { title: string; hint: string }> = {
-  dienst: { title: "Waarmee kunnen we je helpen?", hint: "Kies de dienst die het best past." },
-  pakket: { title: "Welk websitepakket past bij je?", hint: "Vaste prijs, excl. btw." },
-  extras: {
-    title: "Wil je er iets bij?",
-    hint: "Optioneel: sla over als je niets extra nodig hebt.",
-  },
-  opvolging: {
-    title: "Hoe volgen we je site op?",
-    hint: "Excl. btw. Onderhoud is maandelijks opzegbaar, lokale SEO loopt minstens 6 maanden.",
-  },
-  soort: { title: "Wat voor software heb je nodig?", hint: "Meerdere keuzes mogelijk." },
-  gebruik: { title: "Wie gaat ermee werken?", hint: "Zo weten we wat de software moet kunnen." },
-  koppelingen: { title: "Moet het koppelen met andere tools?", hint: "Optioneel." },
-  hosting: {
-    title: "Wie host en onderhoudt de software?",
-    hint: `Software-onderhoud, per app en per maand, excl. btw. Hosting in de EU tot ${SOFTWARE_DATA_GB} GB data.`,
-  },
-  taken: { title: "Wat wil je automatiseren?", hint: "Meerdere keuzes mogelijk." },
-  handwerk: {
-    title: "Hoeveel handwerk is het nu?",
-    hint: "Een ruwe schatting volstaat. Sleep om aan te passen.",
-  },
-  tools: { title: "Met welke tools werk je nu?", hint: "Optioneel." },
-  resultaat: { title: "Je prijsindicatie", hint: "Op basis van je keuzes, excl. 21 % btw." },
+type StepId = "dienst" | "pakket" | "extras" | "onderhoud" | "resultaat";
+const PROJECT_STEPS: readonly StepId[] = ["dienst", "pakket", "extras", "onderhoud", "resultaat"];
+const STEPS: Record<Track, readonly StepId[]> = {
+  website: PROJECT_STEPS,
+  webshop: PROJECT_STEPS,
+  automatisatie: PROJECT_STEPS,
+  chatbot: PROJECT_STEPS,
+  software: PROJECT_STEPS,
+  /** Enkel onderhoud voor een bestaande site ("Kies Maintenance" op /prijzen). */
+  onderhoud: ["dienst", "onderhoud", "resultaat"],
 };
 
-const SOFTWARE_TYPES = [
-  ["Klantenportaal", "Klanten zien hun dossiers, documenten of bestellingen"],
-  ["Planning & agenda", "Afspraken, ritten of opdrachten inplannen"],
-  ["Leden- of klantenbeheer", "Al je contacten en gegevens op één plek"],
-  ["Bestellingen & offertes", "Bestellingen, betalingen en opvolging"],
-  ["Dashboard & rapportering", "Cijfers en overzichten in één oogopslag"],
-  ["Iets anders", "Vertel het ons in het gesprek"],
-] as const;
-const AUDIENCES = [
-  "Alleen ons team",
-  "Ons team en onze klanten",
-  "Vooral klanten of leden",
-] as const;
-const DEVICES = ["Vooral op de computer", "Vooral op de gsm", "Op de computer en de gsm"] as const;
-const SOFTWARE_LINKS = [
-  "Boekhouding",
-  "Online betalingen",
-  "E-mail en agenda (Microsoft 365 of Google)",
-  "Excel of Google Sheets",
-  "Een bestaand systeem",
-  "Nog niet nodig",
-] as const;
+const isAi = (service: ServiceId) => service === "automatisatie" || service === "chatbot";
+const subscription = `Vooraf gefactureerd, eerste looptijd van ${SUBSCRIPTION_MONTHS} maanden.`;
 
-const AI_TASKS = [
-  ["Leads opvolgen", "Elke aanvraag meteen beantwoord en opgevolgd"],
-  ["Offertes opmaken", "Van aanvraag naar offerte zonder overtypen"],
-  ["Afspraken inplannen", "Klanten boeken zelf, jij krijgt de afspraak"],
-  ["E-mails en opvolgmails", "Standaardmails en herinneringen vanzelf"],
-  ["Facturatie & administratie", "Minder overtypen tussen je systemen"],
-  ["Chatbot op je website", "Beantwoordt vragen van bezoekers"],
-  ["Iets anders", "Vertel het ons in het gesprek"],
-] as const;
-const AI_TOOLS = [
-  "Gmail of Outlook",
-  "Een CRM",
-  "Boekhoudsoftware",
-  "Excel of Google Sheets",
-  "WhatsApp",
-  "Weet ik niet",
-] as const;
-
-/** Zelfde sliders en formule als de besparingscalculator op /diensten/ai-automatisaties (46 werkweken). */
-const AI_SLIDERS = [
-  { key: "requests", label: "Aanvragen per week", min: 1, max: 50, prefix: "", suffix: "" },
-  {
-    key: "minutes",
-    label: "Minuten handwerk per aanvraag",
-    min: 5,
-    max: 60,
-    prefix: "",
-    suffix: " min",
-  },
-  { key: "rate", label: "Kost van een uur", min: 20, max: 100, prefix: "€ ", suffix: "" },
-] as const;
-const WORK_WEEKS = 46;
-
-const EXTRA_TEXT: Record<string, string> = {
-  copywriting: "Wij schrijven de teksten",
-  taal: "Je site in een extra taal",
-  boeking: "Klanten boeken of vragen een offerte aan",
-  logo: "Een logo en huisstijl op maat",
-  chatbot: "Beantwoordt vragen van bezoekers",
-  nieuwsbrief: "Koppeling met je nieuwsbrief",
-};
-
-const WEBSITE_START: QuoteInput = {
-  services: ["Website"],
-  pkg: "bedrijfssite",
-  extras: [],
-  onderhoud: "geen",
-  seo: "geen",
-  pages: 0,
-  languages: 0,
-};
-const SOFTWARE_START = {
-  types: [] as string[],
-  audience: "",
-  device: "Op de computer en de gsm",
-  links: [] as string[],
-  hosting: "",
-};
-
-/** Uitleg bij de hostingpakketten voor software (prijzen in SOFTWARE_ONDERHOUD, lib/pricing.ts). */
-const HOSTING_TEXT: Record<string, string> = {
-  basis: "Hosting, back-ups, beveiliging en bugfixes",
-  plus: "Plus 2 uur aanpassingen per maand, antwoord binnen 1 werkdag",
-  partner: "Plus 5 uur aanpassingen per maand, antwoord binnen 4 werkuren",
-  geen: "Jij beheert de server, back-ups en updates; wij helpen per uur",
-};
-const hostingPlan = (id: string) => SOFTWARE_ONDERHOUD.find((plan) => plan.id === id);
-const AI_START = {
-  tasks: [] as string[],
-  requests: 12,
-  minutes: 25,
-  rate: 45,
-  tools: [] as string[],
-};
-
-/**
- * Dienst en keuzes uit een link: websitekeuzes (QUOTE_PARAMS) of een hostingpakket bij software
- * (?dienst=software&hosting=plus). Zonder dienst begint de berekenaar bij stap 1.
- */
-function startFrom({ track, params }: WizardStart): {
-  track: Track | null;
-  quote: QuoteInput;
-  hosting: string;
-} {
-  if (!params) return { track: track ?? null, quote: WEBSITE_START, hosting: "" };
-  const dienst = params.get("dienst");
-  if (!track && (dienst === "website" || dienst === "software" || dienst === "ai")) track = dienst;
-  const hosting = hostingPlan(params.get("hosting") ?? "")?.id ?? "";
-  if (!QUOTE_PARAMS.some((name) => params.has(name)))
-    return { track: track ?? null, quote: WEBSITE_START, hosting };
-  const quote = normalizeQuote(applyQuoteParams(WEBSITE_START, params));
-  const services = quote.services.filter((s) => WEBSITE_SERVICES.includes(s));
-  // Enkel een maandplan gekozen (zonder pakket): opvolging van een bestaande site, zonder nieuwe website.
-  const onlyFollowUp =
-    !params.has("pakket") &&
-    !params.has("diensten") &&
-    (quote.onderhoud !== "geen" || quote.seo !== "geen");
-  return {
-    track: "website",
-    quote: {
-      ...quote,
-      services: onlyFollowUp
-        ? services.filter((s) => s !== "Website")
-        : services.includes("Website")
-          ? services
-          : ["Website", ...services],
-    },
-    hosting: "",
-  };
+function stepText(step: StepId, service: ServiceId, onlyMaintenance: boolean) {
+  switch (step) {
+    case "dienst":
+      return { title: "Waarmee kunnen we je helpen?", hint: "Kies de dienst die het best past." };
+    case "pakket":
+      return {
+        title:
+          service === "software" ? "Wat voor software heb je nodig?" : "Welk pakket past bij je?",
+        hint:
+          service === "software"
+            ? "Vanaf-prijzen, excl. btw: de omvang bepaalt de definitieve prijs."
+            : "Eenmalig, excl. btw. Een hoger pakket bevat ook alles van het pakket eronder.",
+      };
+    case "extras":
+      return {
+        title: "Wil je er iets bij?",
+        hint: "Optioneel: sla over als je niets nodig hebt.",
+      };
+    case "onderhoud":
+      return {
+        title: onlyMaintenance ? "Welk onderhoud past bij je site?" : "Wie onderhoudt het daarna?",
+        hint:
+          service === "software"
+            ? `Per app en per maand, excl. btw. Hosting in de EU tot ${SOFTWARE_DATA_GB} GB data.`
+            : `Per maand, excl. btw. ${subscription}`,
+      };
+    case "resultaat":
+      return { title: "Je prijs", hint: "Excl. 21\u00a0% btw." };
+  }
 }
 
-const toggle = (list: string[], item: string) =>
-  list.includes(item) ? list.filter((i) => i !== item) : [...list, item];
+/** Uitleg bij "zelf regelen" per soort onderhoud. */
+const NONE_TEXT: Record<"site" | "ai" | "software", { title: string; text: string }> = {
+  site: { title: "Ik regel het zelf", text: "Jij regelt hosting, updates en back-ups" },
+  ai: { title: "Ik volg het zelf op", text: "Jij volgt de AI-systemen zelf op" },
+  software: {
+    title: "Ik host zelf",
+    text: "Jij beheert de server, back-ups en updates; wij helpen per uur",
+  },
+};
+/** Uitleg bij de hostingpakketten voor software (prijzen in SOFTWARE_ONDERHOUD, lib/pricing.ts). */
+const HOSTING_TEXT: Record<string, string> = {
+  basis: "Hosting, back-ups, beveiliging en bugfixes, antwoord binnen 2 werkdagen",
+  plus: "Plus 2 uur aanpassingen per maand, antwoord binnen 1 werkdag",
+  partner: "Plus 4 uur aanpassingen per maand, antwoord dezelfde werkdag",
+};
+const RECOMMENDED_PLANS = new Set(["maintenance", "ai-care", "plus"]);
+
+/** Korte uitleg bij een maandpakket: de eerste punten uit de prijslijst. */
+function planText(id: string) {
+  if (HOSTING_TEXT[id]) return HOSTING_TEXT[id];
+  const items = (MONTHLY_FEATURES[id] ?? []).slice(0, 3);
+  // Kleine letter na de eerste, behalve bij afkortingen zoals "SSL".
+  const lower = (t: string) => (/^[A-Z][a-z]/.test(t) ? t[0].toLowerCase() + t.slice(1) : t);
+  return items.map((t, i) => (i ? lower(t) : t)).join(", ");
+}
+
+/** Prijs van een extra dienst in de vragenlijst, bv. "+ € 125 / pagina" of "+25 % op het totaal". */
+function extraChoicePrice(e: Extra) {
+  if (e.percent) return `+${e.percent}\u00a0% op het totaal`;
+  return `+ ${extraPriceLabel(e)}${e.per && e.per !== "uur" ? ` / ${e.per}` : ""}`;
+}
 
 function Stepper({
   value,
+  min = 1,
   max,
   noun,
   onStep,
 }: {
   value: number;
+  min?: number;
   max: number;
   noun: [string, string];
   onStep: (direction: 1 | -1) => void;
@@ -264,14 +185,12 @@ function Stepper({
       <button
         type="button"
         aria-label={`Minder ${noun[1]}`}
-        disabled={value <= 1}
+        disabled={value <= min}
         onClick={() => onStep(-1)}
       >
         −
       </button>
-      <output>
-        {value} {value === 1 ? noun[0] : noun[1]}
-      </output>
+      <output>{`${value} ${value === 1 ? noun[0] : noun[1]}`}</output>
       <button
         type="button"
         aria-label={`Meer ${noun[1]}`}
@@ -284,21 +203,6 @@ function Stepper({
   );
 }
 
-function Summary({ rows }: { rows: [string, string][] }) {
-  return (
-    <dl className="pw-lines pw-answers">
-      {rows
-        .filter(([, value]) => value)
-        .map(([label, value]) => (
-          <div key={label}>
-            <dt>{label}</dt>
-            <dd>{value}</dd>
-          </div>
-        ))}
-    </dl>
-  );
-}
-
 export function PriceWizard() {
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLElement | null>(null);
@@ -306,32 +210,28 @@ export function PriceWizard() {
   const leaving = useRef(false);
   const [track, setTrack] = useState<Track | null>(null);
   const [index, setIndex] = useState(0);
-  const [quote, setQuote] = useState<QuoteInput>(WEBSITE_START);
-  const [software, setSoftware] = useState(SOFTWARE_START);
-  const [ai, setAi] = useState(AI_START);
+  const [sel, setSel] = useState<Selection>(EMPTY_SELECTION);
 
-  // Zolang er nog geen dienst gekozen is, telt het venster de stappen van een website.
-  const steps: readonly StepId[] =
-    track === "website" && !quote.services.includes("Website")
-      ? STEPS.opvolging
-      : STEPS[track ?? "website"];
+  // Zolang er nog geen dienst gekozen is, telt het venster de stappen van een project.
+  const steps = STEPS[track ?? "website"];
   const step = steps[index];
   const inputSteps = steps.length - 1;
-  const result = calcQuote(quote);
-  const weekHours = (ai.requests * ai.minutes) / 60;
-  const yearHours = weekHours * WORK_WEEKS;
+  const service: ServiceId = track && track !== "onderhoud" ? track : "website";
+  const kind = service === "software" ? "software" : isAi(service) ? "ai" : "site";
+  const quote = calcQuote(sel);
+  const maintenance = findMonthly("website", sel.onderhoud);
+  const text = stepText(step, service, track === "onderhoud");
 
   const open = useCallback((start: WizardStart = {}) => {
     const el = dialog.current;
     if (!el || el.open) return;
     opener.current = document.activeElement as HTMLElement | null;
     leaving.current = false;
-    const from = startFrom(start);
-    setTrack(from.track);
-    setIndex(from.track ? 1 : 0);
-    setQuote(from.quote);
-    setSoftware({ ...SOFTWARE_START, hosting: from.hosting });
-    setAi(AI_START);
+    const from = start.params ? readSelection(start.params) : { track: null, sel: EMPTY_SELECTION };
+    const startTrack = start.track ?? from.track;
+    setTrack(startTrack);
+    setIndex(startTrack ? 1 : 0);
+    setSel(from.sel);
     el.showModal();
     document.documentElement.classList.add("pw-lock");
   }, []);
@@ -373,63 +273,38 @@ export function PriceWizard() {
     opener.current?.focus();
   };
 
+  /** Een andere dienst kiezen: keuzes van een andere dienst vallen weg. */
+  const chooseTrack = (t: Track) => {
+    if (t === track) return;
+    setTrack(t);
+    setSel((s) => ({
+      pkg: findPackage(s.pkg)?.service === t ? s.pkg : "",
+      extras: {},
+      onderhoud:
+        t === "onderhoud"
+          ? (findMonthly("website", s.onderhoud)?.id ?? "geen")
+          : (findMonthly(t, s.onderhoud)?.id ?? "geen"),
+    }));
+  };
+  const setExtra = (id: ExtraId, n: number) =>
+    setSel((s) => ({ ...s, extras: { ...s.extras, [id]: Math.max(0, n) } }));
+
   const canGoOn =
     (step === "dienst" && track !== null) ||
-    (step === "soort" && software.types.length > 0) ||
-    (step === "gebruik" && software.audience !== "") ||
-    (step === "hosting" && software.hosting !== "") ||
-    (step === "taken" && ai.tasks.length > 0) ||
-    !["dienst", "soort", "gebruik", "hosting", "taken"].includes(step);
-
-  const hosting = hostingPlan(software.hosting);
-  // Instap van maatwerk, zoals op /prijzen: analyse en prototype, of een procesanalyse.
-  const entry = OFFERS[track === "ai" ? 1 : 0].entry;
-  const hostingLabel = !hosting
-    ? ""
-    : hosting.price
-      ? `${hosting.name} (€ ${fmt(hosting.price)} per maand)`
-      : "Zelf hosten";
-  // Antwoorden bij software en AI als bericht voor het contactformulier.
-  const softwareRows: [string, string][] = [
-    ["Soort software", software.types.join(", ")],
-    ["Gebruikers", software.audience],
-    ["Gebruik", software.device],
-    ["Koppelingen", software.links.join(", ")],
-    ["Software-onderhoud", hostingLabel],
-  ];
-  const aiRows: [string, string][] = [
-    ["Automatiseren", ai.tasks.join(", ")],
-    ["Handwerk", `${ai.requests} aanvragen per week, ${ai.minutes} min per aanvraag`],
-    ["Tools", ai.tools.join(", ")],
-  ];
-  const message = (title: string, rows: [string, string][]) =>
-    [
-      `${title} (via de prijsberekenaar)`,
-      ...rows.filter(([, v]) => v).map(([l, v]) => `${l}: ${v}`),
-    ].join("\n");
+    (step === "pakket" && quote !== null) ||
+    (step === "onderhoud" && (track !== "onderhoud" || sel.onderhoud !== "geen")) ||
+    step === "extras";
 
   const contactHref = (() => {
-    if (track === "software") {
-      const params = new URLSearchParams({
-        dienst: "Web app",
-        bericht: message("Software op maat", softwareRows),
-      });
-      return `/contact?${params}`;
-    }
-    if (track === "ai") {
-      const params = new URLSearchParams({
-        dienst: "Automatisatie",
-        aanvragen: String(ai.requests),
-        minuten: String(ai.minutes),
-        uurtarief: String(ai.rate),
-        bericht: message("AI & automatisatie", aiRows),
-      });
-      return `/contact?${params}`;
-    }
-    const params = quoteToSearchParams(quote);
+    const params = selectionToSearchParams(track ?? "website", sel);
     params.set("tab", "offerte");
     return `/contact?${params}`;
   })();
+
+  const extrasFor = EXTRAS.filter((e) => (e.for as readonly ServiceId[]).includes(service));
+  const monthlyPlans = monthlyPlansFor(service).filter(
+    (plan) => track !== "onderhoud" || plan.price > 0,
+  );
 
   return (
     <dialog
@@ -470,8 +345,8 @@ export function PriceWizard() {
         <StepProgress steps={inputSteps} current={index} className="pw-progress" />
 
         <div className="pw-body" key={step} role="group" aria-labelledby="pw-step-title">
-          <h3 id="pw-step-title">{STEP_TITLES[step].title}</h3>
-          <p className="pw-hint">{STEP_TITLES[step].hint}</p>
+          <h3 id="pw-step-title">{text.title}</h3>
+          <p className="pw-hint">{text.hint}</p>
 
           {/* ───────── Stap 1: de dienst ───────── */}
           {step === "dienst" && (
@@ -483,7 +358,7 @@ export function PriceWizard() {
                   name="dienst"
                   value={t.id}
                   checked={track === t.id}
-                  onChange={() => setTrack(t.id)}
+                  onChange={() => chooseTrack(t.id)}
                   title={t.title}
                   text={t.text}
                   price={t.price}
@@ -492,348 +367,133 @@ export function PriceWizard() {
             </div>
           )}
 
-          {/* ───────── Website ───────── */}
+          {/* ───────── Het pakket ───────── */}
           {step === "pakket" && (
             <div className="choice-list">
-              {WEBSITE_PACKAGES.map((pkg) => (
+              {packagesOf(service).map((pkg) => (
                 <ChoiceOption
                   key={pkg.id}
                   type="radio"
                   name="pakket"
                   value={pkg.id}
-                  checked={quote.pkg === pkg.id}
-                  onChange={() => setQuote((q) => ({ ...q, pkg: pkg.id }))}
-                  title={pkg.title}
-                  badge={pkg.featured ? "Meest gekozen" : undefined}
-                  text={`${pkg.description} Levering in ${pkg.delivery}.`}
-                  price={`€ ${fmt(pkg.price)}`}
+                  checked={sel.pkg === pkg.id}
+                  onChange={() => setSel((s) => ({ ...s, pkg: pkg.id }))}
+                  title={pkg.name}
+                  badge={pkg.id === RECOMMENDED ? "Onze aanrader" : undefined}
+                  text={pkg.audience ?? pkg.features.slice(0, 3).join(" · ")}
+                  price={priceLabel(pkg)}
                 />
               ))}
             </div>
           )}
 
-          {step === "extras" && quote.pkg === "groei" && (
-            <p className="pw-included">
-              Al inbegrepen in Groei: teksten door ons, je site in het Nederlands, Frans en Engels,
-              en een boekings- of offertemodule.
-            </p>
-          )}
+          {/* ───────── Extra diensten ───────── */}
           {step === "extras" && (
             <div className="choice-grid">
-              <ChoiceOption
-                type="checkbox"
-                name="extras"
-                checked={quote.services.includes("Webshop")}
-                onChange={() => setQuote((q) => toggleService(q, "Webshop"))}
-                title="Webshop"
-                text="Online verkopen met betalingen"
-                price={`+ € ${fmt(WEBSHOP_PRICE)}`}
-              />
-              {EXTRAS.filter((extra) => !INCLUDED_EXTRAS[result.pkg.id].includes(extra.id)).map(
-                (extra) => {
-                  const on = quote.extras.includes(extra.id);
-                  const unit =
-                    "perPage" in extra ? " / pagina" : "perLanguage" in extra ? " / taal" : "";
-                  return (
-                    <ChoiceOption
-                      key={extra.id}
-                      type="checkbox"
-                      name="extras"
-                      checked={on}
-                      onChange={() => setQuote((q) => toggleExtra(q, extra.id))}
-                      title={extra.name}
-                      text={
-                        extra.id === "taal" && quote.pkg === "groei"
-                          ? "Een taal bovenop NL, FR en EN"
-                          : EXTRA_TEXT[extra.id]
-                      }
-                      price={`${"from" in extra ? "vanaf " : ""}€ ${fmt(extra.unit)}${unit}`}
-                    >
-                      {on && extra.id === "copywriting" && (
-                        <Stepper
-                          value={quote.pages ?? 0}
-                          max={QUANTITY_LIMITS.pages}
-                          noun={["pagina", "pagina’s"]}
-                          onStep={(d) => setQuote((q) => stepQuantity(q, "copywriting", d))}
-                        />
-                      )}
-                      {on && extra.id === "taal" && (
-                        <Stepper
-                          value={quote.languages ?? 0}
-                          max={QUANTITY_LIMITS.languages}
-                          noun={["taal", "talen"]}
-                          onStep={(d) => setQuote((q) => stepQuantity(q, "taal", d))}
-                        />
-                      )}
-                    </ChoiceOption>
-                  );
-                },
-              )}
-            </div>
-          )}
-
-          {step === "opvolging" && (
-            <div className="choice-groups">
-              {(
-                [
-                  [
-                    "onderhoud",
-                    "Onderhoud & hosting voor je website",
-                    ONDERHOUD,
-                    "Ik regel het zelf",
-                  ],
-                  ["seo", "Lokale SEO", SEO, "Niet nodig"],
-                ] as const
-              ).map(([field, label, plans, none]) => (
-                <ChoiceGroup key={field} label={label}>
-                  {plans.map((plan) => (
-                    <ChoiceOption
-                      key={plan.id}
-                      type="radio"
-                      name={field}
-                      value={plan.id}
-                      checked={quote[field] === plan.id}
-                      onChange={() => setQuote((q) => normalizeQuote({ ...q, [field]: plan.id }))}
-                      title={plan.price > 0 ? plan.name : none}
-                      price={plan.price > 0 ? `€ ${plan.price} / maand` : undefined}
-                    />
-                  ))}
-                </ChoiceGroup>
-              ))}
-            </div>
-          )}
-
-          {/* ───────── Software op maat ───────── */}
-          {step === "soort" && (
-            <div className="choice-grid">
-              {SOFTWARE_TYPES.map(([title, text]) => (
-                <ChoiceOption
-                  key={title}
-                  type="checkbox"
-                  name="soort"
-                  checked={software.types.includes(title)}
-                  onChange={() => setSoftware((s) => ({ ...s, types: toggle(s.types, title) }))}
-                  title={title}
-                  text={text}
-                />
-              ))}
-            </div>
-          )}
-
-          {step === "gebruik" && (
-            <div className="choice-groups">
-              <ChoiceGroup label="Wie gebruikt de software?">
-                {AUDIENCES.map((a) => (
+              {extrasFor.map((e: Extra) => {
+                const id = e.id as ExtraId;
+                const n = sel.extras[id] ?? 0;
+                const max = LIMITS[id] ?? 1;
+                return (
                   <ChoiceOption
-                    key={a}
-                    type="radio"
-                    name="gebruikers"
-                    checked={software.audience === a}
-                    onChange={() => setSoftware((s) => ({ ...s, audience: a }))}
-                    title={a}
-                  />
-                ))}
-              </ChoiceGroup>
-              <ChoiceGroup label="Waar gebruik je het vooral?">
-                {DEVICES.map((d) => (
-                  <ChoiceOption
-                    key={d}
-                    type="radio"
-                    name="toestel"
-                    checked={software.device === d}
-                    onChange={() => setSoftware((s) => ({ ...s, device: d }))}
-                    title={d}
-                  />
-                ))}
-              </ChoiceGroup>
+                    key={e.id}
+                    type="checkbox"
+                    name="extras"
+                    value={id}
+                    checked={n > 0}
+                    onChange={() => setExtra(id, n > 0 ? 0 : 1)}
+                    title={e.name}
+                    price={extraChoicePrice(e)}
+                  >
+                    {n > 0 && e.per && max > 1 && (
+                      <Stepper
+                        value={n}
+                        max={max}
+                        noun={[e.per, e.plural ?? e.per]}
+                        onStep={(d) => setExtra(id, Math.min(max, Math.max(1, n + d)))}
+                      />
+                    )}
+                  </ChoiceOption>
+                );
+              })}
             </div>
           )}
 
-          {step === "koppelingen" && (
-            <div className="choice-grid">
-              {SOFTWARE_LINKS.map((l) => (
-                <ChoiceOption
-                  key={l}
-                  type="checkbox"
-                  name="koppelingen"
-                  checked={software.links.includes(l)}
-                  onChange={() => setSoftware((s) => ({ ...s, links: toggle(s.links, l) }))}
-                  title={l}
-                />
-              ))}
-            </div>
-          )}
-
-          {step === "hosting" && (
+          {/* ───────── Onderhoud ───────── */}
+          {step === "onderhoud" && (
             <div className="choice-list">
-              {SOFTWARE_ONDERHOUD.map((plan) => (
+              {monthlyPlans.map((plan) => (
                 <ChoiceOption
                   key={plan.id}
                   type="radio"
-                  name="hosting"
+                  name="onderhoud"
                   value={plan.id}
-                  checked={software.hosting === plan.id}
-                  onChange={() => setSoftware((s) => ({ ...s, hosting: plan.id }))}
-                  title={plan.price ? plan.name : "Ik host zelf"}
-                  badge={plan.id === "plus" ? "Meest gekozen" : undefined}
-                  text={HOSTING_TEXT[plan.id]}
-                  price={plan.price ? `€ ${fmt(plan.price)} / maand` : undefined}
-                />
-              ))}
-            </div>
-          )}
-
-          {/* ───────── AI & automatisatie ───────── */}
-          {step === "taken" && (
-            <div className="choice-grid">
-              {AI_TASKS.map(([title, text]) => (
-                <ChoiceOption
-                  key={title}
-                  type="checkbox"
-                  name="taken"
-                  checked={ai.tasks.includes(title)}
-                  onChange={() => setAi((s) => ({ ...s, tasks: toggle(s.tasks, title) }))}
-                  title={title}
-                  text={text}
-                />
-              ))}
-            </div>
-          )}
-
-          {step === "handwerk" && (
-            <div className="pw-sliders">
-              {AI_SLIDERS.map((sl) => {
-                const value = ai[sl.key];
-                return (
-                  <label key={sl.key} className="pw-slider">
-                    <span>
-                      <strong>{sl.label}</strong>
-                      <output>
-                        {sl.prefix}
-                        {value}
-                        {sl.suffix}
-                      </output>
-                    </span>
-                    <input
-                      type="range"
-                      min={sl.min}
-                      max={sl.max}
-                      value={value}
-                      onChange={(e) => setAi((s) => ({ ...s, [sl.key]: +e.target.value }))}
-                      style={
-                        {
-                          "--progress": `${((value - sl.min) / (sl.max - sl.min)) * 100}%`,
-                        } as CSSProperties
-                      }
-                    />
-                  </label>
-                );
-              })}
-              <p className="pw-saving">
-                Dat is ongeveer <strong>{fmt(weekHours)} uur per week</strong> handwerk, of{" "}
-                {fmt(yearHours)} uur per jaar.
-              </p>
-            </div>
-          )}
-
-          {step === "tools" && (
-            <div className="choice-grid">
-              {AI_TOOLS.map((t) => (
-                <ChoiceOption
-                  key={t}
-                  type="checkbox"
-                  name="tools"
-                  checked={ai.tools.includes(t)}
-                  onChange={() => setAi((s) => ({ ...s, tools: toggle(s.tools, t) }))}
-                  title={t}
+                  checked={sel.onderhoud === plan.id}
+                  onChange={() => setSel((s) => ({ ...s, onderhoud: plan.id }))}
+                  title={plan.price > 0 ? plan.name : NONE_TEXT[kind].title}
+                  badge={RECOMMENDED_PLANS.has(plan.id) ? "Onze aanrader" : undefined}
+                  text={plan.price > 0 ? planText(plan.id) : NONE_TEXT[kind].text}
+                  price={plan.price > 0 ? `${priceLabel(plan)} / maand` : undefined}
                 />
               ))}
             </div>
           )}
 
           {/* ───────── Resultaat ───────── */}
-          {step === "resultaat" && track === "website" && (
-            <div className="pw-result">
-              {result.once > 0 && (
-                <div className="pw-total">
-                  <span>Eenmalig</span>
-                  <strong>
-                    € {fmt(result.once)}
-                    {result.high > result.once && ` – € ${fmt(result.high)}`}
-                  </strong>
-                </div>
-              )}
-              {result.monthly > 0 && (
-                <div className="pw-total">
-                  <span>Per maand</span>
-                  <strong>€ {fmt(result.monthly)}</strong>
-                </div>
-              )}
-              <dl className="pw-lines">
-                {[...result.lines, ...result.monthlyLines].map((line) => (
-                  <div key={line.label}>
-                    <dt>{line.label}</dt>
-                    <dd>
-                      {line.bundled
-                        ? "inbegrepen"
-                        : `€ ${fmt(line.price)}${line.kind === "maandelijks" ? " / maand" : ""}`}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-              {result.delivery && (
-                <p className="pw-delivery">Levering in ongeveer {result.delivery}</p>
-              )}
-              <p className="pw-note">
-                Een indicatie, niet bindend. Je keuzes gaan mee naar het offerteformulier; binnen
-                twee werkdagen krijg je een voorstel met vaste prijs.
-              </p>
-            </div>
-          )}
-
-          {step === "resultaat" && track !== "website" && (
+          {step === "resultaat" && track !== "onderhoud" && quote && (
             <div className="pw-result">
               <div className="pw-total">
                 <span>Eenmalig</span>
                 <strong>
-                  Offerte op maat
-                  <small>Vaste prijs vooraf, na een gratis kennismaking</small>
+                  {quote.hasFrom ? "vanaf " : ""}
+                  {euro(quote.once)}
+                  <small>{quote.pkg.name}</small>
                 </strong>
               </div>
-              {track === "software" && hosting && hosting.price > 0 && (
+              {quote.monthly > 0 && (
                 <div className="pw-total">
                   <span>Per maand</span>
                   <strong>
-                    € {fmt(hosting.price)}
-                    <small>Software-onderhoud {hosting.name}</small>
+                    {quote.monthlyFrom ? "vanaf " : ""}
+                    {euro(quote.monthly)}
                   </strong>
                 </div>
               )}
-              {track === "ai" && (
-                <div className="pw-total">
-                  <span>Handwerk nu</span>
-                  <strong>
-                    {fmt(weekHours)} uur / week
-                    <small>
-                      {fmt(yearHours)} uur per jaar · € {fmt(yearHours * ai.rate)} loonkost
-                    </small>
-                  </strong>
-                </div>
-              )}
+              <dl className="pw-lines">
+                {[...quote.lines, ...quote.monthlyLines].map((line) => (
+                  <div key={line.label + line.kind}>
+                    <dt>{line.label}</dt>
+                    <dd>
+                      {line.from ? "vanaf " : ""}
+                      {euro(line.price)}
+                      {line.kind === "maandelijks" ? " / maand" : ""}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="pw-note">
+                Excl. btw
+                {quote.hasFrom ? "; vanaf-prijzen leggen we vast na het gesprek" : ""}.{" "}
+                {isAi(service) &&
+                  "AI-gebruikskosten zijn niet inbegrepen: die betaal je rechtstreeks aan de AI-provider. "}
+                Oplevertermijnen spreken we per project af. Je keuzes gaan mee naar het
+                offerteformulier; na een gratis gesprek krijg je binnen twee werkdagen een voorstel.
+              </p>
+            </div>
+          )}
+
+          {step === "resultaat" && track === "onderhoud" && maintenance && (
+            <div className="pw-result">
               <div className="pw-total">
-                <span>Eerste stap</span>
+                <span>Per maand</span>
                 <strong>
-                  {entry.title}
-                  <small>
-                    {entry.duration}. {entry.note}
-                  </small>
+                  {euro(maintenance.price)}
+                  <small>Onderhoud {maintenance.name}</small>
                 </strong>
               </div>
-              <Summary rows={track === "ai" ? aiRows : softwareRows} />
               <p className="pw-note">
-                Maatwerk prijzen we pas na een korte analyse. In een gesprek van 30 minuten
-                overlopen we je antwoorden; binnen twee werkdagen krijg je een voorstel met vaste
-                prijs.
+                Excl. btw. {subscription} In een gratis gesprek bekijken we eerst je huidige site;
+                daarna nemen we het onderhoud over.
               </p>
             </div>
           )}
@@ -858,8 +518,7 @@ export function PriceWizard() {
                 close();
               }}
             >
-              {track === "website" ? "Vraag deze offerte aan" : "Plan een kennismaking"}{" "}
-              <BtnArrow />
+              Vraag deze offerte aan <BtnArrow />
             </Link>
           ) : (
             <button

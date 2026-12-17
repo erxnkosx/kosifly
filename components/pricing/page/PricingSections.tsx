@@ -3,21 +3,32 @@ import type { ReactNode } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { BtnArrow } from "@/components/ui/BtnArrow";
 import { HeroBackdrop } from "@/components/ui/HeroBackdrop";
-import { fmt, ONDERHOUD, PACKAGES, SEO, SOFTWARE_DATA_GB, WEBSHOP_PRICE } from "@/lib/pricing";
+import {
+  AUTOMATION_EXAMPLES,
+  AUTOMATIONS,
+  CHATBOTS,
+  euro,
+  lowestPrice,
+  ONDERHOUD,
+  SOFTWARE,
+  SOFTWARE_DATA_GB,
+  SUBSCRIPTION_MONTHS,
+  WEBSHOPS,
+  WEBSITES,
+  type Package,
+} from "@/lib/pricing";
+import { AI_USAGE } from "../ai-usage/AiUsage.data";
 import { COMPARISON_ROWS, type Cell } from "../comparison/Comparison.data";
-import { MAATWERK_GROUPS } from "../custom/Services.data";
-import { EXTRAS, INCLUDED } from "../extras/Extras.data";
+import { EXTRA_ITEMS } from "../extras/Extras.data";
 import { ExtraIcon } from "../extras/ExtraIcon";
 import { faqItems } from "../faq/PricingFaq.data";
-import { PAYMENT_TERMS, STEPS } from "../how-it-works/HowItWorks.data";
-import { MAINTENANCE_PLANS, SEO_PLANS, SOFTWARE_PLANS } from "../monthly/MonthlyPlans.data";
-import { WEBSITE_PACKAGES } from "../websites/Websites.data";
+import { PAYMENT_TERMS, PROJECT_TERMS, STEPS } from "../how-it-works/HowItWorks.data";
+import { AI_PLANS, MAINTENANCE_PLANS, SOFTWARE_PLANS } from "../monthly/MonthlyPlans.data";
 import { PriceWizardLink } from "../wizard/PriceWizard";
 import { MonthlyTabs } from "./MonthlyTabs";
 import { CompareDetails } from "./CompareDetails";
-import { PlanRow, planCards, SeoStartCard, websiteCards } from "./PlanCards";
+import { PlanRow, packageCards, planCards, websiteCards } from "./PlanCards";
 
-const euro = (n: number) => `€ ${fmt(n)}`;
 const lowest = (plans: readonly { price: number }[]) =>
   Math.min(...plans.map((p) => p.price).filter((price) => price > 0));
 
@@ -44,35 +55,57 @@ function Heading({
 
 /* ───────────────────────── Hero ───────────────────────── */
 
-const OVERVIEW = [
+type OverviewItem = {
+  href: string;
+  title: string;
+  /** Bedrag met "vanaf" ervoor. */
+  price: string;
+  unit?: string;
+  text: string;
+};
+
+const OVERVIEW: OverviewItem[] = [
   {
     href: "#websites",
-    title: "Website",
-    price: euro(PACKAGES[0].price),
+    title: "Websites",
+    price: euro(lowestPrice("website")),
     unit: "eenmalig",
-    text: `Drie pakketten, klaar in ${PACKAGES[0].weeks} tot ${PACKAGES[2].weeksMax} weken`,
+    text: "Drie pakketten, van one-page tot 12 pagina’s",
   },
   {
-    href: "#onderhoud",
-    title: "Onderhoud & hosting",
-    price: euro(lowest(ONDERHOUD)),
-    unit: "/\u00a0maand",
-    text: "Veilig, snel en up-to-date, maandelijks opzegbaar",
+    href: "#webshops",
+    title: "Webshops",
+    price: euro(lowestPrice("webshop")),
+    unit: "eenmalig",
+    text: "Van een eerste webshop tot volledig maatwerk",
   },
   {
-    href: "#seo",
-    title: "Lokale SEO",
-    price: euro(lowest(SEO)),
-    unit: "/\u00a0maand",
-    text: "Gevonden worden in je eigen regio",
+    href: "#ai-automatisatie",
+    title: "AI-automatisatie",
+    price: euro(lowestPrice("automatisatie")),
+    unit: "eenmalig",
+    text: "Workflows die je handwerk overnemen",
+  },
+  {
+    href: "#ai-chatbots",
+    title: "AI-chatbots & agents",
+    price: euro(lowestPrice("chatbot")),
+    unit: "eenmalig",
+    text: "Van een chatbot op je site tot een AI-agent",
   },
   {
     href: "#maatwerk",
-    title: "Software & AI",
-    // Geen bedrag: maatwerk krijgt een offerte op maat.
-    price: null,
-    unit: "",
-    text: "Een vaste prijs na een gratis kennismaking",
+    title: "Software op maat",
+    price: euro(lowestPrice("software")),
+    unit: "eenmalig",
+    text: "Dashboards, portalen en webapplicaties",
+  },
+  {
+    href: "#maandpakketten",
+    title: "Onderhoud",
+    price: euro(lowest(ONDERHOUD)),
+    unit: "/\u00a0maand",
+    text: "Hosting, updates en ondersteuning",
   },
 ];
 
@@ -90,9 +123,8 @@ export function PrijsHero() {
           Een vaste prijs, vooraf en zonder <span>verrassingen</span>.
         </h1>
         <p>
-          Wat een website, onderhoud of lokale SEO kost, op één pagina. Voor software en AI op maat
-          krijg je een offerte op maat. Alle prijzen zijn exclusief btw. Je definitieve prijs krijg
-          je na een gratis gesprek, en die verandert niet meer.
+          Websites, webshops, AI en software op maat: wat het kost, op één pagina. Pakketten hebben
+          een vaste prijs, maatwerk een vanaf-prijs. Alle prijzen zijn exclusief btw.
         </p>
         <div className="sbtn-row prijs-hero-actions">
           <PriceWizardLink className="sbtn sbtn-light sbtn-lg">
@@ -108,13 +140,7 @@ export function PrijsHero() {
               <a href={item.href}>
                 <span className="prijs-overview-title">{item.title}</span>
                 <span className="prijs-overview-price">
-                  {item.price ? (
-                    <>
-                      <small>vanaf</small> {item.price} <small>{item.unit}</small>
-                    </>
-                  ) : (
-                    "Op offerte"
-                  )}
+                  <small>vanaf</small> {item.price} <small>{item.unit}</small>
                 </span>
                 <span className="prijs-overview-text">{item.text}</span>
                 <span className="prijs-overview-arrow" aria-hidden="true">
@@ -169,8 +195,8 @@ export function WebsitePlans() {
           </>
         }
       >
-        Drie pakketten met een vaste vanaf-prijs. Design op maat, snel, mobiel eerst en vindbaar in
-        Google, in elk pakket.
+        Drie pakketten met een vaste prijs, eenmalig en exclusief btw. Elk hoger pakket bevat ook
+        alles van het pakket eronder.
       </Heading>
       <PlanRow>{websiteCards()}</PlanRow>
 
@@ -189,14 +215,13 @@ export function WebsitePlans() {
                   <th scope="col">
                     <span className="sr-only">Kenmerk</span>
                   </th>
-                  {WEBSITE_PACKAGES.map((pkg) => (
+                  {WEBSITES.map((pkg) => (
                     <th
                       key={pkg.id}
                       scope="col"
-                      className={pkg.featured ? "is-featured" : undefined}
+                      className={pkg.id === "business" ? "is-featured" : undefined}
                     >
-                      {/* Zacht afbreekstreepje: op de smalste gsm’s breekt "Professioneel" netjes af. */}
-                      {pkg.title.replace("Professioneel", "Profes\u00adsioneel")}
+                      {pkg.name}
                       <small>{euro(pkg.price)}</small>
                     </th>
                   ))}
@@ -209,7 +234,7 @@ export function WebsitePlans() {
                     {row.cells.map((cell, i) => (
                       <td
                         key={i}
-                        className={WEBSITE_PACKAGES[i].featured ? "is-featured" : undefined}
+                        className={WEBSITES[i].id === "business" ? "is-featured" : undefined}
                       >
                         <CompareCell cell={cell} />
                       </td>
@@ -221,10 +246,148 @@ export function WebsitePlans() {
           </div>
         </CompareDetails>
         <p className="prijs-footnote">
-          Vanaf-prijzen, exclusief 21 % btw. Een webshop komt erbij vanaf {euro(WEBSHOP_PRICE)}.
+          Vaste prijzen, exclusief 21 % btw. Extra pagina’s, copywriting of SEO neem je erbij als{" "}
+          <a href="#extra-diensten">extra dienst</a>.
         </p>
       </div>
     </section>
+  );
+}
+
+/* ───────────────────────── Webshops, AI en software ───────────────────────── */
+
+/** Pakketten van één dienst, met dezelfde kaarten als de websites. */
+function PackageSection({
+  id,
+  eyebrow,
+  title,
+  intro,
+  packages,
+  tone,
+  children,
+}: {
+  id: string;
+  eyebrow: string;
+  title: ReactNode;
+  intro: ReactNode;
+  packages: readonly Package[];
+  /** "sheet": witte kaart op de pagina; "flat": op de achtergrond. */
+  tone: "sheet" | "licht" | "flat";
+  children?: ReactNode;
+}) {
+  const toneClass =
+    tone === "flat"
+      ? "light-section prijs-section-flat"
+      : tone === "licht"
+        ? "prijs-sheet prijs-licht"
+        : "light-section prijs-sheet";
+  return (
+    <section
+      id={id}
+      aria-labelledby={`${id}-title`}
+      className={`service-section prijs-section ${toneClass}`}
+    >
+      <Heading id={`${id}-title`} eyebrow={eyebrow} title={title}>
+        {intro}
+      </Heading>
+      <PlanRow className={packages.length > 3 ? "prijs-grid-many" : undefined}>
+        {packageCards(packages)}
+      </PlanRow>
+      {children}
+    </section>
+  );
+}
+
+export function WebshopPlans() {
+  return (
+    <PackageSection
+      id="webshops"
+      eyebrow="WEBSHOPS"
+      tone="flat"
+      title={
+        <>
+          Online verkopen, <span>op maat</span>.
+        </>
+      }
+      intro="Drie pakketten voor je webshop, eenmalig en exclusief btw."
+      packages={WEBSHOPS}
+    />
+  );
+}
+
+export function AutomationPlans() {
+  return (
+    <PackageSection
+      id="ai-automatisatie"
+      eyebrow="AI-AUTOMATISATIE"
+      tone="licht"
+      title={
+        <>
+          Minder handwerk, <span>meer tijd</span>.
+        </>
+      }
+      intro="Workflows die taken vanzelf afhandelen, eenmalig en exclusief btw. AI-gebruikskosten zijn niet inbegrepen."
+      packages={AUTOMATIONS}
+    >
+      <div className="prijs-included">
+        <h3>Voorbeelden</h3>
+        <ul className="prijs-check">
+          {AUTOMATION_EXAMPLES.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </div>
+    </PackageSection>
+  );
+}
+
+export function ChatbotPlans() {
+  return (
+    <PackageSection
+      id="ai-chatbots"
+      eyebrow="AI-CHATBOTS & AGENTS"
+      tone="flat"
+      title={
+        <>
+          Een AI-assistent <span>voor je klanten</span>.
+        </>
+      }
+      intro="Van een chatbot op je website tot een AI-agent die acties uitvoert. Eenmalig en exclusief btw; AI-gebruikskosten zijn niet inbegrepen."
+      packages={CHATBOTS}
+    />
+  );
+}
+
+/** Software op maat: vanaf-prijzen. Het anker blijft #maatwerk voor bestaande links. */
+export function SoftwarePlans() {
+  return (
+    <PackageSection
+      id="maatwerk"
+      eyebrow="SOFTWARE OP MAAT"
+      tone="sheet"
+      title={
+        <>
+          Software <span>op maat</span>.
+        </>
+      }
+      intro="Voor complexe softwareprojecten werken we met offertes op maat. Dit zijn de vanaf-prijzen, exclusief btw."
+      packages={SOFTWARE}
+    >
+      <div className="prijs-cta prijs-menu-cta">
+        <div>
+          <h3>Een offerte op maat.</h3>
+          <p>
+            Na een gratis kennismaking van 30 minuten krijg je binnen twee werkdagen een voorstel
+            met de projectscope en de prijs, exclusief btw.
+          </p>
+        </div>
+        <div className="sbtn-row">
+          <Link href="/contact" className="sbtn sbtn-primary sbtn-lg">
+            Plan een kennismaking <BtnArrow />
+          </Link>
+        </div>
+      </div>
+    </PackageSection>
   );
 }
 
@@ -239,45 +402,42 @@ export function MonthlySection() {
     >
       <Heading
         id="maandpakketten-title"
-        eyebrow="MAANDPAKKETTEN"
+        eyebrow="ONDERHOUD"
         title={
           <>
             Elke maand <span>zorgeloos</span>.
           </>
         }
       >
-        Een vast bedrag per maand voor onderhoud, lokale SEO of je software. Geen uurtjes achteraf,
-        geen kleine lettertjes.
+        Een vast bedrag per maand voor je website, je AI-systemen of je software. Vooraf
+        gefactureerd, met een eerste looptijd van {SUBSCRIPTION_MONTHS} maanden.
       </Heading>
       <MonthlyTabs
         tabs={[
           {
             id: "onderhoud",
-            label: "Website-onderhoud",
+            label: "Website hosting & onderhoud",
             short: "Website",
             content: (
               <>
                 <p className="prijs-tab-intro">
-                  Voor elke website, ook als we ze niet zelf gebouwd hebben. Maandelijks opzegbaar.
+                  Voor elke website, ook als we ze niet zelf gebouwd hebben.
                 </p>
                 <PlanRow>{planCards(MAINTENANCE_PLANS)}</PlanRow>
               </>
             ),
           },
           {
-            id: "seo",
-            label: "Lokale SEO",
-            short: "Lokale SEO",
+            id: "ai-onderhoud",
+            label: "AI-beheer & onderhoud",
+            short: "AI",
             content: (
               <>
                 <p className="prijs-tab-intro">
-                  Hoger in Google en Maps in je eigen gemeente en regio. Minimale looptijd van zes
-                  maanden, want resultaten vragen tijd.
+                  Voor automatisaties, chatbots en AI-agents. AI-gebruikskosten zijn niet
+                  inbegrepen.
                 </p>
-                <PlanRow className="prijs-grid-seo">
-                  {planCards(SEO_PLANS)}
-                  <SeoStartCard />
-                </PlanRow>
+                <PlanRow>{planCards(AI_PLANS)}</PlanRow>
               </>
             ),
           },
@@ -301,130 +461,85 @@ export function MonthlySection() {
   );
 }
 
-/* ───────────────────────── Maatwerk ───────────────────────── */
+/* ───────────────────────── Extra diensten ───────────────────────── */
 
-/**
- * Software en AI als menukaart: per dienst wat het is (Services.data.ts) en hoe je start, zonder bedrag. De prijs
- * komt in een offerte op maat na een gratis kennismaking (blok onder de kaarten).
- */
-export function CustomSection() {
+const EXTRA_GROUPS = [
+  { title: "Website & SEO", items: EXTRA_ITEMS.slice(0, 5) },
+  { title: "Techniek & planning", items: EXTRA_ITEMS.slice(5) },
+];
+
+export function ExtrasSection() {
   return (
     <section
-      id="maatwerk"
-      aria-labelledby="maatwerk-title"
-      className="service-section light-section prijs-section prijs-sheet"
+      id="extra-diensten"
+      aria-labelledby="extra-diensten-title"
+      className="service-section light-section prijs-section prijs-section-flat"
     >
       <Heading
-        id="maatwerk-title"
-        eyebrow="MAATWERK"
+        id="extra-diensten-title"
+        eyebrow="EXTRA DIENSTEN"
         title={
           <>
-            Software en AI <span>op maat</span>.
+            Wat je <span>erbij</span> kan nemen.
           </>
         }
       >
-        Dit bouwen we voor je. Elk project is anders, daarom krijg je een offerte op maat met een
-        vaste prijs.
+        Bij elk pakket, bij de start of later. Eenmalig en exclusief btw, tenzij anders vermeld.
       </Heading>
-      <div className="prijs-menu">
-        {MAATWERK_GROUPS.map((group) => (
-          <article key={group.id} className="prijs-menu-card" aria-labelledby={`menu-${group.id}`}>
-            <div className="prijs-menu-head">
-              <span className="prijs-menu-kind">{group.kind}</span>
-              <h3 id={`menu-${group.id}`}>{group.title}</h3>
-              <p>{group.lead}</p>
-            </div>
-            <ul className="prijs-menu-list">
-              {group.services.map((service) => (
-                <li key={service.title}>
-                  <ExtraIcon name={service.icon} />
-                  <span className="prijs-menu-body">
-                    <strong>{service.title}</strong>
-                    <span>{service.description}</span>
+      <div className="prijs-blocks prijs-extra-list">
+        {EXTRA_GROUPS.map((group) => (
+          <div key={group.title} className="prijs-block-group">
+            <h3>{group.title}</h3>
+            <ul>
+              {group.items.map((item) => (
+                <li key={item.id}>
+                  <ExtraIcon name={item.icon} />
+                  <span className="prijs-block-body">
+                    <span className="prijs-block-head">
+                      <span className="prijs-block-name">{item.title}</span>
+                      <span className="prijs-block-price">{item.price}</span>
+                    </span>
                   </span>
                 </li>
               ))}
             </ul>
-            {"monthly" in group && (
-              <p className="prijs-menu-monthly">
-                <a href={group.monthly.href} className="prijs-textlink">
-                  {group.monthly.text}
-                </a>
-              </p>
-            )}
-            <div className="prijs-menu-start">
-              <span>
-                <small>{group.start.kicker}</small>
-                <strong>{group.start.title}</strong>
-                <em>{group.start.note}</em>
-              </span>
-            </div>
-            <Link href={group.more.href} className="prijs-textlink prijs-menu-more">
-              {group.more.label} <BtnArrow />
-            </Link>
-          </article>
+          </div>
         ))}
-      </div>
-      <div className="prijs-cta prijs-menu-cta">
-        <div>
-          <h3>Een offerte op maat, met een vaste prijs.</h3>
-          <p>
-            Na een gratis kennismaking van 30 minuten krijg je binnen twee werkdagen een voorstel
-            met een vaste prijs, exclusief btw.
-          </p>
-        </div>
-        <div className="sbtn-row">
-          <Link href="/contact" className="sbtn sbtn-primary sbtn-lg">
-            Plan een kennismaking <BtnArrow />
-          </Link>
-        </div>
       </div>
     </section>
   );
 }
 
-/* ───────────────────────── Extra’s ───────────────────────── */
+/* ───────────────────────── AI-gebruikskosten ───────────────────────── */
 
-export function ExtrasSection() {
+export function AiUsageSection() {
   return (
     <section
-      id="extras"
-      aria-labelledby="extras-title"
+      id="ai-gebruik"
+      aria-labelledby="ai-gebruik-title"
       className="service-section light-section prijs-section prijs-section-flat"
     >
       <Heading
-        id="extras-title"
-        eyebrow="EXTRA'S"
+        id="ai-gebruik-title"
+        eyebrow="AI-GEBRUIKSKOSTEN"
         title={
           <>
-            Extra’s, wanneer je ze <span>nodig</span> hebt.
+            Je AI-gebruik betaal je <span>rechtstreeks</span>.
           </>
         }
       >
-        Voeg ze toe bij de start of later. Altijd aan deze prijzen, exclusief btw.
+        {AI_USAGE.intro}
       </Heading>
-      <div className="prijs-extras">
-        <ul className="prijs-extras-list">
-          {EXTRAS.map((extra) => (
-            <li key={extra.title}>
-              <ExtraIcon name={extra.icon} />
-              <span className="prijs-extras-body">
-                <span className="prijs-extras-name">{extra.title}</span>
-                <span className="prijs-extras-price">
-                  {extra.price} <small>{extra.unit}</small>
-                </span>
-              </span>
-            </li>
+      <div className="prijs-ai-usage">
+        <p>{AI_USAGE.model}</p>
+        <ol>
+          {AI_USAGE.steps.map((step) => (
+            <li key={step}>{step}</li>
           ))}
-        </ul>
-        <div className="prijs-included">
-          <h3>Altijd inbegrepen</h3>
-          <ul className="prijs-check">
-            {INCLUDED.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </div>
+        </ol>
+        <p>{AI_USAGE.usage}</p>
+        <p>{AI_USAGE.managed}</p>
+        <p className="prijs-ai-usage-note">{AI_USAGE.external}</p>
       </div>
     </section>
   );
@@ -467,10 +582,18 @@ export function ProcessSection() {
           <li key={term}>{term}</li>
         ))}
       </ul>
+      <div className="prijs-included prijs-conditions">
+        <h3>Projectvoorwaarden</h3>
+        <ul className="prijs-check">
+          {PROJECT_TERMS.map((term) => (
+            <li key={term}>{term}</li>
+          ))}
+        </ul>
+      </div>
       <div className="prijs-cta">
         <div>
-          <h3>Twijfel je tussen twee pakketten?</h3>
-          <p>Beantwoord een paar korte vragen en zie meteen je prijsindicatie.</p>
+          <h3>Weet je niet welk pakket past?</h3>
+          <p>Kies je dienst, je pakket en wat je erbij wil, en zie meteen wat het kost.</p>
         </div>
         <div className="sbtn-row">
           <PriceWizardLink className="sbtn sbtn-primary sbtn-lg">

@@ -1,16 +1,17 @@
+import type { Track } from "@/lib/pricing";
+
 type CalculatorPreset = {
+  /** Meteen bij een dienst beginnen. */
+  dienst?: Track;
+  /** Een pakket klaarzetten (bepaalt ook de dienst). */
   pakket?: string;
+  /** Een maandpakket klaarzetten; zonder dienst of pakket is dat onderhoud voor een bestaande site. */
   onderhoud?: string;
-  seo?: string;
-  /** Meteen bij een dienst beginnen (zie startFrom in PriceWizard.tsx). */
-  dienst?: "software" | "ai";
-  /** Hosting & onderhoud bij software op maat. */
-  hosting?: string;
 };
 
 /**
- * Link die de prijsberekenaar opent, eventueel met een voorgeselecteerd pakket, onderhouds- of SEO-plan
- * (zie `applyQuoteParams`), of meteen bij software op maat (met een hostingpakket) of AI & automatisatie.
+ * Link die de prijsberekenaar opent, eventueel bij een dienst, met een pakket of met een maandpakket
+ * (zie readSelection in lib/pricing.ts).
  */
 export function calculatorHref(preset: CalculatorPreset = {}) {
   const params = new URLSearchParams();

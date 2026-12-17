@@ -4,7 +4,7 @@ import { Fragment, useEffect, useRef, useState, type PointerEvent, type ReactNod
 import { HeroBackdrop } from "@/components/ui/HeroBackdrop";
 import { BtnArrow } from "@/components/ui/BtnArrow";
 import { GOOGLE_REVIEWS } from "@/lib/google-reviews";
-import { PACKAGES, deliveryLabel, fmt } from "@/lib/pricing";
+import { fmt, lowestPrice } from "@/lib/pricing";
 
 /**
  * Homepage-hero "De reis": links het label WEB. SOFTWARE. AI., de titel, de tekst, twee knoppen, de
@@ -299,8 +299,7 @@ export function HeroReis({
               </a>
             </div>
             <p className="hk-prijs">
-              Websites <b>vanaf €&nbsp;{fmt(PACKAGES[0].price)}</b> excl. btw · live in{" "}
-              {deliveryLabel(PACKAGES[0]).replace(" ", "\u00a0")}
+              Websites <b>vanaf €&nbsp;{fmt(lowestPrice("website"))}</b> excl. btw
             </p>
             <p className="hk-trust">
               {google && <GoogleScore url={google.url} rating={google.rating} />}

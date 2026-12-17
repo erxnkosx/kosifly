@@ -5,7 +5,7 @@ export type PlanCardProps = {
   name: string;
   /** Soort pakket boven de naam, bv. "Software-onderhoud". */
   kind?: string;
-  tagline: string;
+  tagline?: string;
   /** Bedrag zonder "vanaf", bv. "€ 2.750". */
   price: string;
   /** "vanaf" vóór het bedrag (eenmalige vanaf-prijzen). */
@@ -41,7 +41,7 @@ export function PlanCard({
       {chip && <span className="prijs-card-chip">{chip}</span>}
       {kind && <p className="prijs-card-kind">{kind}</p>}
       <h3>{name}</h3>
-      <p className="prijs-card-tagline">{tagline}</p>
+      {tagline && <p className="prijs-card-tagline">{tagline}</p>}
       <p className="prijs-card-price">
         {from && <span className="prijs-card-from">vanaf</span>}
         <b>{price}</b>
@@ -49,10 +49,7 @@ export function PlanCard({
       </p>
       <p className="prijs-card-note">{note}</p>
       {delivery && <p className="prijs-card-delivery">Klaar in {delivery}</p>}
-      <Link
-        href={cta.href}
-        className="sbtn sbtn-primary prijs-card-cta"
-      >
+      <Link href={cta.href} className="sbtn sbtn-primary prijs-card-cta">
         {cta.label} <BtnArrow />
       </Link>
       <ul className="prijs-check">

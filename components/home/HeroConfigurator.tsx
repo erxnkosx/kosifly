@@ -2,7 +2,7 @@
 
 import { useRef, useState, type KeyboardEvent } from "react";
 import { BtnArrow } from "@/components/ui/BtnArrow";
-import { PACKAGES, deliveryLabel, fmt } from "@/lib/pricing";
+import { fmt, lowestPrice } from "@/lib/pricing";
 
 /**
  * Hero-CTA van de homepage: kies wat je wil laten maken en zie meteen de instapprijs (software en AI: offerte op maat). De knop opent de
@@ -12,8 +12,8 @@ const OPTIONS = [
   {
     id: "website",
     label: "Website",
-    price: `Vanaf €\u00a0${fmt(PACKAGES[0].price)}`,
-    note: `excl. btw · live in ${deliveryLabel(PACKAGES[0]).replace(" ", "\u00a0")}`,
+    price: `Vanaf €\u00a0${fmt(lowestPrice("website"))}`,
+    note: "excl. btw",
   },
   {
     id: "software",

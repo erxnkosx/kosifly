@@ -1,11 +1,11 @@
 import {
+  AI_ONDERHOUD,
   fmt,
+  MONTHLY_FEATURES,
   ONDERHOUD,
-  SEO,
-  SEO_SETUP_PRICE,
   SOFTWARE_DATA_GB,
   SOFTWARE_ONDERHOUD,
-  type SeoId,
+  type Monthly,
 } from "@/lib/pricing";
 import { calculatorHref } from "../wizard/calculatorHref";
 
@@ -16,15 +16,17 @@ export type PlanTone = "light" | "featured" | "outline";
 export type Plan = {
   id: string;
   name: string;
-  tagline: string;
+  tagline?: string;
   price: string;
+  /** "vanaf" vóór het bedrag (AI Managed). */
+  from?: boolean;
   unit: string;
   note: string;
   cta: { label: string; href: string };
   features: readonly string[];
   tone: PlanTone;
   popular?: boolean;
-  /** Soort pakket boven de naam, zodat website- en softwarepakketten niet door elkaar lopen. */
+  /** Soort pakket boven de naam, zodat website-, AI- en softwarepakketten niet door elkaar lopen. */
   kind?: string;
 };
 
@@ -32,60 +34,44 @@ type PlanDetails = Pick<Plan, "tagline" | "note" | "features" | "tone" | "popula
 
 const euro = (amount: number) => `€ ${fmt(amount)}`;
 
-const MAINTENANCE_DETAILS = {
-  basis: {
-    tagline: "Voor kleine sites die gewoon veilig moeten draaien.",
-    note: "excl. btw · per website",
-    tone: "light",
-    features: [
-      "Snelle hosting in de EU met SSL",
-      "Dagelijkse back-ups",
-      "Maandelijkse updates",
-      "Uptime-monitoring",
-      "Antwoord binnen 2 werkdagen",
-    ],
-  },
-  plus: {
-    tagline: "Voor KMO’s die hun site zorgeloos willen laten groeien.",
-    note: "excl. btw · per website",
-    tone: "featured",
-    popular: true,
-    features: [
-      "Alles van Basis",
-      "Wekelijkse updates, eerst getest",
-      "1 uur aanpassingen per maand",
-      "Antwoord binnen 1 werkdag",
-      "Maandrapport",
-    ],
-  },
-  partner: {
-    tagline: "Voor bedrijven waar de site elke dag moet presteren.",
-    note: "excl. btw · per website",
-    tone: "light",
-    features: [
-      "Alles van Plus",
-      "3 uur aanpassingen per maand",
-      "Antwoord dezelfde werkdag",
-      "Snelheid en conversie opgevolgd",
-      "Kwartaalgesprek",
-    ],
-  },
-} satisfies Record<string, PlanDetails>;
+/** Website- en AI-onderhoud: inhoud uit de prijslijst (MONTHLY_FEATURES), het middelste pakket uitgelicht. */
+function plansFrom(
+  list: readonly Monthly[],
+  featured: string,
+  kind: string,
+  note: string,
+  href: (id: string) => string,
+): Plan[] {
+  return list
+    .filter((plan) => plan.price > 0)
+    .map((plan) => ({
+      id: plan.id,
+      name: plan.name,
+      kind,
+      price: euro(plan.price),
+      from: plan.from,
+      unit: "/ maand",
+      note,
+      tone: plan.id === featured ? "featured" : "light",
+      features: MONTHLY_FEATURES[plan.id] ?? [],
+      cta: { label: `Kies ${plan.name}`, href: href(plan.id) },
+    }));
+}
 
-export const MAINTENANCE_PLANS: readonly Plan[] = ONDERHOUD.flatMap(({ id, name, price }) =>
-  id === "geen"
-    ? []
-    : [
-        {
-          ...MAINTENANCE_DETAILS[id],
-          id,
-          name,
-          kind: "Voor websites",
-          price: euro(price),
-          unit: "/ maand",
-          cta: { label: `Kies ${name}`, href: calculatorHref({ onderhoud: id }) },
-        },
-      ],
+export const MAINTENANCE_PLANS: readonly Plan[] = plansFrom(
+  ONDERHOUD,
+  "maintenance",
+  "Voor websites",
+  "excl. btw · per website",
+  (id) => calculatorHref({ onderhoud: id }),
+);
+
+export const AI_PLANS: readonly Plan[] = plansFrom(
+  AI_ONDERHOUD,
+  "ai-care",
+  "Voor AI-systemen",
+  "excl. btw",
+  (id) => calculatorHref({ dienst: "automatisatie", onderhoud: id }),
 );
 
 /** Hosting & onderhoud voor software op maat (sectie Maatwerk): prijzen uit SOFTWARE_ONDERHOUD in lib/pricing.ts. */
@@ -121,8 +107,8 @@ const SOFTWARE_DETAILS = {
     tone: "light",
     features: [
       "Alles van Actief",
-      "5 uur aanpassingen per maand",
-      "Antwoord binnen 4 werkuren",
+      "4 uur aanpassingen per maand",
+      "Antwoord dezelfde werkdag",
       "Prestaties en kosten opgevolgd",
       "Kwartaalgesprek",
     ],
@@ -140,65 +126,10 @@ export const SOFTWARE_PLANS: readonly Plan[] = SOFTWARE_ONDERHOUD.flatMap(({ id,
           kind: "Voor software op maat",
           price: euro(price),
           unit: "/ maand",
-          cta: { label: `Kies ${name}`, href: calculatorHref({ dienst: "software", hosting: id }) },
+          cta: {
+            label: `Kies ${name}`,
+            href: calculatorHref({ dienst: "software", onderhoud: id }),
+          },
         },
       ],
 );
-
-const seoPrice = (id: SeoId) => SEO.find((s) => s.id === id)?.price ?? 0;
-
-const seoCta = (id: Exclude<SeoId, "geen">, name: string) => ({
-  label: `Kies ${name}`,
-  href: calculatorHref({ seo: id }),
-});
-
-export const SEO_PLANS: readonly Plan[] = [
-  {
-    id: "lokaal",
-    name: "Lokaal",
-    tagline: "Voor één vestiging die in de eigen gemeente gevonden wil worden.",
-    price: euro(seoPrice("lokaal")),
-    unit: "/ maand",
-    note: "excl. btw",
-    cta: seoCta("lokaal", "Lokaal"),
-    tone: "light",
-    features: [
-      "Tot 2 gemeenten en 3 diensten",
-      "Google Bedrijfsprofiel beheerd",
-      "Vaste reviewflow",
-      "Maandrapport",
-    ],
-  },
-  {
-    id: "regio",
-    name: "Regio",
-    tagline: "Voor KMO’s die in de hele regio klanten willen.",
-    price: euro(seoPrice("regio")),
-    unit: "/ maand",
-    note: "excl. btw",
-    cta: seoCta("regio", "Regio"),
-    tone: "featured",
-    popular: true,
-    features: [
-      "Tot 6 gemeenten en 6 diensten",
-      "2 nieuwe lokale pagina’s per maand",
-      "Vermeldingen en gidsen",
-      "Maandrapport en gesprek",
-    ],
-  },
-  {
-    id: "opstart",
-    name: "Opstart",
-    tagline: "SEO-analyse, Google-profiel en je eerste lokale pagina’s, klaar in twee weken.",
-    price: euro(SEO_SETUP_PRICE),
-    unit: "eenmalig",
-    note: "€ 0 als je site door W3BVISION gebouwd is",
-    cta: { label: "Vraag je gratis website-audit", href: "/website-audit" },
-    tone: "outline",
-    features: [
-      "Gratis SEO-check vooraf",
-      "Google Bedrijfsprofiel ingericht",
-      "Eerste lokale pagina’s",
-    ],
-  },
-];

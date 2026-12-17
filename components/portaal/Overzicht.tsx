@@ -98,7 +98,9 @@ export function Overzicht() {
           <h1 className="pt-welkom-titel">{data.klant.naam}</h1>
           <p className="pt-welkom-meta">
             {data.klant.pakket && <Badge waarde="pakket" label={data.klant.pakket} />}
-            {data.klant.extras?.map((e) => <Badge key={e} waarde="extra" label={e} />)}
+            {data.klant.extras?.map((e) => (
+              <Badge key={e} waarde="extra" label={e} />
+            ))}
             {data.klant.website && /^https?:\/\//i.test(data.klant.website) && (
               <a
                 href={data.klant.website}
@@ -271,7 +273,7 @@ export function Overzicht() {
             <Leeg
               icoon="rapporten"
               titel="Nog geen maandrapport"
-              tekst="Heb je Lokale SEO of onderhoud? Dan verschijnt hier elke maand je rapport."
+              tekst="Heb je onderhoud met een maandrapport? Dan verschijnt het hier elke maand."
             />
           )}
         </Kaart>

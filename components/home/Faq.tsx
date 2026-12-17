@@ -2,12 +2,12 @@ import { FaqContact, FaqIntro } from "@/components/FaqIntro";
 import { CONTACT_FAQ } from "@/components/contact/ContactDetails";
 import { ServiceFaq } from "@/components/services/Interactions";
 import design from "@/data/services-design.json";
-import { ONDERHOUD } from "@/lib/pricing";
+import { ONDERHOUD, euro } from "@/lib/pricing";
 
-/** Onderhoudspakketten met prijs, uit dezelfde bron als /prijzen (bv. "Basis € 39, Plus € 79 of Partner € 159"). */
+/** Onderhoudspakketten met prijs, uit dezelfde bron als /prijzen (bv. "Care (€ 49), Maintenance (€ 99) of Growth (€ 199)"). */
 const plans = ONDERHOUD.filter((p) => p.price > 0);
 const planList = plans
-  .map((p, i) => `${i === plans.length - 1 ? "of " : ""}${p.name} (€ ${p.price})`)
+  .map((p, i) => `${i === plans.length - 1 ? "of " : ""}${p.name} (${euro(p.price)})`)
   .join(", ")
   .replace(", of ", " of ");
 
@@ -20,7 +20,7 @@ const items = [
   { q: "Wat kost een website bij W3BVISION?", a: design.webdesign.faq[0].a },
   {
     q: "Wat kost onderhoud per maand?",
-    a: `Een onderhoudspakket kost ${planList} per maand, excl. btw. Daarin zitten hosting, updates en back-ups. Alle details staan op de prijzenpagina.`,
+    a: `Een onderhoudspakket kost ${planList} per maand, excl. btw. In elk pakket zitten hosting, SSL en back-ups, vanaf ${plans[1].name} ook updates en kleine aanpassingen. Alle details staan op de prijzenpagina.`,
   },
   { q: "Is de website daarna volledig van mij?", a: design.webdesign.faq[3].a },
   { q: "Verzorgen jullie ook hosting en onderhoud?", a: design.webdesign.faq[6].a },

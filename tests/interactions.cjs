@@ -204,7 +204,7 @@ async function check(name, fn) {
       await click(buttons[2]);
       assert.match(
         document.querySelector(".faq-item.is-open .faq-answer").textContent,
-        /€ 39.*€ 79.*€ 159/,
+        /€ 49.*€ 99.*€ 199/,
       );
       await click(buttons[6]);
       assert.match(
@@ -215,7 +215,7 @@ async function check(name, fn) {
       assert.equal(document.querySelectorAll(".faq-item button[aria-expanded=true]").length, 1);
       assert.match(
         document.querySelector(".faq-item.is-open .faq-answer").textContent,
-        /4 tot 6 weken voor Professioneel/,
+        /per project samen vast/,
       );
       await click(buttons[1]);
       assert.match(

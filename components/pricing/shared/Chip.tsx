@@ -11,13 +11,13 @@ const VARIANTS = {
   /** Duur van een stap (kleiner). */
   small:
     "rounded-[24px] bg-pink px-[10px] py-[5px] text-[10px] leading-[13px] tracking-[1.8px] text-brand",
-  /** "Meest gekozen" op de donkere websitekaart. */
+  /** "Onze aanrader" op de donkere websitekaart. */
   popularGlow:
     "rounded-[24px] bg-brand-gradient px-[12px] py-[7px] text-[10px] leading-[13px] tracking-[2.2px] text-white",
-  /** "Meest gekozen" op de uitgelichte maandkaart. */
+  /** "Onze aanrader" op de uitgelichte maandkaart. */
   popularWhite:
     "rounded-[24px] bg-white px-[12px] py-[7px] text-[10px] leading-[13px] tracking-[2.2px] text-brand",
-  /** "Meest gekozen" boven een kolom van de vergelijkingstabel. */
+  /** "Onze aanrader" boven een kolom van de vergelijkingstabel. */
   popularCompact:
     "rounded-[12px] bg-brand-gradient px-[10px] py-[4px] text-[9px] leading-[11px] tracking-[1.62px] text-white",
 } as const;
@@ -37,7 +37,7 @@ export function Chip({
   return <span className={`${BASE} ${VARIANTS[variant]} ${className}`}>{children}</span>;
 }
 
-/** Het label "Meest gekozen" op een uitgelichte kaart of kolom. */
+/** Het label "Onze aanrader" op een uitgelichte kaart of kolom. */
 export function MostChosen({
   variant,
   className,
@@ -47,7 +47,7 @@ export function MostChosen({
 }) {
   return (
     <Chip variant={variant} className={className}>
-      Meest gekozen
+      Onze aanrader
     </Chip>
   );
 }

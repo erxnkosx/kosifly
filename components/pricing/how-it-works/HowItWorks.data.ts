@@ -1,3 +1,5 @@
+import { PAYMENT_SPLIT, SUBSCRIPTION_MONTHS } from "@/lib/pricing";
+
 export type StepData = {
   duration: string;
   title: string;
@@ -5,6 +7,8 @@ export type StepData = {
   /** Wat de klant in deze stap doet. */
   you: string;
 };
+
+const [deposit, interim, final] = PAYMENT_SPLIT;
 
 export const STEPS: readonly StepData[] = [
   {
@@ -15,20 +19,31 @@ export const STEPS: readonly StepData[] = [
   },
   {
     duration: "BINNEN 2 WERKDAGEN",
-    title: "Voorstel met vaste prijs",
-    text: "Je krijgt een helder voorstel: wat we doen, wanneer en voor welke prijs.",
+    title: "Voorstel met projectscope",
+    text: "Je krijgt een helder voorstel: wat we doen, de projectscope en de prijs.",
     you: "keurt het voorstel goed",
   },
   {
-    duration: "40 % BIJ START",
+    duration: `${deposit.percent}\u00a0% VOORSCHOT`,
     title: "We gaan van start",
-    text: "We plannen de kick-off. De rest betaal je pas bij de livegang.",
-    you: "betaalt de rest bij de livegang",
+    text: `Na ondertekening plannen we de kick-off. ${interim.percent}\u00a0% betaal je bij de tussenoplevering, ${final.percent}\u00a0% vóór de definitieve oplevering.`,
+    you: "keurt de tussenoplevering goed",
   },
 ];
 
+/** Betaling, zoals in de prijslijst. */
 export const PAYMENT_TERMS: readonly string[] = [
-  "Alle prijzen excl. 21 % btw",
-  "Projecten: 40 % bij start, 60 % bij livegang",
-  "Maandpakketten: per maand gefactureerd",
+  "Alle prijzen excl. 21\u00a0% btw",
+  ...PAYMENT_SPLIT.map((p) => `${p.percent}\u00a0% ${p.when}`),
+];
+
+/** Projectvoorwaarden, zoals in de prijslijst. */
+export const PROJECT_TERMS: readonly string[] = [
+  "Iedere opdracht krijgt een duidelijke projectscope.",
+  "Extra functionaliteiten buiten de overeengekomen scope worden afzonderlijk geoffreerd.",
+  "Feedbackrondes zijn beperkt volgens het gekozen pakket.",
+  "Oplevertermijnen worden per project overeengekomen.",
+  "Terugkerende abonnementen worden vooraf gefactureerd.",
+  `Abonnementen hebben een initiële looptijd van ${SUBSCRIPTION_MONTHS} maanden, tenzij anders overeengekomen.`,
+  "Externe kosten worden transparant vermeld.",
 ];

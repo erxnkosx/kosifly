@@ -1,77 +1,26 @@
-import { EXTRA_PAGE_PRICE, EXTRAS as CALC, fmt, INTEGRATION_FROM } from "@/lib/pricing";
+import { EXTRAS, extraPriceLabel, type ExtraId } from "@/lib/pricing";
 import type { ExtraIconName } from "./ExtraIcon";
 
-/** Bedrag van een extra uit de calculator (lib/pricing.ts), met "vanaf" waar de prijs een vanaf-prijs is. */
-const calc = (id: (typeof CALC)[number]["id"]) => {
-  const extra = CALC.find((e) => e.id === id)!;
-  return `${"from" in extra ? "vanaf " : ""}€ ${fmt(extra.unit)}`;
+/** Extra diensten op /prijzen, in de volgorde van de prijslijst. Namen en prijzen komen uit lib/pricing.ts. */
+
+const ICONS: Record<ExtraId, ExtraIconName> = {
+  pagina: "pagina",
+  feedback: "feedback",
+  copywriting: "tekst",
+  "seo-setup": "seo",
+  "seo-plus": "seo-plus",
+  koppeling: "koppeling",
+  workflow: "workflow",
+  migratie: "verhuis",
+  development: "uurwerk",
+  spoed: "spoed",
 };
 
-export type Extra = {
-  title: string;
-  price: string;
-  unit: string;
-  /** Pictogram naast de naam op /prijzen. */
-  icon: ExtraIconName;
-};
+export type ExtraItem = { id: ExtraId; title: string; price: string; icon: ExtraIconName };
 
-export const EXTRAS: readonly Extra[] = [
-  {
-    title: "Copywriting",
-    price: calc("copywriting"),
-    unit: "per pagina",
-    icon: "tekst",
-  },
-  {
-    title: "Extra pagina",
-    price: `€ ${fmt(EXTRA_PAGE_PRICE)}`,
-    unit: "per pagina",
-    icon: "pagina",
-  },
-  {
-    title: "Logo & huisstijl",
-    price: calc("logo"),
-    unit: "eenmalig",
-    icon: "huisstijl",
-  },
-  {
-    title: "Extra taal",
-    price: calc("taal"),
-    unit: "per taal",
-    icon: "taal",
-  },
-  {
-    title: "Boekings- of offertemodule",
-    price: calc("boeking"),
-    unit: "eenmalig",
-    icon: "boeking",
-  },
-  {
-    title: "API- of CRM-koppeling op maat",
-    price: `vanaf € ${fmt(INTEGRATION_FROM)}`,
-    unit: "eenmalig",
-    icon: "koppeling",
-  },
-  {
-    title: "AI-chatbot op je site",
-    price: calc("chatbot"),
-    unit: "eenmalig",
-    icon: "chatbot",
-  },
-  {
-    // Zacht afbreekstreepje: op smalle mobiele kaarten breekt het woord netjes af.
-    title: "Nieuwsbrief­koppeling",
-    price: calc("nieuwsbrief"),
-    unit: "eenmalig",
-    icon: "nieuwsbrief",
-  },
-];
-
-export const INCLUDED: readonly string[] = [
-  "SEO-basis",
-  "Mobiel eerst",
-  "SSL-certificaat",
-  "30 dagen nazorg",
-  "Site en domein van jou",
-  "Vaste prijs vooraf",
-];
+export const EXTRA_ITEMS: readonly ExtraItem[] = EXTRAS.map((e) => ({
+  id: e.id,
+  title: e.name,
+  price: extraPriceLabel(e),
+  icon: ICONS[e.id],
+}));
